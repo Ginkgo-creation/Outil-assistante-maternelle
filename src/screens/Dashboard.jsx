@@ -1,0 +1,268 @@
+import { Fragment } from 'react';
+import { css } from '../lib/css.js';
+
+/**
+ * Écran Accueil — total à verser sur la période choisie, répartition par enfant,
+ * statistiques et suivi des encaissements du mois.
+ *
+ * Composant d'affichage pur : tout vient de `v` (voir src/view/vals.js).
+ */
+export default function Dashboard({ v }) {
+  return (
+    <>
+      <div style={{ padding: "6px 22px 0" }}>
+        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Vue d'ensemble · tous les enfants</div>
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
+        >
+          Récapitulatif
+        </div>
+      </div>
+      {v.dashEmpty ? (
+        <>
+          <div
+            style={{ padding: "48px 34px 0", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}
+          >
+            <div
+              style={{ width: "88px", height: "88px", borderRadius: "28px", background: "#EAF2EC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "40px" }}
+            >
+              🏡
+            </div>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "20px", fontWeight: "700", color: "#3A3550", marginTop: "20px" }}
+            >
+              Bienvenue !
+            </div>
+            <div
+              style={{ fontSize: "13.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.5", marginTop: "8px", maxWidth: "290px" }}
+            >
+              Commencez par ajouter les enfants que vous accueillez. Vous pourrez ensuite saisir leurs heures et suivre les montants à verser.
+            </div>
+            <div
+              onClick={v.addChild}
+              style={{ marginTop: "22px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "16px", padding: "14px 26px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              <span
+                style={{ color: "#fff", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700" }}
+              >
+                Ajouter un enfant
+              </span>
+            </div>
+          </div>
+        </>
+      ) : null}
+      {v.hasChildren ? (
+        <>
+          {/* period selector */}
+          <div
+            style={{ margin: "16px 22px 0", display: "flex", background: "#E3EBE2", borderRadius: "14px", padding: "4px", gap: "3px" }}
+          >
+            <div onClick={v.setPeriodWeek} style={css(v.segWeekStyle)}>Semaine</div>
+            <div onClick={v.setPeriodMonth} style={css(v.segMonthStyle)}>Mois</div>
+            <div onClick={v.setPeriodYear} style={css(v.segYearStyle)}>Année</div>
+          </div>
+          {/* hero total */}
+          <div
+            style={{ margin: "14px 22px 0", borderRadius: "26px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "22px", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.6)" }}
+          >
+            <div
+              style={{ position: "absolute", right: "-24px", top: "-24px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
+            />
+            <div
+              style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", opacity: ".9", fontFamily: "'Quicksand',sans-serif" }}
+            >
+              {v.dashHeroLabel}
+            </div>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "44px", fontWeight: "700", lineHeight: "1", marginTop: "8px" }}
+            >
+              {v.dashTotalLabel}
+            </div>
+            <div style={{ fontSize: "12.5px", marginTop: "10px", opacity: ".9", fontWeight: "700" }}>{v.dashSubLabel}</div>
+            <div style={{ position: "relative", marginTop: "16px", display: "flex", flexDirection: "column" }}>
+              {(v.dashChildren || []).map((c, $index) => (
+                <Fragment key={$index}>
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: "12px", padding: "11px 0", borderTop: "1px solid rgba(255,255,255,.2)" }}
+                  >
+                    <div
+                      style={{ width: "34px", height: "34px", flex: "none", borderRadius: "11px", background: "rgba(255,255,255,.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", lineHeight: "1" }}
+                    >
+                      {c.initial}
+                    </div>
+                    <div style={{ flex: "1", minWidth: "0" }}>
+                      <div
+                        style={{ fontSize: "14px", fontWeight: "800", fontFamily: "'Quicksand',sans-serif", lineHeight: "1.1" }}
+                      >
+                        {c.prenom}
+                      </div>
+                      <div style={{ fontSize: "11px", fontWeight: "700", opacity: ".85", marginTop: "1px" }}>{c.hoursLabel}</div>
+                    </div>
+                    <div
+                      style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", flex: "none" }}
+                    >
+                      {c.totalLabel}
+                    </div>
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          {/* essential stats grid */}
+          <div
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+          >
+            Données essentielles
+          </div>
+          <div style={{ margin: "12px 22px 0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+            {(v.recapStats || []).map((s, $index) => (
+              <Fragment key={$index}>
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "11px", background: "#fff", borderRadius: "16px", padding: "13px 14px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+                >
+                  <div style={css(s.tileStyle)}>{s.icon}</div>
+                  <div style={{ minWidth: "0" }}>
+                    <div
+                      style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "17px", fontWeight: "700", color: "#3A3550", lineHeight: "1.1" }}
+                    >
+                      {s.value}
+                    </div>
+                    <div style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", marginTop: "2px" }}>{s.label}</div>
+                    <div style={{ fontSize: "9.5px", color: "#C0BBCF", fontWeight: "600", marginTop: "1px" }}>{s.hint}</div>
+                  </div>
+                </div>
+              </Fragment>
+            ))}
+          </div>
+          {/* annee note */}
+          {v.isAnnee ? (
+            <>
+              <div
+                style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#B3AEC2", fontWeight: "700", textAlign: "center", lineHeight: "1.4" }}
+              >
+                Estimation annuelle projetée à partir du mois en cours.
+              </div>
+            </>
+          ) : null}
+          {/* paiements */}
+          <div
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+          >
+            Suivi des paiements
+          </div>
+          <div
+            style={{ margin: "12px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: "14px", padding: "9px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+          >
+            <div
+              onClick={v.payPrevMonth}
+              style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#5FA98C"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </div>
+            <span
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550" }}
+            >
+              {v.payMonthLabel}
+            </span>
+            <div
+              onClick={v.payNextMonth}
+              style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#5FA98C"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </div>
+          </div>
+          <div
+            style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "20px", padding: "18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+          >
+            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+              <div>
+                <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>Reste à encaisser</div>
+                <div
+                  style={css(`font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;line-height:1;margin-top:3px;color:${v.payResteColor};`)}
+                >
+                  {v.payResteLabel}
+                </div>
+              </div>
+              <span style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "800" }}>{v.payPctLabel}</span>
+            </div>
+            <div
+              style={{ height: "9px", borderRadius: "5px", background: "#EEEDF2", margin: "13px 0 14px", overflow: "hidden" }}
+            >
+              <div
+                style={css(`height:100%;border-radius:5px;background:${v.payProgressColor};width:${v.payProgressWidth};`)}
+              />
+            </div>
+            <div style={{ display: "flex", gap: "10px" }}>
+              <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
+                <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Total dû</div>
+                <div
+                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
+                >
+                  {v.payDueLabel}
+                </div>
+              </div>
+              <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
+                <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Déjà payé</div>
+                <div
+                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#36906D", marginTop: "2px" }}
+                >
+                  {v.payPaidLabel}
+                </div>
+              </div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "14px" }}>
+              {(v.payRemaining || []).map((r, $index) => (
+                <Fragment key={$index}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "11px" }}>
+                    <div style={css(r.avatarStyle)}>{r.initial}</div>
+                    <span
+                      style={{ flex: "1", fontSize: "13.5px", fontWeight: "700", color: "#3A3550", fontFamily: "'Quicksand',sans-serif" }}
+                    >
+                      {r.prenom}
+                    </span>
+                    <span style={css(`font-size:13px;font-weight:800;color:${r.resteColor};`)}>{r.resteLabel}</span>
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : null}
+    </>
+  );
+}

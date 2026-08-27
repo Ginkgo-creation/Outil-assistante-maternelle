@@ -1,0 +1,898 @@
+import { Fragment } from 'react';
+import { css } from '../lib/css.js';
+
+/**
+ * Écran Fiche enfant — identité, contexte familial, santé, rythmes, contrat,
+ * horaires (avec cycle pluri-hebdomadaire), paramètres de paie et paiement du mois.
+ *
+ * Composant d'affichage pur : tout vient de `v` (voir src/view/vals.js).
+ */
+export default function Fiche({ v }) {
+  return (
+    <>
+      <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "8px" }}>
+        <div
+          onClick={v.backToEnfants}
+          style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#F2856D"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </div>
+        <div
+          style={{ flex: "1", fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", textAlign: "center" }}
+        >
+          Fiche enfant
+        </div>
+        <div style={{ width: "36px" }} />
+      </div>
+      <div
+        style={{ padding: "14px 22px 0", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}
+      >
+        <div style={css(v.ficheAvatarStyle)}>
+          <span style={{ fontSize: "22px", lineHeight: "1.05" }}>{v.ficheInitial}</span>
+          <span
+            style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "2px", opacity: ".95" }}
+          >
+            {v.ficheInits}
+          </span>
+        </div>
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "23px", fontWeight: "700", color: "#3A3550", marginTop: "10px" }}
+        >
+          {v.ficheFullName}
+        </div>
+        {v.showDemoBadge ? (
+          <>
+            <span
+              style={{ marginTop: "7px", fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", color: "#A9802B", background: "#FCF1D8", borderRadius: "8px", padding: "3px 10px" }}
+            >
+              Fiche exemple
+            </span>
+          </>
+        ) : null}
+        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", marginTop: "3px" }}>{v.ficheSub}</div>
+      </div>
+      {/* identité editable */}
+      <div
+        style={{ margin: "18px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          État civil & âge
+        </div>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ flex: "1" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Prénom</div>
+            {" "}
+            <input
+              type="text"
+              value={v.fichePrenom}
+              onChange={v.onPrenom}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "1" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Nom</div>
+            {" "}
+            <input
+              type="text"
+              value={v.ficheNom}
+              onChange={v.onNom}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+        <div style={{ marginTop: "11px", display: "flex", gap: "14px" }}>
+          <div style={{ flex: "1" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "6px" }}>Animal</div>
+            <div
+              onClick={v.toggleAnimalPicker}
+              style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content", padding: "5px 12px 5px 6px", borderRadius: "12px", background: "#FBFAFE", border: "2px solid #ECE9F6", cursor: "pointer" }}
+            >
+              <div
+                style={{ width: "34px", height: "34px", borderRadius: "9px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "21px", background: "#fff" }}
+              >
+                {v.animalCurrent}
+              </div>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#9892AE"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            {v.animalPickerOpen ? (
+              <>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "7px", marginTop: "8px" }}>
+                  {(v.animalOptions || []).map((a, $index) => (
+                    <Fragment key={$index}>
+                      <div onClick={a.onClick} style={css(a.style)}>{a.emoji}</div>
+                    </Fragment>
+                  ))}
+                </div>
+              </>
+            ) : null}
+          </div>
+          <div style={{ flex: "1" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "6px" }}>Couleur de la pastille</div>
+            <div
+              onClick={v.toggleColorPicker}
+              style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content", padding: "5px 12px 5px 6px", borderRadius: "12px", background: "#FBFAFE", border: "2px solid #ECE9F6", cursor: "pointer" }}
+            >
+              <div style={css(`${v.colorCurrentStyle}width:34px;height:34px;border-radius:9px;`)} />
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#9892AE"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            {v.colorPickerOpen ? (
+              <>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "7px", marginTop: "8px" }}>
+                  {(v.colorOptions || []).map((cl, $index) => (
+                    <Fragment key={$index}>
+                      <div onClick={cl.onClick} style={css(cl.style)} />
+                    </Fragment>
+                  ))}
+                </div>
+              </>
+            ) : null}
+          </div>
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div
+            style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "5px" }}
+          >
+            <span style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>Date de naissance</span>
+            <span style={{ fontSize: "11px", color: "#9D7CDB", fontWeight: "800" }}>Âge réel : {v.ficheAgeReel}</span>
+          </div>
+          {" "}
+          <input
+            type="text"
+            value={v.ficheNaissance}
+            onChange={v.onNaissance}
+            placeholder="jj/mm/aaaa"
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "13px" }}
+        >
+          <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Né(e) prématuré(e)</span>
+          <div onClick={v.togglePremature} style={css(v.premaBtnStyle)}>{v.premaBtnLabel}</div>
+        </div>
+        {v.fichePremature ? (
+          <>
+            <div style={{ display: "flex", gap: "10px", marginTop: "11px", alignItems: "flex-end" }}>
+              <div style={{ flex: "1", minWidth: "0" }}>
+                <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Semaines d'aménorrhée (SA)</div>
+                {" "}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  min="22"
+                  max="42"
+                  value={v.ficheSA}
+                  onChange={v.onSA}
+                  placeholder="ex : 34"
+                  style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+                />
+              </div>
+              {v.ficheShowCorrige ? (
+                <>
+                  <div
+                    style={{ flex: "1", minWidth: "0", background: "#EEEDFE", borderRadius: "11px", padding: "9px 12px" }}
+                  >
+                    <div style={{ fontSize: "11px", color: "#6E66B0", fontWeight: "700" }}>Âge corrigé</div>
+                    <div
+                      style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3C3489", marginTop: "2px" }}
+                    >
+                      {v.ficheAgeCorrige}
+                    </div>
+                  </div>
+                </>
+              ) : null}
+            </div>
+          </>
+        ) : null}
+      </div>
+      {/* contexte familial & langues */}
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Contexte familial & langues
+        </div>
+        <div>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Langue(s) parlée(s) à la maison</div>
+          <input
+            type="text"
+            value={v.ficheLangues}
+            onChange={v.onLangues}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Structure familiale</div>
+          <input
+            type="text"
+            value={v.ficheStructure}
+            onChange={v.onStructure}
+            placeholder="ex : garde alternée"
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Personnes autorisées</div>
+          <input
+            type="text"
+            value={v.fichePersonnes}
+            onChange={v.onPersonnes}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Parent(s) référent(s)</div>
+          <input
+            type="text"
+            value={v.ficheParents}
+            onChange={v.onParents}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Téléphone</div>
+            <input
+              type="tel"
+              value={v.ficheTel}
+              onChange={v.onTel}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Email</div>
+          <input
+            type="email"
+            value={v.ficheEmail}
+            onChange={v.onEmail}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+      </div>
+      {/* santé & suivi */}
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Santé & suivi
+        </div>
+        <div>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Allergies / régime</div>
+          <input
+            type="text"
+            value={v.ficheAllergies}
+            onChange={v.onAllergies}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Traitements</div>
+          <input
+            type="text"
+            value={v.ficheTraitements}
+            onChange={v.onTraitements}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Particularités santé / développement</div>
+          <input
+            type="text"
+            value={v.ficheParticularites}
+            onChange={v.onParticularites}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Suivis en cours (orthophonie, psychomotricité…)</div>
+          <input
+            type="text"
+            value={v.ficheSuivis}
+            onChange={v.onSuivis}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Infos médicales / PAI</div>
+          <input
+            type="text"
+            value={v.ficheMedical}
+            onChange={v.onMedical}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+      </div>
+      {/* rythmes & habitudes */}
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Rythmes & habitudes
+        </div>
+        <div>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Sommeil (siestes, rituels)</div>
+          <input
+            type="text"
+            value={v.ficheSommeil}
+            onChange={v.onSommeil}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Repas (régime, autonomie à table)</div>
+          <input
+            type="text"
+            value={v.ficheRepas}
+            onChange={v.onRepas}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Propreté</div>
+          <input
+            type="text"
+            value={v.ficheProprete}
+            onChange={v.onProprete}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Doudou / objet transitionnel</div>
+          <input
+            type="text"
+            value={v.ficheDoudou}
+            onChange={v.onDoudou}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Rituels de séparation et de réconfort</div>
+          <input
+            type="text"
+            value={v.ficheRituels}
+            onChange={v.onRituels}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+      </div>
+      {/* contrat editable */}
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Contrat
+        </div>
+        <div>
+          <div
+            onClick={v.toggleCycleMemes}
+            style={{ display: "flex", alignItems: "center", gap: "9px", cursor: "pointer", marginBottom: "10px" }}
+          >
+            <div style={css(v.cycleCheckStyle)}>{v.cycleCheckMark}</div>
+            <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Mêmes horaires toutes les semaines</span>
+          </div>
+          {v.cycleActif ? (
+            <>
+              <div
+                style={{ background: "#F8F7FC", borderRadius: "14px", padding: "10px 11px", marginBottom: "11px" }}
+              >
+                <div
+                  style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}
+                >
+                  <span style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>Nombre de semaines du cycle</span>
+                  <div
+                    style={{ display: "flex", background: "#EEF3EC", borderRadius: "11px", padding: "3px", gap: "2px" }}
+                  >
+                    {(v.cycleNbOptions || []).map((o, $index) => (
+                      <Fragment key={$index}>
+                        <div onClick={o.onPick} style={css(o.style)}>{o.label}</div>
+                      </Fragment>
+                    ))}
+                  </div>
+                </div>
+                <div style={{ display: "flex", gap: "6px", marginTop: "10px" }}>
+                  {(v.cycleTabs || []).map((t, $index) => (
+                    <Fragment key={$index}>
+                      <div onClick={t.onPick} style={css(t.style)}>
+                        <span>{t.label}</span>
+                        <span style={css(t.hoursStyle)}>{t.hours}</span>
+                      </div>
+                    </Fragment>
+                  ))}
+                </div>
+                <div
+                  style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", marginTop: "9px", lineHeight: "1.4", textWrap: "pretty" }}
+                >
+                  {v.cycleHint}
+                </div>
+              </div>
+            </>
+          ) : null}
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "7px" }}>Jours & horaires habituels</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
+            {(v.ficheHorairesJours || []).map((d, $index) => (
+              <Fragment key={$index}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <div onClick={d.onToggle} style={css(d.dayStyle)}>{d.dayLabel}</div>
+                  {d.on ? (
+                    <>
+                      <div
+                        onClick={d.onPickDebut}
+                        style={{ flex: "1", minWidth: "0", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 4px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", background: "#FBFAFE", cursor: "pointer" }}
+                      >
+                        <span>{d.debut}</span>
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#9892AE"
+                          strokeWidth="2.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          style={{ flex: "none" }}
+                        >
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </div>
+                      {" "}
+                      <span style={{ fontSize: "13px", color: "#B3AEC2", fontWeight: "700", flex: "none" }}>→</span>
+                      {" "}
+                      <div
+                        onClick={d.onPickFin}
+                        style={{ flex: "1", minWidth: "0", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 4px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", background: "#FBFAFE", cursor: "pointer" }}
+                      >
+                        <span>{d.fin}</span>
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#9892AE"
+                          strokeWidth="2.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          style={{ flex: "none" }}
+                        >
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </div>
+                      {" "}
+                      <span
+                        style={{ fontSize: "12px", color: "#5FA98C", fontWeight: "800", flex: "none", width: "48px", textAlign: "right" }}
+                      >
+                        {d.duree}
+                      </span>
+                    </>
+                  ) : null}
+                  {d.off ? (
+                    <>
+                      <div
+                        onClick={d.onToggle}
+                        style={{ flex: "1", fontSize: "12.5px", color: "#C0BBCF", fontWeight: "700", cursor: "pointer", padding: "9px 4px" }}
+                      >
+                        Pas d'accueil — toucher pour activer
+                      </div>
+                    </>
+                  ) : null}
+                </div>
+              </Fragment>
+            ))}
+          </div>
+          <div style={{ fontSize: "11.5px", color: "#5FA98C", fontWeight: "800", marginTop: "8px" }}>{v.ficheHorairesResume}</div>
+          {v.cycleActif ? (
+            <>
+              <div style={{ fontSize: "11px", color: "#7C83DB", fontWeight: "800", marginTop: "4px" }}>{v.cycleMoyenne}</div>
+            </>
+          ) : null}
+        </div>
+        <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Début de contrat</div>
+            {" "}
+            <input
+              type="text"
+              value={v.ficheDebut}
+              onChange={v.onDebut}
+              placeholder="jj/mm/aaaa"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Fin de contrat</div>
+            {" "}
+            <input
+              type="text"
+              value={v.ficheFin}
+              onChange={v.onFin}
+              placeholder="en cours"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "13px", padding: "2px 0" }}
+        >
+          <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Type d'année</span>
+          <div style={{ display: "flex", background: "#EEF3EC", borderRadius: "11px", padding: "3px" }}>
+            <div onClick={v.setComplete} style={css(v.btnCompleteStyle)}>Complète</div>
+            <div onClick={v.setIncomplete} style={css(v.btnIncompleteStyle)}>Incomplète</div>
+          </div>
+        </div>
+        {v.ficheIncomplete ? (
+          <>
+            <div
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "11px" }}
+            >
+              <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Semaines d'accueil / an</span>
+              <input
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                min="0"
+                max="52"
+                value={v.ficheSemaines}
+                onChange={v.onSemaines}
+                style={{ width: "90px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+              />
+            </div>
+          </>
+        ) : null}
+        <div style={{ display: "flex", gap: "10px", marginTop: "13px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Heures / semaine</div>
+            {" "}
+            <input
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              step="0.5"
+              min="0"
+              value={v.ficheHeuresSem}
+              onChange={v.onHeuresSem}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Jours / semaine</div>
+            {" "}
+            <input
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              min="0"
+              max="7"
+              value={v.ficheJoursSem}
+              onChange={v.onJoursSem}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Rémunération
+        </div>
+        <div
+          style={{ display: "flex", background: "#F4F1FB", borderRadius: "12px", padding: "3px", gap: "3px", marginBottom: "12px" }}
+        >
+          <div onClick={v.setModeCalc} style={css(v.modeCalcStyle)}>Taux horaire</div>
+          <div onClick={v.setModeFixe} style={css(v.modeFixeStyle)}>Montant fixe / mois</div>
+        </div>
+        {v.isModeFixe ? (
+          <>
+            <div style={{ display: "flex", gap: "10px" }}>
+              <div style={{ flex: "1", minWidth: "0" }}>
+                <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Salaire mensualisé net (€/mois)</div>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  step="0.01"
+                  min="0"
+                  value={v.ficheSalaireFixe}
+                  onChange={v.onSalaireFixe}
+                  placeholder="ex : 742.90"
+                  style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+                />
+              </div>
+              <div style={{ flex: "1", minWidth: "0" }}>
+                <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Heures mensualisées (h/mois)</div>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  step="0.5"
+                  min="0"
+                  value={v.ficheHeuresMensuPrev}
+                  onChange={v.onHeuresMensuPrev}
+                  placeholder="ex : 184"
+                  style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+                />
+              </div>
+            </div>
+            <div style={{ fontSize: "11.5px", color: "#7FA98C", fontWeight: "700", marginTop: "8px" }}>Taux horaire implicite : {v.ficheTauxImplicite}</div>
+          </>
+        ) : null}
+        <div style={{ marginTop: "11px" }}>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Heures prévues sur l'année (optionnel)</div>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            step="1"
+            min="0"
+            value={v.ficheHeuresAnneePrev}
+            onChange={v.onHeuresAnneePrev}
+            placeholder={v.ficheHeuresAnneePlaceholder}
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+      </div>
+      {/* paie editable */}
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "4px" }}
+        >
+          {v.fichePaieTitle}
+        </div>
+        <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginBottom: "6px" }}>{v.fichePaieHint}</div>
+        {(v.fichePaieRows || []).map((p, $index) => (
+          <Fragment key={$index}>
+            <div
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "9px 0", borderTop: "1px solid #F4F2FA" }}
+            >
+              <div style={{ flex: "1" }}>
+                <div style={{ fontSize: "13.5px", color: "#3A3550", fontWeight: "700" }}>{p.label}</div>
+                <div style={{ fontSize: "11px", color: "#B3AEC2", fontWeight: "600", marginTop: "1px" }}>{p.hint}</div>
+              </div>
+              <input
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                step={p.step}
+                min="0"
+                value={p.value}
+                placeholder={p.placeholder}
+                onChange={p.onChange}
+                style={{ width: "88px", flex: "none", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+              />
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      {/* auto calc */}
+      <div
+        style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "20px 22px", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.55)" }}
+      >
+        <div
+          style={{ position: "absolute", right: "-24px", bottom: "-30px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
+        />
+        <div
+          style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".06em", textTransform: "uppercase", opacity: ".9", fontFamily: "'Quicksand',sans-serif" }}
+        >
+          {v.ficheSalaireTag}
+        </div>
+        <div style={{ fontSize: "13px", fontWeight: "700", opacity: ".92", marginTop: "8px" }}>Salaire mensualisé net (fixe)</div>
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "34px", fontWeight: "700", lineHeight: "1", marginTop: "4px" }}
+        >
+          {v.ficheSalaireMensuLabel}
+          <span style={{ fontSize: "16px", opacity: ".85" }}>/mois</span>
+        </div>
+        <div style={{ fontSize: "12px", marginTop: "10px", opacity: ".9", fontWeight: "600" }}>{v.ficheCalcDetail}</div>
+      </div>
+      {/* suivi heures réelles vs prévues */}
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Suivi des heures · {v.ficheMonthLabel}
+        </div>
+        <div style={{ display: "flex", gap: "8px" }}>
+          <div
+            style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 8px", textAlign: "center" }}
+          >
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Prévues</div>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
+            >
+              {v.ficheHPrevMois}
+            </div>
+          </div>
+          <div
+            style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 8px", textAlign: "center" }}
+          >
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Réelles</div>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
+            >
+              {v.ficheHReelMois}
+            </div>
+          </div>
+          <div
+            style={css(`flex:1;border-radius:13px;padding:11px 8px;text-align:center;background:${v.ficheEcartMoisBg};`)}
+          >
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Écart</div>
+            <div
+              style={css(`font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;margin-top:2px;color:${v.ficheEcartMoisColor};`)}
+            >
+              {v.ficheEcartMois}
+            </div>
+          </div>
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid #F4F2FA" }}
+        >
+          <div style={{ flex: "1" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>Cumul {v.ficheYearLabel}</div>
+            <div style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700", marginTop: "2px" }}>{v.ficheCumulDetail}</div>
+          </div>
+          <div
+            style={css(`flex:none;border-radius:11px;padding:8px 12px;background:${v.ficheEcartCumulBg};text-align:center;`)}
+          >
+            <div style={{ fontSize: "10px", color: "#9892AE", fontWeight: "700" }}>Écart cumulé</div>
+            <div
+              style={css(`font-family:'Quicksand',sans-serif;font-size:15px;font-weight:800;margin-top:1px;color:${v.ficheEcartCumulColor};`)}
+            >
+              {v.ficheEcartCumul}
+            </div>
+          </div>
+        </div>
+        <div
+          style={{ fontSize: "10.5px", color: "#B3AEC2", fontWeight: "600", marginTop: "10px", lineHeight: "1.4" }}
+        >
+          Estimation indicative, à vérifier selon le contrat et la convention collective des assistants maternels.
+        </div>
+      </div>
+      {/* paiement du mois */}
+      <div
+        style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Suivi du paiement
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#F8F7FC", borderRadius: "12px", padding: "7px 10px", marginBottom: "14px" }}
+        >
+          <div
+            onClick={v.fichePayPrev}
+            style={{ width: "32px", height: "32px", borderRadius: "10px", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 2px 5px -3px rgba(60,50,90,.3)" }}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#5FA98C"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </div>
+          <span
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#3A3550" }}
+          >
+            {v.fichePayMonth}
+          </span>
+          <div
+            onClick={v.fichePayNext}
+            style={{ width: "32px", height: "32px", borderRadius: "10px", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 2px 5px -3px rgba(60,50,90,.3)" }}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#5FA98C"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+          <div>
+            <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>{v.ficheResteCaption}</div>
+            <div
+              style={css(`font-family:'Quicksand',sans-serif;font-size:30px;font-weight:700;line-height:1;margin-top:3px;color:${v.ficheResteColor};`)}
+            >
+              {v.ficheResteLabel}
+            </div>
+          </div>
+          <span style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "800" }}>{v.fichePayPctLabel}</span>
+        </div>
+        <div
+          style={{ height: "8px", borderRadius: "5px", background: "#EEEDF2", margin: "12px 0 14px", overflow: "hidden" }}
+        >
+          <div
+            style={css(`height:100%;border-radius:5px;background:${v.ficheProgressColor};width:${v.ficheProgressWidth};`)}
+          />
+        </div>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Total dû</div>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
+            >
+              {v.ficheDueLabel}
+            </div>
+          </div>
+          <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Déjà payé (€)</div>
+            {" "}
+            <input
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              step="0.01"
+              min="0"
+              value={v.fichePaidValue}
+              placeholder="0"
+              onChange={v.onFichePaid}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "7px 9px", fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#fff" }}
+            />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

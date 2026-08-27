@@ -1,0 +1,38 @@
+/**
+ * Écran Réglages : tarifs par défaut, options absences/fériés, sauvegarde.
+ *
+ * Les tarifs saisis ici servent de valeur par défaut pour tous les enfants ;
+ * une valeur renseignée sur la fiche d'un enfant a la priorité (voir `p()`
+ * dans logic/paie.js).
+ */
+
+export function reglagesVals(app, base) {
+  const { st } = base;
+  return {
+    // reglages
+    rTaux: app.nfVal('r.taux', st.reglages.taux), rMajor: app.nfVal('r.major', st.reglages.major), rEntretien: app.nfVal('r.entretien', st.reglages.entretien),
+    rMidi: app.nfVal('r.midi', st.reglages.midi), rGouter: app.nfVal('r.gouter', st.reglages.gouter), rKm: app.nfVal('r.km', st.reglages.km),
+    onRTaux: (e) => app.nfChange('r.taux', e.target.value, v => app.setReglage('taux', v)),
+    onRMajor: (e) => app.nfChange('r.major', e.target.value, v => app.setReglage('major', v)),
+    onREntretien: (e) => app.nfChange('r.entretien', e.target.value, v => app.setReglage('entretien', v)),
+    onRMidi: (e) => app.nfChange('r.midi', e.target.value, v => app.setReglage('midi', v)),
+    onRGouter: (e) => app.nfChange('r.gouter', e.target.value, v => app.setReglage('gouter', v)),
+    onRKm: (e) => app.nfChange('r.km', e.target.value, v => app.setReglage('km', v)),
+    // options absences / fériés
+    deduireOn: !!(st.optionsJours && st.optionsJours.deduireAbsences),
+    toggleDeduire: () => app.setOptionJour('deduireAbsences', !(st.optionsJours && st.optionsJours.deduireAbsences)),
+    deduireTrackStyle: 'width:48px;height:28px;border-radius:999px;flex:none;cursor:pointer;position:relative;transition:background .15s;background:' + ((st.optionsJours && st.optionsJours.deduireAbsences) ? '#3FA37B' : '#D8D2E6') + ';',
+    deduireKnobStyle: 'position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s;transform:translateX(' + ((st.optionsJours && st.optionsJours.deduireAbsences) ? '20px' : '0px') + ');',
+    deduireExplain: (st.optionsJours && st.optionsJours.deduireAbsences)
+      ? "Activé : chaque jour marqué « absence de l'enfant » est déduit, valorisé à salaire mensualisé ÷ jours d'accueil prévus par mois. Désactivez pour revenir au salaire fixe intact."
+      : "Désactivé (sûr) : le salaire fixe mensualisé n'est jamais réduit par une absence. Le congé de l'assistante maternelle n'est pas concerné (voir Congés payés).",
+    majoFerieValue: app.nfVal('o.majoferie', (st.optionsJours && st.optionsJours.majoFerieTrav) || 0),
+    onMajoFerie: (e) => app.nfChange('o.majoferie', e.target.value, v => app.setOptionJour('majoFerieTrav', (v === '' ? 0 : parseFloat(v)) || 0)),
+    resetData: () => app.reset(),
+    doBackup: () => app.doBackup(),
+    triggerRestore: () => app.triggerRestore(),
+    onRestoreFile: (e) => app.onRestoreFile(e),
+    restoreInputRef: (el) => { app._restoreInput = el; },
+
+  };
+}

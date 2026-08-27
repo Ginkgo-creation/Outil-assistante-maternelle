@@ -1,0 +1,100 @@
+/**
+ * Données d'exemple (« mode démo »).
+ *
+ * Reprises telles quelles de l'export d'origine. Elles servent à deux choses :
+ *  1. peupler l'écran de découverte (« Découvrir avec des exemples ») ;
+ *  2. de gabarit de migration : au chargement, les champs d'identité ajoutés
+ *     depuis la dernière version sont fusionnés sur les enfants enregistrés
+ *     (voir logic/storage.js).
+ *
+ * ⚠️ Ne pas modifier les `id` (« lea », « tom », « jade ») : ils servent de clé
+ * dans les données enregistrées des utilisateurs déjà passés par le mode démo.
+ */
+
+export const seedEnfants = [
+  { id:'lea', prenom:'Léa', nom:'Moreau', animal:'🦊', colors:['#F2856D','#EBB84D'], dateNaissance:'12/02/2024', premature:false, semainesAmenorrhee:'', langues:'Français', structureFamiliale:'Parents ensemble', personnesAutorisees:'Camille & Thomas Moreau, grand-mère (Annie)', parents:'Camille & Thomas Moreau', tel:'06 12 34 56 78', email:'famille.moreau@mail.fr', allergies:'Arachides, œuf', traitements:'—', particularites:'—', suivis:'—', sommeil:'1 sieste (13h–15h), doudou lapin + tototte', repas:'Mange seule à la cuillère, aime peu les légumes verts', proprete:'En cours, couches', doudou:'Lapin gris « Pino »', rituels:'Câlin + histoire courte au coucher', infosMedicales:"PAI en place — trousse d'urgence", horaires:'Lun–Ven · 8h30–17h00', debutContrat:'02/09/2024', finContrat:'', typeAnnee:'Complète', semaines:52, heuresSem:42.5, joursSem:5, paie:{ taux:4.2 } },
+  { id:'tom', prenom:'Tom', nom:'Bernard', animal:'🐻', colors:['#7C83DB','#9D7CDB'], dateNaissance:'05/12/2024', premature:true, semainesAmenorrhee:'34', langues:'Français, espagnol', structureFamiliale:'Parents ensemble', personnesAutorisees:'Julie & Marc Bernard', parents:'Julie & Marc Bernard', tel:'06 98 76 54 32', email:'julie.bernard@mail.fr', allergies:'—', traitements:'—', particularites:'Né prématuré (34 SA), suivi de croissance', suivis:'Suivi néonatal (consultations régulières)', sommeil:'2 siestes courtes', repas:'Biberon + début diversification', proprete:'Couches', doudou:'Petit ours beige', rituels:'Berceuse, lumière tamisée', infosMedicales:'—', horaires:'Lun–Ven · 8h00–16h00', debutContrat:'06/01/2025', finContrat:'', typeAnnee:'Complète', semaines:52, heuresSem:35, joursSem:5, paie:{ taux:null } },
+  { id:'jade', prenom:'Jade', nom:'Petit', animal:'🐨', colors:['#3FA37B','#6BB7D8'], dateNaissance:'20/06/2023', premature:false, semainesAmenorrhee:'', langues:'Français, arabe', structureFamiliale:'Garde alternée', personnesAutorisees:'Sarah Petit, Yanis Petit, tante (Leïla)', parents:'Sarah & Yanis Petit', tel:'07 11 22 33 44', email:'petit.famille@mail.fr', allergies:'Lactose', traitements:'—', particularites:'—', suivis:'Orthophonie (1×/sem.)', sommeil:'1 sieste (12h30–14h)', repas:'Autonome, mange de tout (sans lactose)', proprete:'Acquise le jour', doudou:'Foulard de maman', rituels:'Comptine + veilleuse', infosMedicales:'Intolérance au lactose', horaires:'Lun, Mer–Ven · 8h30–16h30', debutContrat:'01/09/2024', finContrat:'', typeAnnee:'Incomplète', semaines:46, heuresSem:30, joursSem:4, paie:{ taux:null } },
+];
+
+
+export const seedPaye = {
+  lea: { '2026-04': 773.5, '2026-05': 994.22, '2026-06': 520 },
+  tom: { '2026-04': 606.67, '2026-05': 796.67, '2026-06': 600 },
+  jade: { '2026-04': 460, '2026-05': 556, '2026-06': 0 },
+};
+
+/** État initial de l’application (mode démo par défaut). */
+export const initialState = {
+  onboarded: false,
+  isDemo: true,
+  cycleSel: 0,
+  screen: 'saisie',
+  selChild: 'lea',
+  selWeek: 2,
+  selMonth: '2026-06',
+  payMonth: '2026-06',
+  recapYear: 2026,
+  congesYear: 2026,
+  pajeMonth: '2026-06',
+  period: 'mois',
+  pickerOpen: false,
+  pickerMonth: '2026-06',
+  selObs: null,
+  obsOpen: { autonomie: true, dev: true, langage: true },
+  observations: {},
+  animalPickerOpen: false,
+  colorPickerOpen: false,
+  reglages: { taux: 4.0, major: 25, entretien: 3.5, midi: 4.5, gouter: 1.5, km: 0.32 },
+  optionsJours: { deduireAbsences: false, majoFerieTrav: 0 },
+  natureSheetOpen: false,
+  natureSheetDay: 0,
+  timeSheet: null,
+  enfants: seedEnfants,
+  paye: seedPaye,
+  saisie: {
+    lea: {
+      '2026-06': [
+        { label:'Sem. du 1 juin', days:[8.5,9,7.75,8.5,8,0,0], midi:5, gouter:5, km:24 },
+        { label:'Sem. du 8 juin', days:[8.5,8.5,8,8.5,8,0,0], midi:5, gouter:5, km:24 },
+        { label:'Sem. du 15 juin', days:[8,9,8,8.5,8.5,0,0], midi:5, gouter:5, km:24 },
+        { label:'Sem. du 22 juin', days:[8.5,8,7.5,8,8,0,0], midi:4, gouter:4, km:18 },
+      ],
+      '2026-05': [
+        { label:'Sem. du 4 mai', days:[8.5,8.5,8,8.5,8,0,0], midi:5, gouter:5, km:24 },
+        { label:'Sem. du 11 mai', days:[8.5,9,8,8.5,8,0,0], midi:5, gouter:5, km:24 },
+        { label:'Sem. du 18 mai', days:[8,8.5,7.75,8.5,8,0,0], midi:5, gouter:5, km:24 },
+        { label:'Sem. du 25 mai', days:[8.5,8.5,8,8,8.5,0,0], midi:5, gouter:5, km:24 },
+      ],
+    },
+    tom: {
+      '2026-06': [
+        { label:'Sem. du 1 juin', days:[7,7,7,7,7,0,0], midi:5, gouter:5, km:0 },
+        { label:'Sem. du 8 juin', days:[7,7,6.5,7,7,0,0], midi:5, gouter:5, km:0 },
+        { label:'Sem. du 15 juin', days:[7,7,7,7,6.5,0,0], midi:5, gouter:5, km:0 },
+        { label:'Sem. du 22 juin', days:[7,6.5,7,7,7,0,0], midi:4, gouter:4, km:0 },
+      ],
+      '2026-05': [
+        { label:'Sem. du 4 mai', days:[7,7,7,7,7,0,0], midi:5, gouter:5, km:0 },
+        { label:'Sem. du 11 mai', days:[7,7,7,6.5,7,0,0], midi:5, gouter:5, km:0 },
+        { label:'Sem. du 18 mai', days:[7,7,7,7,7,0,0], midi:5, gouter:5, km:0 },
+        { label:'Sem. du 25 mai', days:[7,6.5,7,7,7,0,0], midi:5, gouter:5, km:0 },
+      ],
+    },
+    jade: {
+      '2026-06': [
+        { label:'Sem. du 1 juin', days:[7.5,0,7.5,7.5,7.5,0,0], midi:0, gouter:4, km:0 },
+        { label:'Sem. du 8 juin', days:[7.5,0,7.5,7.5,7.5,0,0], midi:0, gouter:4, km:0 },
+        { label:'Sem. du 15 juin', days:[7.5,0,7.5,7,7.5,0,0], midi:0, gouter:4, km:0 },
+        { label:'Sem. du 22 juin', days:[7.5,0,7,7.5,7.5,0,0], midi:0, gouter:3, km:0 },
+      ],
+      '2026-05': [
+        { label:'Sem. du 4 mai', days:[7.5,0,7.5,7.5,7.5,0,0], midi:0, gouter:4, km:0 },
+        { label:'Sem. du 11 mai', days:[7.5,0,7.5,7.5,7,0,0], midi:0, gouter:4, km:0 },
+        { label:'Sem. du 18 mai', days:[7.5,0,7.5,7.5,7.5,0,0], midi:0, gouter:4, km:0 },
+        { label:'Sem. du 25 mai', days:[7.5,0,7,7.5,7.5,0,0], midi:0, gouter:4, km:0 },
+      ],
+    },
+  },
+};
+

@@ -1,0 +1,367 @@
+import { css } from '../lib/css.js';
+
+/**
+ * Écran Réglages — tarifs par défaut, options absences / fériés, sauvegarde et
+ * restauration des données, remise à zéro.
+ *
+ * Composant d'affichage pur : tout vient de `v` (voir src/view/vals.js).
+ */
+export default function Reglages({ v }) {
+  return (
+    <>
+      <div style={{ padding: "6px 22px 0" }}>
+        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Valeurs par défaut</div>
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
+        >
+          Réglages
+        </div>
+      </div>
+      <div
+        style={{ margin: "16px 22px 0", background: "#FCF1D8", borderRadius: "16px", padding: "13px 15px", display: "flex", gap: "10px", alignItems: "flex-start" }}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#C99423"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ flex: "none", marginTop: "1px" }}
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+        <div style={{ fontSize: "12px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>Ces valeurs s'appliquent à tous les enfants (sauf taux personnalisé). Vérifiez les minimums sur pajemploi.urssaf.fr.</div>
+      </div>
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+      >
+        Rémunération
+      </div>
+      <div style={{ margin: "12px 22px 0", display: "flex", flexDirection: "column", gap: "9px" }}>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div
+            style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#FDE7E1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+          >
+            💶
+          </div>
+          <div style={{ flex: "1", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Taux horaire net /h</div>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            step="0.05"
+            min="0"
+            value={v.rTaux}
+            onChange={v.onRTaux}
+            style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div
+            style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#F3E5FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+          >
+            📈
+          </div>
+          <div style={{ flex: "1", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Majoration {">"} 45 h/sem</div>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            step="1"
+            min="0"
+            value={v.rMajor}
+            onChange={v.onRMajor}
+            style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+      </div>
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+      >
+        Indemnités
+      </div>
+      <div style={{ margin: "12px 22px 0", display: "flex", flexDirection: "column", gap: "9px" }}>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div
+            style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#DEF1E9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+          >
+            🧸
+          </div>
+          <div style={{ flex: "1", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Entretien / jour</div>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            step="0.05"
+            min="0"
+            value={v.rEntretien}
+            onChange={v.onREntretien}
+            style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div
+            style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#FCF1D8", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+          >
+            🍽️
+          </div>
+          <div style={{ flex: "1", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Repas — midi</div>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            step="0.05"
+            min="0"
+            value={v.rMidi}
+            onChange={v.onRMidi}
+            style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div
+            style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#E2EAFB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+          >
+            🍪
+          </div>
+          <div style={{ flex: "1", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Repas — goûter</div>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            step="0.05"
+            min="0"
+            value={v.rGouter}
+            onChange={v.onRGouter}
+            style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div
+            style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#FDE7E1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+          >
+            🚗
+          </div>
+          <div style={{ flex: "1", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Indemnité / km</div>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            step="0.01"
+            min="0"
+            value={v.rKm}
+            onChange={v.onRKm}
+            style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+      </div>
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+      >
+        Absences & jours fériés
+      </div>
+      <div
+        style={{ margin: "10px 22px 0", background: "#FCF1D8", borderRadius: "14px", padding: "12px 14px", display: "flex", gap: "9px", alignItems: "flex-start" }}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#C99423"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ flex: "none", marginTop: "1px" }}
+        >
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+        </svg>
+        <div style={{ fontSize: "11.5px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>
+          {"Par défaut, "}
+          <b>aucune déduction</b>
+          {" ni "}
+          <b>majoration</b>
+          {" n'est appliquée. Ces options ne modifient un montant que si vous les activez ici, et chaque incidence reste visible et réversible. Estimation indicative, à vérifier selon le contrat et la convention collective."}
+        </div>
+      </div>
+      <div style={{ margin: "12px 22px 0", display: "flex", flexDirection: "column", gap: "9px" }}>
+        <div
+          style={{ background: "#fff", borderRadius: "16px", padding: "14px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "13px" }}>
+            <div
+              style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#FCF1D8", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+            >
+              🚫
+            </div>
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div style={{ fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Déduire les absences du salaire</div>
+              <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "2px" }}>Absences de l'enfant uniquement</div>
+            </div>
+            <div onClick={v.toggleDeduire} style={css(v.deduireTrackStyle)}>
+              <div style={css(v.deduireKnobStyle)} />
+            </div>
+          </div>
+          <div
+            style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5", marginTop: "11px", background: "#F8F7FC", borderRadius: "11px", padding: "10px 12px" }}
+          >
+            {v.deduireExplain}
+          </div>
+        </div>
+        <div
+          style={{ background: "#fff", borderRadius: "16px", padding: "14px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "13px" }}>
+            <div
+              style={{ width: "40px", height: "40px", borderRadius: "13px", background: "#FDE7E1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}
+            >
+              ⭐
+            </div>
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div style={{ fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Majoration jour férié travaillé</div>
+              <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "2px" }}>0 % = aucune majoration</div>
+            </div>
+            <input
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              step="5"
+              min="0"
+              value={v.majoFerieValue}
+              onChange={v.onMajoFerie}
+              style={{ width: "74px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+            />
+            <span style={{ fontSize: "13px", color: "#9892AE", fontWeight: "800" }}>%</span>
+          </div>
+          <div
+            style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5", marginTop: "11px", background: "#F8F7FC", borderRadius: "11px", padding: "10px 12px" }}
+          >
+            {"Applique cette majoration aux heures des jours marqués « férié travaillé », affichée comme une ligne distincte. Selon votre contrat. Un jour férié "}
+            <b>chômé</b>
+            {" reste, lui, normalement payé : rien n'est déduit."}
+          </div>
+        </div>
+      </div>
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+      >
+        Sauvegarde de mes données
+      </div>
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div style={{ fontSize: "12.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>Pensez à télécharger une sauvegarde régulièrement (par exemple en fin de mois). Vous pourrez ainsi récupérer vos données en cas de souci, ou les transférer sur un nouveau téléphone.</div>
+        <div
+          onClick={v.doBackup}
+          style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#7C83DB", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 3v12" />
+            <path d="M7 10l5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          <span
+            style={{ color: "#fff", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+          >
+            Télécharger ma sauvegarde
+          </span>
+        </div>
+        <div
+          onClick={v.triggerRestore}
+          style={{ marginTop: "10px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#EFEDF9", borderRadius: "16px", padding: "15px", cursor: "pointer" }}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#5867C9"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 21V9" />
+            <path d="M7 14l5-5 5 5" />
+            <path d="M5 3h14" />
+          </svg>
+          <span
+            style={{ color: "#5867C9", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+          >
+            Restaurer depuis un fichier
+          </span>
+        </div>
+        {" "}
+        <input
+          type="file"
+          accept="application/json,.json"
+          onChange={v.onRestoreFile}
+          ref={v.restoreInputRef}
+          style={{ display: "none" }}
+        />
+      </div>
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+      >
+        Repartir de zéro
+      </div>
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div style={{ fontSize: "12.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>Efface définitivement toutes les données de cet appareil (enfants, heures, paiements, observations, y compris les exemples) et repart sur une base vierge. Pensez à télécharger une sauvegarde au préalable.</div>
+        <div
+          onClick={v.repartirZero}
+          style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#FDECE7", borderRadius: "16px", padding: "15px", cursor: "pointer" }}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#E26A50"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+            <path d="M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+          </svg>
+          <span
+            style={{ color: "#E26A50", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+          >
+            Effacer les exemples et repartir de zéro
+          </span>
+        </div>
+      </div>
+    </>
+  );
+}

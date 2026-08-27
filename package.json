@@ -1,0 +1,20 @@
+{
+  "name": "outil-assistante-maternelle",
+  "private": true,
+  "version": "8.0.0",
+  "type": "module",
+  "description": "Doudou — outil de gestion pour assistante maternelle (heures, salaire, Pajemploi, congés payés, observations)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "vite": "^8.2.2"
+  }
+}

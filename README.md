@@ -1,0 +1,112 @@
+# Doudou — Outil assistante maternelle
+
+Application mobile (web) de gestion pour assistante maternelle : suivi des heures
+de garde, calcul du salaire et des indemnités, préparation de la déclaration
+Pajemploi, estimation des congés payés et suivi du développement des enfants.
+
+**Tout reste sur l'appareil de l'utilisatrice.** Il n'y a aucun serveur, aucun
+compte, aucun envoi de données : les informations sont enregistrées dans le
+navigateur (`localStorage`), et la sauvegarde se fait par téléchargement d'un
+fichier `.json`.
+
+---
+
+## Installation
+
+Il faut [Node.js](https://nodejs.org) version 20.19+ ou 22.12+ (`node -v` pour
+vérifier).
+
+```bash
+npm install
+```
+
+## Lancer en développement
+
+```bash
+npm run dev
+```
+
+Ouvrez l'adresse affichée (par défaut <http://localhost:5173>). Les
+modifications de code s'appliquent immédiatement, sans recharger la page.
+
+> Pour voir l'application comme sur un téléphone : dans Chrome, `F12` puis
+> l'icône « Toggle device toolbar » (Ctrl+Shift+M) et choisissez un iPhone.
+
+## Construire la version de production
+
+```bash
+npm run build      # génère le dossier dist/
+npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
+```
+
+## Mise en ligne
+
+Le fichier [`netlify.toml`](netlify.toml) est déjà configuré : commande de build
+`npm run build`, dossier publié `dist`. Sur Netlify, il suffit de connecter le
+dépôt — aucun réglage supplémentaire.
+
+L'application fonctionne aussi en ouvrant `dist/index.html` directement depuis
+le disque (les chemins sont relatifs).
+
+---
+
+## Fonctionnalités
+
+| Écran | Rôle |
+| --- | --- |
+| **Accueil** | Total à verser sur la semaine / le mois / l'année, répartition par enfant, suivi des encaissements |
+| **Saisie** | Heures jour par jour, repas, goûters, kilomètres, nature des jours (absence, congé, férié) |
+| **Enfants** | Liste des enfants accueillis |
+| **Fiche enfant** | Identité, famille, santé, rythmes, contrat, horaires (avec cycle sur plusieurs semaines), paramètres de paie, paiement du mois |
+| **Observations** | Suivi du développement par repères d'âge, export Word |
+| **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés |
+| **Réglages** | Tarifs par défaut, options absences / fériés, sauvegarde et restauration, remise à zéro |
+
+Les exports Excel (`.xlsx`) et Word (`.docx`) sont fabriqués sans aucune
+bibliothèque externe (voir `src/lib/zip.js` et `src/lib/ooxml.js`).
+
+---
+
+## Structure du projet
+
+```
+index.html              page hôte (métadonnées, icône, point de montage)
+netlify.toml            configuration de déploiement
+public/icon.png         icône de l'application (écran d'accueil iOS / Android)
+
+src/
+  main.jsx              montage de React
+  App.jsx               état de l'application + logique greffée
+  Shell.jsx             cadre commun et aiguillage entre écrans
+
+  screens/              15 composants d'affichage, un par écran ou surcouche
+  view/                 modèle de vue : état -> valeurs prêtes à afficher
+    vals.js               assembleur
+    parts/                une partie par écran
+  logic/                logique métier, par domaine (9 modules)
+  lib/                  utilitaires purs (formatage, CSS, ZIP, OOXML)
+  data/                 constantes et données d'exemple
+  styles/               polices embarquées + styles globaux
+  assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
+```
+
+Le détail de l'architecture, des conventions et des points sensibles est dans
+[CLAUDE.md](CLAUDE.md).
+
+---
+
+## Origine du code
+
+Ce projet est la conversion d'un fichier HTML unique exporté depuis Claude
+Design (`Outil assistante maternelle - v8.html`, conservé à la racine comme
+référence). Cet export contenait un moteur de gabarits maison et n'était pas
+modifiable confortablement.
+
+La conversion a été vérifiée automatiquement contre l'export d'origine :
+
+- **modèle de vue** : 22 situations comparées, 318 valeurs chacune — identiques ;
+- **rendu** : 22 écrans et surcouches comparés au pixel — 0 écart ;
+- **comportements** : navigation, saisie, sauvegarde `.json`, export `.xlsx`,
+  export `.docx` (identiques octet pour octet) et récapitulatif imprimable.
+
+Aucune fonctionnalité n'a été retirée ni modifiée.

@@ -1,0 +1,38 @@
+/* Réinitialisation et réglages globaux — repris à l'identique de l'export Claude Design. */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #eef3ec;
+  overscroll-behavior: none;
+}
+
+/* Écrans défilants : on masque la barre de défilement (Firefox + WebKit). */
+.om-screen {
+  scrollbar-width: none;
+}
+.om-screen::-webkit-scrollbar {
+  display: none;
+}
+
+/* Champs numériques : pas de flèches, saisie libre (voir logic/numeric.js). */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+input:focus {
+  border-color: #9d7cdb !important;
+}
+
+/* Point de montage React : reproduit le #dc-root du bundle d'origine
+   (html/body en height:100%, la coquille de l'appli en 100dvh). */
+#root {
+  height: 100%;
+}

@@ -1,0 +1,226 @@
+/**
+ * Écran Fiche enfant : identité, contexte familial, santé, rythmes, contrat,
+ * horaires (avec cycle), paramètres de paie et suivi du paiement du mois.
+ *
+ * C'est le plus gros écran de l'application : il édite directement l'objet
+ * enfant (chaque champ appelle `setEnfant`), donc chaque frappe est persistée.
+ */
+
+import { fmtEur, fmtH, fmtEcartH, JOURS_ABBR } from '../../lib/format.js';
+
+export function ficheVals(app, base) {
+  const { st, en, pm } = base;
+  // ---- fiche ----
+  const ficheDue = app.monthTotal(en, st.payMonth);
+  const fichePaid = app.paidAmount(en.id, st.payMonth);
+  const isComplete = en.typeAnnee === 'Complète';
+  const isModeFixe = app.remunMode(en) === 'fixe';
+  const tImpl = (en.salaireFixe != null && en.salaireFixe !== '' && (+en.heuresMensuPrevues) > 0) ? (+en.salaireFixe / +en.heuresMensuPrevues) : null;
+  const ficheTauxImpl = tImpl != null ? fmtEur(tImpl) + ' /h' : '— (renseigner montant et heures)';
+  const fb = app.payBreakdown(en, st.payMonth);
+  const ecMoisOrange = Math.abs(fb.ecart) >= 5;
+  let cumPrev = 0, cumReel = 0;
+  for (let m = 1; m <= 12; m++) { const mk = st.recapYear + '-' + String(m).padStart(2,'0'); if (app.monthHasData(en.id, mk)) { cumReel += app.payBreakdown(en, mk).hr; cumPrev += app.heuresPrevuesMois(en); } }
+  const ecCumulOrange = Math.abs(cumReel - cumPrev) >= 10;
+  const segOn = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);";
+  const segOff = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#9892AE;";
+  const paieDefs = [
+    { key:'taux', label:'Taux horaire net /h', step:'0.05', money:true },
+    { key:'major', label:'Majoration > 45 h/sem', step:'1', money:false },
+    { key:'entretien', label:'Entretien / jour', step:'0.05', money:true },
+    { key:'midi', label:'Repas — midi', step:'0.05', money:true },
+    { key:'gouter', label:'Repas — goûter', step:'0.05', money:true },
+    { key:'km', label:'Indemnité / km', step:'0.01', money:true },
+  ];
+  const fichePaieRows = paieDefs.map(d => {
+    const ov = (en.paie && en.paie[d.key] != null) ? en.paie[d.key] : '';
+    const def = st.reglages[d.key];
+    return {
+      label: d.label,
+      step: d.step,
+      value: app.nfVal('paie.' + d.key, ov),
+      placeholder: d.money ? Number(def).toFixed(2) : String(def),
+      hint: ov === '' ? ('Défaut : ' + (d.money ? fmtEur(def) : def + ' %')) : 'Personnalisé',
+      onChange: (e) => app.nfChange('paie.' + d.key, e.target.value, v => app.setPaieKey(en.id, d.key, v)),
+    };
+  });
+
+  return {
+    // fiche
+    ficheInitial: app.childGlyph(en), ficheInits: app.childInits(en),
+    ficheFullName: en.prenom + ' ' + en.nom,
+    ficheSub: (app.ageFromDOB(en.dateNaissance) || 'âge à renseigner') + ' · ' + en.parents,
+    ficheAvatarStyle: `width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});box-shadow:0 10px 22px -10px ${en.colors[0]};`,
+    backToEnfants: () => app.setState({ screen: 'enfants' }),
+    // identité
+    fichePrenom: en.prenom ?? '',
+    ficheNom: en.nom ?? '',
+    ficheNaissance: en.dateNaissance ?? '',
+    ficheAgeAuto: app.ageFromDOB(en.dateNaissance) || '—',
+    ficheParents: en.parents ?? '',
+    ficheTel: en.tel ?? '',
+    ficheEmail: en.email ?? '',
+    ficheAllergies: en.allergies ?? '',
+    ficheMedical: en.infosMedicales ?? '',
+    onPrenom: (e) => app.setEnfant(en.id, { prenom: e.target.value }),
+    onNom: (e) => app.setEnfant(en.id, { nom: e.target.value }),
+    onNaissance: (e) => app.setEnfant(en.id, { dateNaissance: e.target.value }),
+    onParents: (e) => app.setEnfant(en.id, { parents: e.target.value }),
+    onTel: (e) => app.setEnfant(en.id, { tel: e.target.value }),
+    onEmail: (e) => app.setEnfant(en.id, { email: e.target.value }),
+    onAllergies: (e) => app.setEnfant(en.id, { allergies: e.target.value }),
+    onMedical: (e) => app.setEnfant(en.id, { infosMedicales: e.target.value }),
+    // état civil & âge (prématurité)
+    fichePremature: !!en.premature,
+    ficheSA: app.nfVal('f.sa', en.semainesAmenorrhee ?? ''),
+    ficheAgeReel: app.ageLabelMonths(app.chronoMonths(en.dateNaissance)),
+    ficheAgeCorrige: app.ageLabelMonths(app.correctedMonths(en)),
+    ficheShowCorrige: !!(en.premature && (+en.semainesAmenorrhee) > 0),
+    premaBtnLabel: en.premature ? 'Oui' : 'Non',
+    premaBtnStyle: en.premature
+      ? "padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#EEEDFE;color:#3C3489;border:1.5px solid #B9B3F0;"
+      : "padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+    togglePremature: () => app.setEnfant(en.id, { premature: !en.premature }),
+    // sélecteur d'animal repliable
+    animalCurrent: en.animal || '🐾',
+    animalPickerOpen: st.animalPickerOpen,
+    toggleAnimalPicker: () => app.setState({ animalPickerOpen: !st.animalPickerOpen, colorPickerOpen: false }),
+    animalOptions: ['🦊','🐻','🐨','🐰','🦉','🐥','🦔','🐢','🐱','🐧','🐮','🦁','🐭','🐸','🐶','🐷'].map(a => ({ emoji:a, onClick:()=>app.setState({ animalPickerOpen:false }, ()=>app.setEnfant(en.id,{animal:a})), style:'width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;'+(en.animal===a?'background:#E6F0E7;border:2px solid #5FA98C;':'background:#FBFAFE;border:2px solid #ECE9F6;') })),
+    // sélecteur de couleur de pastille repliable
+    colorCurrentStyle: `width:42px;height:42px;border-radius:12px;flex:none;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);`,
+    colorPickerOpen: st.colorPickerOpen,
+    toggleColorPicker: () => app.setState({ colorPickerOpen: !st.colorPickerOpen, animalPickerOpen: false }),
+    colorOptions: [['#F2856D','#EBB84D'],['#5FA98C','#7FB6CC'],['#7C83DB','#9D7CDB'],['#3FA37B','#6BB7D8'],['#E2729C','#F2A1BE'],['#5BA8C9','#7CD0DB'],['#D98C5F','#EBC07D'],['#6FB07A','#A9D08A'],['#C97BB0','#E0A9D2'],['#E29A5B','#F2C078']].map(pair => {
+      const sel = en.colors[0]===pair[0] && en.colors[1]===pair[1];
+      return { onClick:()=>app.setState({ colorPickerOpen:false }, ()=>app.setEnfant(en.id,{colors:pair})), style:`width:42px;height:42px;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,${pair[0]},${pair[1]});`+(sel?'box-shadow:0 0 0 2px #fff,0 0 0 4px #5FA98C;':'box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);') };
+    }),
+    onSA: (e) => app.nfChange('f.sa', e.target.value, v => app.setEnfant(en.id, { semainesAmenorrhee: v })),
+    // contexte familial & langues
+    ficheLangues: en.langues ?? '',
+    ficheStructure: en.structureFamiliale ?? '',
+    fichePersonnes: en.personnesAutorisees ?? '',
+    onLangues: (e) => app.setEnfant(en.id, { langues: e.target.value }),
+    onStructure: (e) => app.setEnfant(en.id, { structureFamiliale: e.target.value }),
+    onPersonnes: (e) => app.setEnfant(en.id, { personnesAutorisees: e.target.value }),
+    // santé & suivi
+    ficheTraitements: en.traitements ?? '',
+    ficheParticularites: en.particularites ?? '',
+    ficheSuivis: en.suivis ?? '',
+    onTraitements: (e) => app.setEnfant(en.id, { traitements: e.target.value }),
+    onParticularites: (e) => app.setEnfant(en.id, { particularites: e.target.value }),
+    onSuivis: (e) => app.setEnfant(en.id, { suivis: e.target.value }),
+    // rythmes & habitudes
+    ficheSommeil: en.sommeil ?? '',
+    ficheRepas: en.repas ?? '',
+    ficheProprete: en.proprete ?? '',
+    ficheDoudou: en.doudou ?? '',
+    ficheRituels: en.rituels ?? '',
+    onSommeil: (e) => app.setEnfant(en.id, { sommeil: e.target.value }),
+    onRepas: (e) => app.setEnfant(en.id, { repas: e.target.value }),
+    onProprete: (e) => app.setEnfant(en.id, { proprete: e.target.value }),
+    onDoudou: (e) => app.setEnfant(en.id, { doudou: e.target.value }),
+    onRituels: (e) => app.setEnfant(en.id, { rituels: e.target.value }),
+    // contrat
+    // ---- cycle d'horaires ----
+    cycleMemes: !app.cycleOn(en),
+    cycleActif: app.cycleOn(en),
+    cycleCheckStyle: 'width:22px;height:22px;flex:none;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;'
+      + (app.cycleOn(en) ? 'background:#fff;border:1.8px solid #D8D3E6;' : 'background:#5FA98C;border:1.8px solid #5FA98C;'),
+    cycleCheckMark: app.cycleOn(en) ? '' : '✓',
+    toggleCycleMemes: () => app.setCycleActif(en.id, app.cycleOn(en) ? false : true),
+    cycleNbOptions: [2,3,4].map(n => ({
+      label: String(n),
+      onPick: () => app.setCycleNb(en.id, n),
+      style: "min-width:34px;text-align:center;padding:7px 10px;border-radius:9px;font-family:'Quicksand',sans-serif;font-size:13px;font-weight:800;cursor:pointer;"
+        + (app.cycleNb(en) === n ? 'background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);' : 'background:transparent;color:#8E9A92;'),
+    })),
+    cycleTabs: app.cycleWeeks(en).map((w, i) => ({
+      label: 'S' + (i+1),
+      hours: fmtH(app.heuresSemGrille(w)),
+      onPick: () => app.setState({ cycleSel: i }),
+      style: "flex:1;min-width:0;text-align:center;padding:7px 3px;border-radius:11px;font-family:'Quicksand',sans-serif;font-size:13px;font-weight:800;cursor:pointer;line-height:1.15;"
+        + (app.cycleSelIdx(en) === i ? 'background:#5FA98C;color:#fff;box-shadow:0 4px 10px -5px rgba(47,125,99,.7);' : 'background:#fff;color:#6E6884;border:1.5px solid #ECE9F6;'),
+      hoursStyle: 'display:block;font-size:10.5px;font-weight:800;margin-top:2px;white-space:nowrap;'
+        + (app.cycleSelIdx(en) === i ? 'opacity:.85;' : 'color:#9892AE;'),
+    })),
+    cycleHint: 'Le cycle tourne en boucle (sem. 1 → ' + app.cycleNb(en) + ' → sem. 1), à partir du début de contrat'
+      + (app.cycleAnchor(en).auto ? ' — début de contrat non renseigné : le repère part du 1ᵉʳ mois d\'utilisation' : '')
+      + ' — à vérifier selon le contrat.',
+    cycleMoyenne: 'Moyenne du cycle : ' + fmtH(app.heuresSemRef(en)) + '/sem. — utilisée pour la mensualisation',
+    ficheHorairesJours: app.joursActifs(en).map((d, i) => ({
+      dayLabel: JOURS_ABBR[i],
+      on: !!d.on,
+      off: !d.on,
+      debut: d.debut || '08:30',
+      fin: d.fin || '17:00',
+      duree: d.on ? fmtH(app.hDuree(d)) : '',
+      options: app.timeOptions(),
+      dayStyle: 'width:42px;flex:none;text-align:center;border-radius:9px;padding:8px 0;font-family:\'Quicksand\',sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;' + (d.on ? 'background:#E6F0E7;color:#2E7D63;' : 'background:#F1EFF7;color:#B3AEC2;'),
+      onToggle: () => app.setHoraireJour(en.id, i, { on: !d.on }),
+      onPickDebut: () => app.setState({ timeSheet: { day: i, field: 'debut' } }),
+      onPickFin: () => app.setState({ timeSheet: { day: i, field: 'fin' } }),
+    })),
+    ficheHorairesResume: app.resumeHoraires(en),
+    ficheDebut: en.debutContrat ?? '',
+    ficheFin: en.finContrat ?? '',
+    onDebut: (e) => app.setEnfant(en.id, { debutContrat: e.target.value }),
+    onFin: (e) => app.setEnfant(en.id, { finContrat: e.target.value }),
+    ficheHeuresSem: app.nfVal('f.hsem', en.heuresSem),
+    ficheJoursSem: app.nfVal('f.jsem', en.joursSem),
+    onHeuresSem: (e) => app.nfChange('f.hsem', e.target.value, v => app.setEnfant(en.id, { heuresSem: parseFloat(v)||0 })),
+    onJoursSem: (e) => app.nfChange('f.jsem', e.target.value, v => app.setEnfant(en.id, { joursSem: parseFloat(v)||0 })),
+    ficheIncomplete: !isComplete,
+    ficheSemaines: app.nfVal('f.sem', en.semaines),
+    onSemaines: (e) => app.nfChange('f.sem', e.target.value, v => app.setEnfant(en.id, { semaines: parseFloat(v)||0 })),
+    setComplete: () => app.setEnfant(en.id, { typeAnnee: 'Complète' }),
+    setIncomplete: () => app.setEnfant(en.id, { typeAnnee: 'Incomplète' }),
+    btnCompleteStyle: isComplete ? segOn : segOff,
+    btnIncompleteStyle: isComplete ? segOff : segOn,
+    fichePaieRows,
+    fichePaieTitle: 'Paramètres de paie de l\'enfant',
+    fichePaieHint: isModeFixe ? 'Taux utilisé pour les heures en plus. Vide = valeur des Réglages.' : 'Laisser vide = valeur des Réglages par défaut',
+    // mode de rémunération
+    isModeFixe,
+    setModeCalc: () => app.setEnfant(en.id, { remunMode: 'calculee' }),
+    setModeFixe: () => app.setEnfant(en.id, { remunMode: 'fixe' }),
+    modeCalcStyle: !isModeFixe ? segOn : segOff,
+    modeFixeStyle: isModeFixe ? segOn : segOff,
+    ficheSalaireFixe: app.nfVal('f.salfixe', en.salaireFixe ?? ''),
+    ficheHeuresMensuPrev: app.nfVal('f.hmens', en.heuresMensuPrevues ?? ''),
+    onSalaireFixe: (e) => app.nfChange('f.salfixe', e.target.value, v => app.setEnfant(en.id, { salaireFixe: v })),
+    onHeuresMensuPrev: (e) => app.nfChange('f.hmens', e.target.value, v => app.setEnfant(en.id, { heuresMensuPrevues: v })),
+    ficheTauxImplicite: ficheTauxImpl,
+    ficheHeuresAnneePrev: app.nfVal('f.hannee', en.heuresAnneePrevues ?? ''),
+    onHeuresAnneePrev: (e) => app.nfChange('f.hannee', e.target.value, v => app.setEnfant(en.id, { heuresAnneePrevues: v })),
+    ficheHeuresAnneePlaceholder: fmtH(app.heuresPrevuesMois(en)*12) + ' (auto)',
+    ficheSalaireTag: isModeFixe ? 'Montant mensuel fixe' : 'Calculé depuis le taux',
+    ficheSalaireMensuLabel: fmtEur(app.salaireFixe(en)),
+    ficheCalcDetail: isModeFixe ? 'Versé à l\'identique chaque mois (mensualisation)' : (fmtH(app.heuresMensu(en)) + ' mensualisées × ' + fmtEur(app.taux(en)) + ' — versé à l\'identique chaque mois'),
+    // suivi heures réelles vs prévues
+    ficheMonthLabel: app.monthFull(st.payMonth),
+    ficheYearLabel: String(st.recapYear),
+    ficheHPrevMois: fmtH(fb.heuresPrevues),
+    ficheHReelMois: fmtH(fb.hr),
+    ficheEcartMois: fmtEcartH(fb.ecart),
+    ficheEcartMoisColor: ecMoisOrange ? '#C2691C' : '#2E7D63',
+    ficheEcartMoisBg: ecMoisOrange ? '#FAEEDA' : '#E6F0E7',
+    ficheCumulDetail: fmtH(cumReel) + ' réelles / ' + fmtH(cumPrev) + ' prévues',
+    ficheEcartCumul: fmtEcartH(cumReel - cumPrev),
+    ficheEcartCumulColor: ecCumulOrange ? '#C2691C' : '#2E7D63',
+    ficheEcartCumulBg: ecCumulOrange ? '#FAEEDA' : '#E6F0E7',
+    // paiement du mois (sélecteur de mois propre)
+    fichePayMonth: app.monthFull(pm),
+    fichePayPrev: () => app.setState({ payMonth: app.shiftMonth(pm,-1) }),
+    fichePayNext: () => app.setState({ payMonth: app.shiftMonth(pm,1) }),
+    ficheDueLabel: fmtEur(ficheDue),
+    fichePaidValue: app.nfVal('f.paid', app.paidAmount(en.id, pm) || ''),
+    onFichePaid: (e) => app.nfChange('f.paid', e.target.value, v => app.setPaid(en.id, pm, v)),
+    ficheResteLabel: fmtEur(Math.max(0, ficheDue - fichePaid)),
+    ficheResteColor: (ficheDue - fichePaid) <= 0.5 ? '#36906D' : '#E26A50',
+    ficheResteCaption: (ficheDue - fichePaid) <= 0.5 ? 'Solde réglé · à jour' : 'Reste à payer',
+    fichePayPctLabel: (ficheDue > 0 ? Math.min(100, Math.round(fichePaid/ficheDue*100)) : 0) + '% payé',
+    ficheProgressWidth: (ficheDue > 0 ? Math.min(100, Math.round(fichePaid/ficheDue*100)) : 0) + '%',
+    ficheProgressColor: (ficheDue - fichePaid) <= 0.5 ? '#3FA37B' : 'linear-gradient(90deg,#5FA98C,#7FB6CC)',
+
+  };
+}

@@ -1,0 +1,236 @@
+# CLAUDE.md — contexte du projet
+
+Ce fichier est le point d'entrée pour reprendre le projet sans tout relire.
+
+## 1. But de l'application
+
+Outil de gestion pour **assistante maternelle** (garde d'enfants à domicile, en
+France). Elle permet de :
+
+1. saisir les heures de garde jour par jour, par enfant ;
+2. calculer le **salaire mensualisé**, les heures en plus et les **indemnités**
+   (entretien, repas, kilomètres) ;
+3. préparer la **déclaration Pajemploi** mensuelle (dont une version imprimable) ;
+4. estimer les **congés payés** (méthode du 1/10e) ;
+5. tenir une **fiche par enfant** (identité, santé, rythmes, contrat, horaires) ;
+6. tenir un **suivi du développement** par repères d'âge, exportable en Word.
+
+Public : une professionnelle, sur son téléphone, pas informaticienne. Les
+montants affichés servent à déclarer de vraies rémunérations : **la justesse des
+calculs passe avant tout le reste**.
+
+Contrainte structurante : **aucun serveur**. Tout est local au navigateur.
+L'application doit rester un lot de fichiers statiques, sans dépendance à
+l'exécution (la seule dépendance est React).
+
+## 2. Origine du code
+
+Le projet est la conversion d'un export Claude Design mono-fichier
+(`Outil assistante maternelle - v8.html`, gardé à la racine comme **référence**).
+Cet export contenait :
+
+- un « dépaquetage » qui reconstituait la page depuis un manifeste compressé ;
+- un moteur de gabarits maison (balises `<sc-if>`, `<sc-for>`, `{{ valeur }}`) ;
+- une classe `Component extends DCLogic` avec l'état et toute la logique ;
+- une méthode `renderVals()` produisant les valeurs d'affichage.
+
+La conversion a gardé **exactement** la même architecture logique, seulement
+répartie en fichiers. Elle a été validée automatiquement (voir §7). En cas de
+doute sur un comportement, le fichier d'origine fait foi.
+
+## 3. Architecture
+
+```
+App (classe React, seul porteur d'état)         src/App.jsx
+  │   state = { enfants, saisie, paye, observations, reglages, ... }
+  │   méthodes métier greffées sur le prototype depuis src/logic/
+  ▼
+buildVals(app)  ->  objet plat de valeurs d'affichage      src/view/
+  ▼
+Shell v={vals}  ->  aiguillage + cadre                     src/Shell.jsx
+  ▼
+écrans v={vals}  ->  affichage pur                         src/screens/
+```
+
+### Les quatre couches
+
+| Dossier | Rôle | Règle |
+| --- | --- | --- |
+| `src/logic/` | logique métier, par domaine | méthodes utilisant `this` (l'instance App), greffées via `Object.assign(App.prototype, …)` dans `App.jsx` |
+| `src/view/` | état → valeurs prêtes à afficher (libellés formatés, styles calculés, gestionnaires) | fonctions `(app, base) => partiel`, assemblées par `vals.js` |
+| `src/screens/` | affichage | **aucune logique** : tout vient de `props.v` |
+| `src/lib/`, `src/data/` | utilitaires purs et constantes | aucune dépendance à l'état |
+
+### Pourquoi une classe et pas des hooks
+
+L'état est un seul gros objet et les méthodes s'appellent entre elles en
+cascade (`payBreakdown` → `weekExtra` → `heuresPrevuesSemaine` → `cycleIndexFor`
+→ …). La classe est le calque exact de l'original. Une réécriture en hooks
+imposerait de redécouper l'état et ferait courir un risque sur les calculs de
+salaire, sans bénéfice fonctionnel. **Ne pas convertir en hooks sans raison
+forte.**
+
+### Pourquoi les mixins
+
+`Object.assign(App.prototype, storage, numeric, dates, …)` permet de découper la
+logique en fichiers thématiques tout en gardant l'appel `this.xxx()` entre
+domaines, comme dans l'original. Pour ajouter un domaine : créer
+`src/logic/mondomaine.js` exportant un objet de méthodes, et l'ajouter à
+l'`Object.assign` d'`App.jsx`.
+
+## 4. Conventions de code
+
+- **Français** pour les commentaires, les libellés et les noms métier
+  (`enfants`, `saisie`, `heuresSem`, `congeAM`). Le code existant mélange
+  quelques termes anglais : ne pas renommer, la cohérence avec les données
+  enregistrées compte plus que l'esthétique.
+- **Clé de mois** : chaîne `'2026-06'` (AAAA-MM). Une semaine commence le lundi.
+- **Dates utilisatrice** : format français `JJ/MM/AAAA`.
+- **Heures** : décimales en interne (`8.5`), affichées via `fmtH` (« 8h30 »).
+- **Styles** : en ligne, dans le JSX (`style={{ … }}`) ou calculés en chaînes CSS
+  converties par `css()` (`src/lib/css.js`). C'est **volontaire** : une bonne
+  part des styles dépend de l'état (couleur d'un enfant, onglet actif, seuils),
+  et ils sont produits dans `src/view/`. Ne pas les migrer vers des classes CSS
+  ou Tailwind : le gain est nul et le risque de régression visuelle élevé. Seuls
+  les styles vraiment globaux sont dans `src/styles/global.css`.
+- **Composants d'écran** : `export default function Écran({ v })`, aucun état
+  local, aucun `useEffect`.
+- **Nouvelle valeur d'affichage** : l'ajouter dans le `parts/` de l'écran
+  concerné, puis la lire via `v.maValeur` dans le JSX.
+- **Formatage** : toujours passer par `src/lib/format.js` (`fmtEur`, `fmtEur0`,
+  `fmtH`, `fmtJours`, `fmtEcartH`). Ces chaînes se retrouvent à l'identique dans
+  les exports Excel / Word et le récapitulatif imprimable.
+
+## 5. Points sensibles
+
+### 5.1 Calculs de salaire — `src/logic/paie.js`
+
+C'est le cœur métier. Règles en place, à ne pas modifier sans demande explicite :
+
+- **Mensualisation** : le salaire de base est le même chaque mois
+  (`salaireFixe`), calculé depuis les heures/semaine et le nombre de semaines du
+  contrat (année complète = 52 semaines), ou saisi directement si
+  `remunMode === 'fixe'`.
+- **Heures en plus** : au-delà du contrat, taux normal jusqu'à **45 h/semaine**,
+  puis majoration (`major`, en %) au-delà de 45 h. Voir `weekExtra`.
+- **Indemnités** (entretien/jour, repas midi, goûter, km) : **non salariales**.
+  Elles s'ajoutent au total versé mais ne se déclarent pas comme du salaire.
+  Cette distinction est affichée à l'utilisatrice — ne pas la brouiller.
+- **Cascade des tarifs** : `p(en, clé)` renvoie la valeur personnalisée de
+  l'enfant si elle est renseignée, sinon celle des Réglages. Toujours passer par
+  `p()`, jamais lire `state.reglages` directement dans un calcul.
+- **Natures de jours** (absence enfant, congé AM, férié chômé/travaillé) :
+  les ajustements de montant sont **désactivés par défaut** (`optionsJours`).
+  Aucune déduction ni majoration ne doit s'appliquer sans choix explicite de
+  l'utilisatrice dans les Réglages. C'est un choix de prudence assumé.
+- **Congés payés** (`congesData`) : méthode du 1/10e sur la période 1er juin →
+  31 mai, sur le salaire hors indemnités, jours plafonnés à 30. C'est une
+  **estimation** ; l'écran le dit et rappelle la comparaison avec le maintien de
+  salaire.
+
+Tout écran affichant un montant le présente comme indicatif, à vérifier avec le
+contrat et la convention collective. Conserver ces mentions.
+
+### 5.2 Stockage des données — `src/logic/storage.js`
+
+- Une seule clé : **`am_outil_v3`** dans `localStorage`. Pas de serveur, pas de
+  sauvegarde automatique ailleurs. Si l'utilisatrice vide son navigateur, tout
+  est perdu : d'où les boutons de sauvegarde / restauration `.json`.
+- **Ne jamais renommer la clé** sans écrire la migration correspondante.
+- `loadFromStorage()` contient les **migrations** des formats antérieurs
+  (`saisie` en tableau → indexée par mois, champs `optionsJours` absents,
+  fusion des nouveaux champs d'identité depuis `data/seed.js`). **Ne jamais
+  supprimer une étape de migration** : des utilisatrices ont encore ces formats.
+- Écriture à chaque mise à jour de l'état, sous `try/catch` (le stockage peut
+  être indisponible : navigation privée, quota).
+- Les identifiants d'exemple `lea`, `tom`, `jade` servent de clés dans les
+  données déjà enregistrées : ne pas les changer.
+
+### 5.3 Repères de développement — `src/data/reperes.js`
+
+Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
+**Insérer ou retirer un repère au milieu d'une liste décalerait les observations
+déjà enregistrées.** Ajouter uniquement en fin de liste.
+
+### 5.4 Saisie numérique — `src/logic/numeric.js`
+
+Les champs de nombre utilisent un tampon hors état React (`this._numEdit`) pour
+permettre de taper « 0,5 » sans que le re-render écrase la frappe. Le nettoyage
+du tampon est différé (60 ms) : un re-render synchrone pendant le `focusout`
+empêche le clavier iOS de s'ouvrir sur le champ suivant. **Ne pas « simplifier »
+en champ contrôlé classique.**
+
+### 5.5 Sélecteurs d'heure
+
+Les `<select>` natifs ne s'ouvrent pas sur iPhone quand l'application est lancée
+depuis l'écran d'accueil. Ils ont été remplacés par une feuille personnalisée
+(`src/screens/TimeSheet.jsx`). **Ne pas revenir à un `<select>`.**
+
+### 5.6 Mise en page mobile
+
+La coquille (`Shell.jsx`) est en `height: 100dvh` avec `max-width: 560px`, une
+zone défilante et une barre de navigation en `position: absolute`. Les marges de
+sécurité iOS passent par `env(safe-area-inset-*)`. `#root { height: 100% }` dans
+`global.css` est nécessaire au bon calcul de la hauteur.
+
+### 5.7 Exports Office
+
+`src/lib/zip.js` et `src/lib/ooxml.js` fabriquent les `.xlsx` / `.docx` à la
+main (ZIP sans compression + XML). Ça fonctionne et c'est testé : ne pas
+remplacer par une bibliothèque sans raison, cela réintroduirait une dépendance.
+
+## 6. Pour intervenir
+
+| Besoin | Où aller |
+| --- | --- |
+| Changer un libellé, une couleur, une mise en page | `src/screens/<Écran>.jsx` |
+| Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
+| Changer un calcul de montant | `src/logic/paie.js` |
+| Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
+| Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
+| Toucher au stockage | `src/logic/storage.js` — lire §5.2 avant |
+
+## 7. Vérifier une modification
+
+Il n'y a pas encore de tests automatisés dans le dépôt. Procédure manuelle :
+
+```bash
+npm run dev
+```
+
+puis, dans le navigateur en mode téléphone :
+
+1. parcourir les 6 onglets ;
+2. sur **Saisie**, taper des heures avec une virgule (« 7,5 ») et vérifier que le
+   total de la semaine et le total du mois bougent ;
+3. sur **Fiche**, modifier un champ, changer d'écran, revenir : la valeur doit
+   être conservée (elle est écrite dans `localStorage`) ;
+4. sur **Récap**, vérifier le récapitulatif Pajemploi, l'export Excel et
+   l'estimation des congés ;
+5. sur **Réglages**, télécharger une sauvegarde puis la restaurer ;
+6. recharger la page : l'état doit être retrouvé à l'identique.
+
+Pour un doute sur une régression, comparer avec l'export d'origine
+`Outil assistante maternelle - v8.html` : il s'ouvre par double-clic et est
+autonome.
+
+La conversion initiale a été validée par comparaison automatique avec cet
+export : 22 situations de modèle de vue (318 valeurs chacune) identiques, 22
+écrans identiques au pixel, et exports `.xlsx` / `.docx` identiques octet pour
+octet.
+
+## 8. À savoir aussi
+
+- **React 18** est volontaire (l'original tournait sur React 18.3.1). Une montée
+  en React 19 est possible mais n'apporte rien ici ; à faire séparément, en
+  vérifiant les écrans.
+- **Pas de `<StrictMode>`** : le double-montage en développement rend le
+  débogage confus sur un composant à effets de bord au montage.
+- **Polices embarquées** (`src/assets/fonts/`) : aucun appel à Google Fonts.
+  L'application fonctionne hors ligne et n'expose rien à un tiers — souhaitable
+  pour des données concernant des enfants.
+- **Dépôt Git** : le dossier du projet se trouve, au moment de la conversion,
+  à l'intérieur d'un dépôt Git dont la racine est le dossier utilisateur
+  (`C:\Users\NicolasMASSOT`). Le `.gitignore` de ce projet ne protège donc pas
+  grand-chose. Il est recommandé de faire un `git init` dans ce dossier pour en
+  faire un dépôt autonome avant tout commit.

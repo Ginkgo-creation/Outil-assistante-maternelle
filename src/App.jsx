@@ -1,0 +1,79 @@
+import { Component } from 'react';
+
+import { initialState } from './data/seed.js';
+import { buildVals } from './view/vals.js';
+import Shell from './Shell.jsx';
+
+import storage from './logic/storage.js';
+import numeric from './logic/numeric.js';
+import dates from './logic/dates.js';
+import enfants from './logic/enfants.js';
+import horaires from './logic/horaires.js';
+import paie from './logic/paie.js';
+import saisie from './logic/saisie.js';
+import observations from './logic/observations.js';
+import exportsMixin from './logic/exports.js';
+
+/**
+ * Composant racine — et unique porteur d'état de l'application.
+ *
+ * Architecture (volontairement simple, sans store externe) :
+ *
+ *   App (état + méthodes)              <- ce fichier
+ *     └─ buildVals(app)                <- src/view/  : état -> valeurs d'affichage
+ *          └─ Shell v={...}            <- src/Shell.jsx
+ *               └─ écrans v={...}      <- src/screens/*.jsx (affichage pur)
+ *
+ * Les méthodes métier ne sont pas écrites ici : elles sont réparties par domaine
+ * dans src/logic/ et greffées sur le prototype ci-dessous. Elles s'appellent
+ * donc toutes en `this.xxx()`, y compris entre modules.
+ *
+ * Pourquoi une classe et non des hooks ? L'application d'origine était écrite
+ * ainsi (un seul gros objet d'état, des méthodes qui s'appellent entre elles) ;
+ * la conversion en classe React est un calque exact, sans changement de
+ * comportement. Une réécriture en hooks impliquerait de redécouper l'état et
+ * ferait courir un risque sur les calculs de salaire.
+ */
+class App extends Component {
+  constructor(props) {
+    super(props);
+    // Copie de l'état initial : les données de démo ne doivent jamais être
+    // mutées, elles resservent de gabarit de migration (voir logic/storage.js).
+    this.state = { ...initialState };
+    // Tampon de saisie numérique, hors état React donc non persisté.
+    this._numEdit = {};
+  }
+
+  componentDidMount() {
+    this.loadFromStorage();
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    this.saveToStorage(prevState);
+  }
+
+  componentWillUnmount() {
+    this.teardownNumEdit();
+  }
+
+  render() {
+    return <Shell v={buildVals(this)} />;
+  }
+}
+
+// Greffe des méthodes métier sur le prototype. Chaque module est un objet de
+// méthodes utilisant `this` : l'ajout ici les rend disponibles partout.
+Object.assign(
+  App.prototype,
+  storage,
+  numeric,
+  dates,
+  enfants,
+  horaires,
+  paie,
+  saisie,
+  observations,
+  exportsMixin,
+);
+
+export default App;
