@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Reconstruit dist/ à chaque enregistrement, pour que la prévisualisation
+      // Live Preview reste à jour. À lancer une fois par session :
+      // Ctrl+Maj+P -> « Tasks: Run Task » -> « Reconstruire pour Live Preview ».
+      "label": "Reconstruire pour Live Preview",
+      "type": "npm",
+      "script": "watch",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Serveur de développement (npm run dev)",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

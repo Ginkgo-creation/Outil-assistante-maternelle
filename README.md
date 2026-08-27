@@ -39,17 +39,55 @@ npm run build      # génère le dossier dist/
 npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ```
 
-> ⚠️ **Il faut toujours passer par `npm run dev` ou `npm run preview`.**
+## Prévisualiser dans VS Code (extension Live Preview)
+
+Live Preview sert des fichiers statiques : il ne sait pas transformer le JSX de
+`src/`. Il faut donc le faire pointer sur le dossier construit `dist/`, et garder
+ce dossier à jour automatiquement.
+
+**Une fois par session de travail**, lancer la reconstruction automatique :
+
+```bash
+npm run watch
+```
+
+(ou `Ctrl+Maj+P` → *Tasks: Run Task* → **Reconstruire pour Live Preview**)
+
+**Puis**, dans l'explorateur de fichiers, clic droit sur **`dist/index.html`** →
+*Show Preview*. Le panneau s'ouvre à côté du code.
+
+Ensuite : on modifie un fichier de `src/`, on enregistre, `dist/` est reconstruit
+en moins d'une seconde et la prévisualisation se rafraîchit. Si elle ne se
+rafraîchit pas d'elle-même, le bouton de rechargement du panneau suffit.
+
+> Le réglage `livePreview.defaultPreviewPath` de `.vscode/settings.json` fait déjà
+> pointer le bouton de prévisualisation sur `/dist/index.html` : inutile de
+> chercher le bon fichier à chaque fois.
+
+Différences avec `npm run dev` (à connaître) :
+
+| | `npm run watch` + Live Preview | `npm run dev` |
+| --- | --- | --- |
+| Aperçu intégré à VS Code | oui | oui, via *Simple Browser* sur `localhost:5173` |
+| Délai après enregistrement | ~0,5 s (reconstruction complète) | instantané |
+| Conserve l'état de l'écran | non, la page se recharge | oui (remplacement à chaud) |
+| Messages d'erreur | dans le terminal | superposés sur la page, plus lisibles |
+
+Pour du confort maximal, `npm run dev` + *Simple Browser* (`Ctrl+Maj+P` →
+*Simple Browser: Show* → `http://localhost:5173`) donne le même panneau intégré
+avec le rechargement à chaud.
+
+> ⚠️ **Ne jamais ouvrir un `index.html` directement.**
 > Ouvrir un `index.html` par double-clic donne une **page blanche** :
 > - `index.html` (racine) référence `/src/main.jsx`, qui doit être transformé par
 >   Vite — il n'existe pas tel quel pour le navigateur ;
 > - `dist/index.html` charge ses fichiers en modules ES, que Chrome refuse
 >   depuis une adresse `file://` (règle CORS).
 >
-> Même remarque pour les extensions de prévisualisation de VS Code (Live
-> Preview, Live Server) : elles ne savent pas transformer le JSX, donc elles ne
-> peuvent pas servir les sources. Elles fonctionnent sur `dist/` uniquement,
-> mais `npm run preview` fait déjà exactement cela.
+> Servi par un serveur web (Live Preview, `npm run preview`, Netlify),
+> `dist/index.html` fonctionne parfaitement — c'est uniquement le protocole
+> `file://` qui pose problème. Voir la section « Prévisualiser dans VS Code »
+> ci-dessus.
 
 ## Mise en ligne
 

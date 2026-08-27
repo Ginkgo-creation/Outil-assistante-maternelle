@@ -1,0 +1,18 @@
+{
+  // --- Extension « Live Preview » (ms-vscode.live-server) ---
+  // Live Preview sert des fichiers statiques : il ne sait pas transformer le
+  // JSX de src/. Il doit donc pointer sur le dossier construit dist/, tenu à
+  // jour par « npm run watch ». Voir la section « Prévisualiser dans VS Code »
+  // du README.
+  "livePreview.defaultPreviewPath": "/dist/index.html",
+  "livePreview.openPreviewTarget": "Embedded Preview",
+  "livePreview.autoRefreshPreview": "On Changes to Saved Files",
+
+  // --- Confort d'édition ---
+  "files.eol": "\n",
+  "editor.formatOnSave": false,
+  "search.exclude": {
+    "**/dist": true,
+    "**/node_modules": true
+  }
+}
