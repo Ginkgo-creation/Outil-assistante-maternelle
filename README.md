@@ -39,14 +39,28 @@ npm run build      # génère le dossier dist/
 npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ```
 
+> ⚠️ **Il faut toujours passer par `npm run dev` ou `npm run preview`.**
+> Ouvrir un `index.html` par double-clic donne une **page blanche** :
+> - `index.html` (racine) référence `/src/main.jsx`, qui doit être transformé par
+>   Vite — il n'existe pas tel quel pour le navigateur ;
+> - `dist/index.html` charge ses fichiers en modules ES, que Chrome refuse
+>   depuis une adresse `file://` (règle CORS).
+>
+> Même remarque pour les extensions de prévisualisation de VS Code (Live
+> Preview, Live Server) : elles ne savent pas transformer le JSX, donc elles ne
+> peuvent pas servir les sources. Elles fonctionnent sur `dist/` uniquement,
+> mais `npm run preview` fait déjà exactement cela.
+
 ## Mise en ligne
 
 Le fichier [`netlify.toml`](netlify.toml) est déjà configuré : commande de build
 `npm run build`, dossier publié `dist`. Sur Netlify, il suffit de connecter le
 dépôt — aucun réglage supplémentaire.
 
-L'application fonctionne aussi en ouvrant `dist/index.html` directement depuis
-le disque (les chemins sont relatifs).
+Les chemins produits sont relatifs (`base: './'`), donc `dist/` peut être servi
+depuis la racine d'un domaine comme depuis un sous-dossier. En revanche il doit
+être **servi par un serveur web** (Netlify, `npm run preview`, …) : le simple
+double-clic sur `dist/index.html` ne fonctionne pas.
 
 ---
 
