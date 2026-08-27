@@ -1,0 +1,19 @@
+# Fins de ligne normalisées : LF partout, dans le dépôt comme dans les fichiers
+# de travail. Évite que la configuration Windows (core.autocrlf) fasse apparaître
+# des fichiers « modifiés » alors que seules les fins de ligne diffèrent.
+* text=auto eol=lf
+
+# Fichiers binaires : aucune conversion, jamais de diff texte.
+*.woff2 binary
+*.woff  binary
+*.ttf   binary
+*.otf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.xlsx  binary
+*.docx  binary
