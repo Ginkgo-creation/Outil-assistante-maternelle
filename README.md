@@ -111,7 +111,7 @@ double-clic sur `dist/index.html` ne fonctionne pas.
 | **Saisie** | Heures jour par jour, repas, goûters, kilomètres, nature des jours (absence, congé, férié) |
 | **Enfants** | Liste des enfants accueillis |
 | **Fiche enfant** | Identité, famille, santé, rythmes, contrat, horaires (avec cycle sur plusieurs semaines), paramètres de paie, paiement du mois |
-| **Observations** | Suivi du développement par repères d'âge, export Word |
+| **Observations & activités** | Deux sous-onglets : le suivi du développement par repères d'âge (export Word), et le cahier de vie — les activités faites avec l'enfant, à raconter aux parents |
 | **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés |
 | **Réglages** | Prénom de l'assistante maternelle, tarifs par défaut, options absences / fériés, sauvegarde et restauration, remise à zéro |
 

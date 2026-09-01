@@ -1,0 +1,103 @@
+/**
+ * Cahier de vie : sous-onglet « Activités » de l'écran Observations.
+ *
+ * Deux vues, comme pour les repères : la liste chronologique des activités de
+ * l'enfant sélectionné, et l'éditeur d'une activité (`state.selAct`).
+ *
+ * Les photos arriveront à l'étape suivante : `activite.photos` existe déjà dans
+ * les données mais reste vide, et rien n'est affiché à ce sujet.
+ */
+
+import { MONTHS_SHORT } from '../../lib/format.js';
+import { ACT_CATEGORIES, categorieInfo } from '../../data/activites.js';
+
+export function activitesVals(app, base) {
+  const { st, en } = base;
+  const cur = app.curAct();
+  const liste = app.actList(st.selChild);
+  const aEnfant = !!(en && en.id);
+
+  // « 2026-06-12 » -> « 12 juin 2026 » (même rendu que les observations)
+  const fmtDate = (iso) => {
+    const m = String(iso).match(/(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (+m[3]) + ' ' + MONTHS_SHORT[(+m[2]) - 1] + ' ' + m[1] : iso;
+  };
+  // Aperçu de la description dans la liste, sur une ligne.
+  const apercu = (a) => {
+    const t = (a.description || '').trim().replace(/\s+/g, ' ');
+    if (!t) return 'Pas encore de description';
+    return t.length > 70 ? t.slice(0, 70).trimEnd() + '…' : t;
+  };
+
+  return {
+    // --- sous-onglets ---
+    isTabReperes: st.obsTab !== 'activites',
+    isTabActivites: st.obsTab === 'activites',
+    tabReperes: () => app.setObsTab('reperes'),
+    tabActivites: () => app.setObsTab('activites'),
+    tabReperesStyle: segStyle(st.obsTab !== 'activites'),
+    tabActivitesStyle: segStyle(st.obsTab === 'activites'),
+
+    // --- liste ---
+    actShowList: aEnfant && !cur,
+    actShowEditor: aEnfant && !!cur,
+    actNoChild: !aEnfant,
+    actHasList: liste.length > 0,
+    actNoList: liste.length === 0,
+    actCount: liste.length,
+    actCountLabel: liste.length + ' activité' + (liste.length > 1 ? 's' : '') + ' enregistrée' + (liste.length > 1 ? 's' : ''),
+    actNew: () => app.newActivite(),
+    actList: liste.map((a) => {
+      const ci = categorieInfo(a.categorie);
+      return {
+        emoji: ci.emoji,
+        categorieLabel: ci.court,
+        pastilleStyle: `width:42px;height:42px;flex:none;border-radius:14px;background:${ci.bg};display:flex;align-items:center;justify-content:center;font-size:20px;`,
+        categorieStyle: `display:inline-block;background:${ci.bg};color:${ci.color};border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:800;`,
+        dateLabel: fmtDate(a.date),
+        titre: (a.titre || '').trim() || ci.label,
+        apercu: apercu(a),
+        onOpen: () => app.setState({ selAct: a.id }),
+        onDelete: () => app.deleteActivite(a.id),
+      };
+    }),
+
+    // --- éditeur ---
+    actCurTitre: cur ? (cur.titre ?? '') : '',
+    actCurDescription: cur ? (cur.description ?? '') : '',
+    actCurDate: cur ? (cur.date ?? '') : '',
+    actCurDateLabel: cur ? fmtDate(cur.date) : '',
+    actCurCategorieLabel: cur ? categorieInfo(cur.categorie).label : '',
+    actCurEmoji: cur ? categorieInfo(cur.categorie).emoji : '',
+    actCurBandeauStyle: cur
+      ? `display:flex;align-items:center;gap:12px;background:${categorieInfo(cur.categorie).bg};border-radius:18px;padding:13px 15px;`
+      : '',
+    onActTitre: (e) => app.setActTitre(e.target.value),
+    onActDescription: (e) => app.setActDescription(e.target.value),
+    onActDate: (e) => app.setActDate(e.target.value),
+    actCategories: ACT_CATEGORIES.map((c) => {
+      const on = !!cur && cur.categorie === c.key;
+      return {
+        emoji: c.emoji,
+        label: c.court,
+        onPick: () => app.setActCategorie(c.key),
+        style: 'display:flex;align-items:center;gap:6px;border-radius:11px;padding:8px 11px;cursor:pointer;'
+          + "font-family:'Figtree',sans-serif;font-size:12px;font-weight:800;"
+          + (on
+            ? `background:${c.bg};color:${c.color};box-shadow:0 0 0 2px ${c.color} inset;`
+            : 'background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;'),
+      };
+    }),
+    actBackList: () => app.setState({ selAct: null }),
+    actCurDelete: () => { if (cur) app.deleteActivite(cur.id); },
+  };
+}
+
+// Style d'un onglet du sélecteur « Repères | Activités ».
+function segStyle(actif) {
+  return "flex:1;text-align:center;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;"
+    + "font-family:'Quicksand',sans-serif;cursor:pointer;"
+    + (actif
+      ? 'background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);'
+      : 'background:transparent;color:#9892AE;');
+}

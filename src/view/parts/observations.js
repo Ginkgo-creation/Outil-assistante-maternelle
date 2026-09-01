@@ -75,9 +75,12 @@ export function observationsVals(app, base) {
   return {
     // observations
     obsHasDOB,
-    obsNoDOB: !obsHasDOB,
-    obsShowList: obsHasDOB && !cur,
-    obsShowEditor: obsHasDOB && !!cur,
+    // Les repères ne s'affichent que sous leur sous-onglet : le cahier de vie
+    // (activités) partage le même écran mais n'a pas besoin d'une date de
+    // naissance, l'avertissement correspondant ne doit donc pas y apparaître.
+    obsNoDOB: !obsHasDOB && st.obsTab !== 'activites',
+    obsShowList: obsHasDOB && !cur && st.obsTab !== 'activites',
+    obsShowEditor: obsHasDOB && !!cur && st.obsTab !== 'activites',
     obsChildChips,
     obsAgeLabel: app.ageLabelMonths(obsAgeMonths),
     obsRangeLabel: rangeLabelOf(obsRangeKey),

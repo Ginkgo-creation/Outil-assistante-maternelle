@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import Activites from './Activites.jsx';
 
 /**
  * Écran Observations — suivi du développement de l'enfant : liste des observations
@@ -11,12 +12,19 @@ export default function Observations({ v }) {
   return (
     <>
       <div style={{ padding: "6px 22px 0" }}>
-        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Observation du développement</div>
+        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Suivi de l'enfant</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
         >
-          Observations
+          Observations & activités
         </div>
+      </div>
+      {/* sous-onglets : repères de développement / cahier de vie */}
+      <div
+        style={{ display: "flex", margin: "14px 22px 0", background: "#F4F1FB", borderRadius: "14px", padding: "3px", gap: "3px" }}
+      >
+        <div onClick={v.tabReperes} style={css(v.tabReperesStyle)}>Repères</div>
+        <div onClick={v.tabActivites} style={css(v.tabActivitesStyle)}>Activités</div>
       </div>
       <div style={{ display: "flex", gap: "10px", padding: "16px 22px 0" }}>
         {(v.obsChildChips || []).map((c, $index) => (
@@ -346,6 +354,9 @@ export default function Observations({ v }) {
           </div>
         </>
       ) : null}
+
+      {/* sous-onglet « Activités » (cahier de vie) */}
+      {v.isTabActivites ? <Activites v={v} /> : null}
     </>
   );
 }

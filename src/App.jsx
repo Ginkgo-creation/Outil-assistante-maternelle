@@ -14,6 +14,7 @@ import saisie from './logic/saisie.js';
 import observations from './logic/observations.js';
 import exportsMixin from './logic/exports.js';
 import splash from './logic/splash.js';
+import activites from './logic/activites.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -76,6 +77,7 @@ Object.assign(
   paie,
   saisie,
   observations,
+  activites,
   exportsMixin,
   splash,
 );

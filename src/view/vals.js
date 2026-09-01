@@ -25,6 +25,7 @@ import { observationsVals } from './parts/observations.js';
 import { reglagesVals } from './parts/reglages.js';
 import { sheetsVals } from './parts/sheets.js';
 import { splashVals } from './parts/splash.js';
+import { activitesVals } from './parts/activites.js';
 
 export function buildVals(app) {
   const st = app.state;
@@ -55,6 +56,7 @@ export function buildVals(app) {
     ...observationsVals(app, base),
     ...reglagesVals(app, base),
     ...sheetsVals(app, base),
+    ...activitesVals(app, base),
     ...splashVals(app, base),
   };
 }

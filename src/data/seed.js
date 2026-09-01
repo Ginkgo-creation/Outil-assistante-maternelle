@@ -51,6 +51,11 @@ export const initialState = {
   selObs: null,
   obsOpen: { autonomie: true, dev: true, langage: true },
   observations: {},
+  // Cahier de vie : activites par enfant (voir logic/activites.js)
+  activites: {},
+  // Sous-onglet de l'ecran Observations : 'reperes' ou 'activites'
+  obsTab: 'reperes',
+  selAct: null,
   animalPickerOpen: false,
   colorPickerOpen: false,
   reglages: { taux: 4.0, major: 25, entretien: 3.5, midi: 4.5, gouter: 1.5, km: 0.32 },

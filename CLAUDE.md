@@ -204,6 +204,28 @@ contrat et la convention collective. Conserver ces mentions.
 - `state.amNom` (par défaut `'Nadia'`) est saisi dans les Réglages et sert à la
   salutation. Valeur par défaut appliquée aux sauvegardes antérieures.
 
+### 5.2 ter Cahier de vie (activités) — `src/logic/activites.js`
+
+L'onglet Observations contient **deux sous-onglets** (`state.obsTab`) :
+« Repères » (suivi du développement, existant) et « Activités » (cahier de vie).
+Ils partagent l'en-tête et les pastilles enfants, le reste est cloisonné :
+`screens/Observations.jsx` délègue à `screens/Activites.jsx`.
+
+- Données : `state.activites[idEnfant] = [{ id, date, categorie, titre,
+  description, photos }]`, la plus récente en tête. **Volontairement séparé de
+  `state.observations`** : les repères gardent leur structure et leur indexation.
+- Les `key` de `data/activites.js` sont enregistrées : ne pas les renommer sans
+  migration. Ajouter une catégorie en fin de liste.
+- Les activités ne demandent **pas** de date de naissance, contrairement aux
+  repères : l'avertissement correspondant est limité au sous-onglet « Repères ».
+- `activite.photos` existe déjà mais reste **vide** : les images ne doivent
+  jamais être enregistrées dans `state`. localStorage ne stocke que du texte,
+  avec un quota d'environ 5 Mo — une seule photo de téléphone le saturerait, et
+  comme l'échec d'écriture est silencieux (§5.2), l'utilisatrice perdrait ses
+  heures sans s'en apercevoir. Les images iront dans IndexedDB, avec une
+  sauvegarde `.zip` (données + photos) : c'est l'étape suivante, et les deux
+  vont ensemble.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -248,6 +270,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
+| Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 
 ## 7. Vérifier une modification
 
