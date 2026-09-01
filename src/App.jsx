@@ -15,6 +15,7 @@ import observations from './logic/observations.js';
 import exportsMixin from './logic/exports.js';
 import splash from './logic/splash.js';
 import activites from './logic/activites.js';
+import photos from './logic/photos.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -49,6 +50,12 @@ class App extends Component {
   componentDidMount() {
     this.loadFromStorage();
     this.startSplash();
+    // Inventaire des photos, et ménage des images qu'aucune activité ne
+    // référence plus (activité ou enfant supprimé lors d'une session passée).
+    // Le ménage est différé : il doit lire l'état APRÈS `loadFromStorage`,
+    // dont le setState n'est pas encore appliqué ici (voir logic/photos.js).
+    this.rafraichirStatsPhotos();
+    this.planifierNettoyagePhotos();
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -58,6 +65,7 @@ class App extends Component {
   componentWillUnmount() {
     this.teardownNumEdit();
     this.teardownSplash();
+    this.teardownPhotos();
   }
 
   render() {
@@ -78,6 +86,7 @@ Object.assign(
   saisie,
   observations,
   activites,
+  photos,
   exportsMixin,
   splash,
 );

@@ -90,6 +90,39 @@ export function activitesVals(app, base) {
     }),
     actBackList: () => app.setState({ selAct: null }),
     actCurDelete: () => { if (cur) app.deleteActivite(cur.id); },
+
+    // --- photos ---
+    // `urlVignette` renvoie null au premier appel puis déclenche un nouveau
+    // rendu quand l'image est lue (voir logic/photos.js) : le cadre reste vide
+    // quelques dizaines de millisecondes.
+    actPhotos: cur ? (cur.photos || []).map((id) => ({
+      id,
+      url: app.urlVignette(id),
+      prete: !!app.urlVignette(id),
+      onVoir: () => app.ouvrirPhoto(id),
+      onSupprimer: () => app.retirerPhoto(id),
+    })) : [],
+    actHasPhotos: !!cur && (cur.photos || []).length > 0,
+    actPhotoAjouter: () => app.declencherAjoutPhoto(),
+    onActPhotoFile: (e) => app.onPhotoFile(e),
+    actPhotoInputRef: (el) => { app._photoInput = el; },
+    actPhotoImport: st.photoImport > 0,
+    actPhotoImportLabel: st.photoImport > 1
+      ? 'Préparation de ' + st.photoImport + ' photos…'
+      : 'Préparation de la photo…',
+    // Rappel du droit à l'image, affiché tant que la fiche de l'enfant n'indique
+    // pas d'autorisation parentale.
+    actSansAutorisation: !!en && !!en.id && !en.autorisationPhoto,
+    actAutorisationTexte: en && en.prenom
+      ? 'Les parents de ' + en.prenom + " n'ont pas donné d'autorisation photo. Pensez à la recueillir par écrit, puis cochez-la dans la fiche de l'enfant."
+      : "Aucune autorisation photo n'est enregistrée pour cet enfant.",
+    actOuvrirFiche: () => app.setState({ screen: 'fiche' }),
+
+    // --- visionneuse plein écran ---
+    photoViewerOpen: !!st.photoViewer,
+    photoViewerUrl: st.photoViewer ? app.urlPhoto(st.photoViewer) : null,
+    photoViewerClose: () => app.fermerPhoto(),
+    photoViewerDelete: () => { if (st.photoViewer) app.retirerPhoto(st.photoViewer); },
   };
 }
 

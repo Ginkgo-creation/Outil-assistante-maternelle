@@ -56,6 +56,9 @@ export const initialState = {
   // Sous-onglet de l'ecran Observations : 'reperes' ou 'activites'
   obsTab: 'reperes',
   selAct: null,
+  // Transitoires : visionneuse ouverte, nombre de photos en cours d'import
+  photoViewer: null,
+  photoImport: 0,
   animalPickerOpen: false,
   colorPickerOpen: false,
   reglages: { taux: 4.0, major: 25, entretien: 3.5, midi: 4.5, gouter: 1.5, km: 0.32 },

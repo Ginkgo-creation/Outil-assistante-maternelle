@@ -6,6 +6,8 @@
  * dans logic/paie.js).
  */
 
+import { fmtOctets } from '../../lib/image.js';
+
 export function reglagesVals(app, base) {
   const { st } = base;
   return {
@@ -37,5 +39,15 @@ export function reglagesVals(app, base) {
     // identité de l'assistante maternelle (utilisée par l'écran d'accueil)
     rNom: st.amNom ?? '',
     onRNom: (e) => app.setState({ amNom: e.target.value }),
+
+    // Espace occupé par les photos du cahier de vie. Le chiffre vient
+    // d'IndexedDB, donc d'une lecture asynchrone rafraîchie à l'ouverture de
+    // l'application et après chaque ajout ou suppression (voir logic/photos.js).
+    photosResume: (() => {
+      const s = app.statsPhotosLocales();
+      if (!s.nb) return 'Aucune photo enregistrée pour l’instant. La sauvegarde est une archive .zip qui contiendra vos données et vos photos.';
+      return s.nb + ' photo' + (s.nb > 1 ? 's' : '') + ' · ' + fmtOctets(s.octets)
+        + ' — incluses dans la sauvegarde .zip.';
+    })(),
   };
 }

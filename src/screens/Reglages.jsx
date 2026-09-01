@@ -290,6 +290,11 @@ export default function Reglages({ v }) {
       >
         <div style={{ fontSize: "12.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>Pensez à télécharger une sauvegarde régulièrement (par exemple en fin de mois). Vous pourrez ainsi récupérer vos données en cas de souci, ou les transférer sur un nouveau téléphone.</div>
         <div
+          style={{ marginTop: "10px", background: "#EEF3EC", borderRadius: "12px", padding: "10px 12px", fontSize: "11.5px", color: "#2E7D63", fontWeight: "700", lineHeight: "1.45" }}
+        >
+          {v.photosResume}
+        </div>
+        <div
           onClick={v.doBackup}
           style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#7C83DB", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
         >
@@ -340,7 +345,7 @@ export default function Reglages({ v }) {
         {" "}
         <input
           type="file"
-          accept="application/json,.json"
+          accept=".zip,.json,application/zip,application/json"
           onChange={v.onRestoreFile}
           ref={v.restoreInputRef}
           style={{ display: "none" }}

@@ -238,12 +238,130 @@ export default function Activites({ v }) {
             />
           </div>
 
-          {/* photos : arrivent à l'étape suivante */}
+          {/* photos */}
           <div
-            style={{ margin: "14px 22px 0", background: "#F4F1FB", borderRadius: "16px", padding: "14px 16px", display: "flex", gap: "10px", alignItems: "flex-start" }}
+            style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
-            <div style={{ fontSize: "17px", lineHeight: "1", flex: "none" }}>📷</div>
-            <div style={{ fontSize: "12px", color: "#5C5685", fontWeight: "700", lineHeight: "1.45" }}>L'ajout de photos arrive prochainement.</div>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+            >
+              Photos
+            </div>
+
+            {v.actSansAutorisation ? (
+              <>
+                <div
+                  style={{ background: "#FAEEDA", borderRadius: "12px", padding: "11px 13px", marginBottom: "11px" }}
+                >
+                  <div
+                    style={{ display: "flex", alignItems: "flex-start", gap: "8px", fontSize: "11.5px", color: "#633806", fontWeight: "700", lineHeight: "1.45" }}
+                  >
+                    <span style={{ fontSize: "13px", lineHeight: "1.2", flex: "none" }}>⚠️</span>
+                    <span>{v.actAutorisationTexte}</span>
+                  </div>
+                  <div
+                    onClick={v.actOuvrirFiche}
+                    style={{ marginTop: "9px", textAlign: "center", background: "#fff", borderRadius: "10px", padding: "8px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#C2691C" }}
+                  >
+                    Ouvrir la fiche de l'enfant
+                  </div>
+                </div>
+              </>
+            ) : null}
+
+            {v.actHasPhotos ? (
+              <>
+                <div
+                  style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px", marginBottom: "11px" }}
+                >
+                  {(v.actPhotos || []).map((p, $index) => (
+                    <Fragment key={$index}>
+                      <div
+                        style={{ position: "relative", paddingTop: "100%", borderRadius: "13px", overflow: "hidden", background: "#F1EFF7" }}
+                      >
+                        {p.prete ? (
+                          <>
+                            <img
+                              src={p.url}
+                              alt=""
+                              onClick={p.onVoir}
+                              style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", cursor: "pointer" }}
+                            />
+                          </>
+                        ) : null}
+                        <div
+                          onClick={p.onSupprimer}
+                          role="button"
+                          aria-label="Supprimer cette photo"
+                          style={{ position: "absolute", top: "5px", right: "5px", width: "24px", height: "24px", borderRadius: "50%", background: "rgba(58,53,80,.62)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                        >
+                          <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#fff"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                          >
+                            <path d="M18 6L6 18" />
+                            <path d="M6 6l12 12" />
+                          </svg>
+                        </div>
+                      </div>
+                    </Fragment>
+                  ))}
+                </div>
+              </>
+            ) : null}
+
+            <div
+              onClick={v.actPhotoAjouter}
+              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#F4F1FB", borderRadius: "13px", padding: "13px", cursor: "pointer" }}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#7C83DB"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 9a2 2 0 0 1 2-2h1.6a2 2 0 0 0 1.7-.9l.8-1.2a2 2 0 0 1 1.7-.9h2.4a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <circle cx="12" cy="13" r="3.2" />
+              </svg>
+              <span
+                style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13.5px", fontWeight: "800", color: "#5A4F9E" }}
+              >
+                Ajouter une photo
+              </span>
+            </div>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={v.onActPhotoFile}
+              ref={v.actPhotoInputRef}
+              style={{ display: "none" }}
+            />
+
+            {v.actPhotoImport ? (
+              <>
+                <div
+                  style={{ marginTop: "9px", textAlign: "center", fontSize: "11.5px", color: "#7C77A0", fontWeight: "700" }}
+                >
+                  {v.actPhotoImportLabel}
+                </div>
+              </>
+            ) : null}
+
+            <div
+              style={{ marginTop: "9px", fontSize: "11px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45" }}
+            >
+              Les photos sont réduites automatiquement et restent sur ce téléphone. Elles sont incluses dans la sauvegarde.
+            </div>
           </div>
 
           <div

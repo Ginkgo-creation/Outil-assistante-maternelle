@@ -6,8 +6,9 @@ Pajemploi, estimation des congés payés et suivi du développement des enfants.
 
 **Tout reste sur l'appareil de l'utilisatrice.** Il n'y a aucun serveur, aucun
 compte, aucun envoi de données : les informations sont enregistrées dans le
-navigateur (`localStorage`), et la sauvegarde se fait par téléchargement d'un
-fichier `.json`.
+navigateur (`localStorage` pour les données, IndexedDB pour les photos), et la
+sauvegarde se fait par téléchargement d'une archive `.zip` qui contient les
+deux.
 
 ---
 
@@ -111,9 +112,9 @@ double-clic sur `dist/index.html` ne fonctionne pas.
 | **Saisie** | Heures jour par jour, repas, goûters, kilomètres, nature des jours (absence, congé, férié) |
 | **Enfants** | Liste des enfants accueillis |
 | **Fiche enfant** | Identité, famille, santé, rythmes, contrat, horaires (avec cycle sur plusieurs semaines), paramètres de paie, paiement du mois |
-| **Observations & activités** | Deux sous-onglets : le suivi du développement par repères d'âge (export Word), et le cahier de vie — les activités faites avec l'enfant, à raconter aux parents |
+| **Observations & activités** | Deux sous-onglets : le suivi du développement par repères d'âge (export Word), et le cahier de vie — les activités faites avec l'enfant, avec photos, à raconter aux parents |
 | **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés |
-| **Réglages** | Prénom de l'assistante maternelle, tarifs par défaut, options absences / fériés, sauvegarde et restauration, remise à zéro |
+| **Réglages** | Prénom de l'assistante maternelle, tarifs par défaut, options absences / fériés, espace occupé par les photos, sauvegarde et restauration, remise à zéro |
 
 Les exports Excel (`.xlsx`) et Word (`.docx`) sont fabriqués sans aucune
 bibliothèque externe (voir `src/lib/zip.js` et `src/lib/ooxml.js`).
@@ -132,12 +133,13 @@ src/
   App.jsx               état de l'application + logique greffée
   Shell.jsx             cadre commun et aiguillage entre écrans
 
-  screens/              15 composants d'affichage, un par écran ou surcouche
+  screens/              17 composants d'affichage, un par écran ou surcouche
   view/                 modèle de vue : état -> valeurs prêtes à afficher
     vals.js               assembleur
     parts/                une partie par écran
-  logic/                logique métier, par domaine (9 modules)
-  lib/                  utilitaires purs (formatage, CSS, ZIP, OOXML)
+  logic/                logique métier, par domaine (11 modules)
+  lib/                  utilitaires purs (formatage, CSS, ZIP, OOXML, images,
+                        rangement des photos dans IndexedDB)
   data/                 constantes et données d'exemple
   styles/               polices embarquées + styles globaux
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)

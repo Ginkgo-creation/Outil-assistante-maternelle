@@ -218,13 +218,41 @@ Ils partagent l'en-tête et les pastilles enfants, le reste est cloisonné :
   migration. Ajouter une catégorie en fin de liste.
 - Les activités ne demandent **pas** de date de naissance, contrairement aux
   repères : l'avertissement correspondant est limité au sous-onglet « Repères ».
-- `activite.photos` existe déjà mais reste **vide** : les images ne doivent
-  jamais être enregistrées dans `state`. localStorage ne stocke que du texte,
-  avec un quota d'environ 5 Mo — une seule photo de téléphone le saturerait, et
-  comme l'échec d'écriture est silencieux (§5.2), l'utilisatrice perdrait ses
-  heures sans s'en apercevoir. Les images iront dans IndexedDB, avec une
-  sauvegarde `.zip` (données + photos) : c'est l'étape suivante, et les deux
-  vont ensemble.
+- `activite.photos` ne contient que des **identifiants**. Voir §5.2 quater.
+
+### 5.2 quater Photos — `src/logic/photos.js`, `src/lib/photostore.js`
+
+⚠️ **Les images ne doivent jamais entrer dans `state`.** localStorage ne stocke
+que du texte, avec un quota d'environ 5 Mo : une seule photo de téléphone le
+saturerait, et comme l'échec d'écriture est silencieux (§5.2), l'utilisatrice
+perdrait ses heures de garde sans s'en apercevoir. Les images vivent donc dans
+**IndexedDB** (`lib/photostore.js`, base `am_photos_v1`), et `state` ne connaît
+que leur identifiant.
+
+- **Deux tailles par photo** (`lib/image.js`) : l'image consultable (1600 px
+  max, ~200 à 400 Ko) et une vignette de 320 px pour les listes. L'orientation
+  EXIF est appliquée au décodage, sans quoi les photos prises en portrait
+  s'afficheraient couchées.
+- **Import séquentiel** : redimensionner plusieurs images de 4000 px en
+  parallèle fait saturer la mémoire d'un téléphone.
+- **Cache d'URL hors état.** IndexedDB est asynchrone, le rendu ne l'est pas :
+  `urlVignette(id)` renvoie `null` au premier appel, lance la lecture, puis
+  provoque un `forceUpdate()`. Même principe que le tampon de saisie numérique
+  (§5.4). Les URL d'objet sont libérées au démontage.
+- ⚠️ **`planifierNettoyagePhotos()`, jamais `nettoyerPhotosOrphelines()`
+  directement au montage.** `loadFromStorage()` applique les données par
+  `setState`, qui est asynchrone : un ménage immédiat lirait `state.activites`
+  encore vide et **supprimerait toutes les photos à chaque ouverture**. Le bug a
+  existé, il est couvert par un test de rechargement.
+- **La sauvegarde est une archive `.zip`** (`donnees.json` + `photos/<id>.jpg`
+  et `<id>-min.jpg`), écrite par `makeZip` et relue par `readZip`
+  (`lib/zip.js`, méthode 0 sans compression uniquement). La restauration
+  accepte encore les anciennes sauvegardes `.json`, reconnues **au contenu**
+  (signature « PK ») et non à l'extension. Les photos sont écrites **avant** les
+  données : si le stockage sature, l'appareil reste dans son état d'origine.
+- `enfant.autorisationPhoto` conditionne le rappel du droit à l'image affiché
+  dans l'éditeur d'activité. C'est une protection pour l'utilisatrice : ne pas
+  la retirer.
 
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
@@ -271,6 +299,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
+| Changer la taille ou la qualité des photos | `src/lib/image.js` (`TAILLE_MAX`, `TAILLE_VIGNETTE`) |
 
 ## 7. Vérifier une modification
 

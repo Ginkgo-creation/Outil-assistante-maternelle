@@ -120,6 +120,16 @@ export function ficheVals(app, base) {
     onTraitements: (e) => app.setEnfant(en.id, { traitements: e.target.value }),
     onParticularites: (e) => app.setEnfant(en.id, { particularites: e.target.value }),
     onSuivis: (e) => app.setEnfant(en.id, { suivis: e.target.value }),
+    // Droit à l'image : conditionne le rappel affiché avant d'ajouter une photo
+    // au cahier de vie (voir view/parts/activites.js).
+    ficheAutorisationLabel: en.autorisationPhoto ? 'Oui' : 'Non',
+    ficheAutorisationHint: en.autorisationPhoto
+      ? 'Vous pouvez photographier l’enfant pour le cahier de vie.'
+      : 'À recueillir par écrit avant de photographier l’enfant.',
+    ficheAutorisationStyle: en.autorisationPhoto
+      ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#E6F0E7;color:#2E7D63;border:1.5px solid #9ACBB4;"
+      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+    toggleAutorisationPhoto: () => app.setEnfant(en.id, { autorisationPhoto: !en.autorisationPhoto }),
     // rythmes & habitudes
     ficheSommeil: en.sommeil ?? '',
     ficheRepas: en.repas ?? '',

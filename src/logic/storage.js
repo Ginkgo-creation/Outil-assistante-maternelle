@@ -12,6 +12,8 @@
  */
 
 import { seedEnfants } from '../data/seed.js';
+import { makeZip, readZip } from '../lib/zip.js';
+import { listerPhotos, enregistrerPhoto, viderPhotos } from '../lib/photostore.js';
 
 export default {
   loadFromStorage() {
@@ -66,6 +68,8 @@ export default {
         delete data.splash;
         delete data.splashLeaving;
         delete data.splashMsg;
+        delete data.photoViewer;
+        delete data.photoImport;
         // merge any new identity/contract fields onto stored children
         if (Array.isArray(data.enfants)) {
           data.enfants = data.enfants.map(e => {
@@ -87,40 +91,106 @@ export default {
     // l'enregistre pas, sinon il encombrerait le fichier de sauvegarde `.json`
     // que l'utilisatrice télécharge, et le message tiré au sort provoquerait une
     // écriture à chaque ouverture même sans rien faire.
-    const { splash, splashLeaving, splashMsg, ...aEnregistrer } = this.state;
+    const { splash, splashLeaving, splashMsg, photoViewer, photoImport, ...aEnregistrer } = this.state;
     try { localStorage.setItem('am_outil_v3', JSON.stringify(aEnregistrer)); } catch (e) {}
   },
 
-  reset() { try { localStorage.removeItem('am_outil_v3'); } catch(e){} location.reload(); },
+  // Remise à zéro : les photos aussi, sinon elles resteraient dans IndexedDB
+  // sans plus aucune activité pour les référencer.
+  reset() {
+    try { localStorage.removeItem('am_outil_v3'); } catch(e){}
+    viderPhotos().catch(() => {}).then(() => location.reload());
+  },
 
-  doBackup() {
+  // La sauvegarde est une archive .zip : les données ET les photos, dans un
+  // seul fichier. Sans cela, les photos vivant dans IndexedDB seraient perdues
+  // au changement de téléphone alors que l'utilisatrice croirait tout avoir
+  // sauvegardé. Une archive écrite par `makeZip` est relisible par `readZip`.
+  async doBackup() {
     let data = '';
     try { data = localStorage.getItem('am_outil_v3') || JSON.stringify(this.state); } catch(e) { data = JSON.stringify(this.state); }
     const now = new Date();
     const stamp = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-    const blob = new Blob([data], { type: 'application/json' });
+    const enc = new TextEncoder();
+    const fichiers = [{ name: 'donnees.json', data: enc.encode(data) }];
+    let photos = [];
+    try { photos = await listerPhotos(); } catch (e) { photos = []; }
+    for (const p of photos) {
+      try {
+        fichiers.push({ name: 'photos/' + p.id + '.jpg', data: new Uint8Array(await p.blob.arrayBuffer()) });
+        fichiers.push({ name: 'photos/' + p.id + '-min.jpg', data: new Uint8Array(await p.vignette.arrayBuffer()) });
+      } catch (e) { /* photo illisible : on sauvegarde le reste */ }
+    }
+    const blob = new Blob([makeZip(fichiers)], { type: 'application/zip' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'sauvegarde-assistante-maternelle-' + stamp + '.json';
+    const a = document.createElement('a'); a.href = url; a.download = 'sauvegarde-assistante-maternelle-' + stamp + '.zip';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);
   },
 
   triggerRestore() { if (this._restoreInput) this._restoreInput.click(); },
 
-  onRestoreFile(e) {
+  // Accepte les deux formats : la nouvelle archive .zip (données + photos) et
+  // les anciennes sauvegardes .json, que des utilisatrices ont déjà sur leur
+  // téléphone. Le format est reconnu au contenu, pas à l'extension.
+  async onRestoreFile(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      let parsed;
-      try { parsed = JSON.parse(reader.result); }
-      catch (err) { window.alert("Ce fichier n'est pas une sauvegarde valide (JSON illisible). Aucune donnée n'a été modifiée."); e.target.value = ''; return; }
-      if (!parsed || typeof parsed !== 'object') { window.alert("Ce fichier ne contient pas de sauvegarde valide. Aucune donnée n'a été modifiée."); e.target.value = ''; return; }
-      if (!window.confirm("Restaurer cette sauvegarde ? Les données actuellement enregistrées sur cet appareil seront remplacées.")) { e.target.value = ''; return; }
-      try { localStorage.setItem('am_outil_v3', JSON.stringify(parsed)); } catch (err) { window.alert("La restauration a échoué (stockage indisponible)."); e.target.value = ''; return; }
-      location.reload();
-    };
-    reader.onerror = () => { window.alert("Impossible de lire ce fichier."); e.target.value = ''; };
-    reader.readAsText(file);
+    const fini = () => { e.target.value = ''; };
+    let octets;
+    try { octets = new Uint8Array(await file.arrayBuffer()); }
+    catch (err) { window.alert("Impossible de lire ce fichier."); fini(); return; }
+
+    // « PK » : signature d'une archive ZIP.
+    const estZip = octets.length > 4 && octets[0] === 0x50 && octets[1] === 0x4B;
+    let texte = null;
+    let photos = [];
+    if (estZip) {
+      let entrees;
+      try { entrees = readZip(octets); }
+      catch (err) { window.alert("Cette archive n'a pas pu être lue (" + err.message + "). Aucune donnée n'a été modifiée."); fini(); return; }
+      const json = entrees.find((f) => f.name === 'donnees.json');
+      if (!json) { window.alert("Cette archive ne contient pas de sauvegarde (fichier donnees.json absent). Aucune donnée n'a été modifiée."); fini(); return; }
+      texte = new TextDecoder().decode(json.data);
+      // On apparie chaque photo avec sa vignette avant d'écrire quoi que ce soit.
+      const parId = {};
+      for (const f of entrees) {
+        const m = f.name.match(/^photos\/(.+?)(-min)?\.jpg$/);
+        if (!m) continue;
+        parId[m[1]] = parId[m[1]] || {};
+        parId[m[1]][m[2] ? 'vignette' : 'blob'] = new Blob([f.data], { type: 'image/jpeg' });
+      }
+      photos = Object.entries(parId)
+        .filter(([, p]) => p.blob && p.vignette)
+        .map(([id, p]) => ({ id, blob: p.blob, vignette: p.vignette, w: 0, h: 0 }));
+    } else {
+      texte = new TextDecoder().decode(octets);
+    }
+
+    let parsed;
+    try { parsed = JSON.parse(texte); }
+    catch (err) { window.alert("Ce fichier n'est pas une sauvegarde valide (JSON illisible). Aucune donnée n'a été modifiée."); fini(); return; }
+    if (!parsed || typeof parsed !== 'object') { window.alert("Ce fichier ne contient pas de sauvegarde valide. Aucune donnée n'a été modifiée."); fini(); return; }
+
+    const combien = photos.length
+      ? ' Elle contient ' + photos.length + ' photo' + (photos.length > 1 ? 's' : '') + '.'
+      : (estZip ? ' Elle ne contient aucune photo.' : '');
+    if (!window.confirm("Restaurer cette sauvegarde ?" + combien
+      + " Les données et les photos actuellement enregistrées sur cet appareil seront remplacées.")) { fini(); return; }
+
+    // Les photos d'abord : si le stockage sature, on s'arrête avant d'avoir
+    // remplacé les données, et l'appareil reste dans son état d'origine.
+    if (estZip) {
+      try {
+        await viderPhotos();
+        for (const p of photos) await enregistrerPhoto(p);
+      } catch (err) {
+        window.alert("La restauration des photos a échoué (espace de stockage insuffisant). Aucune donnée n'a été modifiée.");
+        fini(); return;
+      }
+    }
+    try { localStorage.setItem('am_outil_v3', JSON.stringify(parsed)); }
+    catch (err) { window.alert("La restauration a échoué (stockage indisponible)."); fini(); return; }
+    location.reload();
   },
 };
