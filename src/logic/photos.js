@@ -111,7 +111,13 @@ export default {
   },
 
   // ---------- suppression ----------
+  // La visionneuse sert aussi aux photos de présentation de l'enfant : on
+  // regarde donc d'où vient l'image avant de la retirer, sinon supprimer un
+  // portrait depuis la visionneuse ne ferait rien.
   retirerPhoto(idPhoto) {
+    const en = (this.state.enfants || []).find((e) => e.id === this.state.selChild);
+    const iProfil = this.photosProfilDe(en).indexOf(idPhoto);
+    if (iProfil >= 0) { this.retirerPhotoProfil(iProfil); return; }
     if (!window.confirm('Supprimer cette photo ? Cette action est définitive.')) return;
     const cur = this.curAct(); if (!cur) return;
     const all = JSON.parse(JSON.stringify(this.state.activites || {}));
@@ -141,6 +147,7 @@ export default {
    *  par le ménage des orphelines et absente de la sauvegarde. */
   photosReferencees() {
     const out = this.signaturesReferencees ? this.signaturesReferencees() : [];
+    if (this.photosProfilReferencees) out.push(...this.photosProfilReferencees());
     Object.values(this.state.activites || {}).forEach((liste) => {
       (liste || []).forEach((a) => (a.photos || []).forEach((p) => out.push(p)));
     });

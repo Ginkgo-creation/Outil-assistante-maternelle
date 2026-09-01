@@ -72,6 +72,9 @@ export const initialState = {
   consentementTexte: '',
   // Bloc « consentement » de la fiche enfant : replié par défaut
   consentOuvert: false,
+  // Emplacement de photo de présentation en cours de remplissage
+  photoProfilCible: 0,
+  photoProfilEnCours: false,
   photoViewer: null,
   photoImport: 0,
   animalPickerOpen: false,

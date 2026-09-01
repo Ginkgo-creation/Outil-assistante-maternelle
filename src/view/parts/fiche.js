@@ -8,6 +8,7 @@
 
 import { fmtEur, fmtH, fmtEcartH, JOURS_ABBR } from '../../lib/format.js';
 import { MENTION_PAPIER } from '../../data/consentement.js';
+import { EMPLACEMENTS_PROFIL } from '../../logic/profil.js';
 
 export function ficheVals(app, base) {
   const { st, en, pm } = base;
@@ -68,6 +69,31 @@ export function ficheVals(app, base) {
     ficheSub: (app.ageFromDOB(en.dateNaissance) || 'âge à renseigner') + ' · ' + en.parents,
     ficheAvatarStyle: `width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});box-shadow:0 10px 22px -10px ${en.colors[0]};`,
     backToEnfants: () => app.setState({ screen: 'enfants' }),
+
+    // --- photos de présentation ---
+    // Le portrait remplace les initiales dans la pastille : c'est lui qui fait
+    // reconnaître l'enfant d'un coup d'œil.
+    fichePortraitUrl: app.urlVignette(app.portraitDe(en)),
+    ficheAPortrait: !!app.portraitDe(en) && !!app.urlVignette(app.portraitDe(en)),
+    fichePhotosProfil: EMPLACEMENTS_PROFIL.map((e, i) => {
+      const id = app.photosProfilDe(en)[i];
+      const url = id ? app.urlVignette(id) : null;
+      return {
+        titre: e.titre,
+        aide: e.aide,
+        remplie: !!id,
+        prete: !!url,
+        url,
+        onAjouter: () => app.declencherPhotoProfil(i),
+        onVoir: () => (id ? app.ouvrirPhoto(id) : app.declencherPhotoProfil(i)),
+        onRetirer: () => app.retirerPhotoProfil(i),
+      };
+    }),
+    fichePhotoProfilInputRef: (el) => { app._profilInput = el; },
+    onFichePhotoProfilFile: (e) => app.onPhotoProfilFile(e),
+    fichePhotoProfilEnCours: !!st.photoProfilEnCours,
+    // Rappel : l'autorisation signée ne couvre que l'image de l'enfant.
+    fichePhotoProfilAide: "L'autorisation des parents porte sur l'enfant : évitez les photos où figure un adulte.",
     // identité
     fichePrenom: en.prenom ?? '',
     ficheNom: en.nom ?? '',

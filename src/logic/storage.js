@@ -77,6 +77,8 @@ export default {
         delete data.signatureVide;
         if (typeof data.consentementTexte !== 'string') data.consentementTexte = '';
         data.consentOuvert = !!data.consentOuvert;
+        delete data.photoProfilCible;
+        delete data.photoProfilEnCours;
         delete data.photoViewer;
         delete data.photoImport;
         // merge any new identity/contract fields onto stored children
@@ -102,7 +104,7 @@ export default {
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
       signature, signatureNom, signatureVide,
-      photoViewer, photoImport, ...aEnregistrer } = this.state;
+      photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
     try { localStorage.setItem('am_outil_v3', JSON.stringify(aEnregistrer)); } catch (e) {}
   },
 

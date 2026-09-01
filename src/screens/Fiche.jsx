@@ -38,13 +38,26 @@ export default function Fiche({ v }) {
       <div
         style={{ padding: "14px 22px 0", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}
       >
+        {/* pastille : le portrait s'il existe, sinon l'animal et les initiales */}
         <div style={css(v.ficheAvatarStyle)}>
-          <span style={{ fontSize: "22px", lineHeight: "1.05" }}>{v.ficheInitial}</span>
-          <span
-            style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "2px", opacity: ".95" }}
-          >
-            {v.ficheInits}
-          </span>
+          {v.ficheAPortrait ? (
+            <>
+              <img
+                src={v.fichePortraitUrl}
+                alt=""
+                style={{ width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", display: "block" }}
+              />
+            </>
+          ) : (
+            <>
+              <span style={{ fontSize: "22px", lineHeight: "1.05" }}>{v.ficheInitial}</span>
+              <span
+                style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "2px", opacity: ".95" }}
+              >
+                {v.ficheInits}
+              </span>
+            </>
+          )}
         </div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "23px", fontWeight: "700", color: "#3A3550", marginTop: "10px" }}
@@ -62,6 +75,105 @@ export default function Fiche({ v }) {
         ) : null}
         <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", marginTop: "3px" }}>{v.ficheSub}</div>
       </div>
+
+      {/* photos de présentation : portrait, en pied, doudou */}
+      <div style={{ display: "flex", gap: "9px", padding: "14px 22px 0" }}>
+        {(v.fichePhotosProfil || []).map((p, $index) => (
+          <Fragment key={$index}>
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div
+                onClick={p.onVoir}
+                style={{ position: "relative", paddingTop: "112%", borderRadius: "16px", overflow: "hidden", background: "#fff", border: p.remplie ? "none" : "1.5px dashed #D8D3E6", cursor: "pointer", boxShadow: p.remplie ? "0 4px 12px -7px rgba(60,50,90,.4)" : "none" }}
+              >
+                {p.prete ? (
+                  <>
+                    <img
+                      src={p.url}
+                      alt=""
+                      style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div
+                      style={{ position: "absolute", inset: "0", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "3px", padding: "6px" }}
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#B3AEC2"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M3 9a2 2 0 0 1 2-2h1.6a2 2 0 0 0 1.7-.9l.8-1.2a2 2 0 0 1 1.7-.9h2.4a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <circle cx="12" cy="13" r="3.2" />
+                      </svg>
+                      <div
+                        style={{ fontSize: "9.5px", color: "#B3AEC2", fontWeight: "800", textAlign: "center", lineHeight: "1.2" }}
+                      >
+                        {p.aide}
+                      </div>
+                    </div>
+                  </>
+                )}
+                {p.remplie ? (
+                  <>
+                    <div
+                      onClick={p.onRetirer}
+                      role="button"
+                      aria-label="Retirer cette photo"
+                      style={{ position: "absolute", top: "5px", right: "5px", width: "22px", height: "22px", borderRadius: "50%", background: "rgba(58,53,80,.6)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                    >
+                      <svg
+                        width="11"
+                        height="11"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#fff"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                      >
+                        <path d="M18 6L6 18" />
+                        <path d="M6 6l12 12" />
+                      </svg>
+                    </div>
+                  </>
+                ) : null}
+              </div>
+              <div
+                style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "800", textAlign: "center", marginTop: "5px" }}
+              >
+                {p.titre}
+              </div>
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      <input
+        type="file"
+        accept="image/*"
+        onChange={v.onFichePhotoProfilFile}
+        ref={v.fichePhotoProfilInputRef}
+        style={{ display: "none" }}
+      />
+      {v.fichePhotoProfilEnCours ? (
+        <>
+          <div
+            style={{ padding: "8px 22px 0", textAlign: "center", fontSize: "11.5px", color: "#7C77A0", fontWeight: "700" }}
+          >
+            Préparation de la photo…
+          </div>
+        </>
+      ) : null}
+      <div
+        style={{ padding: "8px 22px 0", fontSize: "10.5px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
+      >
+        {v.fichePhotoProfilAide}
+      </div>
+
       {/* identité editable */}
       <div
         style={{ margin: "18px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}

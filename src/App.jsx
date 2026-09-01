@@ -20,6 +20,7 @@ import cahier from './logic/cahier.js';
 import focus from './logic/focus.js';
 import consentement from './logic/consentement.js';
 import signature from './logic/signature.js';
+import profil from './logic/profil.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -96,6 +97,7 @@ Object.assign(
   focus,
   consentement,
   signature,
+  profil,
   exportsMixin,
   splash,
 );

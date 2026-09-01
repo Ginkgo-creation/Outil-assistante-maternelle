@@ -81,6 +81,16 @@ export default {
       }
     }
 
+    // Portrait de l'enfant dans l'en-tete du document, s'il en a un.
+    let urlPortrait = null;
+    const idPortrait = this.portraitDe(en);
+    if (idPortrait) {
+      try {
+        const p = await lirePhoto(idPortrait);
+        if (p && p.blob) urlPortrait = URL.createObjectURL(p.blob);
+      } catch (e) { /* sans portrait, l'en-tete reste tel quel */ }
+    }
+
     const nbPhotos = Object.keys(urls).length;
     const prenom = (en.prenom || '').trim() || 'Enfant';
     const nomComplet = (en.prenom + ' ' + en.nom).trim() || 'Enfant';
@@ -122,6 +132,9 @@ export default {
         + 'background:#fff;padding:26px 22px 60px;line-height:1.5;max-width:820px;margin:0 auto}'
       + '.entete{border-radius:16px;padding:22px 24px;color:#fff;'
         + 'background:linear-gradient(150deg,' + esc(en.colors[0]) + ',' + esc(en.colors[1]) + ')}'
+      + '.entete{position:relative}'
+      + '.entete .portrait{position:absolute;top:18px;right:20px;width:74px;height:74px;'
+        + 'border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.75)}'
       + '.entete .sur{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.9}'
       + '.entete h1{font-size:27px;line-height:1.15;margin-top:5px}'
       + '.entete .meta{font-size:13px;margin-top:8px;opacity:.94;font-weight:600}'
@@ -165,7 +178,9 @@ export default {
       + '</div>'
       + '<div class="aide" id="aide" hidden>Votre navigateur n\'a pas pu fermer cette page. '
         + 'Fermez cet onglet pour revenir à l\'application.</div>'
-      + '<div class="entete"><div class="sur">Cahier de vie</div>'
+      + '<div class="entete">'
+        + (urlPortrait ? '<img class="portrait" src="' + urlPortrait + '" alt="">' : '')
+        + '<div class="sur">Cahier de vie</div>'
         + '<h1>' + esc(prenom) + '</h1>'
         + '<div class="meta">' + esc(periode) + ' · ' + activites.length + ' activité'
         + (activites.length > 1 ? 's' : '')

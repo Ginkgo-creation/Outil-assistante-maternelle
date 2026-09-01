@@ -276,6 +276,21 @@ que leur identifiant.
   dans l'éditeur d'activité. C'est une protection pour l'utilisatrice : ne pas
   la retirer. Voir §5.2 sexies pour le consentement signé.
 
+### 5.2 quinquies bis Photos de présentation — `src/logic/profil.js`
+
+Trois emplacements par enfant (`enfant.photosProfil`), le premier servant de
+portrait : il remplace les initiales dans la pastille de la fiche et figure dans
+l’en-tête du cahier de vie imprimé.
+
+- Mêmes images que les activités (IndexedDB), et leurs identifiants entrent dans
+  `photosReferencees()` — sans quoi le ménage des orphelines les effacerait.
+- `retirerPhoto()` regarde d’abord si l’image est une photo de présentation :
+  la visionneuse est partagée avec les activités, et sans cette vérification le
+  bouton « Supprimer » n’aurait rien fait sur un portrait.
+- Le libellé rappelle d’éviter les photos où figure un adulte : l’autorisation
+  signée porte sur « photographier mon enfant » et ne couvre pas l’image des
+  parents. Ne pas retirer ce rappel.
+
 ### 5.2 sexies Autorisation photo signée — `src/logic/consentement.js`
 
 ⚠️ **Portée juridique.** La signature tracée au doigt est une signature
