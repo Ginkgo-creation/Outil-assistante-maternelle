@@ -7,6 +7,7 @@
  */
 
 import { fmtEur, fmtH, fmtEcartH, JOURS_ABBR } from '../../lib/format.js';
+import { MENTION_PAPIER } from '../../data/consentement.js';
 
 export function ficheVals(app, base) {
   const { st, en, pm } = base;
@@ -33,6 +34,7 @@ export function ficheVals(app, base) {
   const contratEcart = !!contratHoraires && !contratSuitHoraires;
   const fmtJoursSem = (j) => (Number.isInteger(j) ? String(j) : String(j).replace('.', ','))
     + ' jour' + (j > 1 ? 's' : '');
+  const consent = app.consentementDe(en);
   const segOn = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);";
   const segOff = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#9892AE;";
   const paieDefs = [
@@ -132,6 +134,64 @@ export function ficheVals(app, base) {
     toggleAutorisationPhoto: () => app.setEnfant(en.id, { autorisationPhoto: !en.autorisationPhoto }),
     // Repère de destination pour le lien « Ouvrir la fiche de l'enfant » du
     // cahier de vie : la ligne défile jusqu'au centre et se surligne un instant.
+    // --- consentement : texte signé, signatures, exemplaire papier ---
+    // La signature à l'écran est un COMPLÉMENT : le papier reste obligatoire.
+    // Les libellés le disent — ne pas les adoucir (voir data/consentement.js).
+    ficheConsentTexte: app.texteConsentement(en),
+    ficheConsentMentionPapier: MENTION_PAPIER,
+    ficheConsentSignatures: [0, 1].map((i) => {
+      const s = (consent.signatures || [])[i];
+      return {
+        rang: 'Parent ' + (i + 1),
+        signe: !!s,
+        nom: s ? s.nom : '',
+        dateLabel: s ? 'Signé le ' + dateFr(s.date) : '',
+        url: s && s.photoId ? app.urlVignette(s.photoId) : null,
+        onSigner: () => app.ouvrirSignature(en.id, i),
+        onRetirer: () => app.retirerSignature(en.id, i),
+      };
+    }),
+    ficheConsentNbSignatures: (consent.signatures || []).filter(Boolean).length,
+    fichePapierSigne: !!(consent.papier && consent.papier.signe),
+    fichePapierLabel: (consent.papier && consent.papier.signe)
+      ? 'Exemplaire papier signé et conservé' + (consent.papier.date ? ' — ' + dateFr(consent.papier.date) : '')
+      : 'Exemplaire papier signé et conservé',
+    fichePapierStyle: (consent.papier && consent.papier.signe)
+      ? 'width:24px;height:24px;flex:none;border-radius:8px;background:#5FA98C;border:1.8px solid #5FA98C;'
+        + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;cursor:pointer;'
+      : 'width:24px;height:24px;flex:none;border-radius:8px;background:#fff;border:1.8px solid #D8D3E6;'
+        + 'display:flex;align-items:center;justify-content:center;cursor:pointer;',
+    fichePapierCoche: (consent.papier && consent.papier.signe) ? '✓' : '',
+    togglePapier: () => app.basculerPapier(en.id),
+    ficheConsentImprimer: () => app.imprimerAutorisation(en.id),
+    // Bilan affiché : tant que le papier manque, l'autorisation est incomplète.
+    ficheConsentBilan: bilanConsentement(consent),
+    ficheConsentBilanStyle: bilanConsentement(consent).complet
+      ? 'margin-top:11px;background:#E6F0E7;border-radius:11px;padding:10px 12px;font-size:12px;'
+        + 'font-weight:700;color:#2E7D63;line-height:1.45;'
+      : 'margin-top:11px;background:#FAEEDA;border-radius:11px;padding:10px 12px;font-size:12px;'
+        + 'font-weight:700;color:#633806;line-height:1.45;',
+
+    // --- feuille de signature ---
+    signatureOuverte: !!st.signature,
+    signatureTitre: st.signature ? 'Signature du parent ' + (st.signature.index + 1) : '',
+    signatureSousTitre: 'Autorisation photo — ' + ((en.prenom || '') + ' ' + (en.nom || '')).trim(),
+    signatureTexte: app.texteConsentement(en),
+    signatureMentionPapier: MENTION_PAPIER,
+    signatureNom: st.signatureNom ?? '',
+    onSignatureNom: (e) => app.onSignatureNom(e),
+    signatureCanvasRef: (el) => app.signatureCanvasRef(el),
+    onSignatureDown: (e) => app.onSignatureDown(e),
+    onSignatureMove: (e) => app.onSignatureMove(e),
+    onSignatureUp: () => app.onSignatureUp(),
+    signatureEffacer: () => app.effacerSignature(),
+    signatureFermer: () => app.fermerSignature(),
+    signatureValider: () => app.validerSignature(),
+    signatureEtat: st.signatureVide ? 'Zone vide' : 'Signature tracée',
+    signatureValiderStyle: (st.signatureVide || !(st.signatureNom || "").trim())
+      ? "flex:2;text-align:center;border-radius:15px;padding:14px;cursor:not-allowed;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#DCE7DE;color:#9BB3A4;"
+      : "flex:2;text-align:center;border-radius:15px;padding:14px;cursor:pointer;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#5FA98C;color:#fff;box-shadow:0 10px 20px -10px rgba(95,169,140,.8);",
+
     ficheAutorisationRef: (el) => app.signalerAncre(el, 'autorisationPhoto'),
     ficheAutorisationEncadre: st.ancre === 'autorisationPhoto'
       ? 'margin:6px -10px 0;padding:10px;border-radius:14px;background:#FFF6DF;'
@@ -262,4 +322,33 @@ export function ficheVals(app, base) {
     ficheProgressColor: (ficheDue - fichePaid) <= 0.5 ? '#3FA37B' : 'linear-gradient(90deg,#5FA98C,#7FB6CC)',
 
   };
+}
+
+/** « 01/09/2026 » à partir d'une date ISO. */
+function dateFr(iso) {
+  const d = new Date(iso);
+  return isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR');
+}
+
+/**
+ * Où en est l'autorisation. Le papier est obligatoire : tant qu'il manque,
+ * l'autorisation n'est jamais annoncée comme complète.
+ */
+function bilanConsentement(c) {
+  const nb = ((c && c.signatures) || []).filter(Boolean).length;
+  const papier = !!(c && c.papier && c.papier.signe);
+  if (papier && nb >= 1) {
+    return { complet: true, texte: 'Autorisation complète : ' + nb + ' signature'
+      + (nb > 1 ? 's' : '') + ' recueillie' + (nb > 1 ? 's' : '') + ' et exemplaire papier conservé.' };
+  }
+  if (nb >= 1 && !papier) {
+    return { complet: false, texte: 'Signature recueillie sur le téléphone. Il reste à faire signer '
+      + "l'exemplaire papier, qui seul fait foi — imprimez-le ci-dessous." };
+  }
+  if (!nb && papier) {
+    return { complet: false, texte: "L'exemplaire papier est conservé. Vous pouvez aussi recueillir "
+      + 'la signature des parents sur le téléphone.' };
+  }
+  return { complet: false, texte: "Aucune signature enregistrée. Imprimez l'autorisation, faites-la "
+    + 'signer sur papier, et recueillez si vous le souhaitez la signature sur le téléphone.' };
 }

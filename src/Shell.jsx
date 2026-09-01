@@ -15,6 +15,7 @@ import NatureSheet from './screens/NatureSheet.jsx';
 import TimeSheet from './screens/TimeSheet.jsx';
 import Splash from './screens/Splash.jsx';
 import PhotoViewer from './screens/PhotoViewer.jsx';
+import SignatureSheet from './screens/SignatureSheet.jsx';
 
 /**
  * Coquille de l'application : le cadre fixe (largeur maximale, hauteur d'écran,
@@ -64,6 +65,8 @@ export default function Shell({ v }) {
       {v.natureSheetOpen ? <NatureSheet v={v} /> : null}
       {/* CHOIX D'HORAIRE OVERLAY (remplace les <select> natifs, cassés sur iPhone en mode écran d'accueil) */}
       {v.timeSheetOpen ? <TimeSheet v={v} /> : null}
+      {/* SIGNATURE DE L’AUTORISATION PHOTO */}
+      {v.signatureOuverte ? <SignatureSheet v={v} /> : null}
       {/* VISIONNEUSE DE PHOTO */}
       {v.photoViewerOpen ? <PhotoViewer v={v} /> : null}
       {/* ÉCRAN D'ACCUEIL DU LANCEMENT — au-dessus de tout le reste */}

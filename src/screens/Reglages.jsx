@@ -37,6 +37,40 @@ export default function Reglages({ v }) {
         />
         <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "8px" }}>Utilisé pour vous accueillir à l'ouverture de l'application.</div>
       </div>
+
+      {/* modèle du texte d'autorisation photo */}
+      <div
+        style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Texte de l'autorisation photo
+        </div>
+        <textarea
+          rows="9"
+          value={v.rConsentement}
+          onChange={v.onRConsentement}
+          style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "12px", padding: "11px 13px", fontFamily: "'Figtree',sans-serif", fontSize: "12.5px", fontWeight: "600", color: "#3A3550", lineHeight: "1.55", outline: "none", background: "#FBFAFE", resize: "vertical" }}
+        />
+        <div
+          style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "8px" }}
+        >
+          Repères remplacés automatiquement : {"{"}enfant{"}"}, {"{"}naissance{"}"}, {"{"}am{"}"}, {"{"}parent{"}"}. Modifier ce
+          modèle ne change rien aux autorisations déjà signées : le texte signé est
+          conservé tel quel sur la fiche de l'enfant.
+        </div>
+        {v.rConsentementModifie ? (
+          <>
+            <div
+              onClick={v.rConsentementDefaut}
+              style={{ marginTop: "9px", textAlign: "center", background: "#F4F1FB", borderRadius: "11px", padding: "9px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#5A4F9E" }}
+            >
+              Revenir au texte proposé par l'application
+            </div>
+          </>
+        ) : null}
+      </div>
       <div
         style={{ margin: "16px 22px 0", background: "#FCF1D8", borderRadius: "16px", padding: "13px 15px", display: "flex", gap: "10px", alignItems: "flex-start" }}
       >

@@ -72,6 +72,10 @@ export default {
         delete data.splashMsg;
         delete data.splashImg;
         delete data.ancre;
+        delete data.signature;
+        delete data.signatureNom;
+        delete data.signatureVide;
+        if (typeof data.consentementTexte !== 'string') data.consentementTexte = '';
         delete data.photoViewer;
         delete data.photoImport;
         // merge any new identity/contract fields onto stored children
@@ -95,7 +99,9 @@ export default {
     // l'enregistre pas, sinon il encombrerait le fichier de sauvegarde `.json`
     // que l'utilisatrice télécharge, et le message tiré au sort provoquerait une
     // écriture à chaque ouverture même sans rien faire.
-    const { splash, splashLeaving, splashMsg, splashImg, ancre, photoViewer, photoImport, ...aEnregistrer } = this.state;
+    const { splash, splashLeaving, splashMsg, splashImg, ancre,
+      signature, signatureNom, signatureVide,
+      photoViewer, photoImport, ...aEnregistrer } = this.state;
     try { localStorage.setItem('am_outil_v3', JSON.stringify(aEnregistrer)); } catch (e) {}
   },
 

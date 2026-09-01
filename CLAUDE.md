@@ -274,7 +274,33 @@ que leur identifiant.
   données : si le stockage sature, l'appareil reste dans son état d'origine.
 - `enfant.autorisationPhoto` conditionne le rappel du droit à l'image affiché
   dans l'éditeur d'activité. C'est une protection pour l'utilisatrice : ne pas
-  la retirer.
+  la retirer. Voir §5.2 sexies pour le consentement signé.
+
+### 5.2 sexies Autorisation photo signée — `src/logic/consentement.js`
+
+⚠️ **Portée juridique.** La signature tracée au doigt est une signature
+électronique *simple* : le règlement eIDAS (art. 25) lui reconnaît un effet
+juridique, mais l'article 1367 du Code civil ne présume la fiabilité que d'une
+signature *qualifiée*. Ici rien n'identifie le signataire ni n'horodate de façon
+opposable, et le fichier vit sur le téléphone. D'où le parti pris : **la
+signature à l'écran est un complément, l'exemplaire papier reste obligatoire**,
+et les libellés le disent. Ne pas les adoucir — ce serait donner une fausse
+sécurité à l'utilisatrice.
+
+- **Le texte signé est figé** sur l'enfant (`consentement.texte`) dès la
+  première signature. Modifier le modèle dans les Réglages ne change donc rien à
+  ce qui a déjà été signé : c'est la seule façon de savoir plus tard ce qui a
+  été accepté.
+- **Deux emplacements fixes**, un par titulaire de l'autorité parentale, tenus
+  dans un tableau de longueur 2 avec `null` pour les cases vides. Retirer une
+  signature **vide** son emplacement : la retirer de la liste ferait remonter
+  celle du parent 2 à la place du parent 1, donc l'attribuerait à la mauvaise
+  personne. Le bug a existé, un test le couvre.
+- Les images de signature sont rangées comme les photos (IndexedDB) et leurs
+  identifiants entrent dans `photosReferencees()` : sans cela le ménage des
+  orphelines les effacerait et la sauvegarde ne les emporterait pas.
+- Le canevas de signature n'est pas piloté par React (voir logic/signature.js) :
+  chaque point tracé provoquerait sinon un rendu complet.
 
 ### 5.2 quinquies Cahier de vie imprimable — `src/logic/cahier.js`
 

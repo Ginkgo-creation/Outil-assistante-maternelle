@@ -136,9 +136,11 @@ export default {
 
   statsPhotosLocales() { return this._photoStats || { nb: 0, octets: 0 }; },
 
-  /** Tous les identifiants de photo référencés par une activité. */
+  /** Tous les identifiants d'image encore utilisés : photos des activités ET
+   *  signatures des autorisations. Une signature oubliée ici serait effacée
+   *  par le ménage des orphelines et absente de la sauvegarde. */
   photosReferencees() {
-    const out = [];
+    const out = this.signaturesReferencees ? this.signaturesReferencees() : [];
     Object.values(this.state.activites || {}).forEach((liste) => {
       (liste || []).forEach((a) => (a.photos || []).forEach((p) => out.push(p)));
     });

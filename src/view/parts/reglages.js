@@ -36,6 +36,13 @@ export function reglagesVals(app, base) {
     onRestoreFile: (e) => app.onRestoreFile(e),
     restoreInputRef: (el) => { app._restoreInput = el; },
 
+    // Modèle du texte d'autorisation photo. Modifier ce modèle ne change RIEN
+    // aux autorisations déjà signées : le texte signé est figé sur l'enfant.
+    rConsentement: app.modeleConsentement(),
+    onRConsentement: (e) => app.setState({ consentementTexte: e.target.value }),
+    rConsentementDefaut: () => app.setState({ consentementTexte: '' }),
+    rConsentementModifie: !!(st.consentementTexte || '').trim(),
+
     // identité de l'assistante maternelle (utilisée par l'écran d'accueil)
     rNom: st.amNom ?? '',
     onRNom: (e) => app.setState({ amNom: e.target.value }),

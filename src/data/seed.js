@@ -64,6 +64,12 @@ export const initialState = {
   // Transitoires : visionneuse ouverte, nombre de photos en cours d'import
   // Ancre : element vers lequel on vient de naviguer, surligne un instant
   ancre: null,
+  // Feuille de signature ouverte : { idEnfant, index } ou null
+  signature: null,
+  signatureNom: '',
+  signatureVide: true,
+  // Modèle de texte d'autorisation photo, modifiable dans les Réglages
+  consentementTexte: '',
   photoViewer: null,
   photoImport: 0,
   animalPickerOpen: false,

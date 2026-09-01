@@ -357,6 +357,127 @@ export default function Fiche({ v }) {
           </div>
           <div onClick={v.toggleAutorisationPhoto} style={css(v.ficheAutorisationStyle)}>{v.ficheAutorisationLabel}</div>
         </div>
+
+        {/* consentement : texte, signatures des parents, exemplaire papier */}
+        <div style={{ marginTop: "12px", borderTop: "1px solid #F0EEF8", paddingTop: "12px" }}>
+          <div
+            style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#9892AE", textTransform: "uppercase" }}
+          >
+            Consentement des parents
+          </div>
+
+          <div
+            style={{ marginTop: "9px", background: "#FBFAFE", border: "1px solid #ECE9F6", borderRadius: "12px", padding: "12px 13px", maxHeight: "150px", overflowY: "auto" }}
+          >
+            <div
+              style={{ fontSize: "11.5px", color: "#5A5280", fontWeight: "600", lineHeight: "1.55", whiteSpace: "pre-line" }}
+            >
+              {v.ficheConsentTexte}
+            </div>
+          </div>
+          <div
+            style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "6px" }}
+          >
+            Modifiable dans les Réglages. Le texte réellement signé est conservé tel quel.
+          </div>
+
+          {/* deux emplacements : l'autorisation relève des deux parents */}
+          <div style={{ display: "flex", gap: "9px", marginTop: "12px" }}>
+            {(v.ficheConsentSignatures || []).map((s, $index) => (
+              <Fragment key={$index}>
+                <div
+                  style={{ flex: "1", minWidth: "0", border: "1.5px solid #ECE9F6", borderRadius: "13px", padding: "10px", background: "#fff" }}
+                >
+                  <div
+                    style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", color: "#9892AE", textTransform: "uppercase" }}
+                  >
+                    {s.rang}
+                  </div>
+                  {s.signe ? (
+                    <>
+                      <div
+                        style={{ height: "54px", marginTop: "6px", background: "#FBFAFE", borderRadius: "8px", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}
+                      >
+                        {s.url ? (
+                          <>
+                            <img
+                              src={s.url}
+                              alt=""
+                              style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
+                            />
+                          </>
+                        ) : null}
+                      </div>
+                      <div
+                        style={{ fontSize: "12px", fontWeight: "700", color: "#3A3550", marginTop: "6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+                      >
+                        {s.nom}
+                      </div>
+                      <div style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700" }}>{s.dateLabel}</div>
+                      <div
+                        onClick={s.onRetirer}
+                        style={{ marginTop: "7px", textAlign: "center", fontSize: "11.5px", fontWeight: "800", color: "#C8C3D6", cursor: "pointer" }}
+                      >
+                        Retirer
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div
+                        onClick={s.onSigner}
+                        style={{ marginTop: "6px", height: "54px", border: "1.5px dashed #C8C3D6", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: "11.5px", fontWeight: "800", color: "#7C77A0", textAlign: "center", padding: "4px" }}
+                      >
+                        Faire signer
+                      </div>
+                      <div
+                        style={{ fontSize: "10.5px", color: "#C8C3D6", fontWeight: "700", marginTop: "6px" }}
+                      >
+                        Aucune signature
+                      </div>
+                    </>
+                  )}
+                </div>
+              </Fragment>
+            ))}
+          </div>
+
+          {/* le papier est obligatoire */}
+          <div
+            onClick={v.togglePapier}
+            style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "12px", cursor: "pointer" }}
+          >
+            <div style={css(v.fichePapierStyle)}>{v.fichePapierCoche}</div>
+            <div style={{ flex: "1", fontSize: "12.5px", fontWeight: "700", color: "#3A3550", lineHeight: "1.35" }}>{v.fichePapierLabel}</div>
+          </div>
+          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "6px" }}>{v.ficheConsentMentionPapier}</div>
+
+          <div style={css(v.ficheConsentBilanStyle)}>{v.ficheConsentBilan.texte}</div>
+
+          <div
+            onClick={v.ficheConsentImprimer}
+            style={{ marginTop: "11px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", background: "#fff", border: "2px solid #7C83DB", borderRadius: "14px", padding: "12px", cursor: "pointer" }}
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#5A4F9E"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M6 9V3h12v6" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" rx="1" />
+            </svg>
+            <span
+              style={{ color: "#5A4F9E", fontFamily: "'Quicksand',sans-serif", fontSize: "13.5px", fontWeight: "700" }}
+            >
+              Imprimer l'autorisation à signer
+            </span>
+          </div>
+        </div>
         </div>
       </div>
       {/* rythmes & habitudes */}

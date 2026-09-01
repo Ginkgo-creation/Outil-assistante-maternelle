@@ -18,6 +18,8 @@ import activites from './logic/activites.js';
 import photos from './logic/photos.js';
 import cahier from './logic/cahier.js';
 import focus from './logic/focus.js';
+import consentement from './logic/consentement.js';
+import signature from './logic/signature.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -92,6 +94,8 @@ Object.assign(
   photos,
   cahier,
   focus,
+  consentement,
+  signature,
   exportsMixin,
   splash,
 );
