@@ -149,7 +149,7 @@ export function activitesVals(app, base) {
     actAutorisationTexte: en && en.prenom
       ? 'Les parents de ' + en.prenom + " n'ont pas donné d'autorisation photo. Pensez à la recueillir par écrit, puis cochez-la dans la fiche de l'enfant."
       : "Aucune autorisation photo n'est enregistrée pour cet enfant.",
-    actOuvrirFiche: () => app.setState({ screen: 'fiche' }),
+    actOuvrirFiche: () => app.allerVers('fiche', 'autorisationPhoto'),
 
     // --- visionneuse plein écran ---
     photoViewerOpen: !!st.photoViewer,

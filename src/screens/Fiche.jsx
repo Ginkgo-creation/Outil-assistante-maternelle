@@ -342,9 +342,10 @@ export default function Fiche({ v }) {
             style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
           />
         </div>
-        {/* droit à l'image */}
+        {/* droit à l'image — cible du lien « Ouvrir la fiche » du cahier de vie */}
+        <div ref={v.ficheAutorisationRef} style={css(v.ficheAutorisationEncadre)}>
         <div
-          style={{ marginTop: "13px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}
+          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}
         >
           <div style={{ flex: "1", minWidth: "0" }}>
             <div style={{ fontSize: "13.5px", color: "#3A3550", fontWeight: "700" }}>Autorisation photo des parents</div>
@@ -355,6 +356,7 @@ export default function Fiche({ v }) {
             </div>
           </div>
           <div onClick={v.toggleAutorisationPhoto} style={css(v.ficheAutorisationStyle)}>{v.ficheAutorisationLabel}</div>
+        </div>
         </div>
       </div>
       {/* rythmes & habitudes */}

@@ -17,6 +17,7 @@ import splash from './logic/splash.js';
 import activites from './logic/activites.js';
 import photos from './logic/photos.js';
 import cahier from './logic/cahier.js';
+import focus from './logic/focus.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -67,6 +68,7 @@ class App extends Component {
     this.teardownNumEdit();
     this.teardownSplash();
     this.teardownPhotos();
+    this.teardownAncre();
   }
 
   render() {
@@ -89,6 +91,7 @@ Object.assign(
   activites,
   photos,
   cahier,
+  focus,
   exportsMixin,
   splash,
 );

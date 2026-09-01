@@ -130,6 +130,14 @@ export function ficheVals(app, base) {
       ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#E6F0E7;color:#2E7D63;border:1.5px solid #9ACBB4;"
       : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
     toggleAutorisationPhoto: () => app.setEnfant(en.id, { autorisationPhoto: !en.autorisationPhoto }),
+    // Repère de destination pour le lien « Ouvrir la fiche de l'enfant » du
+    // cahier de vie : la ligne défile jusqu'au centre et se surligne un instant.
+    ficheAutorisationRef: (el) => app.signalerAncre(el, 'autorisationPhoto'),
+    ficheAutorisationEncadre: st.ancre === 'autorisationPhoto'
+      ? 'margin:6px -10px 0;padding:10px;border-radius:14px;background:#FFF6DF;'
+        + 'box-shadow:0 0 0 2px #EBB84D;transition:background .4s,box-shadow .4s;'
+      : 'margin:6px -10px 0;padding:10px;border-radius:14px;background:transparent;'
+        + 'box-shadow:0 0 0 0 rgba(235,184,77,0);transition:background .6s,box-shadow .6s;',
     // rythmes & habitudes
     ficheSommeil: en.sommeil ?? '',
     ficheRepas: en.repas ?? '',

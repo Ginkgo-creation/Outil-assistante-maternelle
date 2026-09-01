@@ -62,6 +62,8 @@ export const initialState = {
   actPeriode: 'tout',
   actMois: '2026-06',
   // Transitoires : visionneuse ouverte, nombre de photos en cours d'import
+  // Ancre : element vers lequel on vient de naviguer, surligne un instant
+  ancre: null,
   photoViewer: null,
   photoImport: 0,
   animalPickerOpen: false,
