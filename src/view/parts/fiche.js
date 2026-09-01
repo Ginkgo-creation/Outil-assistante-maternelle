@@ -22,6 +22,17 @@ export function ficheVals(app, base) {
   let cumPrev = 0, cumReel = 0;
   for (let m = 1; m <= 12; m++) { const mk = st.recapYear + '-' + String(m).padStart(2,'0'); if (app.monthHasData(en.id, mk)) { cumReel += app.payBreakdown(en, mk).hr; cumPrev += app.heuresPrevuesMois(en); } }
   const ecCumulOrange = Math.abs(cumReel - cumPrev) >= 10;
+  // Concordance entre les horaires du contrat et les heures/jours par semaine.
+  // Les horaires alimentent ces deux champs à chaque modification, mais ils
+  // restent saisissables : on signale donc toute divergence volontaire.
+  const contratHoraires = app.horairesRenseignes(en) ? app.contratDepuisHoraires(en) : null;
+  const memeValeur = (a, b) => Math.abs((+a || 0) - (+b || 0)) < 0.01;
+  const contratSuitHoraires = !!contratHoraires
+    && memeValeur(en.heuresSem, contratHoraires.heuresSem)
+    && memeValeur(en.joursSem, contratHoraires.joursSem);
+  const contratEcart = !!contratHoraires && !contratSuitHoraires;
+  const fmtJoursSem = (j) => (Number.isInteger(j) ? String(j) : String(j).replace('.', ','))
+    + ' jour' + (j > 1 ? 's' : '');
   const segOn = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);";
   const segOff = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#9892AE;";
   const paieDefs = [
@@ -169,6 +180,16 @@ export function ficheVals(app, base) {
     ficheJoursSem: app.nfVal('f.jsem', en.joursSem),
     onHeuresSem: (e) => app.nfChange('f.hsem', e.target.value, v => app.setEnfant(en.id, { heuresSem: parseFloat(v)||0 })),
     onJoursSem: (e) => app.nfChange('f.jsem', e.target.value, v => app.setEnfant(en.id, { joursSem: parseFloat(v)||0 })),
+    // Lien entre les horaires du contrat et les heures/jours par semaine :
+    // renseigné et concordant -> simple rappel ; renseigné et divergent ->
+    // avertissement + bouton de reprise ; non renseigné -> ni l'un ni l'autre.
+    ficheContratSuitHoraires: contratSuitHoraires,
+    ficheContratEcart: contratEcart,
+    ficheContratEcartLabel: contratHoraires
+      ? 'Les horaires totalisent ' + fmtH(contratHoraires.heuresSem) + ' sur '
+        + fmtJoursSem(contratHoraires.joursSem)
+      : '',
+    ficheContratReprendre: () => app.reprendreHoraires(en.id),
     ficheIncomplete: !isComplete,
     ficheSemaines: app.nfVal('f.sem', en.semaines),
     onSemaines: (e) => app.nfChange('f.sem', e.target.value, v => app.setEnfant(en.id, { semaines: parseFloat(v)||0 })),

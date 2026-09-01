@@ -128,6 +128,41 @@ C'est le cœur métier. Règles en place, à ne pas modifier sans demande explic
   **estimation** ; l'écran le dit et rappelle la comparaison avec le maintien de
   salaire.
 
+### 5.1 bis Horaires du contrat → heures/jours par semaine
+
+`en.heuresSem` est **la** valeur qui commande la mensualisation (`heuresSemRef`
+→ `heuresMensu` → `salaireFixe`) *et* le seuil au-delà duquel les heures
+comptent en plus (`weekExtra`). `en.joursSem` ne sert qu'à valoriser une journée
+d'absence (`joursMensualises`, désactivé par défaut).
+
+La grille d'horaires (`horairesJours` / `horairesCycle`) et ces deux champs
+faisaient doublon : la grille n'était utilisée pour le calcul qu'en mode cycle.
+Règles en place depuis :
+
+- **Sens unique, horaires → contrat.** `setHoraireJour` (et les changements de
+  cycle) recalculent `heuresSem` et `joursSem` depuis la grille, dans le **même
+  `setEnfant`** — deux appels consécutifs liraient un `this.state` pas encore
+  rafraîchi et la première modification serait perdue.
+- **Les champs restent saisissables.** Une valeur forcée à la main est respectée
+  par le calcul jusqu'à la prochaine modification des horaires. L'écart est
+  alors signalé (`ficheContratEcart`) avec un bouton `reprendreHoraires`.
+- **Jamais de contrat à zéro** : `contratDepuisHoraires` renvoie `null` si la
+  grille ne totalise aucune heure, donc rien n'est écrit.
+- **`horairesRenseignes(en)`** distingue une grille réellement saisie de la
+  grille **par défaut** renvoyée par `horairesJours()` (5 jours 8h30–17h00 =
+  42h30). Sans cette distinction, l'écran affichait « 5 jours · 42h30/sem. » à un
+  enfant dont le contrat est à 35 h. Tant que les horaires ne sont pas saisis, le
+  résumé le dit et aucune synchronisation n'a lieu.
+- **`heuresSemRef` n'a pas été touché** : en mode cycle, la moyenne du cycle
+  continue de primer sur `heuresSem`. Comme la synchronisation écrit désormais
+  cette même moyenne, les deux concordent, mais l'ordre de priorité reste celui
+  de l'origine — ne pas le « simplifier », cela changerait les montants des
+  contrats déjà enregistrés.
+
+Conséquence à retenir : **aucun montant existant ne bouge tant que
+l'utilisatrice ne touche pas aux horaires.** Toute évolution ici doit conserver
+cette propriété.
+
 Tout écran affichant un montant le présente comme indicatif, à vérifier avec le
 contrat et la convention collective. Conserver ces mentions.
 
@@ -213,6 +248,10 @@ puis, dans le navigateur en mode téléphone :
 Pour un doute sur une régression, comparer avec l'export d'origine
 `Outil assistante maternelle - v8.html` : il s'ouvre par double-clic et est
 autonome.
+
+Cette comparaison automatique reste rejouable : le modèle de vue et le rendu ne
+doivent différer de l'export d'origine que sur les points volontairement modifiés
+depuis (voir §5.1 bis).
 
 La conversion initiale a été validée par comparaison automatique avec cet
 export : 22 situations de modèle de vue (318 valeurs chacune) identiques, 22

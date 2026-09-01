@@ -612,6 +612,68 @@ export default function Fiche({ v }) {
             />
           </div>
         </div>
+        {/* lien avec les horaires du contrat */}
+        {v.ficheContratSuitHoraires ? (
+          <>
+            <div
+              style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "9px", fontSize: "11.5px", color: "#5FA98C", fontWeight: "800" }}
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ flex: "none" }}
+              >
+                <path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.7 3" />
+                <path d="M21 3v6h-6" />
+              </svg>
+              <span>Repris automatiquement des horaires du contrat</span>
+            </div>
+          </>
+        ) : null}
+        {v.ficheContratEcart ? (
+          <>
+            <div
+              style={{ marginTop: "10px", background: "#FAEEDA", borderRadius: "12px", padding: "10px 12px" }}
+            >
+              <div
+                style={{ display: "flex", alignItems: "flex-start", gap: "8px", fontSize: "11.5px", color: "#633806", fontWeight: "700", lineHeight: "1.4" }}
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ flex: "none", marginTop: "1px" }}
+                >
+                  <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
+                <span>{v.ficheContratEcartLabel}. Ces valeurs-ci ne correspondent pas — elles seront utilisées pour le calcul.</span>
+              </div>
+              <div
+                onClick={v.ficheContratReprendre}
+                style={{ marginTop: "9px", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", background: "#fff", borderRadius: "10px", padding: "9px", cursor: "pointer", boxShadow: "0 2px 6px -4px rgba(60,50,90,.3)" }}
+              >
+                <span
+                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#C2691C" }}
+                >
+                  Reprendre les horaires du contrat
+                </span>
+              </div>
+            </div>
+          </>
+        ) : null}
       </div>
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
