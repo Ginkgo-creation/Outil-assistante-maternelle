@@ -33,9 +33,15 @@ export default {
     this.setState({ signature: null, signatureNom: '', signatureVide: true });
   },
 
-  /** Pré-remplit avec le nom des parents saisi dans la fiche, si exploitable. */
+  /**
+   * Pré-remplit le nom du signataire. On prend d'abord celui saisi dans le bloc
+   * de consentement — c'est le nom qui figure déjà dans le texte — et à défaut
+   * on tente de découper le champ « Parent(s) » de la fiche.
+   */
   nomSignataireSuggere(idEnfant, index) {
     const en = (this.state.enfants || []).find((e) => e.id === idEnfant);
+    const saisi = (this.consentementDe(en).parents || [])[index];
+    if (saisi && saisi.trim()) return saisi.trim();
     const parents = String((en && en.parents) || '').split(/\s*(?:&|et|,)\s*/i).filter(Boolean);
     return parents[index] ? parents[index].trim() : '';
   },

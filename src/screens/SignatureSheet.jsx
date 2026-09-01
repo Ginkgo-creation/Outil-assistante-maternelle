@@ -56,7 +56,7 @@ export default function SignatureSheet({ v }) {
             autoComplete="off"
             value={v.signatureNom}
             onChange={v.onSignatureNom}
-            placeholder="Prénom et nom"
+            placeholder="Prénom et nom du signataire"
             style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "11px 13px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
           />
         </div>

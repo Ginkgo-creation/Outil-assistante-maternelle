@@ -31,10 +31,10 @@ export default {
 
   /** Texte à afficher pour un enfant, repères remplacés. */
   texteConsentement(en) {
-    const c = en && en.consentement;
-    const brut = (c && c.texte) || this.modeleConsentement();
+    const c = this.consentementDe(en);
+    const brut = c.texte || this.modeleConsentement();
     return remplirTexte(brut, {
-      parent: '',                       // le nom du signataire figure sous sa signature
+      parents: c.parents,
       enfant: ((en && en.prenom) || '') + ' ' + ((en && en.nom) || ''),
       naissance: (en && en.dateNaissance) || '',
       am: this.state.amNom || '',
@@ -46,9 +46,22 @@ export default {
     return {
       version: c.version || VERSION_TEXTE,
       texte: c.texte || '',
+      // Noms des titulaires de l'autorité parentale, saisis dans la fiche :
+      // ils alimentent le « Je soussigné(e) » du texte et pré-remplissent la
+      // feuille de signature.
+      parents: this._deuxEmplacements(c.parents).map((n) => (typeof n === 'string' ? n : '')),
       signatures: this._deuxEmplacements(c.signatures),
       papier: c.papier || { signe: false, date: null },
     };
+  },
+
+  /** Saisie du nom d'un titulaire de l'autorité parentale (emplacement 0 ou 1). */
+  setParentConsentement(idEnfant, index, nom) {
+    const en = (this.state.enfants || []).find((e) => e.id === idEnfant); if (!en) return;
+    const c = JSON.parse(JSON.stringify(this.consentementDe(en)));
+    c.parents = this._deuxEmplacements(c.parents).map((n) => (typeof n === 'string' ? n : ''));
+    c.parents[index] = nom;
+    this.setEnfant(idEnfant, { consentement: c });
   },
 
   /**

@@ -35,6 +35,9 @@ export function ficheVals(app, base) {
   const fmtJoursSem = (j) => (Number.isInteger(j) ? String(j) : String(j).replace('.', ','))
     + ' jour' + (j > 1 ? 's' : '');
   const consent = app.consentementDe(en);
+  // Le renvoi depuis le cahier de vie doit OUVRIR la section, pas seulement y
+  // faire défiler : sinon le lien conduirait à un bloc replié.
+  const consentOuvert = !!st.consentOuvert || st.ancre === 'autorisationPhoto';
   const segOn = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);";
   const segOff = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#9892AE;";
   const paieDefs = [
@@ -137,8 +140,22 @@ export function ficheVals(app, base) {
     // --- consentement : texte signé, signatures, exemplaire papier ---
     // La signature à l'écran est un COMPLÉMENT : le papier reste obligatoire.
     // Les libellés le disent — ne pas les adoucir (voir data/consentement.js).
+    // Replié par défaut : déplié, le bloc occupe la moitié de l'écran. Le renvoi
+    // depuis le cahier de vie l'ouvre d'office, sinon le lien tomberait sur une
+    // section fermée.
+    ficheConsentOuvert: consentOuvert,
+    ficheConsentChevron: consentOuvert ? '▾' : '▸',
+    toggleConsent: () => app.setState({ consentOuvert: !consentOuvert, ancre: null }),
+    ficheConsentResume: resumeConsentement(consent),
     ficheConsentTexte: app.texteConsentement(en),
     ficheConsentMentionPapier: MENTION_PAPIER,
+    // Noms des titulaires de l'autorité parentale : ils remplissent le
+    // « Je soussigné(e) » du texte et pré-remplissent la feuille de signature.
+    ficheConsentParents: [0, 1].map((i) => ({
+      rang: 'Parent ' + (i + 1),
+      valeur: (consent.parents || [])[i] || '',
+      onChange: (e) => app.setParentConsentement(en.id, i, e.target.value),
+    })),
     ficheConsentSignatures: [0, 1].map((i) => {
       const s = (consent.signatures || [])[i];
       return {
@@ -351,4 +368,14 @@ function bilanConsentement(c) {
   }
   return { complet: false, texte: "Aucune signature enregistrée. Imprimez l'autorisation, faites-la "
     + 'signer sur papier, et recueillez si vous le souhaitez la signature sur le téléphone.' };
+}
+
+/** Une ligne de bilan, visible même quand le bloc est replié. */
+function resumeConsentement(c) {
+  const nb = ((c && c.signatures) || []).filter(Boolean).length;
+  const papier = !!(c && c.papier && c.papier.signe);
+  if (papier && nb) return nb + ' signature' + (nb > 1 ? 's' : '') + ' · papier conservé';
+  if (nb) return nb + ' signature' + (nb > 1 ? 's' : '') + ' · papier manquant';
+  if (papier) return "Papier conservé · aucune signature à l'écran";
+  return 'Rien de signé';
 }

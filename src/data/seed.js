@@ -70,6 +70,8 @@ export const initialState = {
   signatureVide: true,
   // Modèle de texte d'autorisation photo, modifiable dans les Réglages
   consentementTexte: '',
+  // Bloc « consentement » de la fiche enfant : replié par défaut
+  consentOuvert: false,
   photoViewer: null,
   photoImport: 0,
   animalPickerOpen: false,

@@ -29,7 +29,7 @@
 
 export const VERSION_TEXTE = 1;
 
-export const TEXTE_CONSENTEMENT_DEFAUT = `Je soussigné(e) {parent}, titulaire de l'autorité parentale sur l'enfant {enfant}{naissance}, autorise {am}, assistante maternelle agréée, à photographier mon enfant pendant les temps d'accueil.
+export const TEXTE_CONSENTEMENT_DEFAUT = `{soussigne} {parent}, titulaire(s) de l'autorité parentale sur l'enfant {enfant}{naissance}, autorise(nt) {am}, assistante maternelle agréée, à photographier mon enfant pendant les temps d'accueil.
 
 Ces photographies sont utilisées dans un seul cadre : le cahier de vie de mon enfant, remis à sa famille, sur écran ou imprimé.
 
@@ -52,12 +52,21 @@ export const MENTION_PAPIER =
 
 /**
  * Remplace les repères du texte par les données réelles.
- * Un repère sans valeur devient un blanc à compléter à la main sur le papier.
+ * Un repère sans valeur devient un blanc à compléter à la main sur le papier —
+ * l'exemplaire imprimé reste utilisable même si rien n'est saisi.
+ *
+ * `parents` est la liste des titulaires de l'autorité parentale saisis dans la
+ * fiche. `{soussigne}` s'accorde avec leur nombre ; le reste du texte est écrit
+ * au singulier et convient aux deux cas, chaque parent signant pour lui-même.
  */
-export function remplirTexte(texte, { parent, enfant, naissance, am }) {
+export function remplirTexte(texte, { parents, enfant, naissance, am }) {
   const ouBlanc = (v, largeur = 24) => (String(v || '').trim() || '.'.repeat(largeur));
+  const noms = (Array.isArray(parents) ? parents : [parents])
+    .map((n) => String(n || '').trim())
+    .filter(Boolean);
   return String(texte || '')
-    .replace(/\{parent\}/g, ouBlanc(parent, 28))
+    .replace(/\{soussigne\}/g, noms.length > 1 ? 'Nous soussigné(e)s' : 'Je soussigné(e)')
+    .replace(/\{parent\}/g, noms.length ? noms.join(' et ') : '.'.repeat(28))
     .replace(/\{enfant\}/g, ouBlanc(enfant, 24))
     .replace(/\{naissance\}/g, naissance ? ', né(e) le ' + naissance : '')
     .replace(/\{am\}/g, ouBlanc(am, 22));

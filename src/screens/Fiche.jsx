@@ -360,10 +360,49 @@ export default function Fiche({ v }) {
 
         {/* consentement : texte, signatures des parents, exemplaire papier */}
         <div style={{ marginTop: "12px", borderTop: "1px solid #F0EEF8", paddingTop: "12px" }}>
+          {/* en-tête repliable : déplié, le bloc occupe la moitié de l'écran */}
           <div
-            style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#9892AE", textTransform: "uppercase" }}
+            onClick={v.toggleConsent}
+            style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}
           >
-            Consentement des parents
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div
+                style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#9892AE", textTransform: "uppercase" }}
+              >
+                Consentement des parents
+              </div>
+              <div
+                style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700", marginTop: "3px" }}
+              >
+                {v.ficheConsentResume}
+              </div>
+            </div>
+            <div
+              style={{ flex: "none", width: "28px", height: "28px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#7C77A0" }}
+            >
+              {v.ficheConsentChevron}
+            </div>
+          </div>
+
+          {v.ficheConsentOuvert ? (
+            <>
+          {/* noms des titulaires de l'autorité parentale, repris dans le texte */}
+          <div style={{ display: "flex", gap: "9px", marginTop: "12px" }}>
+            {(v.ficheConsentParents || []).map((p, $index) => (
+              <Fragment key={$index}>
+                <div style={{ flex: "1", minWidth: "0" }}>
+                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>{p.rang}</div>
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    value={p.valeur}
+                    onChange={p.onChange}
+                    placeholder="Prénom et nom"
+                    style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 11px", fontFamily: "'Nunito',sans-serif", fontSize: "13.5px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+                  />
+                </div>
+              </Fragment>
+            ))}
           </div>
 
           <div
@@ -477,6 +516,8 @@ export default function Fiche({ v }) {
               Imprimer l'autorisation à signer
             </span>
           </div>
+            </>
+          ) : null}
         </div>
         </div>
       </div>

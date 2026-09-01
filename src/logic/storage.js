@@ -76,6 +76,7 @@ export default {
         delete data.signatureNom;
         delete data.signatureVide;
         if (typeof data.consentementTexte !== 'string') data.consentementTexte = '';
+        data.consentOuvert = !!data.consentOuvert;
         delete data.photoViewer;
         delete data.photoImport;
         // merge any new identity/contract fields onto stored children
