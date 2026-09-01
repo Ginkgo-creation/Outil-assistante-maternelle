@@ -14,7 +14,12 @@ import { ACT_CATEGORIES, categorieInfo } from '../../data/activites.js';
 export function activitesVals(app, base) {
   const { st, en } = base;
   const cur = app.curAct();
-  const liste = app.actList(st.selChild);
+  const toutes = app.actList(st.selChild);
+  // La liste affichée est celle du filtre de période, et c'est exactement celle
+  // qui part à l'impression (voir logic/cahier.js).
+  const liste = app.actListFiltree(st.selChild);
+  const periodeLabel = app.libellePeriodeAct();
+  const filtree = st.actPeriode !== 'tout';
   const aEnfant = !!(en && en.id);
 
   // « 2026-06-12 » -> « 12 juin 2026 » (même rendu que les observations)
@@ -45,13 +50,36 @@ export function activitesVals(app, base) {
     actHasList: liste.length > 0,
     actNoList: liste.length === 0,
     actCount: liste.length,
-    actCountLabel: liste.length + ' activité' + (liste.length > 1 ? 's' : '') + ' enregistrée' + (liste.length > 1 ? 's' : ''),
+    actCountLabel: liste.length + ' activité' + (liste.length > 1 ? 's' : '')
+      + (filtree ? ' en ' + periodeLabel : ' enregistrée' + (liste.length > 1 ? 's' : '')),
     actNew: () => app.newActivite(),
-    // Cahier de vie imprimable (page à donner aux parents / à enregistrer en PDF)
+
+    // --- filtre de période ---
+    actPeriodeTout: () => app.setActPeriode('tout'),
+    actPeriodeAnnee: () => app.setActPeriode('annee'),
+    actPeriodeMois: () => app.setActPeriode('mois'),
+    actPeriodeToutStyle: segStyle(st.actPeriode !== 'annee' && st.actPeriode !== 'mois'),
+    actPeriodeAnneeStyle: segStyle(st.actPeriode === 'annee'),
+    actPeriodeMoisStyle: segStyle(st.actPeriode === 'mois'),
+    actPeriodeNav: filtree,
+    actPeriodeLabel: filtree ? capitale(periodeLabel) : '',
+    actPeriodePrec: () => app.decalerPeriodeAct(-1),
+    actPeriodeSuiv: () => app.decalerPeriodeAct(1),
+    // Message d'explication quand le filtre masque des activités : sans lui,
+    // l'écran vide laisserait croire qu'elles ont disparu.
+    actFiltreVide: filtree && liste.length === 0 && toutes.length > 0,
+    actFiltreVideTexte: 'Aucune activité en ' + periodeLabel + ', mais ' + toutes.length
+      + ' au total pour cet enfant.',
+    actVoirTout: () => app.setActPeriode('tout'),
+
+    // Cahier de vie imprimable (page à donner aux parents / à enregistrer en PDF).
+    // Il reprend la période affichée, telle quelle.
     actImprimer: () => app.imprimerCahier(),
-    actImprimerLabel: liste.length > 1
-      ? 'Imprimer le cahier de vie (' + liste.length + ' activités)'
-      : 'Imprimer le cahier de vie',
+    actImprimerLabel: filtree
+      ? 'Imprimer le cahier · ' + periodeLabel
+      : 'Imprimer tout le cahier de vie',
+    actImprimerSous: liste.length + ' activité' + (liste.length > 1 ? 's' : '')
+      + ' — une page à remettre aux parents, ou à enregistrer en PDF.',
     actList: liste.map((a) => {
       const ci = categorieInfo(a.categorie);
       return {
@@ -131,7 +159,10 @@ export function activitesVals(app, base) {
   };
 }
 
-// Style d'un onglet du sélecteur « Repères | Activités ».
+const capitale = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+// Style d'un onglet du sélecteur « Repères | Activités », réutilisé par le
+// sélecteur de période.
 function segStyle(actif) {
   return "flex:1;text-align:center;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;"
     + "font-family:'Quicksand',sans-serif;cursor:pointer;"

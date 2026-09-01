@@ -27,6 +27,66 @@ export default function Activites({ v }) {
       {/* ---------------- liste ---------------- */}
       {v.actShowList ? (
         <>
+          {/* filtre de période : pilote la liste ET le cahier imprimé */}
+          <div
+            style={{ display: "flex", margin: "16px 22px 0", background: "#F4F1FB", borderRadius: "13px", padding: "3px", gap: "3px" }}
+          >
+            <div onClick={v.actPeriodeTout} style={css(v.actPeriodeToutStyle)}>Tout</div>
+            <div onClick={v.actPeriodeAnnee} style={css(v.actPeriodeAnneeStyle)}>Année</div>
+            <div onClick={v.actPeriodeMois} style={css(v.actPeriodeMoisStyle)}>Mois</div>
+          </div>
+          {v.actPeriodeNav ? (
+            <>
+              <div
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "10px 22px 0", background: "#fff", borderRadius: "14px", padding: "8px 10px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+              >
+                <div
+                  onClick={v.actPeriodePrec}
+                  role="button"
+                  aria-label="Période précédente"
+                  style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#5FA98C"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </div>
+                <div
+                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550" }}
+                >
+                  {v.actPeriodeLabel}
+                </div>
+                <div
+                  onClick={v.actPeriodeSuiv}
+                  role="button"
+                  aria-label="Période suivante"
+                  style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#5FA98C"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </div>
+              </div>
+            </>
+          ) : null}
+
           <div
             onClick={v.actNew}
             style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
@@ -109,23 +169,46 @@ export default function Activites({ v }) {
             </>
           ) : null}
 
-          {v.actNoList ? (
+          {v.actFiltreVide ? (
             <>
               <div
-                style={{ margin: "22px 22px 0", background: "#fff", borderRadius: "20px", padding: "26px 20px", textAlign: "center", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+                style={{ margin: "22px 22px 0", background: "#fff", borderRadius: "20px", padding: "24px 20px", textAlign: "center", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
               >
-                <div style={{ fontSize: "34px", lineHeight: "1" }}>🎨</div>
+                <div style={{ fontSize: "30px", lineHeight: "1" }}>🗓️</div>
                 <div
-                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "12px" }}
+                  style={{ fontSize: "13px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5", marginTop: "10px" }}
                 >
-                  Aucune activité pour l'instant
+                  {v.actFiltreVideTexte}
                 </div>
                 <div
-                  style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.5", marginTop: "7px" }}
+                  onClick={v.actVoirTout}
+                  style={{ marginTop: "13px", display: "inline-block", background: "#F4F1FB", borderRadius: "11px", padding: "9px 18px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "800", color: "#5A4F9E" }}
                 >
-                  Notez ce que vous avez fait avec l'enfant : un dessin, une sortie, une comptine. De quoi raconter la journée aux parents.
+                  Voir toutes les activités
                 </div>
               </div>
+            </>
+          ) : null}
+
+          {v.actNoList ? (
+            <>
+              {v.actFiltreVide ? null : (
+                <div
+                  style={{ margin: "22px 22px 0", background: "#fff", borderRadius: "20px", padding: "26px 20px", textAlign: "center", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+                >
+                  <div style={{ fontSize: "34px", lineHeight: "1" }}>🎨</div>
+                  <div
+                    style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "12px" }}
+                  >
+                    Aucune activité pour l'instant
+                  </div>
+                  <div
+                    style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.5", marginTop: "7px" }}
+                  >
+                    Notez ce que vous avez fait avec l'enfant : un dessin, une sortie, une comptine. De quoi raconter la journée aux parents.
+                  </div>
+                </div>
+              )}
             </>
           ) : null}
 
@@ -158,7 +241,7 @@ export default function Activites({ v }) {
               <div
                 style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
               >
-                Une page à remettre aux parents, ou à enregistrer en PDF depuis votre navigateur.
+                {v.actImprimerSous}
               </div>
             </>
           ) : null}

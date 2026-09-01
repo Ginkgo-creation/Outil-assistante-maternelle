@@ -218,6 +218,19 @@ Ils partagent l'en-tête et les pastilles enfants, le reste est cloisonné :
   migration. Ajouter une catégorie en fin de liste.
 - Les activités ne demandent **pas** de date de naissance, contrairement aux
   repères : l'avertissement correspondant est limité au sous-onglet « Repères ».
+- **Filtre de période** : `state.actPeriode` vaut `'tout'`, `'annee'` ou
+  `'mois'`, et `state.actMois` (`'2026-06'`) porte à la fois le mois et l'année
+  de référence — d'où une seule clé à conserver. Le filtrage est un simple test
+  de préfixe sur la date, qui est au format `AAAA-MM-JJ`.
+  - **Un seul filtre pilote la liste ET le cahier imprimé.** Ce qui est affiché
+    est exactement ce qui sort sur le papier ; ne pas introduire un second
+    sélecteur côté impression.
+  - `rendreActiviteVisible(iso)` déplace le filtre sur le mois d'une activité :
+    appelé à la création, sans quoi une activité datée d'aujourd'hui créée
+    pendant qu'un autre mois est affiché disparaîtrait aussitôt.
+  - Quand le filtre masque tout alors que l'enfant a des activités, l'écran le
+    dit et propose « Voir toutes les activités » — un écran vide laisserait
+    croire à une perte de données.
 - `activite.photos` ne contient que des **identifiants**. Voir §5.2 quater.
 
 ### 5.2 quater Photos — `src/logic/photos.js`, `src/lib/photostore.js`

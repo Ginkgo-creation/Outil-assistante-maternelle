@@ -35,9 +35,13 @@ function dateLongue(iso) {
 export default {
   async imprimerCahier() {
     const en = this.getEn(this.state.selChild);
-    const liste = this.actList(this.state.selChild);
+    // On imprime EXACTEMENT la période affichée à l'écran : ce que
+    // l'utilisatrice voit dans la liste est ce qu'elle obtient sur le papier.
+    const liste = this.actListFiltree(this.state.selChild);
     if (!en || !en.id || !liste.length) {
-      window.alert("Aucune activité à imprimer pour cet enfant. Ajoutez d'abord une activité.");
+      window.alert(this.state.actPeriode === 'tout'
+        ? "Aucune activité à imprimer pour cet enfant. Ajoutez d'abord une activité."
+        : 'Aucune activité en ' + this.libellePeriodeAct() + " pour cet enfant. Choisissez une autre période.");
       return;
     }
 
@@ -80,9 +84,13 @@ export default {
     const nbPhotos = Object.keys(urls).length;
     const prenom = (en.prenom || '').trim() || 'Enfant';
     const nomComplet = (en.prenom + ' ' + en.nom).trim() || 'Enfant';
-    const periode = activites.length > 1
-      ? 'Du ' + dateLongue(activites[0].date) + ' au ' + dateLongue(activites[activites.length - 1].date)
-      : dateLongue(activites[0].date);
+    // Période imprimée : celle du filtre si l'utilisatrice en a choisi une,
+    // sinon l'intervalle réellement couvert par les activités.
+    const periode = this.state.actPeriode !== 'tout'
+      ? this.libellePeriodeAct().charAt(0).toUpperCase() + this.libellePeriodeAct().slice(1)
+      : (activites.length > 1
+        ? 'Du ' + dateLongue(activites[0].date) + ' au ' + dateLongue(activites[activites.length - 1].date)
+        : dateLongue(activites[0].date));
     const parAM = (this.state.amNom || '').trim();
 
     const cartes = activites.map((a) => {

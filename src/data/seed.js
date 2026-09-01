@@ -56,6 +56,10 @@ export const initialState = {
   // Sous-onglet de l'ecran Observations : 'reperes' ou 'activites'
   obsTab: 'reperes',
   selAct: null,
+  // Filtre de periode du cahier de vie : 'tout', 'annee' ou 'mois'.
+  // actMois porte le mois ET l'annee de reference.
+  actPeriode: 'tout',
+  actMois: '2026-06',
   // Transitoires : visionneuse ouverte, nombre de photos en cours d'import
   photoViewer: null,
   photoImport: 0,

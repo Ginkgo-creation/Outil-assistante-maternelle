@@ -54,6 +54,8 @@ export default {
         if (!data.activites || typeof data.activites !== 'object') data.activites = {};
         if (data.obsTab !== 'activites') data.obsTab = 'reperes';
         if (data.selAct === undefined) data.selAct = null;
+        if (data.actPeriode !== 'annee' && data.actPeriode !== 'mois') data.actPeriode = 'tout';
+        if (!/^\d{4}-\d{2}$/.test(data.actMois || '')) data.actMois = data.selMonth || '2026-06';
         if (!data.obsOpen) data.obsOpen = { autonomie:true, dev:true, langage:true };
         if (data.selObs === undefined) data.selObs = null;
         if (!data.optionsJours || typeof data.optionsJours !== 'object') data.optionsJours = { deduireAbsences:false, majoFerieTrav:0 };
