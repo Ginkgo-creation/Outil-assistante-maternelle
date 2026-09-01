@@ -370,15 +370,35 @@ export default function Fiche({ v }) {
             style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
           />
         </div>
-        <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Parent(s) référent(s)</div>
-          <input
-            type="text"
-            value={v.ficheParents}
-            onChange={v.onParents}
-            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
-          />
+        {/* Papa / maman : ces deux noms remplissent le texte de l'autorisation
+            photo et pré-remplissent les emplacements de signature. */}
+        <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Nom du papa</div>
+            <input
+              type="text"
+              value={v.ficheNomPapa}
+              onChange={v.onNomPapa}
+              placeholder="Prénom et nom"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Nom de la maman</div>
+            <input
+              type="text"
+              value={v.ficheNomMaman}
+              onChange={v.onNomMaman}
+              placeholder="Prénom et nom"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
         </div>
+        {v.ficheAncienParents ? (
+          <div style={{ marginTop: "7px", background: "#FAEEDA", borderRadius: "10px", padding: "9px 11px", fontSize: "11px", color: "#633806", fontWeight: "700", lineHeight: "1.45" }}>
+            Ancienne saisie à répartir : « {v.ficheAncienParents} »
+          </div>
+        ) : null}
         <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
             <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Téléphone</div>
@@ -498,23 +518,11 @@ export default function Fiche({ v }) {
 
           {v.ficheConsentOuvert ? (
             <>
-          {/* noms des titulaires de l'autorité parentale, repris dans le texte */}
-          <div style={{ display: "flex", gap: "9px", marginTop: "12px" }}>
-            {(v.ficheConsentParents || []).map((p, $index) => (
-              <Fragment key={$index}>
-                <div style={{ flex: "1", minWidth: "0" }}>
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>{p.rang}</div>
-                  <input
-                    type="text"
-                    autoComplete="off"
-                    value={p.valeur}
-                    onChange={p.onChange}
-                    placeholder="Prénom et nom"
-                    style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 11px", fontFamily: "'Nunito',sans-serif", fontSize: "13.5px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
-                  />
-                </div>
-              </Fragment>
-            ))}
+          {/* Les noms viennent de la fiche : on les rappelle, sans les redemander. */}
+          <div
+            style={{ marginTop: "12px", background: v.ficheConsentSansNoms ? "#FAEEDA" : "#F4F1FB", borderRadius: "11px", padding: "10px 12px", fontSize: "11.5px", fontWeight: "700", lineHeight: "1.45", color: v.ficheConsentSansNoms ? "#633806" : "#5A5280" }}
+          >
+            {v.ficheConsentNomsRappel}
           </div>
 
           <div
@@ -583,7 +591,7 @@ export default function Fiche({ v }) {
                       <div
                         style={{ fontSize: "10.5px", color: "#C8C3D6", fontWeight: "700", marginTop: "6px" }}
                       >
-                        Aucune signature
+                        {s.nomAttendu || "Aucune signature"}
                       </div>
                     </>
                   )}

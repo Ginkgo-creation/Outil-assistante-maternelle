@@ -317,6 +317,28 @@ sécurité à l'utilisatrice.
 - Le canevas de signature n'est pas piloté par React (voir logic/signature.js) :
   chaque point tracé provoquerait sinon un rendu complet.
 
+### 5.2 septies Noms des parents — `src/logic/parents.js`
+
+`enfant.nomPapa` et `enfant.nomMaman` ont remplacé le champ libre
+« Parent(s) référent(s) » (`enfant.parents`). Deux champs distincts, parce
+qu'ils alimentent automatiquement le texte de l'autorisation photo
+(`{soussigne}` / `{parent}`), les deux emplacements de signature (0 = papa,
+1 = maman) et le document imprimé — ce qu'un texte libre ne permettait pas.
+
+- **`enfant.parents` n'est pas supprimé des données.** On ne peut pas deviner
+  qui est le papa dans « Camille & Thomas Moreau ». L'ancienne valeur continue
+  d'alimenter le sous-titre et l'export Excel tant que les nouveaux champs sont
+  vides, et la fiche l'affiche en rappel jusqu'à ce qu'elle soit recopiée. Ne
+  pas écrire de migration qui devine.
+- Passer par `libelleParents(en)` / `nomsParents(en)` : jamais lire `en.parents`
+  directement.
+- Les deux champs sont **facultatifs** : une famille monoparentale n'en remplit
+  qu'un et le texte reste au singulier. Les documents parlent de
+  « titulaire(s) de l'autorité parentale », formule qui convient à toutes les
+  situations familiales — ne pas la remplacer par « papa / maman ».
+- Les noms saisis dans la fiche pré-remplissent la case du document imprimé même
+  sans signature à l'écran : chaque parent retrouve la sienne sur le papier.
+
 ### 5.2 quinquies Cahier de vie imprimable — `src/logic/cahier.js`
 
 Page HTML complète écrite dans une nouvelle fenêtre, que l'utilisatrice imprime

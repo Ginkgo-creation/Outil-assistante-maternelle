@@ -9,7 +9,7 @@
  *   enfant.consentement = {
  *     version,                 // version du texte au moment de la signature
  *     texte,                   // le texte EXACTEMENT tel que signé, figé
- *     signatures: [ { nom, date, photoId } ],   // 0, 1 ou 2
+ *     signatures: [ { nom, date, photoId } ],   // 0 = papa, 1 = maman
  *     papier: { signe: bool, date },
  *   }
  *
@@ -34,7 +34,9 @@ export default {
     const c = this.consentementDe(en);
     const brut = c.texte || this.modeleConsentement();
     return remplirTexte(brut, {
-      parents: c.parents,
+      // Les noms viennent de la fiche (« Nom du papa » / « Nom de la maman ») :
+      // saisis une seule fois, ils remplissent le « Je soussigné(e) » du texte.
+      parents: this.nomsParents(en),
       enfant: ((en && en.prenom) || '') + ' ' + ((en && en.nom) || ''),
       naissance: (en && en.dateNaissance) || '',
       am: this.state.amNom || '',
@@ -46,22 +48,9 @@ export default {
     return {
       version: c.version || VERSION_TEXTE,
       texte: c.texte || '',
-      // Noms des titulaires de l'autorité parentale, saisis dans la fiche :
-      // ils alimentent le « Je soussigné(e) » du texte et pré-remplissent la
-      // feuille de signature.
-      parents: this._deuxEmplacements(c.parents).map((n) => (typeof n === 'string' ? n : '')),
       signatures: this._deuxEmplacements(c.signatures),
       papier: c.papier || { signe: false, date: null },
     };
-  },
-
-  /** Saisie du nom d'un titulaire de l'autorité parentale (emplacement 0 ou 1). */
-  setParentConsentement(idEnfant, index, nom) {
-    const en = (this.state.enfants || []).find((e) => e.id === idEnfant); if (!en) return;
-    const c = JSON.parse(JSON.stringify(this.consentementDe(en)));
-    c.parents = this._deuxEmplacements(c.parents).map((n) => (typeof n === 'string' ? n : ''));
-    c.parents[index] = nom;
-    this.setEnfant(idEnfant, { consentement: c });
   },
 
   /**
@@ -175,8 +164,11 @@ export default {
         ? '<img src="' + urls[s.photoId] + '" alt="">'
         : '<div class="vide"></div>';
       return '<div class="sig">'
-        + '<div class="sigt">Titulaire de l\'autorité parentale ' + (i + 1) + '</div>'
-        + '<div class="nom">' + (s ? esc(s.nom) : 'Nom : ..........................................') + '</div>'
+        + '<div class="sigt">Titulaire de l\'autorité parentale · ' + esc(this.rangParent(i)) + '</div>'
+        // Le nom saisi dans la fiche pré-remplit la case même sans signature
+        // à l'écran : chaque parent retrouve la sienne sur le papier.
+        + '<div class="nom">' + esc((s && s.nom) || this.nomParent(en, i)
+          || 'Nom : ..........................................') + '</div>'
         + img
         + '<div class="sigd">' + (s ? 'Signé le ' + esc(dateFr(s.date)) : 'Date et signature :') + '</div>'
         + '</div>';

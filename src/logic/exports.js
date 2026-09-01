@@ -126,7 +126,7 @@ totalHtml+
       const pv=(k)=>(c.paie&&c.paie[k]!=null&&c.paie[k]!=='')?c.paie[k]:'';
       s2.push([
         S(c.prenom), S(c.nom), S(c.dateNaissance||''), S(this.ageFromDOB(c.dateNaissance)||''),
-        S(c.parents||''), S(c.tel||''), S(c.email||''), S(c.allergies||''), S(c.infosMedicales||''),
+        S(this.libelleParents(c)), S(c.tel||''), S(c.email||''), S(c.allergies||''), S(c.infosMedicales||''),
         S(c.horaires||''), S(c.debutContrat||''), S(c.finContrat||'en cours'), S(c.typeAnnee||''),
         N(c.semaines||0), N(c.heuresSem||0), N(c.joursSem||0),
         OPT(pv('taux')), OPT(pv('major')), OPT(pv('entretien')), OPT(pv('midi')), OPT(pv('gouter')), OPT(pv('km')),

@@ -21,6 +21,7 @@ import focus from './logic/focus.js';
 import consentement from './logic/consentement.js';
 import signature from './logic/signature.js';
 import profil from './logic/profil.js';
+import parents from './logic/parents.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -97,6 +98,7 @@ Object.assign(
   focus,
   consentement,
   signature,
+  parents,
   profil,
   exportsMixin,
   splash,

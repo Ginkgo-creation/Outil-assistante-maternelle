@@ -66,7 +66,8 @@ export function ficheVals(app, base) {
     // fiche
     ficheInitial: app.childGlyph(en), ficheInits: app.childInits(en),
     ficheFullName: en.prenom + ' ' + en.nom,
-    ficheSub: (app.ageFromDOB(en.dateNaissance) || 'âge à renseigner') + ' · ' + en.parents,
+    ficheSub: [(app.ageFromDOB(en.dateNaissance) || 'âge à renseigner'), app.libelleParents(en)]
+      .filter(Boolean).join(' · '),
     ficheAvatarStyle: `width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});box-shadow:0 10px 22px -10px ${en.colors[0]};`,
     backToEnfants: () => app.setState({ screen: 'enfants' }),
 
@@ -99,7 +100,13 @@ export function ficheVals(app, base) {
     ficheNom: en.nom ?? '',
     ficheNaissance: en.dateNaissance ?? '',
     ficheAgeAuto: app.ageFromDOB(en.dateNaissance) || '—',
-    ficheParents: en.parents ?? '',
+    // Papa / maman : saisis une seule fois ici, ils alimentent le texte de
+    // l'autorisation photo et les deux emplacements de signature.
+    ficheNomPapa: en.nomPapa ?? '',
+    ficheNomMaman: en.nomMaman ?? '',
+    // Ancien champ libre « Parent(s) référent(s) » : on ne peut pas deviner
+    // qui est qui, donc on le rappelle jusqu'à ce qu'il soit recopié.
+    ficheAncienParents: app.ancienneSaisieParents(en),
     ficheTel: en.tel ?? '',
     ficheEmail: en.email ?? '',
     ficheAllergies: en.allergies ?? '',
@@ -107,7 +114,8 @@ export function ficheVals(app, base) {
     onPrenom: (e) => app.setEnfant(en.id, { prenom: e.target.value }),
     onNom: (e) => app.setEnfant(en.id, { nom: e.target.value }),
     onNaissance: (e) => app.setEnfant(en.id, { dateNaissance: e.target.value }),
-    onParents: (e) => app.setEnfant(en.id, { parents: e.target.value }),
+    onNomPapa: (e) => app.setEnfant(en.id, { nomPapa: e.target.value }),
+    onNomMaman: (e) => app.setEnfant(en.id, { nomMaman: e.target.value }),
     onTel: (e) => app.setEnfant(en.id, { tel: e.target.value }),
     onEmail: (e) => app.setEnfant(en.id, { email: e.target.value }),
     onAllergies: (e) => app.setEnfant(en.id, { allergies: e.target.value }),
@@ -175,13 +183,13 @@ export function ficheVals(app, base) {
     ficheConsentResume: resumeConsentement(consent),
     ficheConsentTexte: app.texteConsentement(en),
     ficheConsentMentionPapier: MENTION_PAPIER,
-    // Noms des titulaires de l'autorité parentale : ils remplissent le
-    // « Je soussigné(e) » du texte et pré-remplissent la feuille de signature.
-    ficheConsentParents: [0, 1].map((i) => ({
-      rang: 'Parent ' + (i + 1),
-      valeur: (consent.parents || [])[i] || '',
-      onChange: (e) => app.setParentConsentement(en.id, i, e.target.value),
-    })),
+    // Les noms viennent de la fiche (bloc Identité) : les saisir deux fois
+    // laisserait le texte signé et l'état civil diverger.
+    ficheConsentSansNoms: !app.aNomsParents(en),
+    ficheConsentNomsRappel: app.aNomsParents(en)
+      ? 'Noms repris de la fiche : ' + app.libelleParents(en)
+      : 'Renseignez le nom du papa et de la maman dans « Identité » : ils'
+        + ' rempliront automatiquement le « Je soussigné(e) » du texte.',
     ficheConsentSignatures: [0, 1].map((i) => {
       const s = (consent.signatures || [])[i];
       return {

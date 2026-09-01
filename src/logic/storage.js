@@ -85,7 +85,14 @@ export default {
         if (Array.isArray(data.enfants)) {
           data.enfants = data.enfants.map(e => {
             const def = seedEnfants.find(x => x.id === e.id);
-            return def ? { ...def, ...e } : e;
+            const m = def ? { ...def, ...e } : { ...e };
+            // Les noms des parents étaient saisis dans le bloc d'autorisation
+            // (« Parent 1 » / « Parent 2 ») ; ils vivent maintenant dans la
+            // fiche. On les reprend dans l'ordre, sans rien perdre.
+            const anciens = (m.consentement && m.consentement.parents) || [];
+            if (!m.nomPapa && typeof anciens[0] === 'string') m.nomPapa = anciens[0];
+            if (!m.nomMaman && typeof anciens[1] === 'string') m.nomMaman = anciens[1];
+            return m;
           });
         }
         this.setState(data);

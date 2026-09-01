@@ -34,16 +34,17 @@ export default {
   },
 
   /**
-   * Pré-remplit le nom du signataire. On prend d'abord celui saisi dans le bloc
-   * de consentement — c'est le nom qui figure déjà dans le texte — et à défaut
-   * on tente de découper le champ « Parent(s) » de la fiche.
+   * Pré-remplit le nom du signataire : le nom du papa pour l'emplacement 0,
+   * celui de la maman pour l'emplacement 1 — ceux-là mêmes qui figurent dans
+   * le texte signé. À défaut, on tente de découper l'ancien champ libre
+   * « Parent(s) référent(s) » d'une fiche pas encore mise à jour.
    */
   nomSignataireSuggere(idEnfant, index) {
     const en = (this.state.enfants || []).find((e) => e.id === idEnfant);
-    const saisi = (this.consentementDe(en).parents || [])[index];
+    const saisi = index === 0 ? (en && en.nomPapa) : (en && en.nomMaman);
     if (saisi && saisi.trim()) return saisi.trim();
-    const parents = String((en && en.parents) || '').split(/\s*(?:&|et|,)\s*/i).filter(Boolean);
-    return parents[index] ? parents[index].trim() : '';
+    const anciens = String((en && en.parents) || '').split(/\s*(?:&|et|,)\s*/i).filter(Boolean);
+    return anciens[index] ? anciens[index].trim() : '';
   },
 
   onSignatureNom(e) { this.setState({ signatureNom: e.target.value }); },
