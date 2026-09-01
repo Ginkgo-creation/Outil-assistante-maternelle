@@ -138,14 +138,33 @@ export default {
       + '.photos.seule{grid-template-columns:1fr}'
       + '.photos img{width:100%;border-radius:10px;object-fit:cover;max-height:360px;display:block}'
       + '.pied{margin-top:26px;font-size:11.5px;color:#A8A3BE;text-align:center;line-height:1.6}'
-      + '.imprimer{position:fixed;top:14px;right:14px;background:#5FA98C;color:#fff;border:none;'
-        + 'border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;'
-        + 'box-shadow:0 6px 16px -6px rgba(95,169,140,.7)}'
+      // Barre collante en haut : sans bouton « Fermer », la page s'ouvrant dans
+      // une nouvelle fenêtre, il n'y a aucun moyen de revenir à l'application
+      // quand le navigateur n'affiche pas sa propre barre (téléphone, mode
+      // « écran d'accueil », panneau de prévisualisation).
+      + '.barre{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;'
+        + 'align-items:center;gap:10px;padding:12px 0 14px;background:#fff}'
+      + '.barre button{border:none;border-radius:10px;padding:11px 17px;font-size:14px;'
+        + 'font-weight:700;cursor:pointer;font-family:inherit}'
+      + '.fermer{background:#F1EFF8;color:#5A5280}'
+      + '.imprimer{background:#5FA98C;color:#fff;box-shadow:0 6px 16px -6px rgba(95,169,140,.7)}'
+      + '.aide{margin:0 0 14px;background:#FAEEDA;border-radius:10px;padding:10px 13px;'
+        + 'font-size:12.5px;color:#633806}'
       + '@page{margin:1cm}'
-      + '@media print{.imprimer{display:none}body{padding:0;max-width:none}'
+      + '@media print{.barre,.aide{display:none}body{padding:0;max-width:none}'
         + '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'
       + '</style></head><body>'
-      + '<button class="imprimer" onclick="window.print()">Imprimer / PDF</button>'
+      + '<div class="barre">'
+        // window.close() ne fonctionne que sur une fenêtre ouverte par script —
+        // c'est notre cas. Si le navigateur le refuse malgré tout, on affiche la
+        // marche à suivre plutôt que de laisser l'utilisatrice bloquée.
+        + '<button class="fermer" onclick="window.close();'
+          + "setTimeout(function(){document.getElementById('aide').hidden=false},600)"
+          + '">&#8592; Fermer</button>'
+        + '<button class="imprimer" onclick="window.print()">Imprimer / PDF</button>'
+      + '</div>'
+      + '<div class="aide" id="aide" hidden>Votre navigateur n\'a pas pu fermer cette page. '
+        + 'Fermez cet onglet pour revenir à l\'application.</div>'
       + '<div class="entete"><div class="sur">Cahier de vie</div>'
         + '<h1>' + esc(prenom) + '</h1>'
         + '<div class="meta">' + esc(periode) + ' · ' + activites.length + ' activité'

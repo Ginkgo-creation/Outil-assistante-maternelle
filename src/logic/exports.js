@@ -74,10 +74,23 @@ export default {
 '.gtrow.big{font-size:18px;font-weight:800;color:#5A4F9E;border-top:1px solid #EDEAF6;margin-top:6px;padding-top:10px;}'+
 '.gtmeta{font-size:12px;color:#8C86A8;font-weight:600;margin-top:6px;}'+
 '.foot{margin-top:24px;font-size:11px;color:#A8A3BE;}'+
-'.printbtn{position:fixed;top:14px;right:14px;background:#7C83DB;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px -6px rgba(124,131,219,.7);}'+
-'@media print{.printbtn{display:none;}body{padding:0;}}'+
+// Barre collante : sans bouton « Fermer », la page s'ouvrant dans une nouvelle
+// fenêtre, il n'y a aucun moyen de revenir à l'application quand le navigateur
+// n'affiche pas sa propre barre (téléphone, mode « écran d'accueil »).
+'.barre{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0 14px;background:#fff;}'+
+'.barre button{border:none;border-radius:10px;padding:11px 17px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}'+
+'.fermer{background:#F1EFF8;color:#5A5280;}'+
+'.printbtn{background:#7C83DB;color:#fff;box-shadow:0 6px 16px -6px rgba(124,131,219,.7);}'+
+'.aide{margin:0 0 14px;background:#FAEEDA;border-radius:10px;padding:10px 13px;font-size:12.5px;color:#633806;}'+
+'@media print{.barre,.aide{display:none;}body{padding:0;}}'+
 '</style></head><body>'+
-'<button class="printbtn" onclick="window.print()">Imprimer / PDF</button>'+
+'<div class="barre">'+
+  // window.close() ne fonctionne que sur une fenêtre ouverte par script — c'est
+  // notre cas. Si le navigateur le refuse, on affiche la marche à suivre.
+  '<button class="fermer" onclick="window.close();setTimeout(function(){document.getElementById(\'aide\').hidden=false},600)">&#8592; Fermer</button>'+
+  '<button class="printbtn" onclick="window.print()">Imprimer / PDF</button>'+
+'</div>'+
+'<div class="aide" id="aide" hidden>Votre navigateur n\'a pas pu fermer cette page. Fermez cet onglet pour revenir à l\'application.</div>'+
 '<h1>Récapitulatif mensuel</h1>'+
 '<div class="sub">'+esc(monthLabel)+' · édité le '+esc(todayLabel)+'</div>'+
 '<div class="note"><b>À reporter sur Pajemploi :</b> le <b>salaire net</b> et le <b>nombre d\'heures</b> de chaque enfant. Les <b>indemnités</b> (entretien, repas, frais kilométriques) ne sont pas du salaire et ne se déclarent pas comme tel — elles s\'ajoutent au montant versé.</div>'+
