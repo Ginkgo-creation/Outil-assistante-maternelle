@@ -13,6 +13,7 @@ import Onboarding from './screens/Onboarding.jsx';
 import WeekPickerSheet from './screens/WeekPickerSheet.jsx';
 import NatureSheet from './screens/NatureSheet.jsx';
 import TimeSheet from './screens/TimeSheet.jsx';
+import Splash from './screens/Splash.jsx';
 
 /**
  * Coquille de l'application : le cadre fixe (largeur maximale, hauteur d'écran,
@@ -62,6 +63,8 @@ export default function Shell({ v }) {
       {v.natureSheetOpen ? <NatureSheet v={v} /> : null}
       {/* CHOIX D'HORAIRE OVERLAY (remplace les <select> natifs, cassés sur iPhone en mode écran d'accueil) */}
       {v.timeSheetOpen ? <TimeSheet v={v} /> : null}
+      {/* ÉCRAN D'ACCUEIL DU LANCEMENT — au-dessus de tout le reste */}
+      {v.splashOpen ? <Splash v={v} /> : null}
     </div>
   );
 }

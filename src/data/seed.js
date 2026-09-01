@@ -28,6 +28,14 @@ export const seedPaye = {
 export const initialState = {
   onboarded: false,
   isDemo: true,
+  // Nom de l'assistante maternelle qui utilise l'application (écran Réglages).
+  // Sert à l'accueil affiché au lancement.
+  amNom: 'Nadia',
+  // Écran d'accueil du lancement : transitoire, remis à true à chaque ouverture
+  // (voir logic/storage.js) et jamais restauré depuis la sauvegarde.
+  splash: true,
+  splashLeaving: false,
+  splashMsg: 0,
   cycleSel: 0,
   screen: 'saisie',
   selChild: 'lea',

@@ -34,5 +34,8 @@ export function reglagesVals(app, base) {
     onRestoreFile: (e) => app.onRestoreFile(e),
     restoreInputRef: (el) => { app._restoreInput = el; },
 
+    // identité de l'assistante maternelle (utilisée par l'écran d'accueil)
+    rNom: st.amNom ?? '',
+    onRNom: (e) => app.setState({ amNom: e.target.value }),
   };
 }

@@ -17,6 +17,26 @@ export default function Reglages({ v }) {
           Réglages
         </div>
       </div>
+      {/* identité de l'assistante maternelle */}
+      <div
+        style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+        >
+          Assistante maternelle
+        </div>
+        <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Votre prénom</div>
+        <input
+          type="text"
+          autoComplete="off"
+          value={v.rNom}
+          onChange={v.onRNom}
+          placeholder="Votre prénom"
+          style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "11px 13px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+        />
+        <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "8px" }}>Utilisé pour vous accueillir à l'ouverture de l'application.</div>
+      </div>
       <div
         style={{ margin: "16px 22px 0", background: "#FCF1D8", borderRadius: "16px", padding: "13px 15px", display: "flex", gap: "10px", alignItems: "flex-start" }}
       >

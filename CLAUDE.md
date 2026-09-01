@@ -181,6 +181,29 @@ contrat et la convention collective. Conserver ces mentions.
 - Les identifiants d'exemple `lea`, `tom`, `jade` servent de clés dans les
   données déjà enregistrées : ne pas les changer.
 
+### 5.2 bis Écran d'accueil du lancement
+
+`src/screens/Splash.jsx`, piloté par `src/logic/splash.js`, réglé dans
+`src/data/accueil.js` (durée, messages, scène).
+
+- **Durée** : `SPLASH_DUREE` (1800 ms) puis `SPLASH_FONDU` (350 ms) de fondu. Un
+  appui n'importe où écourte l'affichage, en gardant le fondu.
+- **Le message positif est tiré au sort dans `startSplash()`**, pas dans le
+  modèle de vue : celui-ci est recalculé à chaque rendu, un `Math.random()` y
+  ferait changer le message plusieurs fois par seconde. Seul l'index est rangé
+  dans l'état (`splashMsg`).
+- **État transitoire non enregistré** : `splash`, `splashLeaving` et `splashMsg`
+  sont retirés par `saveToStorage` avant écriture, et supprimés des données
+  relues par `loadFromStorage`. Sans cela ils encombreraient le fichier de
+  sauvegarde `.json` et provoqueraient une écriture à chaque ouverture.
+- **Tailles de la scène en `min(Npx, Mvw)`** : sur un écran plus étroit que la
+  référence (390 px) la rangée d'emoji rétrécit au lieu de déborder. Vérifié de
+  320 à 560 px. Si vous ajoutez un personnage, remesurez.
+- Les `@keyframes` sont dans `src/styles/global.css` — c'est la seule raison pour
+  laquelle ces styles ne sont pas en ligne comme le reste du projet.
+- `state.amNom` (par défaut `'Nadia'`) est saisi dans les Réglages et sert à la
+  salutation. Valeur par défaut appliquée aux sauvegardes antérieures.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -224,6 +247,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 avant |
+| Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 
 ## 7. Vérifier une modification
 

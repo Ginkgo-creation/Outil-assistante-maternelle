@@ -53,6 +53,14 @@ export default {
         else { if (data.optionsJours.deduireAbsences == null) data.optionsJours.deduireAbsences = false; if (data.optionsJours.majoFerieTrav == null) data.optionsJours.majoFerieTrav = 0; }
         data.natureSheetOpen = false;
         data.timeSheet = null;
+        // Nom de l'assistante maternelle : ajouté après coup, valeur par défaut
+        // pour les données déjà enregistrées.
+        if (data.amNom === undefined || data.amNom === null) data.amNom = 'Nadia';
+        // L'écran d'accueil du lancement est transitoire : on ne restaure jamais
+        // l'état dans lequel la sauvegarde l'a figé (voir logic/splash.js).
+        delete data.splash;
+        delete data.splashLeaving;
+        delete data.splashMsg;
         // merge any new identity/contract fields onto stored children
         if (Array.isArray(data.enfants)) {
           data.enfants = data.enfants.map(e => {
@@ -69,7 +77,13 @@ export default {
   // l’état a réellement changé (un simple forceUpdate ne déclenche rien).
   // try/catch : le stockage peut être indisponible (navigation privée, quota).
   saveToStorage(prevState) {
-    if (prevState !== this.state) { try { localStorage.setItem('am_outil_v3', JSON.stringify(this.state)); } catch (e) {} }
+    if (prevState === this.state) return;
+    // L'état de l'écran d'accueil du lancement est purement transitoire : on ne
+    // l'enregistre pas, sinon il encombrerait le fichier de sauvegarde `.json`
+    // que l'utilisatrice télécharge, et le message tiré au sort provoquerait une
+    // écriture à chaque ouverture même sans rien faire.
+    const { splash, splashLeaving, splashMsg, ...aEnregistrer } = this.state;
+    try { localStorage.setItem('am_outil_v3', JSON.stringify(aEnregistrer)); } catch (e) {}
   },
 
   reset() { try { localStorage.removeItem('am_outil_v3'); } catch(e){} location.reload(); },

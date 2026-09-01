@@ -36,3 +36,59 @@ input:focus {
 #root {
   height: 100%;
 }
+
+/* ------------------------------------------------------------------------
+   Écran d'accueil du lancement (src/screens/Splash.jsx).
+   Les @keyframes ne peuvent pas s'écrire en style en ligne : c'est la seule
+   raison pour laquelle ces règles sont ici et non dans le JSX.
+   ------------------------------------------------------------------------ */
+
+.am-splash {
+  animation: am-splash-entre 0.3s ease-out both;
+}
+
+/* Classe posée par le modèle de vue quelques centaines de ms avant le retrait,
+   pour que la disparition soit un fondu et non une coupure. */
+.am-splash-part {
+  animation: am-splash-sort 0.35s ease-in forwards;
+}
+
+.am-splash-carte {
+  animation: am-carte-entre 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes am-splash-entre {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes am-splash-sort {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes am-carte-entre {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Rebond des animaux et des enfants. */
+@keyframes am-rebond {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-11px) rotate(3deg); }
+}
+
+/* Ballons : montée plus lente et plus ample. */
+@keyframes am-flotte {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-18px) rotate(6deg); }
+}
+
+/* Respect des préférences système : on coupe les mouvements, on garde le fondu. */
+@media (prefers-reduced-motion: reduce) {
+  .am-splash-carte,
+  .am-splash [style*='am-rebond'],
+  .am-splash [style*='am-flotte'] {
+    animation: none !important;
+  }
+}

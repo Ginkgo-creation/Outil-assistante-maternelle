@@ -13,6 +13,7 @@ import paie from './logic/paie.js';
 import saisie from './logic/saisie.js';
 import observations from './logic/observations.js';
 import exportsMixin from './logic/exports.js';
+import splash from './logic/splash.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -46,6 +47,7 @@ class App extends Component {
 
   componentDidMount() {
     this.loadFromStorage();
+    this.startSplash();
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -54,6 +56,7 @@ class App extends Component {
 
   componentWillUnmount() {
     this.teardownNumEdit();
+    this.teardownSplash();
   }
 
   render() {
@@ -74,6 +77,7 @@ Object.assign(
   saisie,
   observations,
   exportsMixin,
+  splash,
 );
 
 export default App;

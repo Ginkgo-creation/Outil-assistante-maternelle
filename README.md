@@ -106,13 +106,14 @@ double-clic sur `dist/index.html` ne fonctionne pas.
 
 | Écran | Rôle |
 | --- | --- |
+| **Ouverture** | Petit écran de bienvenue animé (~1,8 s, ou un appui pour passer) : salutation selon l'heure, prénom de l'assistante maternelle et message positif tiré au sort |
 | **Accueil** | Total à verser sur la semaine / le mois / l'année, répartition par enfant, suivi des encaissements |
 | **Saisie** | Heures jour par jour, repas, goûters, kilomètres, nature des jours (absence, congé, férié) |
 | **Enfants** | Liste des enfants accueillis |
 | **Fiche enfant** | Identité, famille, santé, rythmes, contrat, horaires (avec cycle sur plusieurs semaines), paramètres de paie, paiement du mois |
 | **Observations** | Suivi du développement par repères d'âge, export Word |
 | **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés |
-| **Réglages** | Tarifs par défaut, options absences / fériés, sauvegarde et restauration, remise à zéro |
+| **Réglages** | Prénom de l'assistante maternelle, tarifs par défaut, options absences / fériés, sauvegarde et restauration, remise à zéro |
 
 Les exports Excel (`.xlsx`) et Word (`.docx`) sont fabriqués sans aucune
 bibliothèque externe (voir `src/lib/zip.js` et `src/lib/ooxml.js`).
