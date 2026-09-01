@@ -107,7 +107,7 @@ double-clic sur `dist/index.html` ne fonctionne pas.
 
 | Écran | Rôle |
 | --- | --- |
-| **Ouverture** | Petit écran de bienvenue animé (~1,8 s, ou un appui pour passer) : salutation selon l'heure, prénom de l'assistante maternelle et message positif tiré au sort |
+| **Ouverture** | Écran de bienvenue (~1,8 s, ou un appui pour passer) : illustration tirée au sort parmi trois, salutation selon l'heure, prénom de l'assistante maternelle et message positif |
 | **Accueil** | Total à verser sur la semaine / le mois / l'année, répartition par enfant, suivi des encaissements |
 | **Saisie** | Heures jour par jour, repas, goûters, kilomètres, nature des jours (absence, congé, férié) |
 | **Enfants** | Liste des enfants accueillis |
@@ -143,6 +143,7 @@ src/
   data/                 constantes et données d'exemple
   styles/               polices embarquées + styles globaux
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
+  assets/accueil/       illustrations de l'écran d'ouverture
 ```
 
 Le détail de l'architecture, des conventions et des points sensibles est dans

@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { css } from '../lib/css.js';
 
 /**
@@ -7,58 +6,66 @@ import { css } from '../lib/css.js';
  * Disparaît tout seul au bout de SPLASH_DUREE (src/data/accueil.js) ou dès
  * qu'on appuie dessus. Les animations sont dans src/styles/global.css.
  *
- * Composant d'affichage pur : tout vient de `v` (voir src/view/vals.js).
+ * Mise en page : l'illustration est ancrée en BAS, à la largeur de l'écran, et
+ * le message occupe l'espace laissé libre au-dessus. Les illustrations sont
+ * composées ainsi — enfants en bas, aplat crème en haut. Un dégradé recouvre le
+ * haut de l'image pour que son bord supérieur ne se voie pas.
+ *
+ * `object-fit: cover` ancré en bas : sur un écran court, c'est le haut de
+ * l'image (vide) qui est rogné, jamais les enfants.
+ *
+ * Composant d'affichage pur : tout vient de `v` (voir src/view/parts/splash.js).
  */
 export default function Splash({ v }) {
   return (
     <div
       onClick={v.splashDismiss}
       className={v.splashClass}
-      style={{ position: "absolute", inset: "0", zIndex: "100", background: "linear-gradient(165deg,#5FA98C,#7FB6CC)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "28px 26px", cursor: "pointer", overflow: "hidden" }}
+      style={css('position:absolute;inset:0;z-index:100;overflow:hidden;cursor:pointer;'
+        + 'display:flex;flex-direction:column;background:' + v.splashFond + ';')}
     >
-      <div className="am-splash-carte" style={{ width: "100%", maxWidth: "420px" }}>
-        {/* rangée du fond, plus petite */}
+      {/* message, dans la zone dégagée du haut */}
+      <div
+        className="am-splash-carte"
+        style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "26px 30px", textAlign: "center" }}
+      >
         <div
-          style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: "min(11px,2.8vw)", opacity: ".65", marginBottom: "2px" }}
-        >
-          {(v.splashSceneFond || []).map((e, $index) => (
-            <Fragment key={$index}>
-              <span style={css(e.style)}>{e.emoji}</span>
-            </Fragment>
-          ))}
-        </div>
-        {/* rangée principale : enfants, animaux et jouets */}
-        <div
-          style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: "min(6px,1.5vw)", minHeight: "54px", flexWrap: "nowrap" }}
-        >
-          {(v.splashScene || []).map((e, $index) => (
-            <Fragment key={$index}>
-              <span style={css(e.style)}>{e.emoji}</span>
-            </Fragment>
-          ))}
-        </div>
-        {/* sol */}
-        <div
-          style={{ height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.35)", margin: "10px auto 0", maxWidth: "260px" }}
-        />
-        {/* salutation */}
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "27px", fontWeight: "700", color: "#fff", textAlign: "center", marginTop: "26px", lineHeight: "1.2" }}
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "26px", fontWeight: "700", color: "#3A3550", lineHeight: "1.2" }}
         >
           {v.splashSalutation}
           {v.splashNom ? (
             <>
               <br />
-              <span style={{ fontSize: "31px" }}>{v.splashNom}</span>
+              <span style={{ fontSize: "31px", color: "#2E7D63" }}>{v.splashNom}</span>
             </>
           ) : null}
         </div>
-        {/* message positif du jour */}
         <div
-          style={{ fontSize: "14px", color: "rgba(255,255,255,.94)", fontWeight: "700", textAlign: "center", lineHeight: "1.5", marginTop: "14px", minHeight: "42px" }}
+          style={{ fontSize: "14px", color: "#7C6F52", fontWeight: "700", lineHeight: "1.5", marginTop: "13px", maxWidth: "300px" }}
         >
           {v.splashMessage}
         </div>
+      </div>
+
+      {/* Illustration, en bas. Le cadre est CARRÉ comme l'image : rien n'est
+          rogné sur les côtés, où se trouvent des enfants. Sur un écran court,
+          `max-height` l'aplatit et `cover` rogne alors le haut de l'image — la
+          partie vide. La colonne flexible garantit que le texte ne peut jamais
+          chevaucher l'image, quelle que soit la taille de l'écran. */}
+      <div
+        style={{ position: "relative", flex: "none", width: "100%", aspectRatio: "1", maxHeight: "62%", overflow: "hidden" }}
+      >
+        <img
+          src={v.splashImage}
+          alt=""
+          className="am-splash-image"
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center bottom", display: "block" }}
+        />
+        {/* fondu vers le fond : masque le bord haut de l'image */}
+        <div
+          style={css('position:absolute;left:0;right:0;top:0;height:42%;'
+            + 'background:linear-gradient(to bottom,' + v.splashFond + ' 0%,' + v.splashFond + '00 100%);')}
+        />
       </div>
     </div>
   );

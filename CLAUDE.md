@@ -196,9 +196,18 @@ contrat et la convention collective. Conserver ces mentions.
   sont retirés par `saveToStorage` avant écriture, et supprimés des données
   relues par `loadFromStorage`. Sans cela ils encombreraient le fichier de
   sauvegarde `.json` et provoqueraient une écriture à chaque ouverture.
-- **Tailles de la scène en `min(Npx, Mvw)`** : sur un écran plus étroit que la
-  référence (390 px) la rangée d'emoji rétrécit au lieu de déborder. Vérifié de
-  320 à 560 px. Si vous ajoutez un personnage, remesurez.
+- **Illustrations** (`src/assets/accueil/`, WebP 1024 px, 66 à 82 Ko pièce) :
+  l'une des trois est tirée au sort à chaque ouverture, en même temps que le
+  message. Elles sont composées pour cet usage — enfants en bas, aplat crème
+  (`FOND_ACCUEIL`, #FDF6E3) en haut — d'où la mise en page : image ancrée en bas,
+  texte dans la zone dégagée. Pour en ajouter une : la déposer dans ce dossier,
+  l'importer dans `data/accueil.js` et l'ajouter au tableau ; veiller à ce que sa
+  moitié haute reste dégagée, sans quoi le texte deviendrait illisible.
+- **Cadre carré, colonne flexible.** Le cadre de l'image a le ratio de l'image :
+  rien n'est rogné sur les côtés, où se trouvent des enfants. Sur un écran court,
+  `max-height` l'aplatit et `object-fit: cover` rogne alors le HAUT — la partie
+  vide. Le texte et l'image sont deux éléments d'une colonne flexible : le
+  chevauchement est structurellement impossible. Vérifié de 320 à 430 px.
 - Les `@keyframes` sont dans `src/styles/global.css` — c'est la seule raison pour
   laquelle ces styles ne sont pas en ligne comme le reste du projet.
 - `state.amNom` (par défaut `'Nadia'`) est saisi dans les Réglages et sert à la

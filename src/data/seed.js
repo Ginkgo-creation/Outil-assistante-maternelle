@@ -36,6 +36,7 @@ export const initialState = {
   splash: true,
   splashLeaving: false,
   splashMsg: 0,
+  splashImg: 0,
   cycleSel: 0,
   screen: 'saisie',
   selChild: 'lea',

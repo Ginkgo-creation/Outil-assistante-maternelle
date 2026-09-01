@@ -12,14 +12,17 @@
  * `Math.random()` là-bas ferait changer le message plusieurs fois par seconde.
  */
 
-import { MESSAGES_ACCUEIL, SPLASH_DUREE, SPLASH_FONDU } from '../data/accueil.js';
+import { MESSAGES_ACCUEIL, ILLUSTRATIONS_ACCUEIL, SPLASH_DUREE, SPLASH_FONDU } from '../data/accueil.js';
 
 export default {
   startSplash() {
     this.setState({
       splash: true,
       splashLeaving: false,
+      // Message ET illustration sont tirés au sort ici, une seule fois, pour la
+      // même raison : le modèle de vue est recalculé à chaque rendu.
       splashMsg: Math.floor(Math.random() * MESSAGES_ACCUEIL.length),
+      splashImg: Math.floor(Math.random() * ILLUSTRATIONS_ACCUEIL.length),
     });
     this._splashT1 = setTimeout(() => this.setState({ splashLeaving: true }), Math.max(0, SPLASH_DUREE - SPLASH_FONDU));
     this._splashT2 = setTimeout(() => this.setState({ splash: false }), SPLASH_DUREE);

@@ -28,26 +28,25 @@ export const MESSAGES_ACCUEIL = [
 ];
 
 /**
- * Petite scène animée : animaux, enfants et jouets.
- * `retard` décale le rebond de chacun pour éviter un mouvement synchrone.
+ * Illustrations de l'écran d'accueil, tirées au sort à chaque ouverture.
+ *
+ * Elles sont composées pour cet usage : les enfants et les animaux occupent la
+ * moitié basse, la moitié haute est un aplat crème (#FDF6E3) où vient se poser
+ * le message. L'image est donc ancrée en bas de l'écran, et le texte au-dessus.
+ *
+ * Format : WebP 1024 px (66 à 82 Ko pièce, contre 156 à 177 Ko pour les JPEG
+ * d'origine en 1264 px). Vite s'occupe de leur donner une URL finale.
+ *
+ * Pour en ajouter une : la déposer dans src/assets/accueil/, l'importer ici et
+ * l'ajouter au tableau. Rien d'autre à modifier. Veiller à ce que la moitié
+ * haute reste dégagée, sans quoi le texte deviendrait illisible.
  */
-// Tailles calibrées pour tenir sans débordement sur un écran de 360 px de large
-// (le plus étroit des téléphones courants) : la rangée est mesurée en test.
-export const SCENE_ACCUEIL = [
-  { emoji: '🎈', taille: 21, retard: 0.0, flotte: true },
-  { emoji: '🦊', taille: 32, retard: 0.15 },
-  { emoji: '🧒', taille: 36, retard: 0.4 },
-  { emoji: '🧸', taille: 25, retard: 0.65 },
-  { emoji: '👧', taille: 36, retard: 0.3 },
-  { emoji: '🐻', taille: 32, retard: 0.55 },
-  { emoji: '🎈', taille: 18, retard: 0.8, flotte: true },
-];
+import illustration1 from '../assets/accueil/illustration-1.webp';
+import illustration2 from '../assets/accueil/illustration-2.webp';
+import illustration3 from '../assets/accueil/illustration-3.webp';
 
-/** Deuxième rangée, plus petite, en arrière-plan. */
-export const SCENE_ACCUEIL_FOND = [
-  { emoji: '🐨', taille: 21, retard: 0.2 },
-  { emoji: '👶', taille: 23, retard: 0.5 },
-  { emoji: '🐰', taille: 21, retard: 0.75 },
-  { emoji: '🐥', taille: 19, retard: 0.35 },
-  { emoji: '🐢', taille: 21, retard: 0.6 },
-];
+export const ILLUSTRATIONS_ACCUEIL = [illustration1, illustration2, illustration3];
+
+/** Fond de l'écran d'accueil : la teinte du haut des illustrations, pour que
+ *  le raccord entre l'image et le reste de l'écran ne se voie pas. */
+export const FOND_ACCUEIL = '#FDF6E3';
