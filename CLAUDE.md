@@ -254,6 +254,26 @@ que leur identifiant.
   dans l'éditeur d'activité. C'est une protection pour l'utilisatrice : ne pas
   la retirer.
 
+### 5.2 quinquies Cahier de vie imprimable — `src/logic/cahier.js`
+
+Page HTML complète écrite dans une nouvelle fenêtre, que l'utilisatrice imprime
+ou enregistre en PDF. Même principe que `printPaje` : le navigateur fabrique le
+PDF, l'application n'embarque aucune bibliothèque pour cela.
+
+- ⚠️ **La fenêtre est ouverte AVANT le travail asynchrone.** `window.open` n'est
+  autorisé que pendant le geste de l'utilisatrice ; après un `await`, le geste
+  est consommé et le navigateur bloque la fenêtre. On ouvre donc d'abord une
+  page « Préparation… », puis on la réécrit une fois les images lues.
+- ⚠️ **Images en URL d'objet, jamais en base64.** La fenêtre ouverte par
+  `window.open('')` hérite de l'origine de l'application et peut donc afficher
+  les blobs créés par celle-ci. Un cahier de trente activités encodé en base64
+  ferait plusieurs dizaines de Mo dans le document — de quoi faire tomber le
+  navigateur d'un téléphone. Mesuré : 3 Ko de HTML pour deux photos.
+- Tout texte saisi passe par `esc()` avant d'entrer dans le document (test
+  d'échappement dédié).
+- Les activités sont triées du plus ancien au plus récent : un cahier de vie se
+  lit dans l'ordre, alors que la liste de l'écran est antichronologique.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -300,6 +320,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Changer la taille ou la qualité des photos | `src/lib/image.js` (`TAILLE_MAX`, `TAILLE_VIGNETTE`) |
+| Changer la mise en page du cahier imprimable | `src/logic/cahier.js` (le bloc `<style>`) |
 
 ## 7. Vérifier une modification
 

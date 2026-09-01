@@ -4,8 +4,8 @@
  * Deux vues, comme pour les repères : la liste chronologique des activités de
  * l'enfant sélectionné, et l'éditeur d'une activité (`state.selAct`).
  *
- * Les photos arriveront à l'étape suivante : `activite.photos` existe déjà dans
- * les données mais reste vide, et rien n'est affiché à ce sujet.
+ * `activite.photos` ne contient que des identifiants : les images vivent dans
+ * IndexedDB (voir logic/photos.js et lib/photostore.js).
  */
 
 import { MONTHS_SHORT } from '../../lib/format.js';
@@ -47,6 +47,11 @@ export function activitesVals(app, base) {
     actCount: liste.length,
     actCountLabel: liste.length + ' activité' + (liste.length > 1 ? 's' : '') + ' enregistrée' + (liste.length > 1 ? 's' : ''),
     actNew: () => app.newActivite(),
+    // Cahier de vie imprimable (page à donner aux parents / à enregistrer en PDF)
+    actImprimer: () => app.imprimerCahier(),
+    actImprimerLabel: liste.length > 1
+      ? 'Imprimer le cahier de vie (' + liste.length + ' activités)'
+      : 'Imprimer le cahier de vie',
     actList: liste.map((a) => {
       const ci = categorieInfo(a.categorie);
       return {

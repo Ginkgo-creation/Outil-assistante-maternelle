@@ -129,6 +129,40 @@ export default function Activites({ v }) {
             </>
           ) : null}
 
+          {v.actHasList ? (
+            <>
+              <div
+                onClick={v.actImprimer}
+                style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#fff", border: "2px solid #7C83DB", borderRadius: "18px", padding: "14px", cursor: "pointer" }}
+              >
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#5A4F9E"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M6 9V3h12v6" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" rx="1" />
+                </svg>
+                <span
+                  style={{ color: "#5A4F9E", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700" }}
+                >
+                  {v.actImprimerLabel}
+                </span>
+              </div>
+              <div
+                style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
+              >
+                Une page à remettre aux parents, ou à enregistrer en PDF depuis votre navigateur.
+              </div>
+            </>
+          ) : null}
+
           <div
             style={{ margin: "16px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
           >

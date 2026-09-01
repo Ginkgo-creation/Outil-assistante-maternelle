@@ -16,6 +16,7 @@ import exportsMixin from './logic/exports.js';
 import splash from './logic/splash.js';
 import activites from './logic/activites.js';
 import photos from './logic/photos.js';
+import cahier from './logic/cahier.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -87,6 +88,7 @@ Object.assign(
   observations,
   activites,
   photos,
+  cahier,
   exportsMixin,
   splash,
 );
