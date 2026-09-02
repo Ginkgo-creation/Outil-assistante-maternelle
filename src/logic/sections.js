@@ -1,0 +1,61 @@
+/**
+ * Sections repliables de la fiche enfant.
+ *
+ * La fiche fait onze blocs et plus de 4 000 px de défilement sur un téléphone :
+ * atteindre « Santé & suivi » demandait plusieurs coups de pouce dans le vide.
+ * Chaque bloc se replie donc, en laissant visible un résumé d'une ligne — sans
+ * ce résumé, replier ne ferait pas gagner de la place, ça cacherait
+ * l'information.
+ *
+ * Deux blocs sont ouverts au départ : « Contexte familial » (noms des parents,
+ * téléphone, email) et « Santé & suivi » (allergies, PAI). En cas de souci avec
+ * un enfant, ces deux-là doivent être là sans manipulation.
+ *
+ * L'état civil s'ouvre tant que la date de naissance manque : sur une fiche qui
+ * vient d'être créée, c'est le premier bloc à remplir, et il serait invisible.
+ *
+ * L'état est enregistré (`state.ficheSections`), et il est commun à tous les
+ * enfants : Nadia arrange sa fiche une fois, elle la retrouve arrangée.
+ */
+
+export const SECTIONS_FICHE = [
+  { cle: 'civil',        titre: 'État civil & âge' },
+  { cle: 'famille',      titre: 'Contexte familial & langues', parDefaut: true },
+  { cle: 'sante',        titre: 'Santé & suivi',              parDefaut: true },
+  { cle: 'rythmes',      titre: 'Rythmes & habitudes' },
+  { cle: 'contrat',      titre: 'Contrat' },
+  { cle: 'remuneration', titre: 'Rémunération' },
+  { cle: 'paie',         titre: 'Paramètres de paie' },
+  { cle: 'heures',       titre: 'Suivi des heures' },
+  { cle: 'paiement',     titre: 'Suivi du paiement' },
+];
+
+const PAR_DEFAUT = SECTIONS_FICHE.reduce((o, s) => { o[s.cle] = !!s.parDefaut; return o; }, {});
+
+export default {
+  /**
+   * Une section est-elle dépliée ? Un choix de l'utilisatrice prime ; sinon on
+   * applique le réglage par défaut.
+   *
+   * Cas particulier : le renvoi depuis le cahier de vie (« Ouvrir la fiche de
+   * l'enfant ») vise l'autorisation photo, qui vit dans « Santé & suivi ». Sans
+   * cette ouverture forcée, le lien tomberait sur une section repliée — le bloc
+   * de consentement fait déjà la même chose à son niveau.
+   */
+  sectionOuverte(cle) {
+    if (cle === 'sante' && this.state.ancre === 'autorisationPhoto') return true;
+    const s = this.state.ficheSections || {};
+    if (Object.prototype.hasOwnProperty.call(s, cle)) return !!s[cle];
+    // Fiche à peine créée : l'état civil est le premier bloc à remplir.
+    if (cle === 'civil' && !(this.getEn(this.state.selChild) || {}).dateNaissance) return true;
+    return !!PAR_DEFAUT[cle];
+  },
+
+  basculerSection(cle) {
+    const s = { ...(this.state.ficheSections || {}) };
+    s[cle] = !this.sectionOuverte(cle);
+    // On oublie l'ancre en même temps : sans cela, refermer « Santé & suivi »
+    // juste après avoir suivi le lien serait sans effet.
+    this.setState({ ficheSections: s, ancre: null });
+  },
+};

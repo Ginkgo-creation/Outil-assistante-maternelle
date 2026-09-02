@@ -359,6 +359,36 @@ PDF, l'application n'embarque aucune bibliothèque pour cela.
 - Les activités sont triées du plus ancien au plus récent : un cahier de vie se
   lit dans l'ordre, alors que la liste de l'écran est antichronologique.
 
+### 5.2 octies Sections repliables de la fiche — `src/logic/sections.js`
+
+La fiche enfant faisait **4 339 px** de défilement sur un téléphone (5,1 écrans,
+onze blocs) : atteindre « Santé & suivi » demandait plusieurs coups de pouce
+dans le vide. Chaque bloc se replie désormais — **2 372 px**, soit 45 % de moins.
+
+- **Un résumé d'une ligne accompagne chaque section repliée** (« 42h30/sem. ·
+  5 jours · depuis le 02/09/2024 »). Sans lui, replier ne dégagerait pas de la
+  place, ça cacherait l'information. Les résumés sont construits dans
+  `view/parts/fiche.js` (`sectionsFiche`), à partir des mêmes valeurs formatées
+  que les champs.
+- **Deux sections ouvertes au départ** : « Contexte familial » (noms des
+  parents, téléphone, email) et « Santé & suivi » (allergies, PAI). En cas de
+  souci avec un enfant, ces deux-là doivent être là sans manipulation — ne pas
+  les replier par défaut sans y avoir réfléchi.
+- **L'état civil s'ouvre tant que la date de naissance manque** : sur une fiche
+  qui vient d'être créée, c'est le premier bloc à remplir, et il serait
+  autrement invisible.
+- **Le bloc « Salaire mensualisé » n'est pas repliable** : c'est le chiffre que
+  l'utilisatrice vient vérifier.
+- ⚠️ **Le renvoi depuis le cahier de vie force l'ouverture de « Santé & suivi »**
+  (`sectionOuverte` teste `state.ancre`), sinon le lien « Ouvrir la fiche de
+  l'enfant » tomberait sur une section fermée. Le bloc de consentement fait déjà
+  la même chose à son niveau : les deux ouvertures sont nécessaires.
+- L'état (`state.ficheSections`) est **enregistré et commun à tous les
+  enfants** : la fiche est arrangée une fois, pas enfant par enfant.
+- `SectionTitre` est un petit composant d'affichage local à `Fiche.jsx` — sans
+  état ni logique, tout vient de `s`. Il évite de recopier quinze lignes dans
+  les neuf sections.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -400,6 +430,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
+| Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |

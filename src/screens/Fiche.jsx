@@ -178,11 +178,9 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "18px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          État civil & âge
-        </div>
+        <SectionTitre s={v.ficheSecs.civil} />
+        {v.ficheSecs.civil.ouvert ? (
+          <>
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1" }}>
             <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Prénom</div>
@@ -332,16 +330,16 @@ export default function Fiche({ v }) {
             </div>
           </>
         ) : null}
+          </>
+        ) : null}
       </div>
       {/* contexte familial & langues */}
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Contexte familial & langues
-        </div>
+        <SectionTitre s={v.ficheSecs.famille} />
+        {v.ficheSecs.famille.ouvert ? (
+          <>
         <div>
           <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Langue(s) parlée(s) à la maison</div>
           <input
@@ -419,16 +417,16 @@ export default function Fiche({ v }) {
             style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
           />
         </div>
+          </>
+        ) : null}
       </div>
       {/* santé & suivi */}
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Santé & suivi
-        </div>
+        <SectionTitre s={v.ficheSecs.sante} />
+        {v.ficheSecs.sante.ouvert ? (
+          <>
         <div>
           <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Allergies / régime</div>
           <input
@@ -640,16 +638,16 @@ export default function Fiche({ v }) {
           ) : null}
         </div>
         </div>
+          </>
+        ) : null}
       </div>
       {/* rythmes & habitudes */}
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Rythmes & habitudes
-        </div>
+        <SectionTitre s={v.ficheSecs.rythmes} />
+        {v.ficheSecs.rythmes.ouvert ? (
+          <>
         <div>
           <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Sommeil (siestes, rituels)</div>
           <input
@@ -695,16 +693,16 @@ export default function Fiche({ v }) {
             style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
           />
         </div>
+          </>
+        ) : null}
       </div>
       {/* contrat editable */}
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Contrat
-        </div>
+        <SectionTitre s={v.ficheSecs.contrat} />
+        {v.ficheSecs.contrat.ouvert ? (
+          <>
         <div>
           <div
             onClick={v.toggleCycleMemes}
@@ -972,15 +970,15 @@ export default function Fiche({ v }) {
             </div>
           </>
         ) : null}
+          </>
+        ) : null}
       </div>
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Rémunération
-        </div>
+        <SectionTitre s={v.ficheSecs.remuneration} />
+        {v.ficheSecs.remuneration.ouvert ? (
+          <>
         <div
           style={{ display: "flex", background: "#F4F1FB", borderRadius: "12px", padding: "3px", gap: "3px", marginBottom: "12px" }}
         >
@@ -1036,16 +1034,16 @@ export default function Fiche({ v }) {
             style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
           />
         </div>
+          </>
+        ) : null}
       </div>
       {/* paie editable */}
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "4px" }}
-        >
-          {v.fichePaieTitle}
-        </div>
+        <SectionTitre s={v.ficheSecs.paie} />
+        {v.ficheSecs.paie.ouvert ? (
+          <>
         <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginBottom: "6px" }}>{v.fichePaieHint}</div>
         {(v.fichePaieRows || []).map((p, $index) => (
           <Fragment key={$index}>
@@ -1070,6 +1068,8 @@ export default function Fiche({ v }) {
             </div>
           </Fragment>
         ))}
+          </>
+        ) : null}
       </div>
       {/* auto calc */}
       <div
@@ -1096,11 +1096,9 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Suivi des heures · {v.ficheMonthLabel}
-        </div>
+        <SectionTitre s={v.ficheSecs.heures} />
+        {v.ficheSecs.heures.ouvert ? (
+          <>
         <div style={{ display: "flex", gap: "8px" }}>
           <div
             style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 8px", textAlign: "center" }}
@@ -1156,16 +1154,16 @@ export default function Fiche({ v }) {
         >
           Estimation indicative, à vérifier selon le contrat et la convention collective des assistants maternels.
         </div>
+          </>
+        ) : null}
       </div>
       {/* paiement du mois */}
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Suivi du paiement
-        </div>
+        <SectionTitre s={v.ficheSecs.paiement} />
+        {v.ficheSecs.paiement.ouvert ? (
+          <>
         <div
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#F8F7FC", borderRadius: "12px", padding: "7px 10px", marginBottom: "14px" }}
         >
@@ -1252,7 +1250,45 @@ export default function Fiche({ v }) {
             />
           </div>
         </div>
+          </>
+        ) : null}
       </div>
     </>
+  );
+}
+
+/**
+ * En-tête d'une section repliable : titre, résumé quand c'est replié, chevron.
+ *
+ * Composant d'affichage local, sans état ni logique : tout vient de `s`, que
+ * construit `view/parts/fiche.js`. Il évite de recopier ces quinze lignes dans
+ * les neuf sections de la fiche.
+ */
+function SectionTitre({ s }) {
+  return (
+    <div
+      onClick={s.onToggle}
+      style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", marginBottom: s.ouvert ? "10px" : "0", marginTop: "-2px", padding: "2px 0" }}
+    >
+      <div style={{ flex: "1", minWidth: "0" }}>
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em" }}
+        >
+          {s.titre}
+        </div>
+        {s.resume ? (
+          <div
+            style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700", marginTop: "3px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+          >
+            {s.resume}
+          </div>
+        ) : null}
+      </div>
+      <div
+        style={{ flex: "none", width: "26px", height: "26px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", color: "#7C77A0" }}
+      >
+        {s.chevron}
+      </div>
+    </div>
   );
 }

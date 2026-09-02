@@ -9,6 +9,7 @@
 import { fmtEur, fmtH, fmtEcartH, JOURS_ABBR } from '../../lib/format.js';
 import { MENTION_PAPIER } from '../../data/consentement.js';
 import { EMPLACEMENTS_PROFIL } from '../../logic/profil.js';
+import { SECTIONS_FICHE } from '../../logic/sections.js';
 
 export function ficheVals(app, base) {
   const { st, en, pm } = base;
@@ -70,6 +71,27 @@ export function ficheVals(app, base) {
       .filter(Boolean).join(' · '),
     ficheAvatarStyle: `width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});box-shadow:0 10px 22px -10px ${en.colors[0]};`,
     backToEnfants: () => app.setState({ screen: 'enfants' }),
+
+    // --- sections repliables ---
+    // Un résumé d'une ligne reste lisible quand la section est repliée : sans
+    // lui, replier cacherait l'information au lieu de dégager de la place.
+    ficheSecs: sectionsFiche(app, en, {
+      civil: [app.ageFromDOB(en.dateNaissance) || 'âge à renseigner',
+        (en.premature && (+en.semainesAmenorrhee) > 0) ? 'prématuré(e) à ' + en.semainesAmenorrhee + ' SA' : ''],
+      famille: [en.langues, en.structureFamiliale],
+      sante: [en.allergies ? 'Allergies : ' + en.allergies : 'Aucune allergie signalée',
+        en.infosMedicales, en.autorisationPhoto ? 'photos autorisées' : ''],
+      rythmes: [en.sommeil, en.doudou],
+      contrat: [fmtH(app.heuresSemRef(en)) + '/sem.', fmtJoursSem(en.joursSem || 0),
+        en.debutContrat ? 'depuis le ' + en.debutContrat : ''],
+      remuneration: [fmtEur(app.salaireFixe(en)) + '/mois',
+        isModeFixe ? 'montant fixe' : fmtEur(app.taux(en)) + '/h'],
+      paie: [nbPersos(en) ? nbPersos(en) + ' valeur' + (nbPersos(en) > 1 ? 's' : '') + ' personnalisée'
+        + (nbPersos(en) > 1 ? 's' : '') : 'Valeurs des Réglages'],
+      heures: [fmtEcartH(fb.ecart) + ' ce mois', fmtH(fb.hr) + ' réelles'],
+      paiement: [(ficheDue - fichePaid) <= 0.5 ? 'Solde réglé' : 'Reste ' + fmtEur(ficheDue - fichePaid),
+        app.monthFull(pm)],
+    }),
 
     // --- photos de présentation ---
     // Le portrait remplace les initiales dans la pastille : c'est lui qui fait
@@ -412,4 +434,41 @@ function resumeConsentement(c) {
   if (nb) return nb + ' signature' + (nb > 1 ? 's' : '') + ' · papier manquant';
   if (papier) return "Papier conservé · aucune signature à l'écran";
   return 'Rien de signé';
+}
+
+/** Un résumé de section : les morceaux non vides, coupés à la bonne longueur. */
+function resumeSection(morceaux) {
+  const t = (morceaux || [])
+    .map((m) => String(m == null ? '' : m).trim())
+    .filter((m) => m && m !== '—')
+    .join(' · ');
+  return t.length > 58 ? t.slice(0, 57).replace(/[ ·]+$/, '') + '…' : t;
+}
+
+/** Combien de tarifs cet enfant a-t-il en propre (le reste vient des Réglages) ? */
+function nbPersos(en) {
+  return ['taux', 'major', 'entretien', 'midi', 'gouter', 'km']
+    .filter((k) => en.paie && en.paie[k] != null && en.paie[k] !== '').length;
+}
+
+/**
+ * L'en-tête de chaque section repliable : titre, résumé, chevron, bascule.
+ * Le titre de « Paramètres de paie » est déjà calculé ailleurs (il change avec
+ * le mode de rémunération), d'où la reprise de `fichePaieTitle`.
+ */
+function sectionsFiche(app, en, resumes) {
+  const out = {};
+  SECTIONS_FICHE.forEach((s) => {
+    const ouvert = app.sectionOuverte(s.cle);
+    out[s.cle] = {
+      titre: s.cle === 'paie' ? "Paramètres de paie de l'enfant"
+        : s.cle === 'heures' ? s.titre + ' · ' + app.monthFull(app.state.payMonth)
+          : s.titre,
+      resume: ouvert ? '' : resumeSection(resumes[s.cle]),
+      ouvert,
+      chevron: ouvert ? '▾' : '▸',
+      onToggle: () => app.basculerSection(s.cle),
+    };
+  });
+  return out;
 }

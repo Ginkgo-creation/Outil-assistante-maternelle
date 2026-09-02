@@ -22,6 +22,7 @@ import consentement from './logic/consentement.js';
 import signature from './logic/signature.js';
 import profil from './logic/profil.js';
 import parents from './logic/parents.js';
+import sections from './logic/sections.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -99,6 +100,7 @@ Object.assign(
   consentement,
   signature,
   parents,
+  sections,
   profil,
   exportsMixin,
   splash,
