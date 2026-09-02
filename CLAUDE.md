@@ -440,13 +440,43 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 
 ## 7. Vérifier une modification
 
-Il n'y a pas encore de tests automatisés dans le dépôt. Procédure manuelle :
+```bash
+npm test
+```
+
+Neuf suites, **315 contrôles**, environ six minutes. Le détail de ce que couvre
+chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
+écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
+
+`npm test` construit l'application, la sert sur un port libre et lance les
+suites l'une après l'autre. Pour n'en jouer qu'une : `npm test -- 07`.
+
+`playwright` est une dépendance de **développement** ; l'application, elle, ne
+dépend toujours que de React. Sur une machine neuve, si le navigateur manque :
+`npx playwright install chromium`.
+
+⚠️ **La suite 9 mérite d'être comprise avant d'être « réparée ».** Elle compare
+chaque écran à l'export d'origine et porte la liste des écarts voulus
+(`ECARTS_VOULUS`, avec la raison de chacun). Elle échoue dans deux cas : un
+écran dérive sans être dans la liste (régression), ou un écran de la liste
+redevient identique (évolution perdue). Après une évolution assumée sur un
+nouvel écran, **ajouter son nom et sa raison** — ne pas élargir le seuil de
+tolérance.
+
+### Ce que les tests ne couvrent pas
+
+À vérifier à la main, sur un vrai téléphone :
+
+- le choix d'une photo (appareil ou galerie) et le poids réel des images ;
+- l'impression depuis Safari sur iOS ;
+- l'ouverture du clavier sur les champs de nombre (§5.4) et des sélecteurs
+  d'heure quand l'application est lancée depuis l'écran d'accueil (§5.5).
+
+Pour le reste, la ronde manuelle reste utile après un gros changement :
 
 ```bash
 npm run dev
 ```
-
-puis, dans le navigateur en mode téléphone :
 
 1. parcourir les 6 onglets ;
 2. sur **Saisie**, taper des heures avec une virgule (« 7,5 ») et vérifier que le
@@ -458,18 +488,19 @@ puis, dans le navigateur en mode téléphone :
 5. sur **Réglages**, télécharger une sauvegarde puis la restaurer ;
 6. recharger la page : l'état doit être retrouvé à l'identique.
 
-Pour un doute sur une régression, comparer avec l'export d'origine
-`Outil assistante maternelle - v8.html` : il s'ouvre par double-clic et est
-autonome.
+### La conversion d'origine
 
-Cette comparaison automatique reste rejouable : le modèle de vue et le rendu ne
-doivent différer de l'export d'origine que sur les points volontairement modifiés
-depuis (voir §5.1 bis).
+Elle a été validée par comparaison automatique avec
+`Outil assistante maternelle - v8.html` (gardé à la racine, il s'ouvre par
+double-clic et est autonome) : 22 situations de modèle de vue (318 valeurs
+chacune) identiques, 22 écrans identiques au pixel, et exports `.xlsx` /
+`.docx` identiques octet pour octet.
 
-La conversion initiale a été validée par comparaison automatique avec cet
-export : 22 situations de modèle de vue (318 valeurs chacune) identiques, 22
-écrans identiques au pixel, et exports `.xlsx` / `.docx` identiques octet pour
-octet.
+Les deux scripts qui l'ont établie ne sont **pas** dans le dépôt : ils
+dépendaient d'un dépaquetage de l'export d'origine (manifeste compressé,
+reconstitution de la classe `Component`) qui n'a plus d'usage. La suite 9
+conserve la partie qui garde de la valeur : la comparaison écran par écran, qui
+tient toujours 15 écrans à l'identique.
 
 ## 8. À savoir aussi
 

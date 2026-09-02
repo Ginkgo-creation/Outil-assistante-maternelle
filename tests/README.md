@@ -1,0 +1,101 @@
+# Suites de vérification
+
+```bash
+npm test                      # les neuf suites, dans l'ordre (environ 6 min)
+npm test -- 07                # une seule, par numéro
+npm test -- autorisation      # ou par mot du nom
+```
+
+`npm test` construit l'application (`vite build`), la sert sur un port libre,
+lance chaque suite l'une après l'autre, puis arrête le serveur. Le code de
+sortie est 1 dès qu'une suite échoue.
+
+Les suites parlent à l'application **construite**, pas au serveur de
+développement : c'est ce qui est déployé qui est vérifié.
+
+## Ce que couvre chaque suite
+
+| Suite | Sujet | Contrôles |
+| --- | --- | --- |
+| `01-contrat.mjs` | horaires → heures/jours par semaine, et surtout : aucun montant ne bouge tant que les horaires ne sont pas touchés (§5.1 bis) | 24 |
+| `02-activites.mjs` | cahier de vie : création, catégories, tri, suppression | 34 |
+| `03-photos.mjs` | photos en IndexedDB, jamais dans `localStorage` ; sauvegarde `.zip` et restauration des anciennes `.json` (§5.2 quater) | 41 |
+| `04-cahier.mjs` | cahier imprimable : fenêtre ouverte avant l'`await`, images en URL d'objet, échappement du texte saisi | 27 |
+| `05-filtre-periode.mjs` | filtre de période : liste affichée et cahier imprimé, jamais désaccordés | 34 |
+| `06-accueil.mjs` | écran d'accueil du lancement, prénom de l'assistante maternelle | 28 |
+| `07-autorisation-photo.mjs` | texte figé à la signature, deux emplacements fixes, exemplaire papier, noms des parents (§5.2 sexies, §5.2 septies) | 77 |
+| `08-sections-fiche.mjs` | sections repliables : défauts, résumés, mémorisation, renvoi depuis le cahier (§5.2 octies) | 29 |
+| `09-fidelite-origine.mjs` | comparaison écran par écran avec `Outil assistante maternelle - v8.html` | 21 écrans |
+
+`01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
+navigateur et tourne en une seconde.
+
+## La suite 9 mérite une explication
+
+Elle ne dit pas « rien n'a changé » — l'application a évolué depuis la
+conversion. Elle dit **« rien n'a changé sauf là où nous l'avons voulu »**.
+
+Les écrans volontairement différents sont listés dans `ECARTS_VOULUS`, avec la
+raison de chaque écart. Deux situations font échouer la suite :
+
+- un écran **dérive sans figurer dans la liste** → régression ;
+- un écran **de la liste redevient identique** à l'origine → une évolution a
+  été perdue.
+
+Quand une évolution touche un nouvel écran, ajouter son nom à `ECARTS_VOULUS`
+**avec sa raison**. C'est la trace de ce qui a été décidé, et la seule façon de
+garder la comparaison utile plutôt que bruyante.
+
+## Régler ce qui dépend de la machine
+
+Tout est dans `lib/env.mjs` : URL de l'application, dossier des captures,
+chemin de l'export d'origine. Les suites ne contiennent aucun chemin absolu.
+
+| Variable | Effet |
+| --- | --- |
+| `AM_URL` | viser une application déjà servie (le lanceur la pose lui-même) |
+| `AM_CAPTURES` | où déposer les captures d'écran |
+| `AM_TELECHARGEMENTS` | où déposer les fichiers téléchargés par un test |
+
+Par défaut tout va dans `tests/captures/`, ignoré par Git.
+
+## Sur quoi elles reposent
+
+`playwright` est une dépendance de développement, et uniquement de
+développement : **l'application, elle, ne dépend que de React**. Si le
+navigateur manque après un `npm install` sur une machine neuve :
+
+```bash
+npx playwright install chromium
+```
+
+## Écrire un contrôle
+
+Chaque suite est un script autonome qui compte ses échecs et sort avec le code
+correspondant :
+
+```js
+let ko = 0;
+const ok = (nom, cond, detail = '') => {
+  if (!cond) ko++;
+  console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : ''));
+};
+...
+process.exit(ko ? 1 : 0);
+```
+
+Le `detail` est affiché même quand le contrôle passe : c'est ce qui permet de
+lire une valeur réelle sans relancer avec un débogueur.
+
+### Trois pièges déjà rencontrés
+
+- **`innerText` renvoie le texte mis en majuscules par la CSS.** Un titre en
+  `text-transform: uppercase` ressort en capitales : comparer sans tenir compte
+  de la casse (`/santé/i`).
+- **`addInitScript` rejoue le script à chaque navigation.** Un test qui vérifie
+  une restauration ou un rechargement doit écrire `localStorage` une seule fois,
+  puis recharger — sinon les données de départ sont réinjectées et le test passe
+  pour une mauvaise raison.
+- **Les dates viennent du fuseau local, pas d'UTC.** `toISOString()` donne la
+  veille en début de nuit l'été : construire la date attendue en local, sans
+  quoi le test échoue une fois par jour.

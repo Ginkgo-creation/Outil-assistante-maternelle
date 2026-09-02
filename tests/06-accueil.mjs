@@ -1,0 +1,180 @@
+// Vérifie l'écran d'accueil du lancement et le champ « prénom » des Réglages.
+import { chromium } from 'playwright';
+import { URL_APP, SRC } from './lib/env.mjs';
+const URL = URL_APP;
+
+const { initialState } = await import(SRC + '/data/seed.js');
+const base = (extra = {}) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarded: true, screen: 'dashboard', ...extra });
+
+const browser = await chromium.launch();
+let ko = 0;
+const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : '')); };
+
+async function ouvre(state, { heure = null } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.addInitScript(`try { localStorage.setItem('am_outil_v3', ${JSON.stringify(JSON.stringify(state))}); } catch (e) {}`);
+  if (heure !== null) {
+    await ctx.addInitScript(`(() => {
+      const Vraie = Date;
+      const fixe = new Vraie(2026, 5, 15, ${heure}, 30, 0).getTime();
+      class FauxDate extends Vraie { constructor(...a) { super(...(a.length ? a : [fixe])); } static now() { return fixe; } }
+      window.Date = FauxDate;
+    })();`);
+  }
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  await page.goto(URL, { waitUntil: 'load' });
+  await page.waitForSelector('.am-splash', { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(250);
+  return { ctx, page, errs };
+}
+const texteSplash = (page) => page.evaluate(() => {
+  const el = document.querySelector('.am-splash');
+  return el ? el.innerText.replace(/\n+/g, ' | ') : null;
+});
+
+// ---------- 1. présence, contenu, disparition automatique ----------
+console.log('--- 1. Affichage au lancement');
+{
+  const { page, errs, ctx } = await ouvre(base(), { heure: 15 });
+  const t = await texteSplash(page);
+  ok('écran d\'accueil affiché', !!t, JSON.stringify(t));
+  ok('salutation « Bon retour » l\'après-midi', /Bon retour/.test(t || ''));
+  ok('prénom par défaut « Nadia »', /Nadia/.test(t || ''));
+  ok('un message positif est présent', (t || '').split('|').length >= 3);
+  ok('aucune erreur console', errs.length === 0, errs.slice(0, 2).join(' | '));
+  const t0 = Date.now();
+  await page.waitForFunction(() => !document.querySelector('.am-splash'), null, { timeout: 6000 });
+  const d = Date.now() - t0;
+  ok('disparaît tout seul (< 2,5 s)', d < 2500, d + ' ms après la mesure');
+  const dessous = await page.evaluate(() => document.body.innerText.slice(0, 30));
+  ok('l\'écran Accueil est bien dessous', /Vue d'ensemble/.test(dessous), JSON.stringify(dessous));
+  await ctx.close();
+}
+
+// ---------- 2. salutations selon le contexte ----------
+console.log('\n--- 2. Salutation selon l\'heure et la première utilisation');
+for (const [heure, attendu] of [[8, 'Bonne journée'], [11, 'Bonne journée'], [14, 'Bon retour'], [20, 'Bon retour']]) {
+  const { page, ctx } = await ouvre(base(), { heure });
+  const t = await texteSplash(page);
+  ok(heure + ' h -> « ' + attendu + ' »', new RegExp(attendu).test(t || ''), JSON.stringify((t || '').split('|')[5]));
+  await ctx.close();
+}
+{
+  const { page, ctx } = await ouvre(base({ onboarded: false }), { heure: 15 });
+  const t = await texteSplash(page);
+  ok('première utilisation -> « Bienvenue »', /Bienvenue,/.test(t || ''));
+  await ctx.close();
+}
+
+// ---------- 3. clic pour passer ----------
+console.log('\n--- 3. Appui pour passer l\'écran');
+{
+  const { page, ctx } = await ouvre(base());
+  await page.click('.am-splash');
+  const t0 = Date.now();
+  await page.waitForFunction(() => !document.querySelector('.am-splash'), null, { timeout: 3000 });
+  const d = Date.now() - t0;
+  ok('l\'appui l\'escamote (fondu ~350 ms)', d < 900, d + ' ms');
+  ok('l\'application reste utilisable', /Vue d'ensemble/.test(await page.evaluate(() => document.body.innerText)));
+  await ctx.close();
+}
+
+// ---------- 4. messages positifs variés ----------
+console.log('\n--- 4. Variété des messages');
+{
+  const vus = new Set();
+  for (let i = 0; i < 14; i++) {
+    const { page, ctx } = await ouvre(base());
+    const t = await texteSplash(page);
+    const m = (t || '').split('|').pop().trim();
+    if (m) vus.add(m);
+    await ctx.close();
+  }
+  ok('plusieurs messages différents sur 14 lancements', vus.size >= 5, vus.size + ' messages distincts');
+  console.log('   ' + [...vus].slice(0, 4).map((m) => '« ' + m + ' »').join('\n   '));
+}
+
+// ---------- 5. prénom modifiable dans les Réglages ----------
+console.log('\n--- 5. Prénom saisi dans les Réglages');
+{
+  const { page, ctx } = await ouvre(base({ screen: 'reglages' }));
+  await page.waitForFunction(() => !document.querySelector('.am-splash'), null, { timeout: 6000 });
+  const champ = page.locator('input[placeholder="Votre prénom"]');
+  ok('le champ existe dans les Réglages', await champ.count() === 1);
+  ok('il contient « Nadia » par défaut', (await champ.inputValue()) === 'Nadia', JSON.stringify(await champ.inputValue()));
+  await champ.fill('Nadège');
+  await page.waitForTimeout(300);
+  const stocke = await page.evaluate(() => JSON.parse(localStorage.getItem('am_outil_v3')).amNom);
+  ok('le prénom est enregistré', stocke === 'Nadège', JSON.stringify(stocke));
+  await ctx.close();
+  // Ouverture suivante : l'accueil doit saluer le nouveau prénom.
+  // (on repart d'un contexte neuf : le script d'initialisation du test réécrit
+  //  localStorage à chaque navigation, un simple reload remettrait « Nadia »)
+  const suivante = await ouvre(base({ amNom: 'Nadège' }));
+  const t = await texteSplash(suivante.page);
+  ok('l\'accueil salue le nouveau prénom', /Nadège/.test(t || ''), JSON.stringify((t || '').slice(-60)));
+  await suivante.ctx.close();
+}
+
+// ---------- 6. données existantes sans le champ ----------
+console.log('\n--- 6. Sauvegarde antérieure (sans amNom)');
+{
+  const s = base();
+  delete s.amNom;
+  const { page, ctx } = await ouvre(s);
+  const t = await texteSplash(page);
+  ok('valeur par défaut appliquée à l\'ancienne sauvegarde', /Nadia/.test(t || ''));
+  await ctx.close();
+}
+
+// ---------- 7. illustration ----------
+console.log('\n--- 7. Illustration');
+{
+  const { page, errs, ctx } = await ouvre(base());
+  const img = await page.evaluate(() => {
+    const i = document.querySelector('.am-splash-image');
+    if (!i) return null;
+    const cadre = i.parentElement.getBoundingClientRect();
+    const carte = document.querySelector('.am-splash-carte').getBoundingClientRect();
+    return {
+      src: i.src.split('/').pop(), chargee: i.complete && i.naturalWidth > 0,
+      largeur: i.naturalWidth, hauteur: i.naturalHeight,
+      cadreCarre: Math.abs(cadre.width - cadre.height) < 2,
+      pleineLargeur: Math.abs(cadre.width - window.innerWidth) < 2,
+      ancreeEnBas: Math.abs(cadre.bottom - window.innerHeight) < 2,
+      texteAuDessus: carte.bottom <= cadre.top + 1,
+    };
+  });
+  ok('une illustration est affichée', !!img && img.chargee, img && img.src);
+  ok('elle est bien décodée', img && img.largeur === 1024 && img.hauteur === 1024, img && (img.largeur + '×' + img.hauteur));
+  ok('cadre carré : aucun rognage latéral', img && img.cadreCarre);
+  ok('pleine largeur, ancrée en bas', img && img.pleineLargeur && img.ancreeEnBas);
+  ok('le texte ne chevauche jamais l\'image', img && img.texteAuDessus);
+  ok('plus aucun emoji de décor', !/[\u{1F300}-\u{1FAFF}]/u.test(await texteSplash(page)), JSON.stringify(await texteSplash(page)));
+  ok('aucune erreur console', errs.length === 0, errs.slice(0, 2).join(' | '));
+  await ctx.close();
+}
+
+// ---------- 8. rotation des illustrations ----------
+console.log('\n--- 8. Rotation');
+{
+  const vues = new Set();
+  for (let i = 0; i < 16; i++) {
+    const { page, ctx } = await ouvre(base());
+    const src = await page.evaluate(() => {
+      const im = document.querySelector('.am-splash-image');
+      return im ? im.src.split('/').pop() : null;
+    });
+    if (src) vues.add(src);
+    await ctx.close();
+  }
+  ok('les trois illustrations apparaissent sur 16 lancements', vues.size === 3, vues.size + ' distinctes');
+  console.log('   ' + [...vues].join('\n   '));
+}
+
+await browser.close();
+console.log('\n' + (ko === 0 ? 'Toutes les vérifications passent.' : ko + ' vérification(s) en échec.'));
+process.exit(ko ? 1 : 0);

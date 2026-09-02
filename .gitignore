@@ -34,3 +34,6 @@ desktop.ini
 # Cache outils
 .vite/
 .netlify/
+
+# Captures et téléchargements produits par npm test
+tests/captures/

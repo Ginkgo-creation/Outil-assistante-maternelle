@@ -40,6 +40,22 @@ npm run build      # génère le dossier dist/
 npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ```
 
+## Vérifier une modification
+
+```bash
+npm test              # neuf suites, 315 contrôles, environ 6 min
+npm test -- 07        # une seule suite
+```
+
+Les suites construisent l'application, la servent sur un port libre et
+vérifient dans un vrai navigateur : calculs de salaire, photos, autorisation
+signée, cahier de vie imprimable, et comparaison écran par écran avec l'export
+d'origine. Le détail est dans [tests/README.md](tests/README.md).
+
+`playwright` est une dépendance de développement ; l'application, elle, ne
+dépend que de React. Sur une machine neuve, si le navigateur manque :
+`npx playwright install chromium`.
+
 ## Prévisualiser dans VS Code (extension Live Preview)
 
 Live Preview sert des fichiers statiques : il ne sait pas transformer le JSX de
@@ -133,17 +149,21 @@ src/
   App.jsx               état de l'application + logique greffée
   Shell.jsx             cadre commun et aiguillage entre écrans
 
-  screens/              17 composants d'affichage, un par écran ou surcouche
+  screens/              19 composants d'affichage, un par écran ou surcouche
   view/                 modèle de vue : état -> valeurs prêtes à afficher
     vals.js               assembleur
     parts/                une partie par écran
-  logic/                logique métier, par domaine (12 modules)
+  logic/                logique métier, par domaine (19 modules)
   lib/                  utilitaires purs (formatage, CSS, ZIP, OOXML, images,
                         rangement des photos dans IndexedDB)
   data/                 constantes et données d'exemple
   styles/               polices embarquées + styles globaux
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
+
+tests/                  neuf suites de vérification (npm test)
+  run.mjs               lanceur : construit, sert, enchaîne les suites
+  lib/env.mjs           tout ce qui dépend de la machine
 ```
 
 Le détail de l'architecture, des conventions et des points sensibles est dans
