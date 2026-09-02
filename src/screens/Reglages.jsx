@@ -164,6 +164,56 @@ export default function Reglages({ v }) {
             style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
           />
         </div>
+        {/* indemnité d'entretien : minimum conventionnel et mode de calcul */}
+        <div
+          style={{ background: "#fff", borderRadius: "16px", padding: "13px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "10px" }}
+        >
+          <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.45" }}>
+            {v.rEntretienBareme}
+          </div>
+          {v.rEntretienSous ? (
+            <>
+              <div
+                style={{ background: "#FDE7E1", borderRadius: "11px", padding: "10px 12px", display: "flex", flexDirection: "column", gap: "9px" }}
+              >
+                <div style={{ fontSize: "12px", color: "#8C2F1C", fontWeight: "700", lineHeight: "1.45" }}>
+                  Le tarif par défaut est sous ce minimum. Le tarif d'entretien est une clause du contrat : à revoir avec les parents avant de le changer ici.
+                </div>
+                <div
+                  onClick={v.rEntretienAligner}
+                  style={{ alignSelf: "flex-start", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "9px", padding: "7px 13px", fontSize: "12.5px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
+                >
+                  {v.rEntretienAlignerLabel}
+                </div>
+              </div>
+            </>
+          ) : null}
+          {v.rEntretienEnfantsSous ? (
+            <>
+              <div
+                style={{ background: "#FCF1D8", borderRadius: "11px", padding: "10px 12px", fontSize: "12px", color: "#6B4405", fontWeight: "700", lineHeight: "1.45" }}
+              >
+                {v.rEntretienEnfantsTexte}
+                <b>{v.rEntretienEnfantsLabel}</b>
+                {". Le minimum se proratise sur la durée des journées : ouvrez la fiche de l'enfant pour l'ajuster."}
+              </div>
+            </>
+          ) : null}
+          <div
+            onClick={v.rEntretienHoraireBascule}
+            style={{ display: "flex", alignItems: "flex-start", gap: "11px", cursor: "pointer", paddingTop: "2px" }}
+          >
+            <div style={css(v.rEntretienHoraireCheck)}>{v.rEntretienHoraireCoche}</div>
+            <div style={{ flex: "1" }}>
+              <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
+                Calculer l'entretien sur la durée réelle de chaque journée
+              </div>
+              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+                Au lieu d'un forfait par journée d'accueil. Plus juste sur des journées de durées inégales, jamais en dessous de 2,65 € par journée. Cette option change les montants — laissez-la décochée si votre contrat prévoit un forfait.
+              </div>
+            </div>
+          </div>
+        </div>
         <div
           style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
         >

@@ -6,16 +6,49 @@
  * dans logic/paie.js).
  */
 
+import { fmtEur } from '../../lib/format.js';
 import { fmtOctets } from '../../lib/image.js';
 
 export function reglagesVals(app, base) {
   const { st } = base;
+  // ---- indemnité d'entretien : minimum conventionnel ----
+  // L'avertissement ne change aucun montant : il compare le tarif saisi au
+  // minimum du moment (voir logic/entretien.js et data/baremes.js).
+  const bar = app.bareme();
+  const miniRef = app.entretienMiniJourneeReference();
+  const sousMini = app.enfantsEntretienSousMini();
+  const globalSous = (+st.reglages.entretien || 0) < miniRef - 0.005;
+
   return {
     // reglages
     rTaux: app.nfVal('r.taux', st.reglages.taux), rMajor: app.nfVal('r.major', st.reglages.major), rEntretien: app.nfVal('r.entretien', st.reglages.entretien),
     rMidi: app.nfVal('r.midi', st.reglages.midi), rGouter: app.nfVal('r.gouter', st.reglages.gouter), rKm: app.nfVal('r.km', st.reglages.km),
     onRTaux: (e) => app.nfChange('r.taux', e.target.value, v => app.setReglage('taux', v)),
     onRMajor: (e) => app.nfChange('r.major', e.target.value, v => app.setReglage('major', v)),
+    // --- indemnité d'entretien ---
+    rEntretienMini: fmtEur(miniRef),
+    rEntretienBareme: 'Minimum conventionnel depuis le ' + bar.libelle
+      + ' : ' + fmtEur(miniRef) + " pour une journée de 9 h, à proratiser sur la durée réelle.",
+    rEntretienSous: globalSous,
+    rEntretienAligner: () => app.alignerEntretien(null),
+    rEntretienAlignerLabel: 'Mettre à ' + fmtEur(miniRef),
+    // Le minimum dépend de la durée des journées : c'est enfant par enfant
+    // qu'il se juge vraiment.
+    rEntretienEnfantsSous: sousMini.length > 0,
+    rEntretienEnfantsLabel: sousMini.length === 0 ? ''
+      : sousMini.map((e) => e.prenom + ' (' + fmtEur(app.bilanEntretien(e).mini) + ')').join(', '),
+    rEntretienEnfantsTexte: sousMini.length === 0 ? ''
+      : (sousMini.length > 1 ? 'Ces enfants ont' : 'Cet enfant a')
+        + ' un tarif sous le minimum, compte tenu de la durée de ses journées : ',
+    // Mode horaire : désactivé par défaut, il CHANGE les montants.
+    rEntretienHoraire: app.entretienHoraireActif(),
+    rEntretienHoraireCheck: 'width:24px;height:24px;flex:none;border-radius:8px;'
+      + (app.entretienHoraireActif()
+        ? 'background:#5FA98C;border:1.8px solid #5FA98C;'
+        : 'background:#fff;border:1.8px solid #D8D3E6;')
+      + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;cursor:pointer;',
+    rEntretienHoraireCoche: app.entretienHoraireActif() ? '✓' : '',
+    rEntretienHoraireBascule: () => app.basculerEntretienHoraire(),
     onREntretien: (e) => app.nfChange('r.entretien', e.target.value, v => app.setReglage('entretien', v)),
     onRMidi: (e) => app.nfChange('r.midi', e.target.value, v => app.setReglage('midi', v)),
     onRGouter: (e) => app.nfChange('r.gouter', e.target.value, v => app.setReglage('gouter', v)),

@@ -23,6 +23,7 @@ import signature from './logic/signature.js';
 import profil from './logic/profil.js';
 import parents from './logic/parents.js';
 import sections from './logic/sections.js';
+import entretien from './logic/entretien.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -101,6 +102,7 @@ Object.assign(
   signature,
   parents,
   sections,
+  entretien,
   profil,
   exportsMixin,
   splash,

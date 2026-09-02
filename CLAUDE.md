@@ -216,6 +216,58 @@ de la mention. Il n'y a **pas** d'interrupteur pour désactiver la
 proratisation : l'alternative, un mois plein pour un demi-mois, n'est pas une
 option défendable.
 
+### 5.1 quater Indemnité d'entretien — `src/logic/entretien.js`, `src/data/baremes.js`
+
+La valeur livrée par défaut (3,50 €/jour) était **sous le minimum
+conventionnel** pour une journée de 8 h 30. La convention fixe l'indemnité à au
+moins 90 % du minimum garanti pour une journée de neuf heures, à proratiser sur
+la durée réelle, sans descendre sous un plancher par journée.
+
+Au 1ᵉʳ juin 2026 : MG 4,35 € → **0,435 €/h**, **3,92 €** pour neuf heures,
+**plancher 2,65 €** par journée.
+
+```
+minimum de la journée = max(plancher, heures d'accueil × taux horaire)
+```
+
+⚠️ **Deux choses distinctes**, à ne pas confondre en lisant le code :
+
+1. **L'avertissement** est toujours actif. Il compare le tarif au minimum du
+   moment et le signale. Il **ne change aucun montant** — c'est de
+   l'information, elle ne peut pas nuire.
+2. **Le mode horaire** (`optionsJours.entretienHoraire`) est **désactivé par
+   défaut**. Il fait suivre l'indemnité à la durée réelle de chaque journée au
+   lieu du forfait. Il **change les montants** : il ne s'active donc que sur
+   choix explicite, comme les autres ajustements de §5.1.
+
+Autres points en place :
+
+- **`src/data/baremes.js` est le seul endroit où un montant légal est écrit.**
+  Chaque entrée porte sa date d'entrée en vigueur et sa source. Une
+  revalorisation ne doit demander **qu'une entrée de plus en tête**, jamais une
+  recherche dans le code. Ne pas modifier une entrée passée : c'est ce qui
+  permet de savoir quel montant s'appliquait quand. C'est aussi là que se
+  rangeront le SMIC et le minimum de rémunération (constat 03 de l'audit).
+- **Arrondi au centime supérieur** (`arrondiEntretien`) : 0,435 × 9 = 3,915 est
+  publié comme 3,92 €. Arrondir vers le haut évite en plus d'annoncer conforme
+  un tarif inférieur d'un centime.
+- **Le minimum se juge enfant par enfant**, puisqu'il dépend de la durée des
+  journées (`heuresJourContrat` = heures/semaine ÷ jours/semaine). Sans contrat
+  exploitable on retombe sur neuf heures — la comparaison la plus exigeante.
+  Les Réglages affichent le minimum de référence et listent les enfants à
+  revoir ; la fiche porte l'avertissement précis et le bouton qui aligne.
+- **Le tarif reste le dernier mot de l'utilisatrice.** C'est une clause du
+  contrat, négociée avec les parents : l'application prévient et propose
+  d'aligner en un geste, elle ne corrige jamais d'autorité.
+- **La valeur par défaut d'une base neuve est passée à 3,92 €.** Les
+  utilisatrices déjà installées gardent la leur — `loadFromStorage` ne
+  réécrit pas `reglages` — et reçoivent l'avertissement.
+
+⚠️ **Conséquence pour les tests** : les montants de référence des suites 01, 10
+et 11 ont été relevés avec l'ancien tarif de 3,50 €. Elles le reposent
+explicitement (`TARIF_HISTORIQUE`) pour comparer ce qui est comparable. Un test
+qui repartirait de `initialState` sans cela mesurerait le nouveau défaut.
+
 ### 5.2 Stockage des données — `src/logic/storage.js`
 
 - Une seule clé : **`am_outil_v3`** dans `localStorage`. Pas de serveur, pas de
@@ -480,6 +532,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
+| Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
@@ -495,7 +548,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Dix suites, **354 contrôles**, environ six minutes. Le détail de ce que couvre
+Onze suites, **400 contrôles**, environ six minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

@@ -43,7 +43,7 @@ npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ## Vérifier une modification
 
 ```bash
-npm test              # dix suites, 354 contrôles, environ 6 min
+npm test              # onze suites, 400 contrôles, environ 6 min
 npm test -- 07        # une seule suite
 ```
 
@@ -161,7 +161,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  dix suites de vérification (npm test)
+tests/                  onze suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```

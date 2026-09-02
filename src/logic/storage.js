@@ -59,7 +59,10 @@ export default {
         if (!data.obsOpen) data.obsOpen = { autonomie:true, dev:true, langage:true };
         if (data.selObs === undefined) data.selObs = null;
         if (!data.optionsJours || typeof data.optionsJours !== 'object') data.optionsJours = { deduireAbsences:false, majoFerieTrav:0 };
-        else { if (data.optionsJours.deduireAbsences == null) data.optionsJours.deduireAbsences = false; if (data.optionsJours.majoFerieTrav == null) data.optionsJours.majoFerieTrav = 0; }
+        else { if (data.optionsJours.deduireAbsences == null) data.optionsJours.deduireAbsences = false; if (data.optionsJours.majoFerieTrav == null) data.optionsJours.majoFerieTrav = 0;
+          // Mode horaire de l'indemnité d'entretien : ajouté après coup,
+          // désactivé pour tout le monde — il changerait des montants.
+          if (data.optionsJours.entretienHoraire == null) data.optionsJours.entretienHoraire = false; }
         data.natureSheetOpen = false;
         data.timeSheet = null;
         // Nom de l'assistante maternelle : ajouté après coup, valeur par défaut

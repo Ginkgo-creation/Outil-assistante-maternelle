@@ -2,21 +2,13 @@
 // ne bouge tant que les horaires ne sont pas touchés.
 // Suite purement logique : elle n'ouvre pas de navigateur.
 import { SRC } from './lib/env.mjs';
+import { creerApp } from './lib/app.mjs';
 
 const { initialState } = await import(SRC + '/data/seed.js');
-const mods = await Promise.all(
-  ['dates', 'enfants', 'horaires', 'paie', 'saisie', 'numeric', 'storage', 'observations', 'exports']
-    .map((n) => import(SRC + '/logic/' + n + '.js')));
 
-function makeApp(state) {
-  const app = Object.assign({}, ...mods.map((m) => m.default));
-  app.state = JSON.parse(JSON.stringify(state));
-  app._numEdit = {};
-  // setState synchrone : suffisant pour tester la logique
-  app.setState = (patch) => { Object.assign(app.state, typeof patch === 'function' ? patch(app.state) : patch); };
-  app.forceUpdate = () => {};
-  return app;
-}
+// Le tarif d'entretien livré par défaut a changé (minimum conventionnel) ; les
+// montants de référence de cette suite datent d'avant, d'où l'ancien tarif.
+const makeApp = (state) => creerApp(state, (s) => { s.reglages.entretien = 3.5; });
 const en = (app, id) => app.state.enfants.find((e) => e.id === id);
 let ko = 0;
 function ok(nom, cond, detail = '') {

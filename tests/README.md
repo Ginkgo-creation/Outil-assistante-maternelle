@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les dix suites, dans l'ordre (environ 6 min)
+npm test                      # les onze suites, dans l'ordre (environ 6 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -27,6 +27,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `08-sections-fiche.mjs` | sections repliables : défauts, résumés, mémorisation, renvoi depuis le cahier (§5.2 octies) | 29 |
 | `09-fidelite-origine.mjs` | comparaison écran par écran avec `Outil assistante maternelle - v8.html` | 21 écrans |
 | `10-mois-incomplet.mjs` | proratisation du premier et du dernier mois de contrat — et surtout : aucun montant ne bouge sur un mois entier (§5.1 ter) | 39 |
+| `11-indemnite-entretien.mjs` | minimum conventionnel de l'indemnité d'entretien, barèmes datés, mode horaire (§5.1 quater) | 46 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.
@@ -48,6 +49,10 @@ Quand une évolution touche un nouvel écran, ajouter son nom à `ECARTS_VOULUS`
 garder la comparaison utile plutôt que bruyante.
 
 ## Régler ce qui dépend de la machine
+
+`lib/app.mjs` monte une instance d'App hors navigateur pour les suites qui
+vérifient un calcul, et `verifierMixins()` échoue si sa liste de domaines
+s'écarte de celle d'`App.jsx` — l'oubli a déjà eu lieu.
 
 Tout est dans `lib/env.mjs` : URL de l'application, dossier des captures,
 chemin de l'export d'origine. Les suites ne contiennent aucun chemin absolu.

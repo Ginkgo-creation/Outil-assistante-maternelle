@@ -1066,6 +1066,24 @@ export default function Fiche({ v }) {
                 style={{ width: "88px", flex: "none", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
               />
             </div>
+            {/* seule l'indemnité d'entretien a un minimum conventionnel */}
+            {p.alerte ? (
+              <>
+                <div
+                  style={{ background: "#FDE7E1", borderRadius: "10px", padding: "9px 11px", marginTop: "1px", marginBottom: "4px", display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}
+                >
+                  <div style={{ flex: "1", minWidth: "140px", fontSize: "11.5px", color: "#8C2F1C", fontWeight: "700", lineHeight: "1.4" }}>
+                    {p.alerteTexte}
+                  </div>
+                  <div
+                    onClick={p.alerteAction}
+                    style={{ flex: "none", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "9px", padding: "6px 11px", fontSize: "12px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
+                  >
+                    {p.alerteActionLabel}
+                  </div>
+                </div>
+              </>
+            ) : null}
           </Fragment>
         ))}
           </>

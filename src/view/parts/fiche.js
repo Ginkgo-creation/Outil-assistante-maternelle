@@ -52,6 +52,9 @@ export function ficheVals(app, base) {
     { key:'gouter', label:'Repas — goûter', step:'0.05', money:true },
     { key:'km', label:'Indemnité / km', step:'0.01', money:true },
   ];
+  // Indemnité d'entretien : le minimum se proratise sur la durée des
+  // journées, donc il se juge enfant par enfant, pas dans les Réglages.
+  const entr = app.bilanEntretien(en);
   const fichePaieRows = paieDefs.map(d => {
     const ov = (en.paie && en.paie[d.key] != null) ? en.paie[d.key] : '';
     const def = st.reglages[d.key];
@@ -62,6 +65,14 @@ export function ficheVals(app, base) {
       placeholder: d.money ? Number(def).toFixed(2) : String(def),
       hint: ov === '' ? ('Défaut : ' + (d.money ? fmtEur(def) : def + ' %')) : 'Personnalisé',
       onChange: (e) => app.nfChange('paie.' + d.key, e.target.value, v => app.setPaieKey(en.id, d.key, v)),
+      // Seule la ligne « Entretien » porte un minimum légal.
+      alerte: d.key === 'entretien' && entr.sous,
+      alerteTexte: d.key === 'entretien' && entr.sous
+        ? 'Minimum ' + fmtEur(entr.mini) + ' pour des journées de '
+          + fmtH(entr.heuresJour) + (entr.plancherApplique ? ' (plancher conventionnel)' : '')
+        : '',
+      alerteAction: d.key === 'entretien' ? (() => app.alignerEntretien(en.id)) : null,
+      alerteActionLabel: d.key === 'entretien' ? ('Mettre à ' + fmtEur(entr.mini)) : '',
     };
   });
 

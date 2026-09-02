@@ -5,27 +5,23 @@
 // inverse : hors début et fin de contrat, aucun montant ne bouge.
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
+import { creerApp } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
-const mods = await Promise.all(
-  ['dates', 'enfants', 'horaires', 'paie', 'saisie', 'numeric', 'storage', 'observations', 'exports']
-    .map((n) => import(SRC + '/logic/' + n + '.js')));
 const { fmtProrata } = await import(SRC + '/lib/format.js');
+
+// Le tarif d'entretien livré par défaut a changé (minimum conventionnel).
+// Les montants de référence de cette suite ont été relevés avec l'ancien,
+// 3,50 € : on le repose pour comparer ce qui est comparable.
+const TARIF_HISTORIQUE = (s) => { s.reglages.entretien = 3.5; };
 
 let ko = 0;
 const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : '')); };
 const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
 const proche = (a, b) => Math.abs(a - b) < 0.005;
 
-function faire(state) {
-  const app = Object.assign({}, ...mods.map((m) => m.default));
-  app.state = JSON.parse(JSON.stringify(state));
-  app._numEdit = {};
-  app.setState = (o) => Object.assign(app.state, typeof o === 'function' ? o(app.state) : o);
-  app.forceUpdate = () => {};
-  return app;
-}
+const faire = (state) => creerApp(state, TARIF_HISTORIQUE);
 const PLEINE = { days: [8.5, 8.5, 8.5, 8.5, 8.5, 0, 0], midi: 5, gouter: 5, km: 24 };
 const VIDE = { days: [0, 0, 0, 0, 0, 0, 0], midi: 0, gouter: 0, km: 0 };
 
@@ -173,6 +169,7 @@ console.log("\n--- 9. Ce que voit l'utilisatrice");
 const browser = await chromium.launch();
 {
   const s = JSON.parse(JSON.stringify(initialState));
+  TARIF_HISTORIQUE(s);   // mêmes montants de référence que le reste de la suite
   s.onboarded = true;
   s.screen = 'pajemploi';
   s.pajeMonth = '2026-06';

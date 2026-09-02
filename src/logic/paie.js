@@ -167,7 +167,7 @@ export default {
     // paient en entier ; les indemnités sont déjà calculées sur le réel.
     const prorata = this.prorataMois(en, monthKey);
     const salaireFixe = prorata ? this.salaireFixe(en) * prorata.facteur : this.salaireFixe(en);
-    const entretien = raw.jp * this.p(en,'entretien');
+    const entretien = this.entretienMois(en, weeks);
     const repas = raw.midi * this.p(en,'midi') + raw.gout * this.p(en,'gouter');
     const km = raw.km * this.p(en,'km');
     const indemn = entretien + repas + km;
@@ -212,7 +212,7 @@ export default {
     const mult = period === 'annee' ? 12 : 1;
     const hr = raw.hr*mult, jp = raw.jp*mult, midi = raw.midi*mult, gout = raw.gout*mult, km = raw.km*mult;
     const t = this.p(en,'taux');
-    const entret = jp * this.p(en,'entretien');
+    const entret = this.entretienMois(en, weeks) * mult;
     const repas = midi*this.p(en,'midi') + gout*this.p(en,'gouter');
     const kmInd = km * this.p(en,'km');
     const indemn = entret + repas + kmInd;
