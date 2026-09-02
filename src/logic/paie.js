@@ -80,6 +80,71 @@ export default {
     return this.heuresPrevuesMois(en) * 12;
   },
 
+  // ---- mois incomplet : début ou fin de contrat en cours de mois ----
+  /**
+   * Fraction du mois réellement couverte par le contrat.
+   *
+   * La mensualisation suppose un mois entier. Quand le contrat démarre ou
+   * s'arrête en cours de mois, la convention collective proratise le salaire
+   * mensualisé sur les JOURS CALENDAIRES :
+   *
+   *     salaire du mois = salaire mensualisé × jours couverts / jours du mois
+   *
+   * Jours calendaires, pas jours de garde : le dénominateur est le mois
+   * entier, donc le numérateur doit l'être aussi. Un contrat démarrant le
+   * 15 juin donne 16/30 — un peu plus de la moitié du mois — là où compter
+   * les seules journées de garde donnerait 11/30 et sous-paierait.
+   *
+   * ⚠️ Renvoie `null` dès que le mois est entièrement couvert, et c'est le cas
+   * de très loin le plus fréquent. Dans ce cas AUCUN calcul ne change : les
+   * montants déjà déclarés pour les mois ordinaires restent identiques au
+   * centime. Sans date de contrat renseignée, rien ne change non plus.
+   */
+  prorataMois(en, monthKey) {
+    const [y, m] = String(monthKey || '').split('-').map(Number);
+    if (!y || !m) return null;
+    const joursMois = new Date(y, m, 0).getDate();      // jour 0 du mois suivant
+    const premierDuMois = new Date(y, m - 1, 1);
+    const dernierDuMois = new Date(y, m - 1, joursMois);
+    const debut = this.parseDateFR(en && en.debutContrat);
+    const fin = this.parseDateFR(en && en.finContrat);
+
+    // Le mois est entièrement hors contrat. On le signale plutôt que d'afficher
+    // un mois plein : une date mal saisie se voit alors tout de suite, alors
+    // qu'un salaire complet passerait inaperçu.
+    if (debut && debut > dernierDuMois) {
+      return { jours: 0, joursMois, facteur: 0, avant: true, apres: false, entame: false };
+    }
+    if (fin && fin < premierDuMois) {
+      return { jours: 0, joursMois, facteur: 0, avant: false, apres: true, entame: false };
+    }
+
+    const premier = (debut && debut > premierDuMois) ? debut.getDate() : 1;
+    const dernier = (fin && fin < dernierDuMois) ? fin.getDate() : joursMois;
+    if (premier === 1 && dernier === joursMois) return null;   // mois entier
+
+    const jours = Math.max(0, dernier - premier + 1);
+    return {
+      jours, joursMois, facteur: jours / joursMois,
+      premier, dernier,
+      commence: premier > 1,           // le contrat démarre dans ce mois
+      termine: dernier < joursMois,    // le contrat s'arrête dans ce mois
+      avant: false, apres: false, entame: true,
+    };
+  },
+
+  /** Salaire mensualisé du mois, proratisé s'il est incomplet. */
+  salaireFixeMois(en, monthKey) {
+    const pr = this.prorataMois(en, monthKey);
+    return pr ? this.salaireFixe(en) * pr.facteur : this.salaireFixe(en);
+  },
+
+  /** Heures mensualisées du mois, proratisées s'il est incomplet. */
+  heuresPrevuesMoisReel(en, monthKey) {
+    const pr = this.prorataMois(en, monthKey);
+    return pr ? this.heuresPrevuesMois(en) * pr.facteur : this.heuresPrevuesMois(en);
+  },
+
   // heures réelles d'une semaine au-delà du contrat : normales (≤45h) et majorées (>45h)
   weekExtra(en, w, cwOverride) {
     const wt = this.weekTotal(w); const cw = (cwOverride != null ? +cwOverride : (+en.heuresSem || 0));
@@ -97,13 +162,17 @@ export default {
     weeks.forEach((w, i) => { const e = this.weekExtra(en, w, this.cycleOn(en) ? this.heuresPrevuesSemaine(en, monthKey, i) : null); exNormal += e.normal; exMaj += e.maj; });
     const majRate = this.p(en, 'major') / 100;
     const montExtra = exNormal * t + exMaj * t * (1 + majRate);
-    const salaireFixe = this.salaireFixe(en);
+    // Mois incomplet (début ou fin de contrat) : la mensualisation est
+    // proratisée. Les heures en plus, elles, sont réellement faites et se
+    // paient en entier ; les indemnités sont déjà calculées sur le réel.
+    const prorata = this.prorataMois(en, monthKey);
+    const salaireFixe = prorata ? this.salaireFixe(en) * prorata.facteur : this.salaireFixe(en);
     const entretien = raw.jp * this.p(en,'entretien');
     const repas = raw.midi * this.p(en,'midi') + raw.gout * this.p(en,'gouter');
     const km = raw.km * this.p(en,'km');
     const indemn = entretien + repas + km;
     const salaireTotal = salaireFixe + montExtra;
-    const prevues = this.heuresPrevuesMois(en);
+    const prevues = prorata ? this.heuresPrevuesMois(en) * prorata.facteur : this.heuresPrevuesMois(en);
     // ---- ajustements liés aux natures de jours (OFF par défaut → aucun effet) ----
     const opts = this.state.optionsJours || {};
     const counts = this.monthNatureCounts(en, monthKey);
@@ -116,7 +185,7 @@ export default {
       hr: raw.hr, jp: raw.jp, midi: raw.midi, gout: raw.gout, kmCount: raw.km, taux: t,
       heuresPrevues: prevues, ecart: raw.hr - prevues,
       exNormal, exMaj, exTotal: exNormal + exMaj, montExtra,
-      salaireFixe, salaireTotal,
+      salaireFixe, salaireTotal, prorata,
       entretien, repas, km, indemn,
       counts, vJour, deductionAbs, majoFerie, majoPct, dedActive,
       total: salaireTotal + indemn - deductionAbs + majoFerie,
@@ -181,7 +250,7 @@ export default {
 
   monthBreakdown(en, monthKey) {
     const b = this.payBreakdown(en, monthKey);
-    return { hr: b.hr, jp: b.jp, midi: b.midi, gout: b.gout, kmCount: b.kmCount, taux: b.taux, entretien: b.entretien, repas: b.repas, km: b.km, indemn: b.indemn, salaire: b.salaireTotal, salaireFixe: b.salaireFixe, montExtra: b.montExtra, exTotal: b.exTotal, exNormal: b.exNormal, exMaj: b.exMaj, heuresPrevues: b.heuresPrevues, ecart: b.ecart, counts: b.counts, vJour: b.vJour, deductionAbs: b.deductionAbs, majoFerie: b.majoFerie, majoPct: b.majoPct, dedActive: b.dedActive, total: b.total };
+    return { hr: b.hr, jp: b.jp, midi: b.midi, gout: b.gout, kmCount: b.kmCount, taux: b.taux, entretien: b.entretien, repas: b.repas, km: b.km, indemn: b.indemn, salaire: b.salaireTotal, salaireFixe: b.salaireFixe, montExtra: b.montExtra, exTotal: b.exTotal, exNormal: b.exNormal, exMaj: b.exMaj, heuresPrevues: b.heuresPrevues, ecart: b.ecart, counts: b.counts, vJour: b.vJour, deductionAbs: b.deductionAbs, majoFerie: b.majoFerie, majoPct: b.majoPct, dedActive: b.dedActive, prorata: b.prorata, total: b.total };
   },
 
   // ---- annual recap data (shared by screen + export) ----

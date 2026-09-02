@@ -1225,6 +1225,16 @@ export default function Fiche({ v }) {
             style={css(`height:100%;border-radius:5px;background:${v.ficheProgressColor};width:${v.ficheProgressWidth};`)}
           />
         </div>
+        {/* mois incomplet : le total dû n'est pas le salaire mensualisé habituel */}
+        {v.ficheProShow ? (
+          <>
+            <div style={css(v.ficheProStyle)}>
+              <b>{v.ficheProCourt}</b>
+              {" — "}
+              {v.ficheProLong}
+            </div>
+          </>
+        ) : null}
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
             <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Total dû</div>

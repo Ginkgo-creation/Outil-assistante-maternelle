@@ -6,7 +6,7 @@
  * (entretien, repas, kilomètres) ne se déclarent pas comme du salaire.
  */
 
-import { fmtEur, fmtH } from '../../lib/format.js';
+import { fmtEur, fmtH, fmtProrata } from '../../lib/format.js';
 
 export function pajeVals(app, base) {
   const { st, screen } = base;
@@ -26,6 +26,10 @@ export function pajeVals(app, base) {
       emoji: ni.emoji, count: x.n,
       chipStyle: `display:inline-flex;align-items:center;gap:5px;background:${ni.bg};color:${ni.color};border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:800;` };
     });
+    // Mois incomplet : le montant déclaré diffère du salaire mensualisé
+    // habituel. C'est ici que ça compte le plus, puisque c'est ce chiffre
+    // qui est reporté sur Pajemploi.
+    const pro = fmtProrata(b.prorata);
     const pajeDedShow = b.dedActive && b.deductionAbs > 0.004;
     const pajeMajoShow = b.majoFerie > 0.004;
     pajeRows.push({
@@ -34,6 +38,12 @@ export function pajeVals(app, base) {
       prenom: c.prenom,
       heuresLabel: fmtH(b.hr) + ' · ' + b.jp + ' jour' + (b.jp>1?'s':''),
       salaireLabel: fmtEur(b.salaire),
+      proShow: !!pro,
+      proCourt: pro ? pro.court : '',
+      proLong: pro ? pro.long : '',
+      proStyle: pro && pro.alerte
+        ? 'margin-top:9px;background:#FDE7E1;border-radius:10px;padding:9px 11px;font-size:11.5px;font-weight:700;color:#8C2F1C;line-height:1.45;'
+        : 'margin-top:9px;background:#FCF1D8;border-radius:10px;padding:9px 11px;font-size:11.5px;font-weight:700;color:#6B4405;line-height:1.45;',
       salaireSub: (b.montExtra > 0.004 ? ('Mensualisé ' + fmtEur(b.salaireFixe) + ' + ' + fmtH(b.exTotal) + ' en plus') : ('Mensualisé fixe · ' + fmtH(b.hr) + ' réelles')),
       entretienLabel: fmtEur(b.entretien),
       repasLabel: fmtEur(b.repas),
@@ -59,6 +69,7 @@ export function pajeVals(app, base) {
     pajeRows,
     pajeHasRows: pajeRows.length > 0,
     pajeAdjAny: pajeRows.some(r => r.pajeAdjShow),
+    pajeProAny: pajeRows.some(r => r.proShow),
     pajeNoRows: pajeRows.length === 0,
     pajeTotalSalaire: fmtEur(pajeTotSal),
     pajeTotalIndemn: fmtEur(pajeTotInd),

@@ -166,6 +166,56 @@ cette propriété.
 Tout écran affichant un montant le présente comme indicatif, à vérifier avec le
 contrat et la convention collective. Conserver ces mentions.
 
+### 5.1 ter Mois incomplet — début ou fin de contrat en cours de mois
+
+La mensualisation suppose un mois entier. Avant, `debutContrat` et `finContrat`
+n'entraient dans **aucun** calcul (seulement le repère du cycle et l'export
+Excel) : un contrat démarré le 15 affichait un mois plein, soit une
+sur-déclaration de plusieurs centaines d'euros au premier et au dernier mois.
+
+`prorataMois(en, monthKey)` dans `src/logic/paie.js` porte la règle :
+
+```
+salaire du mois = salaire mensualisé × jours couverts / jours du mois
+```
+
+- **Jours calendaires, pas jours de garde.** Le dénominateur est le mois
+  entier, donc le numérateur doit l'être aussi. Un contrat démarrant le 15 juin
+  donne 16/30 ; compter les seules journées de garde donnerait 11/30 et
+  sous-paierait. Le nombre de jours du mois vient du calendrier
+  (`new Date(y, m, 0).getDate()`), jamais d'une constante — février existe.
+- ⚠️ **`prorataMois` renvoie `null` dès que le mois est entièrement couvert**,
+  et c'est le cas de très loin le plus fréquent. Aucun calcul ne change alors,
+  et **aucun montant déjà déclaré pour un mois ordinaire ne bouge** — vérifié
+  au centime sur les données d'exemple par la suite 10, dont les valeurs de
+  référence ont été relevées sur la version d'avant. Sans date de contrat
+  renseignée, rien ne change non plus. Conserver cette propriété.
+- Les bornes ne déclenchent rien à tort : un contrat démarrant le 1er du mois,
+  ou finissant le dernier jour, est un mois entier.
+- **Seule la mensualisation est proratisée.** Les heures en plus sont
+  réellement faites et se paient en entier, majoration comprise ; les
+  indemnités (entretien, repas, km) sont déjà calculées sur le réel.
+- **Les heures mensualisées le sont aussi** (`heuresPrevues`), sans quoi l'écart
+  du « Suivi des heures » afficherait une centaine d'heures manquantes sur un
+  demi-mois normalement travaillé.
+- **Un mois entièrement hors contrat donne 0 € de salaire mensualisé**, avec une
+  mention en rouge qui renvoie aux dates de la fiche. C'est un choix : une date
+  mal saisie se voit alors tout de suite, alors qu'un mois plein passerait
+  inaperçu. La mention est le garde-fou, ne pas la retirer.
+- `fmtProrata(prorata)` dans `src/lib/format.js` met la situation en mots, et
+  distingue par `alerte` ce qui s'explique (une borne de contrat) de ce qui doit
+  inquiéter (un mois hors contrat). La même mention apparaît sur l'écran de
+  déclaration, sur la fiche sous le total dû, et **dans le récapitulatif
+  imprimé** — sans quoi le montant réduit passerait, chez les parents, pour une
+  erreur de l'assistante maternelle.
+
+La méthode est celle documentée par la branche : proratisation du salaire
+mensualisé sur les jours calendaires. Le contrat peut prévoir autre chose,
+notamment pour la période d'adaptation — d'où le « À vérifier avec le contrat »
+de la mention. Il n'y a **pas** d'interrupteur pour désactiver la
+proratisation : l'alternative, un mois plein pour un demi-mois, n'est pas une
+option défendable.
+
 ### 5.2 Stockage des données — `src/logic/storage.js`
 
 - Une seule clé : **`am_outil_v3`** dans `localStorage`. Pas de serveur, pas de
@@ -429,6 +479,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer un libellé, une couleur, une mise en page | `src/screens/<Écran>.jsx` |
 | Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
 | Changer un calcul de montant | `src/logic/paie.js` |
+| Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
@@ -444,7 +495,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Neuf suites, **315 contrôles**, environ six minutes. Le détail de ce que couvre
+Dix suites, **354 contrôles**, environ six minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

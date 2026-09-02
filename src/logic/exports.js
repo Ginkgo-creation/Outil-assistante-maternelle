@@ -6,7 +6,7 @@
  * l'application doit rester un lot de fichiers statiques, sans dépendance.
  */
 
-import { fmtEur, fmtH, MONTHS_FULL } from '../lib/format.js';
+import { fmtEur, fmtH, MONTHS_FULL, fmtProrata } from '../lib/format.js';
 import { makeZip } from '../lib/zip.js';
 import { xmlEsc, sheetXml, wpara } from '../lib/ooxml.js';
 import { REPERES } from '../data/reperes.js';
@@ -27,6 +27,9 @@ export default {
           '<div class="cardhead">'+esc(c.prenom+' '+c.nom)+'</div>'+
           '<div class="meta">'+fmtH(b.hr)+' déclarées · '+b.jp+' jour'+(b.jp>1?'s':'')+" d'activité</div>"+
           '<div class="salbox"><div class="sallbl">Salaire net à déclarer sur Pajemploi</div><div class="salval">'+fmtEur(b.salaire)+'</div><div class="salsub">'+fmtH(b.hr)+' au taux de '+fmtEur(b.taux)+'/h</div></div>'+
+          // Mois incomplet : la note part chez les parents avec le récapitulatif,
+          // sans quoi le montant réduit passerait pour une erreur de l'assistante.
+          (fmtProrata(b.prorata) ? '<div class="prorata">' + esc(fmtProrata(b.prorata).long) + '</div>' : '') +
           '<table class="lines">'+
             '<tr><td>Indemnité d\'entretien</td><td>'+fmtEur(b.entretien)+'</td></tr>'+
             '<tr><td>Repas &amp; goûters</td><td>'+fmtEur(b.repas)+'</td></tr>'+
@@ -54,6 +57,7 @@ export default {
 'body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#2A2540;background:#fff;padding:28px 22px 60px;line-height:1.5;}'+
 'h1{font-size:22px;color:#5A4F9E;margin-bottom:2px;}'+
 '.sub{color:#8C86A8;font-size:13px;font-weight:600;}'+
+'.prorata{background:#FCF1D8;color:#6B4405;border-radius:9px;padding:9px 11px;font-size:12px;font-weight:700;line-height:1.45;margin-top:10px;}'+
 '.note{margin:16px 0 22px;background:#F1EFFA;border-left:4px solid #9D7CDB;border-radius:8px;padding:12px 14px;font-size:12.5px;color:#5A5280;}'+
 '.note b{color:#4A3F8A;}'+
 '.card{border:1px solid #E6E2F3;border-radius:14px;padding:16px 18px;margin-bottom:16px;page-break-inside:avoid;}'+

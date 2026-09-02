@@ -160,6 +160,16 @@ export default function Paje({ v }) {
                     </div>
                     <div style={{ fontSize: "11.5px", opacity: ".9", marginTop: "3px" }}>{r.salaireSub}</div>
                   </div>
+                  {/* mois incomplet : dire pourquoi le montant n'est pas celui du contrat */}
+                  {r.proShow ? (
+                    <>
+                      <div style={css(r.proStyle)}>
+                        <b>{r.proCourt}</b>
+                        {" — "}
+                        {r.proLong}
+                      </div>
+                    </>
+                  ) : null}
                   <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "7px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
                       <span style={{ color: "#6E6884", fontWeight: "700" }}>Indemnité d'entretien</span>

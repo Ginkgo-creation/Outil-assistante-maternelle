@@ -6,7 +6,7 @@
  * enfant (chaque champ appelle `setEnfant`), donc chaque frappe est persistée.
  */
 
-import { fmtEur, fmtH, fmtEcartH, JOURS_ABBR } from '../../lib/format.js';
+import { fmtEur, fmtH, fmtEcartH, fmtProrata, JOURS_ABBR } from '../../lib/format.js';
 import { MENTION_PAPIER } from '../../data/consentement.js';
 import { EMPLACEMENTS_PROFIL } from '../../logic/profil.js';
 import { SECTIONS_FICHE } from '../../logic/sections.js';
@@ -36,6 +36,8 @@ export function ficheVals(app, base) {
   const contratEcart = !!contratHoraires && !contratSuitHoraires;
   const fmtJoursSem = (j) => (Number.isInteger(j) ? String(j) : String(j).replace('.', ','))
     + ' jour' + (j > 1 ? 's' : '');
+  // Mois incomplet : le salaire mensualisé du mois affiché est proratisé.
+  const proMois = fmtProrata(fb.prorata);
   const consent = app.consentementDe(en);
   // Le renvoi depuis le cahier de vie doit OUVRIR la section, pas seulement y
   // faire défiler : sinon le lien conduirait à un bloc replié.
@@ -384,6 +386,12 @@ export function ficheVals(app, base) {
     fichePayMonth: app.monthFull(pm),
     fichePayPrev: () => app.setState({ payMonth: app.shiftMonth(pm,-1) }),
     fichePayNext: () => app.setState({ payMonth: app.shiftMonth(pm,1) }),
+    ficheProShow: !!proMois,
+    ficheProCourt: proMois ? proMois.court : '',
+    ficheProLong: proMois ? proMois.long : '',
+    ficheProStyle: proMois && proMois.alerte
+      ? 'margin-top:10px;background:#FDE7E1;border-radius:11px;padding:10px 12px;font-size:11.5px;font-weight:700;color:#8C2F1C;line-height:1.45;'
+      : 'margin-top:10px;background:#FCF1D8;border-radius:11px;padding:10px 12px;font-size:11.5px;font-weight:700;color:#6B4405;line-height:1.45;',
     ficheDueLabel: fmtEur(ficheDue),
     fichePaidValue: app.nfVal('f.paid', app.paidAmount(en.id, pm) || ''),
     onFichePaid: (e) => app.nfChange('f.paid', e.target.value, v => app.setPaid(en.id, pm, v)),

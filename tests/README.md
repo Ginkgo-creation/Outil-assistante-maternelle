@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les neuf suites, dans l'ordre (environ 6 min)
+npm test                      # les dix suites, dans l'ordre (environ 6 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -26,6 +26,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `07-autorisation-photo.mjs` | texte figé à la signature, deux emplacements fixes, exemplaire papier, noms des parents (§5.2 sexies, §5.2 septies) | 77 |
 | `08-sections-fiche.mjs` | sections repliables : défauts, résumés, mémorisation, renvoi depuis le cahier (§5.2 octies) | 29 |
 | `09-fidelite-origine.mjs` | comparaison écran par écran avec `Outil assistante maternelle - v8.html` | 21 écrans |
+| `10-mois-incomplet.mjs` | proratisation du premier et du dernier mois de contrat — et surtout : aucun montant ne bouge sur un mois entier (§5.1 ter) | 39 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

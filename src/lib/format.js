@@ -47,3 +47,44 @@ export function fmtJours(j) {
 export function fmtEcartH(v) {
   return (v < -0.004 ? '−' : '+') + fmtH(Math.abs(v));
 }
+
+/**
+ * Met en mots un mois incomplet (voir `prorataMois` dans logic/paie.js).
+ *
+ * Renvoie `null` quand le mois est entier — l'affichage ne montre alors rien
+ * de plus, ce qui est le cas de très loin le plus fréquent.
+ *
+ * `alerte` distingue les deux situations : un début ou une fin de contrat en
+ * cours de mois est normal et se contente d'être expliqué ; un mois
+ * entièrement hors contrat révèle une date mal saisie et doit inquiéter.
+ */
+export function fmtProrata(pr) {
+  if (!pr) return null;
+  if (pr.avant) {
+    return {
+      court: 'Hors contrat',
+      long: "Ce mois précède le début du contrat : aucun salaire mensualisé n'est dû."
+        + ' Vérifiez la date de début dans la fiche de l’enfant.',
+      alerte: true,
+    };
+  }
+  if (pr.apres) {
+    return {
+      court: 'Hors contrat',
+      long: 'Ce mois suit la fin du contrat : aucun salaire mensualisé n’est dû.'
+        + ' Vérifiez la date de fin dans la fiche de l’enfant.',
+      alerte: true,
+    };
+  }
+  const fraction = pr.jours + ' des ' + pr.joursMois + ' jours du mois';
+  const cause = (pr.commence && pr.termine) ? 'Contrat commencé et terminé dans le mois'
+    : pr.commence ? 'Début de contrat en cours de mois'
+      : 'Fin de contrat en cours de mois';
+  return {
+    court: 'Proratisé ' + pr.jours + '/' + pr.joursMois + ' jours',
+    long: cause + " : le salaire mensualisé est proratisé sur " + fraction
+      + '. Les heures en plus et les indemnités restent comptées en entier.'
+      + ' À vérifier avec le contrat.',
+    alerte: false,
+  };
+}
