@@ -8,6 +8,7 @@ import RecapHome from './screens/RecapHome.jsx';
 import RecapAnnuel from './screens/RecapAnnuel.jsx';
 import Paje from './screens/Paje.jsx';
 import Conges from './screens/Conges.jsx';
+import Regularisation from './screens/Regularisation.jsx';
 import BottomNav from './screens/BottomNav.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import WeekPickerSheet from './screens/WeekPickerSheet.jsx';
@@ -54,6 +55,7 @@ export default function Shell({ v }) {
         {v.isPaje ? <Paje v={v} /> : null}
         {/* ===================== CONGÉS PAYÉS ===================== */}
         {v.isConges ? <Conges v={v} /> : null}
+        {v.isRegul ? <Regularisation v={v} /> : null}
       </div>
       {/* BOTTOM NAV */}
       <BottomNav v={v} />

@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les douze suites, dans l'ordre (environ 6 min)
+npm test                      # les treize suites, dans l'ordre (environ 7 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -29,6 +29,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `10-mois-incomplet.mjs` | proratisation du premier et du dernier mois de contrat — et surtout : aucun montant ne bouge sur un mois entier (§5.1 ter) | 39 |
 | `11-indemnite-entretien.mjs` | minimum conventionnel de l'indemnité d'entretien, barèmes datés, mode horaire (§5.1 quater) | 46 |
 | `12-minimum-remuneration.mjs` | minimum de rémunération, conversion brut ↔ net, titre professionnel, Alsace-Moselle (§5.1 quinquies) | 51 |
+| `13-regularisation.mjs` | régularisation annuelle : période anniversaire, heures déjà réglées non repayées, écart négatif jamais remboursé (§5.1 sexies) | 42 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

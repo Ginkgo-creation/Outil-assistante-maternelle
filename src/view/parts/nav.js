@@ -5,7 +5,7 @@
  * booléens `isXxx` pilotent l'affichage dans Shell.jsx ; les couleurs
  * `navXxxColor` l'onglet actif. Deux onglets couvrent plusieurs écrans :
  * « Enfants » reste actif sur la fiche, « Récap » sur le sommaire, le récap
- * annuel, Pajemploi et les congés payés.
+ * annuel, Pajemploi, les congés payés et la régularisation annuelle.
  */
 
 export function navVals(app, base) {
@@ -34,7 +34,8 @@ export function navVals(app, base) {
     navDashColor: navColor('dashboard'),
     navSaisieColor: navColor('saisie'),
     navEnfantsColor: (screen === 'enfants' || screen === 'fiche') ? ACT : INACT,
-    navRecapColor: (screen === 'recapHome' || screen === 'recap' || screen === 'pajemploi' || screen === 'conges') ? ACT : INACT,
+    navRecapColor: (screen === 'recapHome' || screen === 'recap' || screen === 'pajemploi' || screen === 'conges'
+      || screen === 'regularisation') ? ACT : INACT,
     navObsColor: navColor('observations'),
     navReglColor: navColor('reglages'),
   };

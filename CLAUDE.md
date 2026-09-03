@@ -309,6 +309,51 @@ Deux minimums coexistent, le plus favorable s'applique :
   concernés) et sur la fiche, ligne « Taux horaire », où le minimum est donné
   **en net et en brut** puisque c'est la confrontation des deux qui manquait.
 
+### 5.1 sexies Régularisation annuelle — `src/logic/regularisation.js`
+
+La mensualisation lisse le salaire sur douze mois à partir d'un nombre de
+semaines d'accueil **programmé**. Quand l'enfant est finalement venu davantage,
+l'écart n'était jamais rattrapé : l'application affichait bien un écart en
+heures dans « Suivi des heures », sans jamais le convertir en euros.
+
+```
+régularisation = (heures réelles − heures déjà payées en plus
+                  − heures mensualisées) × taux horaire
+```
+
+⚠️ **Deux pièges, tous deux couverts par la suite 13.**
+
+1. **Les heures en plus déjà réglées ne comptent pas.** L'application paie
+   chaque mois les heures au-delà du contrat hebdomadaire (`weekExtra`). Les
+   recompter ici les paierait **deux fois** — sur l'exemple de la suite, 540 h
+   au lieu de 60 h.
+2. **Un écart négatif ne se rembourse pas.** La mensualisation garantit le
+   salaire : si l'enfant est venu moins que prévu, rien n'est dû à personne.
+   Seul un écart positif donne lieu à un complément.
+
+Autres points en place :
+
+- **La période court de date anniversaire à date anniversaire**, pas en année
+  civile — c'est ce que prévoit la convention. `moisAnniversaire(en)` la tire de
+  `debutContrat` ; sans date exploitable elle part de janvier, et l'écran le
+  signale en invitant à renseigner la fiche.
+- **Douze mois entiers.** Les deux termes de la comparaison sont pris sur la
+  même fenêtre, donc la comparaison reste exacte ; seul le bord tombe au 1ᵉʳ du
+  mois plutôt qu'au jour anniversaire. L'écran l'écrit. Cette simplification
+  permet de réutiliser `payBreakdown` mois par mois — y compris sa
+  proratisation des mois incomplets (§5.1 ter), qui se compose naturellement.
+- **`dernierePeriodeEchue` recule jusqu'à trouver un terme passé.** Il faut
+  parfois reculer de deux ans : au 15 août, la période ouverte l'an dernier
+  court encore. Reculer d'un seul cran était le premier bug, un test le couvre.
+- **Seuls les mois saisis sont comptés**, des deux côtés à la fois : le
+  résultat reste cohérent sur une année à moitié remplie, et l'écran dit
+  combien de mois sur douze il a pu prendre.
+- Le calcul vaut aussi pour une **année complète**, où il est simplement
+  informatif — la régularisation n'y est pas obligatoire.
+- Écran `screens/Regularisation.jsx`, atteint depuis le sommaire Récap, sur le
+  modèle de Congés payés. Montant **indicatif**, à vérifier avec le contrat,
+  comme partout où l'application affiche un euro.
+
 ### 5.2 Stockage des données — `src/logic/storage.js`
 
 - Une seule clé : **`am_outil_v3`** dans `localStorage`. Pas de serveur, pas de
@@ -577,6 +622,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
+| Calculer une régularisation de fin d'année | `src/logic/regularisation.js` — lire §5.1 sexies, deux pièges |
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
@@ -589,7 +635,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Douze suites, **451 contrôles**, environ six minutes. Le détail de ce que couvre
+Treize suites, **493 contrôles**, environ six minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

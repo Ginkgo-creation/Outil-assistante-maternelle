@@ -25,6 +25,7 @@ import parents from './logic/parents.js';
 import sections from './logic/sections.js';
 import entretien from './logic/entretien.js';
 import remuneration from './logic/remuneration.js';
+import regularisation from './logic/regularisation.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -105,6 +106,7 @@ Object.assign(
   sections,
   entretien,
   remuneration,
+  regularisation,
   profil,
   exportsMixin,
   splash,

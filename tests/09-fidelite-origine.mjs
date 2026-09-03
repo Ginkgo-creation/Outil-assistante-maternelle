@@ -96,6 +96,7 @@ const ECARTS_VOULUS = {
   'fiche-heure': 'idem (même écran, feuille de sélection d\'heure ouverte)',
   'observations': 'onglet devenu « Repères / Activités » (cahier de vie)',
   'observations-editeur': 'idem',
+  'recap-sommaire': 'quatrième entrée : la régularisation annuelle',
   'reglages': 'prénom de l\'assistante maternelle, modèle d\'autorisation, sauvegarde .zip',
   'reglages-options': 'idem (options des natures de jours ouvertes)',
 };

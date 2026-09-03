@@ -163,6 +163,56 @@ export default function RecapHome({ v }) {
             <path d="M9 18l6-6-6-6" />
           </svg>
         </div>
+        <div
+          onClick={v.navRegul}
+          style={{ display: "flex", alignItems: "center", gap: "14px", background: "#fff", borderRadius: "20px", padding: "17px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
+        >
+          <div
+            style={{ width: "48px", height: "48px", flex: "none", borderRadius: "15px", background: "#FBEBDD", display: "flex", alignItems: "center", justifyContent: "center" }}
+          >
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#D2803F"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 20v-6" />
+              <path d="M12 8V4" />
+              <circle cx="12" cy="11" r="3" />
+              <path d="M5 20V9" />
+              <path d="M19 20v-5" />
+            </svg>
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16.5px", fontWeight: "700", color: "#3A3550" }}
+            >
+              Régularisation annuelle
+            </div>
+            <div
+              style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+            >
+              Heures faites contre heures payées, à la date anniversaire du contrat.
+            </div>
+          </div>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#C8C3D6"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ flex: "none" }}
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </div>
       </div>
     </>
   );
