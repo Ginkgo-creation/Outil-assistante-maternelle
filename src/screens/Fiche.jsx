@@ -1045,6 +1045,13 @@ export default function Fiche({ v }) {
         {v.ficheSecs.paie.ouvert ? (
           <>
         <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginBottom: "6px" }}>{v.fichePaieHint}</div>
+        {v.ficheTauxBrut ? (
+          <>
+            <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", marginBottom: "6px" }}>
+              {v.ficheTauxBrut}
+            </div>
+          </>
+        ) : null}
         {(v.fichePaieRows || []).map((p, $index) => (
           <Fragment key={$index}>
             <div

@@ -63,6 +63,10 @@ export default {
           // Mode horaire de l'indemnité d'entretien : ajouté après coup,
           // désactivé pour tout le monde — il changerait des montants.
           if (data.optionsJours.entretienHoraire == null) data.optionsJours.entretienHoraire = false; }
+        // Titre professionnel et Alsace-Moselle : ajoutés après coup, à faux
+        // pour tout le monde — ils décalent le minimum de rémunération.
+        if (data.amTitre == null) data.amTitre = false;
+        if (data.amAlsaceMoselle == null) data.amAlsaceMoselle = false;
         data.natureSheetOpen = false;
         data.timeSheet = null;
         // Nom de l'assistante maternelle : ajouté après coup, valeur par défaut

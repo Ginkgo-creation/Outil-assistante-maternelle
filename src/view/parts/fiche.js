@@ -55,6 +55,8 @@ export function ficheVals(app, base) {
   // Indemnité d'entretien : le minimum se proratise sur la durée des
   // journées, donc il se juge enfant par enfant, pas dans les Réglages.
   const entr = app.bilanEntretien(en);
+  // Taux horaire : saisi en net, comparé à un minimum publié en brut.
+  const rem = app.bilanTaux(en);
   const fichePaieRows = paieDefs.map(d => {
     const ov = (en.paie && en.paie[d.key] != null) ? en.paie[d.key] : '';
     const def = st.reglages[d.key];
@@ -65,14 +67,19 @@ export function ficheVals(app, base) {
       placeholder: d.money ? Number(def).toFixed(2) : String(def),
       hint: ov === '' ? ('Défaut : ' + (d.money ? fmtEur(def) : def + ' %')) : 'Personnalisé',
       onChange: (e) => app.nfChange('paie.' + d.key, e.target.value, v => app.setPaieKey(en.id, d.key, v)),
-      // Seule la ligne « Entretien » porte un minimum légal.
-      alerte: d.key === 'entretien' && entr.sous,
+      // Deux lignes portent un minimum : le taux horaire et l'entretien.
+      alerte: (d.key === 'entretien' && entr.sous) || (d.key === 'taux' && rem.sous),
       alerteTexte: d.key === 'entretien' && entr.sous
         ? 'Minimum ' + fmtEur(entr.mini) + ' pour des journées de '
           + fmtH(entr.heuresJour) + (entr.plancherApplique ? ' (plancher conventionnel)' : '')
-        : '',
-      alerteAction: d.key === 'entretien' ? (() => app.alignerEntretien(en.id)) : null,
-      alerteActionLabel: d.key === 'entretien' ? ('Mettre à ' + fmtEur(entr.mini)) : '',
+        : (d.key === 'taux' && rem.sous
+          ? 'Minimum ' + fmtEur(rem.mini) + ' net, soit ' + fmtEur(rem.miniBrut) + ' brut'
+            + (rem.titre ? ' (titre professionnel)' : '')
+          : ''),
+      alerteAction: d.key === 'entretien' ? (() => app.alignerEntretien(en.id))
+        : d.key === 'taux' ? (() => app.alignerTaux(en.id)) : null,
+      alerteActionLabel: d.key === 'entretien' ? ('Mettre à ' + fmtEur(entr.mini))
+        : d.key === 'taux' && rem.mini != null ? ('Mettre à ' + fmtEur(rem.mini)) : '',
     };
   });
 
@@ -363,6 +370,9 @@ export function ficheVals(app, base) {
     btnIncompleteStyle: isComplete ? segOff : segOn,
     fichePaieRows,
     fichePaieTitle: 'Paramètres de paie de l\'enfant',
+    // Rappel brut/net : la saisie est en net, les minimums sont publiés en brut.
+    ficheTauxBrut: rem.brut == null ? ''
+      : fmtEur(rem.net) + ' net de l’heure, soit environ ' + fmtEur(rem.brut) + ' brut.',
     fichePaieHint: isModeFixe ? 'Taux utilisé pour les heures en plus. Vide = valeur des Réglages.' : 'Laisser vide = valeur des Réglages par défaut',
     // mode de rémunération
     isModeFixe,

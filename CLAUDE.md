@@ -268,6 +268,47 @@ et 11 ont été relevés avec l'ancien tarif de 3,50 €. Elles le reposent
 explicitement (`TARIF_HISTORIQUE`) pour comparer ce qui est comparable. Un test
 qui repartirait de `initialState` sans cela mesurerait le nouveau défaut.
 
+### 5.1 quinquies Minimum de rémunération — `src/logic/remuneration.js`
+
+⚠️ **Le problème que ce fichier résout.** L'application raisonne entièrement en
+**net** — c'est ce que demande Pajemploi. Mais les minimums légaux et
+conventionnels sont publiés en **brut**. Rien ne faisait le pont : on pouvait
+saisir 2,00 € de l'heure sans le moindre avertissement.
+
+Deux minimums coexistent, le plus favorable s'applique :
+
+| Au 1ᵉʳ juin 2026 | Brut / heure |
+| --- | --- |
+| SMIC horaire | 12,31 € |
+| Plancher légal (0,281 × SMIC), par enfant et par heure | 3,46 € |
+| **Minimum conventionnel — celui qui s'applique** | **4,20 €** (3,28 € net) |
+| Avec le titre professionnel de la branche (+ 4 %) | 4,37 € (3,42 € net) |
+| Alsace-Moselle : même brut, net plus bas | 4,20 € (3,23 € net) |
+
+- ⚠️ **La conversion brut ↔ net est INDICATIVE.** Elle suit le rapport publié
+  par la branche entre le minimum brut et son équivalent net (4,20 → 3,28, ou
+  3,23 en Alsace-Moselle), et non un taux de cotisations calculé — celui-ci
+  bouge aussi. Le bulletin de paie de Pajemploi fait seul foi, et les libellés
+  le disent. **Ne pas les adoucir.**
+- **Les deux couples brut/net sont recopiés du barème**, pas déduits. C'est la
+  branche qui publie l'équivalence : la recopier est plus juste que de la
+  recalculer, et une revalorisation ne demande qu'une entrée de plus dans
+  `data/baremes.js` (§5.1 quater).
+- **On calcule les deux minimums** même si le conventionnel l'emporte
+  aujourd'hui : rien ne dit que ce sera toujours le cas. `minimumRetenu()` dit
+  lequel gagne, pour pouvoir l'écrire à l'écran.
+- **`state.amTitre` et `state.amAlsaceMoselle`** sont des propriétés de
+  l'assistante maternelle, pas des tarifs : ils vivent à la racine de l'état,
+  à côté de `amNom`, et non dans `reglages`. Faux par défaut, ajoutés par
+  migration.
+- **Aucun montant déclaré ne change**, y compris en cochant le titre : ces
+  réglages ne servent qu'à situer le taux saisi par rapport au minimum. Comme
+  pour l'entretien, le taux horaire est une clause du contrat — l'application
+  prévient et propose d'aligner, elle ne corrige jamais d'autorité.
+- L'avertissement apparaît dans les Réglages (avec la liste des enfants
+  concernés) et sur la fiche, ligne « Taux horaire », où le minimum est donné
+  **en net et en brut** puisque c'est la confrontation des deux qui manquait.
+
 ### 5.2 Stockage des données — `src/logic/storage.js`
 
 - Une seule clé : **`am_outil_v3`** dans `localStorage`. Pas de serveur, pas de
@@ -532,7 +573,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
-| Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater |
+| Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
@@ -548,7 +589,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Onze suites, **400 contrôles**, environ six minutes. Le détail de ce que couvre
+Douze suites, **451 contrôles**, environ six minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

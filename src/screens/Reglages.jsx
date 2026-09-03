@@ -117,6 +117,76 @@ export default function Reglages({ v }) {
             style={{ width: "84px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
           />
         </div>
+        {/* minimum de rémunération : l'app saisit en net, les minimums sont en brut */}
+        <div
+          style={{ background: "#fff", borderRadius: "16px", padding: "13px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "10px" }}
+        >
+          <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.45" }}>
+            {v.rTauxBaremeLigne}
+          </div>
+          {v.rTauxSous ? (
+            <>
+              <div
+                style={{ background: "#FDE7E1", borderRadius: "11px", padding: "10px 12px", display: "flex", flexDirection: "column", gap: "9px" }}
+              >
+                <div style={{ fontSize: "12px", color: "#8C2F1C", fontWeight: "700", lineHeight: "1.45" }}>
+                  Le taux par défaut est sous ce minimum. Le taux horaire est une clause du contrat : à revoir avec les parents avant de le changer ici.
+                </div>
+                <div
+                  onClick={v.rTauxAligner}
+                  style={{ alignSelf: "flex-start", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "9px", padding: "7px 13px", fontSize: "12.5px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
+                >
+                  {v.rTauxAlignerLabel}
+                </div>
+              </div>
+            </>
+          ) : null}
+          {v.rTauxEnfantsSous ? (
+            <>
+              <div
+                style={{ background: "#FCF1D8", borderRadius: "11px", padding: "10px 12px", fontSize: "12px", color: "#6B4405", fontWeight: "700", lineHeight: "1.45" }}
+              >
+                {v.rTauxEnfantsTexte}
+                <b>{v.rTauxEnfantsLabel}</b>
+                {". Ouvrez la fiche de l'enfant pour l'ajuster."}
+              </div>
+            </>
+          ) : null}
+          <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+            {v.rTauxConversion}
+          </div>
+          <div
+            onClick={v.rTitreBascule}
+            style={{ display: "flex", alignItems: "flex-start", gap: "11px", cursor: "pointer" }}
+          >
+            <div style={css(v.rTitreCheck)}>{v.rTitreCoche}</div>
+            <div style={{ flex: "1" }}>
+              <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
+                Je détiens le titre professionnel de la branche
+              </div>
+              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+                Le minimum de rémunération est alors majoré de 4 %.
+              </div>
+            </div>
+          </div>
+          <div
+            onClick={v.rAlsaceBascule}
+            style={{ display: "flex", alignItems: "flex-start", gap: "11px", cursor: "pointer" }}
+          >
+            <div style={css(v.rAlsaceCheck)}>{v.rAlsaceCoche}</div>
+            <div style={{ flex: "1" }}>
+              <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
+                Je travaille en Alsace-Moselle
+              </div>
+              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+                Une cotisation salariale de plus s'y applique : à brut égal, le net est un peu plus bas.
+              </div>
+            </div>
+          </div>
+          <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", background: "#F4F1FB", borderRadius: "9px", padding: "9px 11px" }}>
+            {v.rTauxIndicatif}
+          </div>
+        </div>
         <div
           style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
         >

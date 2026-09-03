@@ -9,6 +9,11 @@
 import { fmtEur } from '../../lib/format.js';
 import { fmtOctets } from '../../lib/image.js';
 
+/** Le style d'une case à cocher, cochée ou non. */
+const caseACocher = (on) => 'width:24px;height:24px;flex:none;border-radius:8px;'
+  + (on ? 'background:#5FA98C;border:1.8px solid #5FA98C;' : 'background:#fff;border:1.8px solid #D8D3E6;')
+  + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;cursor:pointer;';
+
 export function reglagesVals(app, base) {
   const { st } = base;
   // ---- indemnité d'entretien : minimum conventionnel ----
@@ -19,12 +24,49 @@ export function reglagesVals(app, base) {
   const sousMini = app.enfantsEntretienSousMini();
   const globalSous = (+st.reglages.entretien || 0) < miniRef - 0.005;
 
+  // ---- minimum de rémunération ----
+  // L'application saisit en NET, les minimums sont publiés en BRUT :
+  // la conversion est indicative (voir logic/remuneration.js).
+  const miniNet = app.minimumNetHoraire();
+  const tauxSous = miniNet != null && (+st.reglages.taux || 0) < miniNet - 0.005;
+  const tauxSousEnfants = app.enfantsTauxSousMini();
+  const brutSaisi = app.netVersBrut(+st.reglages.taux || 0);
+
   return {
     // reglages
     rTaux: app.nfVal('r.taux', st.reglages.taux), rMajor: app.nfVal('r.major', st.reglages.major), rEntretien: app.nfVal('r.entretien', st.reglages.entretien),
     rMidi: app.nfVal('r.midi', st.reglages.midi), rGouter: app.nfVal('r.gouter', st.reglages.gouter), rKm: app.nfVal('r.km', st.reglages.km),
     onRTaux: (e) => app.nfChange('r.taux', e.target.value, v => app.setReglage('taux', v)),
     onRMajor: (e) => app.nfChange('r.major', e.target.value, v => app.setReglage('major', v)),
+    // --- minimum de rémunération ---
+    rTauxMiniNet: miniNet == null ? '—' : fmtEur(miniNet),
+    rTauxMiniBrut: fmtEur(app.minimumBrutHoraire()),
+    rTauxBaremeLigne: 'Minimum ' + (app.minimumRetenu() === 'conventionnel' ? 'conventionnel' : 'légal')
+      + ' depuis le ' + bar.libelle + ' : ' + fmtEur(app.minimumBrutHoraire()) + ' brut de l’heure'
+      + (miniNet == null ? '' : ', soit environ ' + fmtEur(miniNet) + ' net.'),
+    rTauxConversion: brutSaisi == null ? ''
+      : 'Votre taux de ' + fmtEur(+st.reglages.taux || 0) + ' net correspond à environ '
+        + fmtEur(brutSaisi) + ' brut.',
+    rTauxIndicatif: 'Conversion indicative : elle suit le rapport publié par la branche entre le'
+      + ' minimum brut et son équivalent net. Le bulletin de paie de Pajemploi fait seul foi.',
+    rTauxSous: tauxSous,
+    rTauxAligner: () => app.alignerTaux(null),
+    rTauxAlignerLabel: miniNet == null ? '' : 'Mettre à ' + fmtEur(miniNet),
+    rTauxEnfantsSous: tauxSousEnfants.length > 0,
+    rTauxEnfantsLabel: tauxSousEnfants.map((e) => e.prenom).join(', '),
+    rTauxEnfantsTexte: tauxSousEnfants.length === 0 ? ''
+      : (tauxSousEnfants.length > 1 ? 'Ces enfants ont' : 'Cet enfant a')
+        + ' un taux horaire sous le minimum : ',
+    // Titre professionnel : + 4 % sur le minimum.
+    rTitre: app.aLeTitre(),
+    rTitreCheck: caseACocher(app.aLeTitre()),
+    rTitreCoche: app.aLeTitre() ? '✓' : '',
+    rTitreBascule: () => app.basculerTitre(),
+    // Alsace-Moselle : une cotisation salariale de plus, donc un net plus bas.
+    rAlsace: app.estAlsaceMoselle(),
+    rAlsaceCheck: caseACocher(app.estAlsaceMoselle()),
+    rAlsaceCoche: app.estAlsaceMoselle() ? '✓' : '',
+    rAlsaceBascule: () => app.basculerAlsaceMoselle(),
     // --- indemnité d'entretien ---
     rEntretienMini: fmtEur(miniRef),
     rEntretienBareme: 'Minimum conventionnel depuis le ' + bar.libelle
@@ -42,11 +84,7 @@ export function reglagesVals(app, base) {
         + ' un tarif sous le minimum, compte tenu de la durée de ses journées : ',
     // Mode horaire : désactivé par défaut, il CHANGE les montants.
     rEntretienHoraire: app.entretienHoraireActif(),
-    rEntretienHoraireCheck: 'width:24px;height:24px;flex:none;border-radius:8px;'
-      + (app.entretienHoraireActif()
-        ? 'background:#5FA98C;border:1.8px solid #5FA98C;'
-        : 'background:#fff;border:1.8px solid #D8D3E6;')
-      + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;cursor:pointer;',
+    rEntretienHoraireCheck: caseACocher(app.entretienHoraireActif()),
     rEntretienHoraireCoche: app.entretienHoraireActif() ? '✓' : '',
     rEntretienHoraireBascule: () => app.basculerEntretienHoraire(),
     onREntretien: (e) => app.nfChange('r.entretien', e.target.value, v => app.setReglage('entretien', v)),

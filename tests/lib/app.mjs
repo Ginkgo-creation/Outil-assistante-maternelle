@@ -17,7 +17,8 @@ import { RACINE, SRC } from './env.mjs';
 export const MIXINS = [
   'storage', 'numeric', 'dates', 'enfants', 'horaires', 'paie', 'saisie',
   'observations', 'activites', 'photos', 'cahier', 'focus', 'consentement',
-  'signature', 'profil', 'parents', 'sections', 'entretien', 'exports',
+  'signature', 'profil', 'parents', 'sections', 'entretien', 'remuneration',
+  'exports',
 ];
 
 /**
