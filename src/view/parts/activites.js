@@ -36,12 +36,15 @@ export function activitesVals(app, base) {
 
   return {
     // --- sous-onglets ---
-    isTabReperes: st.obsTab !== 'activites',
+    // Trois sous-onglets : « Repères » est celui par défaut, donc tout ce qui
+    // n'est ni « Activités » ni « Journée » lui revient.
+    isTabReperes: st.obsTab !== 'activites' && st.obsTab !== 'journee',
     isTabActivites: st.obsTab === 'activites',
     tabReperes: () => app.setObsTab('reperes'),
     tabActivites: () => app.setObsTab('activites'),
-    tabReperesStyle: segStyle(st.obsTab !== 'activites'),
+    tabReperesStyle: segStyle(st.obsTab !== 'activites' && st.obsTab !== 'journee'),
     tabActivitesStyle: segStyle(st.obsTab === 'activites'),
+    tabJourneeStyle: segStyle(st.obsTab === 'journee'),
 
     // --- liste ---
     actShowList: aEnfant && !cur,

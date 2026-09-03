@@ -3,6 +3,11 @@
  *
  * Remplace les `<select>` natifs : sur iPhone, en mode « écran d'accueil », le
  * menu déroulant natif ne s'ouvre pas. Ne pas revenir à un `<select>`.
+ *
+ * La même feuille sert aux horaires du contrat et aux siestes des
+ * transmissions : le rendu est identique, seule la liste d'options et l'action
+ * de validation changent. Un second composant aurait dupliqué trente lignes de
+ * mise en page pour rien.
  */
 
 export function sheetsVals(app, base) {
@@ -25,10 +30,26 @@ export function sheetsVals(app, base) {
     }));
   }
 
+  // ---- la même feuille, pour l'heure d'une sieste ----
+  const sieste = st.transSieste;
+  if (sieste && en && en.id) {
+    const s = (app.transCourante().siestes || [])[sieste.index] || {};
+    const cur = s[sieste.field] || (sieste.field === 'debut' ? '13:00' : '15:00');
+    timeSheetTitle = sieste.field === 'debut' ? 'Début de la sieste' : 'Fin de la sieste';
+    timeSheetSub = 'Sieste ' + (sieste.index + 1) + ' · ' + (en.prenom || '');
+    timeSheetOptions = app.timeOptions().map((t) => ({
+      label: t,
+      style: "text-align:center;border-radius:11px;padding:11px 0;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;cursor:pointer;" + (t === cur
+        ? 'background:#5FA98C;color:#fff;box-shadow:0 4px 10px -4px rgba(47,125,99,.6);'
+        : 'background:#fff;color:#3A3550;box-shadow:0 2px 6px -4px rgba(60,50,90,.25);'),
+      onClick: () => { app.setSieste(sieste.index, sieste.field, t); app.setState({ transSieste: null }); },
+    }));
+  }
+
   return {
-    // sélecteur d'horaire (bottom sheet)
-    timeSheetOpen: !!ts,
-    closeTimeSheet: () => app.setState({ timeSheet: null }),
+    // sélecteur d'horaire (bottom sheet), partagé horaires / siestes
+    timeSheetOpen: !!ts || !!sieste,
+    closeTimeSheet: () => app.setState({ timeSheet: null, transSieste: null }),
     timeSheetTitle, timeSheetSub, timeSheetOptions,
   };
 }

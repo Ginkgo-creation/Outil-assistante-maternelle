@@ -53,7 +53,7 @@ export default {
         // Cahier de vie (activités) : ajouté après coup, absent des sauvegardes
         // antérieures.
         if (!data.activites || typeof data.activites !== 'object') data.activites = {};
-        if (data.obsTab !== 'activites') data.obsTab = 'reperes';
+        if (data.obsTab !== 'activites' && data.obsTab !== 'journee') data.obsTab = 'reperes';
         if (data.selAct === undefined) data.selAct = null;
         if (data.actPeriode !== 'annee' && data.actPeriode !== 'mois') data.actPeriode = 'tout';
         if (!/^\d{4}-\d{2}$/.test(data.actMois || '')) data.actMois = data.selMonth || '2026-06';
@@ -72,6 +72,8 @@ export default {
         // jamais relu du stockage, il se reconstate à la première écriture.
         if (data.derniereSauvegarde === undefined) data.derniereSauvegarde = null;
         if (data.accueilExplique == null) data.accueilExplique = false;
+        // Transmissions quotidiennes : ajoutées après coup.
+        if (!data.transmissions || typeof data.transmissions !== 'object') data.transmissions = {};
         delete data.stockageKo;
         data.natureSheetOpen = false;
         data.timeSheet = null;
@@ -126,7 +128,7 @@ export default {
     // que l'utilisatrice télécharge, et le message tiré au sort provoquerait une
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
-      signature, signatureNom, signatureVide, stockageKo,
+      signature, signatureNom, signatureVide, stockageKo, transJour, transSieste,
       photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
     aEnregistrer.versionDonnees = VERSION_DONNEES;
     const ok = this.ecrireEtVerifier('am_outil_v3', JSON.stringify(aEnregistrer));

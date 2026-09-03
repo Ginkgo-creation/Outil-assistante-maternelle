@@ -37,7 +37,7 @@ console.log('--- 1. Sous-onglets');
 {
   const { page, errs, ctx } = await ouvre(base());
   const t0 = await txt(page);
-  ok('l\'onglet s\'appelle « Observations & activités »', /Observations & activités/.test(t0));
+  ok('l\'onglet s\'appelle « Observations & journées »', /Observations & journées/.test(t0));
   ok('les deux sous-onglets sont là', /Repères/.test(t0) && /Activités/.test(t0));
   ok('« Repères » est affiché par défaut', /tranche de repères/i.test(t0));
   await clic(page, 'Activités');

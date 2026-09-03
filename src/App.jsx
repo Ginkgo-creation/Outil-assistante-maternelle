@@ -28,6 +28,7 @@ import remuneration from './logic/remuneration.js';
 import regularisation from './logic/regularisation.js';
 import conges from './logic/conges.js';
 import veille from './logic/veille.js';
+import transmissions from './logic/transmissions.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -111,6 +112,7 @@ Object.assign(
   regularisation,
   conges,
   veille,
+  transmissions,
   profil,
   exportsMixin,
   splash,

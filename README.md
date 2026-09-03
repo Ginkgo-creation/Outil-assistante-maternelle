@@ -43,7 +43,7 @@ npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ## Vérifier une modification
 
 ```bash
-npm test              # quinze suites, 564 contrôles, environ 8 min
+npm test              # seize suites, 632 contrôles, environ 8 min
 npm test -- 07        # une seule suite
 ```
 
@@ -149,11 +149,11 @@ src/
   App.jsx               état de l'application + logique greffée
   Shell.jsx             cadre commun et aiguillage entre écrans
 
-  screens/              21 composants d'affichage, un par écran ou surcouche
+  screens/              22 composants d'affichage, un par écran ou surcouche
   view/                 modèle de vue : état -> valeurs prêtes à afficher
     vals.js               assembleur
     parts/                une partie par écran
-  logic/                logique métier, par domaine (24 modules)
+  logic/                logique métier, par domaine (25 modules)
   lib/                  utilitaires purs (formatage, CSS, ZIP, OOXML, images,
                         rangement des photos dans IndexedDB)
   data/                 constantes et données d'exemple
@@ -161,7 +161,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  quinze suites de vérification (npm test)
+tests/                  seize suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```

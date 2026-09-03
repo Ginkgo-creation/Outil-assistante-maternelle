@@ -658,6 +658,50 @@ dans le vide. Chaque bloc se replie désormais — **2 372 px**, soit 45 % de mo
   état ni logique, tout vient de `s`. Il évite de recopier quinze lignes dans
   les neuf sections.
 
+### 5.2 undecies Transmissions quotidiennes — `src/logic/transmissions.js`
+
+Le manque fonctionnel le plus visible de l'application : le cahier de vie
+raconte les beaux moments, il ne remplace pas la fiche du jour que chaque
+parent attend le soir. L'onglet Observations porte donc un **troisième
+sous-onglet**, « Journée » (`state.obsTab === 'journee'`).
+
+```js
+state.transmissions[idEnfant]['2026-09-03'] = {
+  siestes: [{ debut, fin }], midi, gouter, biberons,
+  propreteMode, pipis, selles, humeur, temperature, mot,
+}
+```
+
+- ⚠️ **La date est en heure LOCALE** (`aujourdhuiISO()`). `toISOString()`
+  donnerait la veille en début de nuit l'été, et une transmission saisie à 23 h
+  se rangerait au mauvais jour. Le piège existe déjà côté tests (§7).
+- ⚠️ **Volontairement séparé de `activites` et de `observations`.** Les trois
+  répondent à des questions différentes — comment s'est passée la journée,
+  qu'a-t-on fait de beau, où en est le développement — et se consultent sur des
+  rythmes différents. Les mélanger obligerait à filtrer partout. Un test vérifie
+  le cloisonnement dans les deux sens.
+- ⚠️ **`setTrans` clone l'arbre entier.** `state.transmissions` est imbriqué sur
+  deux niveaux (enfant, puis jour) : une mutation en place ne déclencherait pas
+  l'enregistrement, `saveToStorage` comparant les références (§5.2).
+- **Le geste visé est celui du soir**, debout, un enfant dans les bras : tout se
+  choisit d'un appui, les pastilles font des cibles larges, et seuls la
+  température et le mot du soir demandent le clavier. Un second appui sur une
+  pastille l'annule.
+- **On n'ouvre pas l'avenir** : `transSuivPossible` bloque la navigation au-delà
+  d'aujourd'hui — une transmission se remplit le soir, pas avant.
+- **La feuille d'heure est celle des horaires du contrat, réutilisée.**
+  `sheets.js` traite `st.timeSheet` et `st.transSieste` : même rendu, seules la
+  liste d'options et l'action de validation changent. Un second composant aurait
+  dupliqué trente lignes de mise en page (§5.5 : ne pas revenir à un `<select>`).
+- **La page imprimée suit le jour affiché**, comme le cahier de vie suit son
+  filtre (§5.2 quater) : pas de second sélecteur côté impression. Tout texte
+  saisi passe par `esc()`, test d'échappement dédié.
+- `transJour` et `transSieste` sont **transitoires** : retirés par
+  `saveToStorage`, sans quoi le jour consulté serait figé d'une ouverture à
+  l'autre.
+- Les `code` de `data/transmissions.js` sont enregistrés : ne pas les renommer
+  sans migration, ajouter une option en fin de liste.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -707,6 +751,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
+| Ajouter un champ aux transmissions du soir | `src/data/transmissions.js` puis `src/logic/transmissions.js` — lire §5.2 undecies |
 | Changer la taille ou la qualité des photos | `src/lib/image.js` (`TAILLE_MAX`, `TAILLE_VIGNETTE`) |
 | Changer la mise en page du cahier imprimable | `src/logic/cahier.js` (le bloc `<style>`) |
 
@@ -716,7 +761,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Quinze suites, **564 contrôles**, environ six minutes. Le détail de ce que couvre
+Seize suites, **632 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

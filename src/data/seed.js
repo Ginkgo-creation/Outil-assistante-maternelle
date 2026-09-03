@@ -91,6 +91,10 @@ export const initialState = {
   // Veille sur les données (voir logic/veille.js). `stockageKo` est
   // transitoire : il n'est pas enregistré, il se reconstate à chaque
   // écriture.
+  // Transmissions quotidiennes (voir logic/transmissions.js). `transJour`
+  // vaut la date affichée dans l'onglet Journée ; vide = aujourd'hui.
+  transmissions: {},
+  transJour: null,
   derniereSauvegarde: null,
   accueilExplique: false,
   stockageKo: false,

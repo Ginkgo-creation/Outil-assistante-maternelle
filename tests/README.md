@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les quinze suites, dans l'ordre (environ 8 min)
+npm test                      # les seize suites, dans l'ordre (environ 8 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -32,6 +32,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `13-regularisation.mjs` | régularisation annuelle : période anniversaire, heures déjà réglées non repayées, écart négatif jamais remboursé (§5.1 sexies) | 42 |
 | `14-conges-payes.mjs` | acquisition par quatre semaines travaillées, dixième et maintien de salaire comparés (§5.1 septies) | 35 |
 | `15-veille-donnees.mjs` | écriture relue, garde-fou de rendu, purge Safari, suivi de la sauvegarde (§5.2 bis) | 38 |
+| `16-transmissions.mjs` | transmissions du soir : date locale, cloisonnement des trois carnets, page imprimée (§5.2 undecies) | 62 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.
