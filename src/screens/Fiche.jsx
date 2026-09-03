@@ -1011,6 +1011,105 @@ export default function Fiche({ v }) {
             </div>
           </>
         ) : null}
+          {/* ce que le contrat de travail exige en plus */}
+          <div style={{ marginTop: "11px" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Adresse des parents</div>
+            <textarea
+              rows="2"
+              value={v.ficheAdresseParents}
+              onChange={v.onAdresseParents}
+              placeholder="Numéro et rue, code postal, commune"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE", resize: "vertical", lineHeight: "1.5" }}
+            />
+          </div>
+          <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>N° Pajemploi de l'employeur</div>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={v.fichePajemploi}
+                onChange={v.onPajemploi}
+                style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+              />
+            </div>
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Période d'essai</div>
+              <input
+                type="text"
+                autoComplete="off"
+                value={v.fichePeriodeEssai}
+                onChange={v.onPeriodeEssai}
+                placeholder="ex : 2 mois"
+                style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+              />
+            </div>
+          </div>
+          <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.4", marginTop: "5px" }}>
+            {v.fichePeriodeEssaiAide}
+          </div>
+          <div style={{ marginTop: "11px" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Date de paiement du salaire</div>
+            <input
+              type="text"
+              autoComplete="off"
+              value={v.ficheJourPaiement}
+              onChange={v.onJourPaiement}
+              placeholder="ex : le 2 de chaque mois"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ marginTop: "11px" }}>
+            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Indemnité de congés payés versée</div>
+            <div style={{ display: "flex", background: "#F4F1FB", borderRadius: "11px", padding: "3px", gap: "3px" }}>
+              {(v.ficheCongesModaliteOptions || []).map((o, $index) => (
+                <Fragment key={$index}>
+                  <div onClick={o.onPick} style={css(o.style)}>{o.label}</div>
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          <div
+            style={{ marginTop: "11px", display: "flex", alignItems: "center", gap: "11px", background: "#FBFAFE", borderRadius: "13px", padding: "11px 12px" }}
+          >
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>Jours fériés</div>
+              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+                Le 1ᵉʳ mai travaillé est payé double.
+              </div>
+            </div>
+            <div onClick={v.toggleFeries} style={css(v.ficheFeriesStyle)}>{v.ficheFeriesLabel}</div>
+          </div>
+
+          {/* le projet de contrat */}
+          {v.ficheContratComplet ? null : (
+            <div
+              style={{ marginTop: "12px", background: "#FCF1D8", borderRadius: "12px", padding: "11px 13px" }}
+            >
+              <div style={{ fontSize: "12px", color: "#6B4405", fontWeight: "800", lineHeight: "1.45" }}>
+                {v.ficheContratManqueLabel}
+              </div>
+              <div style={{ marginTop: "5px", display: "flex", flexDirection: "column", gap: "3px" }}>
+                {(v.ficheContratManquants || []).map((m, $index) => (
+                  <Fragment key={$index}>
+                    <div style={{ fontSize: "11.5px", color: "#6B4405", fontWeight: "600", lineHeight: "1.4" }}>
+                      · {m}
+                    </div>
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          )}
+          <div
+            onClick={v.ficheContratImprimer}
+            style={{ marginTop: "11px", textAlign: "center", background: "#EFEDF9", borderRadius: "13px", padding: "13px", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#4A3F8A", cursor: "pointer" }}
+          >
+            Projet de contrat de travail
+          </div>
+          <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "6px" }}>
+            {v.ficheContratAide}
+          </div>
           </>
         ) : null}
       </div>

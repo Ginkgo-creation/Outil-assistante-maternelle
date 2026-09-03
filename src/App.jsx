@@ -31,6 +31,8 @@ import veille from './logic/veille.js';
 import transmissions from './logic/transmissions.js';
 import impots from './logic/impots.js';
 import registre from './logic/registre.js';
+import agrement from './logic/agrement.js';
+import contrat from './logic/contrat.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -117,6 +119,8 @@ Object.assign(
   transmissions,
   impots,
   registre,
+  agrement,
+  contrat,
   profil,
   exportsMixin,
   splash,

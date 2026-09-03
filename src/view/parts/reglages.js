@@ -32,12 +32,59 @@ export function reglagesVals(app, base) {
   const tauxSousEnfants = app.enfantsTauxSousMini();
   const brutSaisi = app.netVersBrut(+st.reglages.taux || 0);
 
+  // ---- identité professionnelle (logic/agrement.js) ----
+  // Le contrat de travail exige toutes ces données ; l'agrément et
+  // l'assurance servent en plus aux rappels d'échéance.
+  const ag = app.agrement();
+  const asr = app.assurance();
+  const cap = app.bilanCapacite();
+
   return {
     // reglages
     rTaux: app.nfVal('r.taux', st.reglages.taux), rMajor: app.nfVal('r.major', st.reglages.major), rEntretien: app.nfVal('r.entretien', st.reglages.entretien),
     rMidi: app.nfVal('r.midi', st.reglages.midi), rGouter: app.nfVal('r.gouter', st.reglages.gouter), rKm: app.nfVal('r.km', st.reglages.km),
     onRTaux: (e) => app.nfChange('r.taux', e.target.value, v => app.setReglage('taux', v)),
     onRMajor: (e) => app.nfChange('r.major', e.target.value, v => app.setReglage('major', v)),
+    // --- mon identité professionnelle ---
+    rAmPrenom: st.amNom ?? '',
+    onRAmPrenom: (e) => app.setState({ amNom: e.target.value }),
+    rAmNomFamille: st.amNomFamille ?? '',
+    onRAmNomFamille: (e) => app.setState({ amNomFamille: e.target.value }),
+    rAmAdresse: st.amAdresse ?? '',
+    onRAmAdresse: (e) => app.setState({ amAdresse: e.target.value }),
+    rAmTelephone: st.amTelephone ?? '',
+    onRAmTelephone: (e) => app.setState({ amTelephone: e.target.value }),
+    rAmEmail: st.amEmail ?? '',
+    onRAmEmail: (e) => app.setState({ amEmail: e.target.value }),
+    rAmNomComplet: app.amNomComplet() || '—',
+    // --- agrément ---
+    rAgNumero: ag.numero,
+    onRAgNumero: (e) => app.setAgrement('numero', e.target.value),
+    rAgDelivrePar: ag.delivrePar,
+    onRAgDelivrePar: (e) => app.setAgrement('delivrePar', e.target.value),
+    rAgValidite: ag.validiteFin,
+    onRAgValidite: (e) => app.setAgrement('validiteFin', e.target.value),
+    rAgCapacite: ag.capacite,
+    onRAgCapacite: (e) => app.setAgrement('capacite', e.target.value),
+    // La capacité n'est pas devinée : sans elle, on ne dit rien.
+    rCapaciteShow: cap.connue,
+    rCapaciteLabel: cap.connue
+      ? cap.enCours + ' enfant' + (cap.enCours > 1 ? 's' : '') + ' en cours d’accueil sur '
+        + cap.capacite + ' autorisé' + (cap.capacite > 1 ? 's' : '')
+        + (cap.depassee ? ' — capacité dépassée.' : cap.reste === 0 ? ' — complet.' : '')
+      : '',
+    rCapaciteStyle: cap.depassee
+      ? 'font-size:12px;font-weight:800;color:#8C2F1C;background:#FDE7E1;border-radius:9px;padding:8px 11px;line-height:1.45;'
+      : 'font-size:12px;font-weight:700;color:#2E7D63;background:#E6F0E7;border-radius:9px;padding:8px 11px;line-height:1.45;',
+    // --- assurance responsabilité civile professionnelle ---
+    rAsCompagnie: asr.compagnie,
+    onRAsCompagnie: (e) => app.setAssurance('compagnie', e.target.value),
+    rAsPolice: asr.police,
+    onRAsPolice: (e) => app.setAssurance('police', e.target.value),
+    rAsValidite: asr.validiteFin,
+    onRAsValidite: (e) => app.setAssurance('validiteFin', e.target.value),
+    rIdentiteAide: 'Ces informations figurent sur le contrat de travail et n’entrent dans'
+      + ' aucun calcul. Les dates sont au format JJ/MM/AAAA.',
     // --- veille sur les données ---
     rDerniereSauvegarde: app.libelleDerniereSauvegarde(),
     rSauvegardeAncienne: app.rappelerSauvegarde(),

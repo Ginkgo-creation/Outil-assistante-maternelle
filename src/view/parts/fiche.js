@@ -60,6 +60,9 @@ export function ficheVals(app, base) {
   const entr = app.bilanEntretien(en);
   // Taux horaire : saisi en net, comparé à un minimum publié en brut.
   const rem = app.bilanTaux(en);
+  // Projet de contrat : ce qui manque est listé AVANT d'imprimer, sans quoi
+  // l'utilisatrice découvrirait les pointillés sur le papier.
+  const manqueContrat = app.contratManquants(en);
   const fichePaieRows = paieDefs.map(d => {
     const ov = (en.paie && en.paie[d.key] != null) ? en.paie[d.key] : '';
     const def = st.reglages[d.key];
@@ -399,6 +402,46 @@ export function ficheVals(app, base) {
       onPickFin: () => app.setState({ timeSheet: { day: i, field: 'fin' } }),
     })),
     ficheHorairesResume: app.resumeHoraires(en),
+    // --- l'employeur, pour le contrat de travail ---
+    ficheAdresseParents: en.adresseParents ?? '',
+    onAdresseParents: (e) => app.setEnfant(en.id, { adresseParents: e.target.value }),
+    fichePajemploi: en.numeroPajemploi ?? '',
+    onPajemploi: (e) => app.setEnfant(en.id, { numeroPajemploi: e.target.value }),
+    fichePeriodeEssai: en.periodeEssai ?? '',
+    onPeriodeEssai: (e) => app.setEnfant(en.id, { periodeEssai: e.target.value }),
+    fichePeriodeEssaiAide: 'Deux mois au maximum. Laissé vide, aucune période d’essai'
+      + ' ne s’applique.',
+    ficheJourPaiement: en.jourPaiement ?? '',
+    onJourPaiement: (e) => app.setEnfant(en.id, { jourPaiement: e.target.value }),
+    // Modalité de paiement des congés : une mention obligatoire du contrat.
+    ficheCongesMensuel: en.congesModalite !== 'prise',
+    ficheCongesModaliteOptions: [
+      { code: 'mensuel', label: 'Chaque mois' },
+      { code: 'prise', label: 'À la prise' },
+    ].map((o) => ({
+      label: o.label,
+      style: 'flex:1;text-align:center;border-radius:9px;padding:8px 6px;font-size:12.5px;'
+        + "font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;"
+        + ((o.code === 'prise' ? en.congesModalite === 'prise' : en.congesModalite !== 'prise')
+          ? 'background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);'
+          : 'background:transparent;color:#9892AE;'),
+      onPick: () => app.setEnfant(en.id, { congesModalite: o.code }),
+    })),
+    ficheFeriesLabel: en.ferieTravailles ? 'Travaillés' : 'Non travaillés',
+    ficheFeriesStyle: en.ferieTravailles
+      ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FDE7E1;color:#8C2F1C;border:1.5px solid #E9A392;"
+      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+    toggleFeries: () => app.setEnfant(en.id, { ferieTravailles: !en.ferieTravailles }),
+    // --- le projet de contrat ---
+    ficheContratImprimer: () => app.imprimerContrat(en.id),
+    ficheContratComplet: manqueContrat.length === 0,
+    ficheContratManquants: manqueContrat,
+    ficheContratManqueLabel: manqueContrat.length === 0 ? ''
+      : manqueContrat.length + ' élément' + (manqueContrat.length > 1 ? 's' : '')
+        + ' manque' + (manqueContrat.length > 1 ? 'nt' : '') + ' au contrat :',
+    ficheContratAide: 'Un projet à relire, compléter et signer en deux exemplaires.'
+      + ' L’application assemble ce qu’elle sait ; elle ne garantit pas qu’un contrat'
+      + ' soit complet.',
     ficheDebut: en.debutContrat ?? '',
     ficheFin: en.finContrat ?? '',
     onDebut: (e) => app.setEnfant(en.id, { debutContrat: e.target.value }),

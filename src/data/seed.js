@@ -86,6 +86,14 @@ export const initialState = {
   optionsJours: { deduireAbsences: false, majoFerieTrav: 0, entretienHoraire: false },
   // Propriétés de l'assistante maternelle, pas des tarifs : elles décalent
   // le minimum de rémunération (voir logic/remuneration.js).
+  // Identité professionnelle de l'assistante maternelle : le contrat de
+  // travail les exige toutes (voir logic/agrement.js).
+  amNomFamille: '',
+  amAdresse: '',
+  amTelephone: '',
+  amEmail: '',
+  amAgrement: { numero: '', delivrePar: '', obtenu: '', validiteFin: '', capacite: '' },
+  amAssurance: { compagnie: '', police: '', validiteFin: '' },
   amTitre: false,
   amAlsaceMoselle: false,
   // Veille sur les données (voir logic/veille.js). `stockageKo` est

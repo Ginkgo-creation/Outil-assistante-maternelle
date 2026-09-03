@@ -12,7 +12,9 @@ export default {
   emptyEnfant() {
     return { id:null, prenom:'', nom:'', animal:'🐣', colors:['#C8C3D6','#9892AE'], dateNaissance:'',
       premature:false, semainesAmenorrhee:'', langues:'', structureFamiliale:'', personnesAutorisees:'',
-      parents:'', nomPapa:'', nomMaman:'', tel:'', email:'', allergies:'', traitements:'', sante:'', suivis:'', medical:'',
+      parents:'', nomPapa:'', nomMaman:'', adresseParents:'', numeroPajemploi:'',
+      periodeEssai:'', congesModalite:'mensuel', ferieTravailles:false, jourPaiement:'',
+      tel:'', email:'', allergies:'', traitements:'', sante:'', suivis:'', medical:'',
       sommeil:'', repas:'', proprete:'', activites:'', heuresSem:0, joursSem:0, semaines:0,
       typeAnnee:'Incomplète', salaireFixe:'', heuresMensuPrevues:'', heuresAnneePrevues:'', paie:{}, horaires:null };
   },
@@ -32,7 +34,7 @@ export default {
     const id = 'enf' + Date.now();
     const animals=['🐰','🦉','🐥','🦔','🐢','🐱','🐧','🐹','🐮','🦁'];
     const animal=animals[this.state.enfants.length % animals.length];
-    const nv = { id, animal, prenom:'Nouvel', nom:'enfant', colors, dateNaissance:'', parents:'', nomPapa:'', nomMaman:'', tel:'', email:'', allergies:'', infosMedicales:'', horaires:'', debutContrat:'', finContrat:'', typeAnnee:'Complète', semaines:52, heuresSem:40, joursSem:5, paie:{ taux:null } };
+    const nv = { id, animal, prenom:'Nouvel', nom:'enfant', colors, dateNaissance:'', parents:'', nomPapa:'', nomMaman:'', adresseParents:'', numeroPajemploi:'', periodeEssai:'', congesModalite:'mensuel', ferieTravailles:false, jourPaiement:'', tel:'', email:'', allergies:'', infosMedicales:'', horaires:'', debutContrat:'', finContrat:'', typeAnnee:'Complète', semaines:52, heuresSem:40, joursSem:5, paie:{ taux:null } };
     this.setState({ enfants: [...this.state.enfants, nv], selChild: id, screen: 'fiche' });
   },
 

@@ -843,6 +843,50 @@ state.registreSoins = [
 - La saisie vit dans l'onglet **Journée** : l'enfant et la date y sont déjà, et
   c'est là qu'on se trouve au moment de donner le médicament.
 
+### 5.2 quaterdecies Projet de contrat — `src/logic/contrat.js`, `src/logic/agrement.js`
+
+La fiche contenait déjà presque tout ce qu'un contrat de travail exige. Le
+reconstituer à la main dans un traitement de texte, contrat après contrat, était
+du travail que l'application peut faire.
+
+⚠️ **C'est un PROJET, et le document le dit sur toutes ses pages.**
+L'application ne peut pas garantir qu'un contrat est complet et adapté à une
+situation : elle assemble ce qu'elle sait, laisse en pointillés ce qu'elle
+ignore, liste en tête ce qui manque, et renvoie à la convention collective, au
+relais petite enfance et à la PMI. **Ne pas adoucir ces mentions** — un contrat
+présenté comme définitif alors qu'il omet une clause causerait un tort réel, et
+c'est l'utilisatrice qui le porterait.
+
+⚠️ **Les mentions obligatoires ne s'enlèvent pas.** La convention collective de
+la branche (IDCC 3239) et le code de l'action sociale imposent : identité et
+adresse des deux parties, numéro d'agrément, identité et date de naissance de
+l'enfant, numéro Pajemploi de l'employeur, dates du contrat, horaires
+habituels, rémunération et mensualisation, indemnités, congés et **leurs
+modalités de paiement**, jours fériés, période d'essai si elle est appliquée, et
+les pièces annexes — copie de l'agrément, copie de l'assurance. La suite 20
+vérifie les vingt-neuf mentions une par une : **ajouter une clause à la liste
+du test avant de la retirer du document**, jamais l'inverse.
+
+- ⚠️ **`contratManquants(en)` liste ce qui manque AVANT d'imprimer**, et chaque
+  entrée dit **où** renseigner la donnée (« Réglages », « fiche, Contrat »).
+  Produire un contrat troué sans le dire serait le pire des services.
+- **La période d'essai laissée vide ne s'applique pas**, et le document l'écrit.
+  Deux mois au maximum : ne pas préremplir une durée, ce serait imposer une
+  clause que personne n'a voulue.
+- Tout texte saisi passe par `esc()`, y compris les adresses sur plusieurs
+  lignes — test d'échappement dédié, attributs d'événement compris.
+
+**Identité professionnelle** (`logic/agrement.js`) : ces données n'existaient
+pas, l'application ne connaissait que le prénom (`amNom`). Elles vivent à la
+racine de l'état — `amNomFamille`, `amAdresse`, `amTelephone`, `amEmail`,
+`amAgrement`, `amAssurance` — parce qu'elles décrivent la professionnelle, ni un
+enfant ni un tarif. **Aucune n'entre dans un calcul de paie.**
+
+⚠️ **`bilanCapacite()` ne dit rien sans capacité renseignée.** L'agrément fixe
+un nombre propre à chaque professionnelle : inventer un plafond serait pire que
+de se taire. Les enfants comptés sont ceux dont le contrat **court aujourd'hui**
+— un contrat terminé ou pas encore commencé ne prend pas de place.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -894,6 +938,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Ajouter un document d'autorisation | `src/data/autorisations.js`, en fin de liste — lire §5.2 duodecies |
+| Toucher au projet de contrat | `src/logic/contrat.js` — lire §5.2 quaterdecies, les mentions obligatoires |
 | Inscrire un médicament au registre | `src/logic/registre.js` — lire §5.2 terdecies, obligation légale |
 | Ajouter un champ aux transmissions du soir | `src/data/transmissions.js` puis `src/logic/transmissions.js` — lire §5.2 undecies |
 | Changer la taille ou la qualité des photos | `src/lib/image.js` (`TAILLE_MAX`, `TAILLE_VIGNETTE`) |
@@ -905,7 +950,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Dix-neuf suites, **810 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt suites, **869 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

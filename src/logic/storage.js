@@ -78,6 +78,17 @@ export default {
         if (!data.smicImpots || typeof data.smicImpots !== 'object') data.smicImpots = {};
         // Registre des médicaments : ajouté après coup.
         if (!Array.isArray(data.registreSoins)) data.registreSoins = [];
+        // Identité professionnelle : ajoutée après coup, vide par défaut.
+        if (data.amNomFamille == null) data.amNomFamille = '';
+        if (data.amAdresse == null) data.amAdresse = '';
+        if (data.amTelephone == null) data.amTelephone = '';
+        if (data.amEmail == null) data.amEmail = '';
+        if (!data.amAgrement || typeof data.amAgrement !== 'object') {
+          data.amAgrement = { numero: '', delivrePar: '', obtenu: '', validiteFin: '', capacite: '' };
+        }
+        if (!data.amAssurance || typeof data.amAssurance !== 'object') {
+          data.amAssurance = { compagnie: '', police: '', validiteFin: '' };
+        }
         delete data.stockageKo;
         data.natureSheetOpen = false;
         data.timeSheet = null;

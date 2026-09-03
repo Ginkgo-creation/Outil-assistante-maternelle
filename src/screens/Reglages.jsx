@@ -434,6 +434,182 @@ export default function Reglages({ v }) {
           </div>
         </div>
       </div>
+      {/* identité professionnelle : le contrat de travail l'exige */}
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+      >
+        Mon identité professionnelle
+      </div>
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 17px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "11px" }}
+      >
+        <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+          {v.rIdentiteAide}
+        </div>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Prénom</div>
+            <input
+              type="text"
+              autoComplete="off"
+              value={v.rAmPrenom}
+              onChange={v.onRAmPrenom}
+              placeholder="Nadia"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Nom de famille</div>
+            <input
+              type="text"
+              autoComplete="off"
+              value={v.rAmNomFamille}
+              onChange={v.onRAmNomFamille}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+        <div>
+          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Adresse</div>
+          <textarea
+            rows="2"
+            value={v.rAmAdresse}
+            onChange={v.onRAmAdresse}
+            placeholder="Numéro et rue, code postal, commune"
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE", resize: "vertical", lineHeight: "1.5" }}
+          />
+        </div>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Téléphone</div>
+            <input
+              type="tel"
+              autoComplete="off"
+              value={v.rAmTelephone}
+              onChange={v.onRAmTelephone}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Email</div>
+            <input
+              type="email"
+              autoComplete="off"
+              value={v.rAmEmail}
+              onChange={v.onRAmEmail}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* agrément */}
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 17px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "11px" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}
+        >
+          Mon agrément
+        </div>
+        <div>
+          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Numéro d'agrément</div>
+          <input
+            type="text"
+            autoComplete="off"
+            value={v.rAgNumero}
+            onChange={v.onRAgNumero}
+            placeholder="ex : 31-2024-0142"
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div>
+          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Délivré par</div>
+          <input
+            type="text"
+            autoComplete="off"
+            value={v.rAgDelivrePar}
+            onChange={v.onRAgDelivrePar}
+            placeholder="ex : Conseil départemental de la Haute-Garonne"
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Valable jusqu'au</div>
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              value={v.rAgValidite}
+              onChange={v.onRAgValidite}
+              placeholder="JJ/MM/AAAA"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "none", width: "108px" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Enfants autorisés</div>
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              value={v.rAgCapacite}
+              onChange={v.onRAgCapacite}
+              placeholder="3"
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+        {v.rCapaciteShow ? (
+          <div style={css(v.rCapaciteStyle)}>{v.rCapaciteLabel}</div>
+        ) : null}
+      </div>
+
+      {/* assurance */}
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 17px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "11px" }}
+      >
+        <div
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}
+        >
+          Mon assurance responsabilité civile
+        </div>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Compagnie</div>
+            <input
+              type="text"
+              autoComplete="off"
+              value={v.rAsCompagnie}
+              onChange={v.onRAsCompagnie}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>N° de police</div>
+            <input
+              type="text"
+              autoComplete="off"
+              value={v.rAsPolice}
+              onChange={v.onRAsPolice}
+              style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+            />
+          </div>
+        </div>
+        <div>
+          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Valable jusqu'au</div>
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            value={v.rAsValidite}
+            onChange={v.onRAsValidite}
+            placeholder="JJ/MM/AAAA"
+            style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
+          />
+        </div>
+      </div>
+
       <div
         style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
       >
