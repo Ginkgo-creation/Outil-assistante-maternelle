@@ -78,6 +78,8 @@ export default {
         if (!data.smicImpots || typeof data.smicImpots !== 'object') data.smicImpots = {};
         // Registre des médicaments : ajouté après coup.
         if (!Array.isArray(data.registreSoins)) data.registreSoins = [];
+        // Planification des congés : ajoutée après coup.
+        if (!Array.isArray(data.conges)) data.conges = [];
         // Identité professionnelle : ajoutée après coup, vide par défaut.
         if (data.amNomFamille == null) data.amNomFamille = '';
         if (data.amAdresse == null) data.amAdresse = '';
@@ -151,7 +153,7 @@ export default {
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
       signature, signatureNom, signatureVide, stockageKo, transJour, transSieste,
-      autorisationOuverte, soinBrouillon, jourVue,
+      autorisationOuverte, soinBrouillon, jourVue, congesAnnee,
       photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
     aEnregistrer.versionDonnees = VERSION_DONNEES;
     const ok = this.ecrireEtVerifier('am_outil_v3', JSON.stringify(aEnregistrer));

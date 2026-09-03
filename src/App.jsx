@@ -34,6 +34,7 @@ import registre from './logic/registre.js';
 import agrement from './logic/agrement.js';
 import contrat from './logic/contrat.js';
 import journee from './logic/journee.js';
+import planning from './logic/planning.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -123,6 +124,7 @@ Object.assign(
   agrement,
   contrat,
   journee,
+  planning,
   profil,
   exportsMixin,
   splash,

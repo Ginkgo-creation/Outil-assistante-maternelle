@@ -115,6 +115,10 @@ export const initialState = {
   transJour: null,
   // Jour affiché par la vue journée (logic/journee.js) ; transitoire.
   jourVue: null,
+  // Planification des congés (logic/planning.js). `congesAnnee` est
+  // transitoire : l'année consultée n'a pas à être figée.
+  conges: [],
+  congesAnnee: null,
   derniereSauvegarde: null,
   accueilExplique: false,
   stockageKo: false,

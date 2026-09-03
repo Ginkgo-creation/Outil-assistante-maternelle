@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les vingt-et-une suites, dans l'ordre (environ 10 min)
+npm test                      # les vingt-deux suites, dans l'ordre (environ 10 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -38,6 +38,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `19-registre-medicaments.mjs` | ce que le décret exige de chaque inscription, registre imprimé chronologique (§5.2 terdecies) | 63 |
 | `20-contrat.mjs` | les 29 mentions obligatoires du contrat, ce qui manque annoncé avant, capacité d'agrément (§5.2 quaterdecies) | 59 |
 | `21-vue-journee.mjs` | repérage d'une date dans les semaines, respect du cycle, simultanéité et capacité (§5.2 quindecies) | 59 |
+| `22-planning-conges.mjs` | règle du 1ᵉʳ mars, jours ouvrables, note écrite, rien dans la saisie (§5.2 sexdecies) | 76 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

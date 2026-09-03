@@ -934,6 +934,47 @@ le fixe sur le 1ᵉʳ juillet 2026, qui relève de la semaine du 29 juin.
   ouverture à l'autre.
 - Rien ici ne modifie de données : c'est une lecture.
 
+### 5.2 sexdecies Planification des congés — `src/logic/planning.js`
+
+« Congé AM » existait comme nature de jour, une fois la journée passée. Poser
+ses semaines à l'avance, et noter les absences que les familles annoncent,
+n'était pas possible. Écran atteint depuis l'accueil.
+
+⚠️ **Ce que dit la convention collective**, et qui fait tout l'intérêt de
+l'écran :
+
+- les dates sont fixées **d'un commun accord**, à partir du 1ᵉʳ janvier et
+  **au plus tard le 1ᵉʳ mars** de chaque année ;
+- à défaut d'accord, l'assistante maternelle qui a **plusieurs employeurs**
+  fixe elle-même ses dates : **quatre semaines entre le 1ᵉʳ mai et le
+  31 octobre, et une semaine en hiver**, communiquées **par écrit** au plus
+  tard le 1ᵉʳ mars.
+
+L'écran compte les semaines posées, les situe dans ces deux fenêtres, rappelle
+l'échéance et suit ce qui a été communiqué. **La note imprimable est l'écrit
+que la convention demande** : elle rappelle la règle et porte sa date
+d'édition, qui fait la preuve.
+
+- ⚠️ **Les jours se comptent en OUVRABLES**, dimanche exclu. C'est l'unité des
+  congés payés — 30 jours pour cinq semaines — donc la seule qui se compare aux
+  droits acquis (§5.1 septies). Compter en jours calendaires donnerait 35 pour
+  cinq semaines et fausserait la comparaison. Quatre semaines d'été font donc
+  **24 jours ouvrables**, et c'est ce seuil que l'écran vérifie.
+- ⚠️ **Rien n'est écrit dans `saisie`.** Un congé posé est un projet : le
+  reporter d'office en nature de jour créerait des lignes de saisie pour des
+  dates à venir, et l'application ne touche à la paie que sur choix explicite
+  (§5.1). L'écran le dit, et invite à reporter les journées le moment venu.
+- ⚠️ **Aucun dépassement n'est annoncé sans droits connus.** Sur une base peu
+  remplie, les droits acquis estimés sont faibles ; reprocher un dépassement
+  qu'on ne peut pas établir serait pire que se taire.
+- **Une période dont la fin précède le début compte pour zéro** et le dit, au
+  lieu de rendre un nombre négatif.
+- `congesAnnee` est **transitoire** : l'année consultée n'a pas à être figée
+  d'une ouverture à l'autre.
+- Le type `'famille'` note les vacances qu'une famille annonce, rattachées à
+  l'enfant ; le type `'am'` les congés de l'assistante maternelle, qui valent
+  pour tous les employeurs.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -985,6 +1026,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Ajouter un document d'autorisation | `src/data/autorisations.js`, en fin de liste — lire §5.2 duodecies |
+| Poser des congés à l'avance | `src/logic/planning.js` — lire §5.2 sexdecies, jours ouvrables |
 | Toucher à la vue journée | `src/logic/journee.js` — lire §5.2 quindecies, deux horloges |
 | Toucher au projet de contrat | `src/logic/contrat.js` — lire §5.2 quaterdecies, les mentions obligatoires |
 | Inscrire un médicament au registre | `src/logic/registre.js` — lire §5.2 terdecies, obligation légale |
@@ -998,7 +1040,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Vingt-et-une suites, **928 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-deux suites, **1 004 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
