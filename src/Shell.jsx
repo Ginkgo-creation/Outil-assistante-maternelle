@@ -10,6 +10,7 @@ import Paje from './screens/Paje.jsx';
 import Conges from './screens/Conges.jsx';
 import Regularisation from './screens/Regularisation.jsx';
 import Impots from './screens/Impots.jsx';
+import Journee from './screens/Journee.jsx';
 import BottomNav from './screens/BottomNav.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import WeekPickerSheet from './screens/WeekPickerSheet.jsx';
@@ -105,6 +106,7 @@ export default function Shell({ v }) {
         {v.isConges ? <Conges v={v} /> : null}
         {v.isRegul ? <Regularisation v={v} /> : null}
         {v.isImpots ? <Impots v={v} /> : null}
+        {v.isJournee ? <Journee v={v} /> : null}
       </div>
       {/* BOTTOM NAV */}
       <BottomNav v={v} />

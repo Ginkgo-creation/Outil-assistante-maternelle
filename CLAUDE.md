@@ -887,6 +887,53 @@ un nombre propre à chaque professionnelle : inventer un plafond serait pire que
 de se taire. Les enfants comptés sont ceux dont le contrat **court aujourd'hui**
 — un contrat terminé ou pas encore commencé ne prend pas de place.
 
+### 5.2 quindecies Vue journée — `src/logic/journee.js`
+
+La saisie est organisée par enfant : il n'existait aucune vue montrant un mardi
+avec les trois enfants côte à côte — ce qui est pourtant la façon dont une
+journée se vit, et le seul moyen de voir si la capacité de l'agrément est
+respectée. Écran atteint depuis l'accueil.
+
+⚠️ **Deux horloges, à ne pas confondre.**
+
+- Les **horaires du contrat** donnent un début et une fin : c'est ce qui permet
+  de placer les enfants sur une frise et de repérer les chevauchements. Ils sont
+  **prévus**.
+- Les **heures saisies** ne donnent qu'une durée, pas des bornes. Elles sont
+  **réelles**, et disent si la journée a été plus courte ou plus longue.
+
+La frise repose donc sur le prévu, la durée réelle s'affiche à côté, et l'écran
+l'explique. Placer sur une frise des heures dont on ignore le début serait
+inventer une information.
+
+⚠️ **`creneauPrevu` respecte le cycle pluri-hebdomadaire.** `cycleIndexFor` dit
+quelle semaine du cycle tombe sur la date demandée. Prendre `joursActifs()`
+donnerait la semaine que l'utilisatrice **consulte** dans la fiche, pas celle du
+jour — un contresens invisible et permanent. Un test le couvre en réglant
+`cycleSel` sur la semaine 2 et en vérifiant qu'une date de semaine 1 reste en
+semaine 1.
+
+⚠️ **`repereDuJour` suppose que les semaines pavent les mois sans trou ni
+recouvrement**, ce qui est le cas (`genWeeks` part du premier lundi). Une
+semaine à cheval sur deux mois appartient au mois de son **lundi** : un test
+le fixe sur le 1ᵉʳ juillet 2026, qui relève de la semaine du 29 juin.
+
+- **Qui figure** : les enfants dont le contrat court à cette date et qui ont
+  soit un créneau, soit des heures, soit une nature de jour. Un enfant sans
+  rapport avec ce mardi n'encombre pas la vue.
+- **Une absence retire l'enfant des présents** sans effacer son créneau : le
+  contrat n'a pas changé, seule la journée l'a fait. Il ne compte alors plus
+  dans la simultanéité.
+- **La simultanéité** est le plus grand nombre d'enfants présents au même
+  instant. On ne balaie que les **bornes de créneaux**, seuls instants où le
+  compte peut changer.
+- ⚠️ **Aucun dépassement n'est annoncé sans capacité renseignée** (§5.2
+  quaterdecies) : l'écran invite alors à la saisir, plutôt que de se taire ou
+  d'inventer un plafond.
+- `jourVue` est **transitoire** : le jour consulté n'a pas à survivre d'une
+  ouverture à l'autre.
+- Rien ici ne modifie de données : c'est une lecture.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -938,6 +985,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Ajouter un document d'autorisation | `src/data/autorisations.js`, en fin de liste — lire §5.2 duodecies |
+| Toucher à la vue journée | `src/logic/journee.js` — lire §5.2 quindecies, deux horloges |
 | Toucher au projet de contrat | `src/logic/contrat.js` — lire §5.2 quaterdecies, les mentions obligatoires |
 | Inscrire un médicament au registre | `src/logic/registre.js` — lire §5.2 terdecies, obligation légale |
 | Ajouter un champ aux transmissions du soir | `src/data/transmissions.js` puis `src/logic/transmissions.js` — lire §5.2 undecies |
@@ -950,7 +998,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Vingt suites, **869 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-et-une suites, **928 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

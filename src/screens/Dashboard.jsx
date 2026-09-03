@@ -157,6 +157,52 @@ export default function Dashboard({ v }) {
               </div>
             </>
           ) : null}
+      {/* accès à la vue journée, tous enfants confondus */}
+      <div
+        onClick={v.navJournee}
+        style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
+      >
+        <div
+          style={{ width: "42px", height: "42px", flex: "none", borderRadius: "14px", background: "#DEF1E9", display: "flex", alignItems: "center", justifyContent: "center" }}
+        >
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#2E7D63"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+        </div>
+        <div style={{ flex: "1", minWidth: "0" }}>
+          <div
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700", color: "#3A3550" }}
+          >
+            Ma journée
+          </div>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
+            Tous les enfants sur une frise, et la limite de l'agrément.
+          </div>
+        </div>
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#C8C3D6"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ flex: "none" }}
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </div>
           {/* paiements */}
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}

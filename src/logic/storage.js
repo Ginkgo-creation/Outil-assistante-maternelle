@@ -151,7 +151,7 @@ export default {
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
       signature, signatureNom, signatureVide, stockageKo, transJour, transSieste,
-      autorisationOuverte, soinBrouillon,
+      autorisationOuverte, soinBrouillon, jourVue,
       photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
     aEnregistrer.versionDonnees = VERSION_DONNEES;
     const ok = this.ecrireEtVerifier('am_outil_v3', JSON.stringify(aEnregistrer));

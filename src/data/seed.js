@@ -113,6 +113,8 @@ export const initialState = {
   impotsAnnee: null,
   transmissions: {},
   transJour: null,
+  // Jour affiché par la vue journée (logic/journee.js) ; transitoire.
+  jourVue: null,
   derniereSauvegarde: null,
   accueilExplique: false,
   stockageKo: false,

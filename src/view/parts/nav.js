@@ -42,7 +42,7 @@ export function navVals(app, base) {
     navRecap: () => app.setState({ screen: 'recapHome' }),
     navObservations: () => app.setState({ screen: 'observations' }),
     navReglages: () => app.setState({ screen: 'reglages' }),
-    navDashColor: navColor('dashboard'),
+    navDashColor: (screen === 'dashboard' || screen === 'journee') ? ACT : INACT,
     navSaisieColor: navColor('saisie'),
     navEnfantsColor: (screen === 'enfants' || screen === 'fiche') ? ACT : INACT,
     navRecapColor: (screen === 'recapHome' || screen === 'recap' || screen === 'pajemploi' || screen === 'conges'
