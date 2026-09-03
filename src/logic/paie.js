@@ -272,34 +272,4 @@ export default {
     }
     return { months, tDue, tPaid, tReste: Math.max(0, tDue - tPaid), perChildTotals };
   },
-
-  // ---- estimation congés payés (méthode du 1/10e) ----
-  // Période de référence : 1er juin (endYear-1) → 31 mai (endYear).
-  // Réutilise le salaire déjà calculé (salaire mensualisé + heures en plus),
-  // qui EXCLUT les indemnités (entretien, repas, km).
-  congesData(endYear) {
-    const startYear = endYear - 1;
-    // 12 mois de juin (startYear) à mai (endYear)
-    const monthKeys = [];
-    for (let i = 0; i < 12; i++) {
-      const m0 = 5 + i;                 // juin = index 5
-      const y = startYear + Math.floor(m0 / 12);
-      const m = (m0 % 12) + 1;          // 1..12
-      monthKeys.push(y + '-' + String(m).padStart(2, '0'));
-    }
-    let tCumul = 0, tIndemn = 0, tJours = 0, tMois = 0;
-    const rows = this.state.enfants.map(c => {
-      let cumul = 0, mois = 0;
-      monthKeys.forEach(mk => {
-        if (!this.monthHasData(c.id, mk)) return;
-        const sal = this.monthBreakdown(c, mk).salaire; // salaire net (hors indemnités)
-        if (sal > 0.004) { cumul += sal; mois += 1; }
-      });
-      const indemn = cumul * 0.10;
-      const jours = Math.min(30, 2.5 * mois);
-      tCumul += cumul; tIndemn += indemn; tJours += jours; tMois += mois;
-      return { id: c.id, enfant: c, cumul, mois, indemn, jours };
-    });
-    return { startYear, endYear, monthKeys, rows, tCumul, tIndemn, tJours, tMois };
-  },
 };

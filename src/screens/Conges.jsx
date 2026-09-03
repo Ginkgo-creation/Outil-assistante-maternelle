@@ -91,12 +91,9 @@ export default function Conges({ v }) {
       {/* method note */}
       <div style={{ margin: "14px 22px 0", background: "#EFEDF9", borderRadius: "14px", padding: "13px 15px" }}>
         <div style={{ fontSize: "12.5px", color: "#5A5280", fontWeight: "700", lineHeight: "1.5" }}>
-          <span style={{ color: "#4A3F8A", fontWeight: "800" }}>Méthode du 1/10e :</span>
-          {" l'indemnité estimée vaut "}
-          <b>10 % du salaire net cumulé</b>
-          {" sur la période (salaire mensualisé + heures en plus). Les "}
-          <b>indemnités</b>
-          {" (entretien, repas, km) ne sont pas du salaire et sont exclues."}
+          <span style={{ color: "#4A3F8A", fontWeight: "800" }}>Deux méthodes, la plus favorable :</span>
+          {" "}
+          {v.congesMethodeTexte}
         </div>
       </div>
       {/* legal warning */}
@@ -121,11 +118,9 @@ export default function Conges({ v }) {
           </svg>
           <div style={{ fontSize: "12px", color: "#7A5A18", fontWeight: "700", lineHeight: "1.5" }}>
             <b style={{ color: "#6A4D12" }}>Estimation à vérifier — pas une valeur légale.</b>
-            {" La loi impose de comparer cette indemnité avec la méthode du "}
-            <b>maintien de salaire</b>
-            {" et de retenir le montant "}
-            <b>le plus favorable à la salariée</b>
-            . À vérifier selon le contrat et la convention collective des assistants maternels.
+            {" "}
+            {v.congesAcquisTexte}
+            {" Montants en net, à vérifier selon le contrat et la convention collective des assistants maternels."}
           </div>
         </div>
       </div>
@@ -162,14 +157,36 @@ export default function Conges({ v }) {
                     <div
                       style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", opacity: ".92" }}
                     >
-                      Indemnité estimée · 1/10e
+                      Indemnité estimée · {r.methodeLabel}
                     </div>
                     <div
                       style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "27px", fontWeight: "800", lineHeight: "1.1", marginTop: "3px" }}
                     >
                       {r.indemnLabel}
                     </div>
-                    <div style={{ fontSize: "11.5px", opacity: ".9", marginTop: "3px" }}>10 % du salaire net cumulé</div>
+                    <div style={{ fontSize: "11.5px", opacity: ".9", marginTop: "3px" }}>{r.methodeSousTitre}</div>
+                  </div>
+                  {/* les deux méthodes, celle retenue en vert */}
+                  <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "3px" }}>
+                    <div style={css(r.dixiemeStyle)}>
+                      <span style={{ color: "#6E6884", fontWeight: "700" }}>
+                        Dixième de la rémunération
+                        {r.dixiemeRetenu ? <b style={{ color: "#2E7D63" }}>{"  · retenu"}</b> : null}
+                      </span>
+                      <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.dixiemeLabel}</span>
+                    </div>
+                    <div style={css(r.maintienStyle)}>
+                      <span style={{ color: "#6E6884", fontWeight: "700" }}>
+                        Maintien de salaire
+                        {r.maintienRetenu ? <b style={{ color: "#2E7D63" }}>{"  · retenu"}</b> : null}
+                      </span>
+                      <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.maintienLabel}</span>
+                    </div>
+                    <div
+                      style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", padding: "3px 11px 0", lineHeight: "1.45" }}
+                    >
+                      {r.ecartLabel}
+                    </div>
                   </div>
                   <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "7px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
@@ -177,8 +194,13 @@ export default function Conges({ v }) {
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.cumulLabel}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>Jours acquis estimés</span>
+                      <span style={{ color: "#6E6884", fontWeight: "700" }}>Jours ouvrables acquis</span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.joursLabel}</span>
+                    </div>
+                    <div
+                      style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}
+                    >
+                      {r.joursDetail}
                     </div>
                   </div>
                 </div>

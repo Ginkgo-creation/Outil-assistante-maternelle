@@ -97,6 +97,8 @@ const ECARTS_VOULUS = {
   'observations': 'onglet devenu « Repères / Activités » (cahier de vie)',
   'observations-editeur': 'idem',
   'recap-sommaire': 'quatrième entrée : la régularisation annuelle',
+  'conges': 'les deux méthodes (dixième et maintien de salaire) au lieu du seul dixième,'
+    + ' et acquisition comptée par semaines travaillées',
   'reglages': 'prénom de l\'assistante maternelle, modèle d\'autorisation, sauvegarde .zip',
   'reglages-options': 'idem (options des natures de jours ouvertes)',
 };

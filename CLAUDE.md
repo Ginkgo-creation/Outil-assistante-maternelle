@@ -354,6 +354,42 @@ Autres points en place :
   modèle de Congés payés. Montant **indicatif**, à vérifier avec le contrat,
   comme partout où l'application affiche un euro.
 
+### 5.1 septies Congés payés — `src/logic/conges.js`
+
+Déplacé depuis `paie.js`, où le calcul tenait en quinze lignes et portait deux
+approximations. Les deux sont corrigées.
+
+**Acquisition : 2,5 jours ouvrables par période de QUATRE SEMAINES** de travail
+effectif, arrondis au jour entier supérieur, plafonnés à 30 jours ouvrables.
+L'ancienne version accordait 2,5 jours à tout mois contenant au moins une
+donnée : un mois où l'enfant était venu une seule journée comptait autant qu'un
+mois plein. On compte désormais les semaines réellement travaillées
+(`semainesTravaillees`), ce qui suppose que les semaines pavent les mois sans
+trou ni recouvrement — c'est le cas, voir `genWeeks`.
+
+**Indemnité : les DEUX méthodes sont calculées et la plus favorable retenue**,
+comme la loi l'impose :
+
+- le **dixième** de la rémunération de la période de référence ;
+- le **maintien de salaire**, soit `(jours / 6) × heures de la semaine × taux` —
+  une semaine de congé compte six jours ouvrables, une semaine de travail vaut
+  ses heures habituelles.
+
+L'ancienne version ne calculait que la première et se contentait de nommer la
+seconde : l'écran mentionnait une comparaison que personne ne faisait. Les deux
+montants sont maintenant affichés côte à côte, celui retenu mis en avant, avec
+l'écart entre les deux.
+
+- ⚠️ **Les montants sont en NET**, comme partout dans l'application, indemnités
+  d'entretien, de repas et de kilomètres exclues — ce ne sont pas des salaires.
+  La loi raisonne en brut ; le rapport entre les deux méthodes est le même dans
+  les deux monnaies, donc la comparaison tient. Le montant reste une estimation
+  et l'écran le dit.
+- Laquelle gagne dépend du cas : sur une année pleine c'est le dixième, sur une
+  période partielle c'est le maintien — les deux situations sont couvertes par
+  la suite 14.
+- Période de référence inchangée : 1ᵉʳ juin (N-1) → 31 mai (N).
+
 ### 5.2 Stockage des données — `src/logic/storage.js`
 
 - Une seule clé : **`am_outil_v3`** dans `localStorage`. Pas de serveur, pas de
@@ -635,7 +671,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Treize suites, **493 contrôles**, environ six minutes. Le détail de ce que couvre
+Quatorze suites, **528 contrôles**, environ six minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

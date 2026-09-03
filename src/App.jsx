@@ -26,6 +26,7 @@ import sections from './logic/sections.js';
 import entretien from './logic/entretien.js';
 import remuneration from './logic/remuneration.js';
 import regularisation from './logic/regularisation.js';
+import conges from './logic/conges.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -107,6 +108,7 @@ Object.assign(
   entretien,
   remuneration,
   regularisation,
+  conges,
   profil,
   exportsMixin,
   splash,
