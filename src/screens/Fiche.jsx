@@ -499,12 +499,12 @@ export default function Fiche({ v }) {
               <div
                 style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#9892AE", textTransform: "uppercase" }}
               >
-                Consentement des parents
+                Autorisations des parents
               </div>
               <div
                 style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700", marginTop: "3px" }}
               >
-                {v.ficheConsentResume}
+                {v.ficheAutorisationsBilan}
               </div>
             </div>
             <div
@@ -516,6 +516,33 @@ export default function Fiche({ v }) {
 
           {v.ficheConsentOuvert ? (
             <>
+          {/* les cinq documents : une ligne chacun, celui ouvert se déplie */}
+          <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "5px" }}>
+            {(v.ficheAutorisations || []).map((a, $index) => (
+              <Fragment key={$index}>
+                <div onClick={a.onOuvrir} style={css(a.ligneStyle)}>
+                  <span style={{ flex: "none", fontSize: "16px", lineHeight: "1" }}>{a.emoji}</span>
+                  <div style={{ flex: "1", minWidth: "0" }}>
+                    <div style={{ fontSize: "13px", fontWeight: "800", color: "#3A3550" }}>{a.titre}</div>
+                  </div>
+                  <span style={css(a.etatStyle)}>{a.etat}</span>
+                  <span style={{ flex: "none", fontSize: "12px", color: "#7C77A0" }}>{a.chevron}</span>
+                </div>
+              </Fragment>
+            ))}
+          </div>
+          <div
+            style={{ marginTop: "12px", display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "10px" }}
+          >
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#3A3550" }}
+            >
+              {v.ficheAutorisationTitre}
+            </div>
+            <div style={{ flex: "none", fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>
+              {v.ficheDocResume}
+            </div>
+          </div>
           {/* Les noms viennent de la fiche : on les rappelle, sans les redemander. */}
           <div
             style={{ marginTop: "12px", background: v.ficheConsentSansNoms ? "#FAEEDA" : "#F4F1FB", borderRadius: "11px", padding: "10px 12px", fontSize: "11.5px", fontWeight: "700", lineHeight: "1.45", color: v.ficheConsentSansNoms ? "#633806" : "#5A5280" }}
@@ -535,7 +562,7 @@ export default function Fiche({ v }) {
           <div
             style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "6px" }}
           >
-            Modifiable dans les Réglages. Le texte réellement signé est conservé tel quel.
+            {v.ficheDocSourceTexte}
           </div>
 
           {/* deux emplacements : l'autorisation relève des deux parents */}

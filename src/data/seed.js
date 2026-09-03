@@ -93,6 +93,8 @@ export const initialState = {
   // écriture.
   // Transmissions quotidiennes (voir logic/transmissions.js). `transJour`
   // vaut la date affichée dans l'onglet Journée ; vide = aujourd'hui.
+  // Le document d'autorisation ouvert dans la fiche ; transitoire.
+  autorisationOuverte: null,
   transmissions: {},
   transJour: null,
   derniereSauvegarde: null,

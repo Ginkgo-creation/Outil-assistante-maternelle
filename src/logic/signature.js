@@ -20,9 +20,16 @@ const EPAISSEUR = 2.6;
 
 export default {
   // ---------- ouverture / fermeture ----------
-  ouvrirSignature(idEnfant, index) {
+  /**
+   * Ouvre la feuille de signature.
+   *
+   * `code` est le document signé (§5.2 duodecies) : il est retenu dans l'état
+   * de la feuille, sans quoi valider écrirait la signature sur l'autorisation
+   * photo quel que soit le document ouvert.
+   */
+  ouvrirSignature(idEnfant, index, code) {
     this.setState({
-      signature: { idEnfant, index },
+      signature: { idEnfant, index, code: code || this.codeAutorisation() },
       signatureNom: this.nomSignataireSuggere(idEnfant, index),
       signatureVide: true,
     });
@@ -135,7 +142,7 @@ export default {
       window.alert("La signature n'a pas pu être enregistrée (espace de stockage insuffisant).");
       return;
     }
-    this.enregistrerConsentement(sig.idEnfant, sig.index, { nom, photoId: id });
+    this.enregistrerConsentement(sig.idEnfant, sig.index, { nom, photoId: id }, sig.code);
     this.fermerSignature();
     this.rafraichirStatsPhotos();
   },

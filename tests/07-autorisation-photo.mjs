@@ -65,7 +65,7 @@ console.log('--- 1. Le texte affiché dans la fiche');
 {
   const { page, errs, ctx } = await ouvre(base());
   const t = await txt(page);
-  ok('un bloc « Consentement des parents » existe', /consentement des parents/i.test(t));
+  ok('un bloc « Autorisations des parents » existe', /autorisations des parents/i.test(t));
   ok('le texte nomme l\'enfant', /sur l'enfant Léa Moreau/.test(t));
   ok('il nomme l\'assistante maternelle', /autorise\(nt\) Nadia, assistante maternelle agréée/.test(t));
   ok('il rappelle la date de naissance', /né\(e\) le 12\/02\/2024/.test(t));
@@ -100,7 +100,7 @@ console.log('\n--- 2. Signature électronique');
   await clic(page, 'Enregistrer la signature');
   await page.waitForTimeout(900);
   const st = await stock(page);
-  const c = st.enfants.find((e) => e.id === 'lea').consentement;
+  const c = st.enfants.find((e) => e.id === 'lea').autorisations.photo;
   ok('la signature est enregistrée à l emplacement 1', !!c && (c.signatures||[]).filter(Boolean).length === 1 && !!c.signatures[0] && !c.signatures[1]);
   ok('avec le nom du signataire', c.signatures[0].nom === 'Thomas Moreau', c.signatures[0].nom);
   ok('avec la date', /^\d{4}-\d{2}-\d{2}T/.test(c.signatures[0].date), c.signatures[0].date);
@@ -127,7 +127,7 @@ console.log('\n--- 3. Exemplaire papier');
   const { page, ctx } = await ouvre(s);
   await clic(page, 'Exemplaire papier signé et conservé');
   await page.waitForTimeout(400);
-  const c = (await stock(page)).enfants.find((e) => e.id === 'lea').consentement;
+  const c = (await stock(page)).enfants.find((e) => e.id === 'lea').autorisations.photo;
   ok('la case papier est enregistrée', c.papier.signe === true);
   ok('avec sa date', /^\d{4}-\d{2}-\d{2}T/.test(c.papier.date || ''), c.papier.date);
   ok('le bilan devient complet', /Autorisation complète/.test(await txt(page)), (await txt(page)).match(/Autorisation[^\n]*/)?.[0]);
@@ -146,7 +146,7 @@ console.log('\n--- 4. Autorisation imprimable');
   await popup.waitForFunction(() => !/Préparation/.test(document.body.innerText), null, { timeout: 15000 });
   await popup.waitForTimeout(400);
   const t = await popup.evaluate(() => document.body.innerText);
-  ok('le document a un titre clair', /autorisation de photographier/i.test(t));
+  ok('le document a un titre clair', /autorisation — photographier l’enfant/i.test(t));
   ok('il nomme l\'enfant', /Léa Moreau/.test(t));
   ok('il reprend le texte', /Lu et approuvé/.test(t));
   ok('il rappelle l\'obligation du papier', /complément, pas un remplacement/.test(t));
@@ -173,7 +173,7 @@ console.log('\n--- 5. Conservation');
   ok('le tracé est pris en compte', /Signature tracée/.test(await txt(page)));
   await clic(page, 'Enregistrer la signature');
   await page.waitForTimeout(1200);
-  const idSig = (await stock(page)).enfants.find((e) => e.id === 'lea').consentement.signatures[0].photoId;
+  const idSig = (await stock(page)).enfants.find((e) => e.id === 'lea').autorisations.photo.signatures[0].photoId;
   // le ménage des orphelines ne doit pas l'effacer
   for (let i = 0; i < 2; i++) {
     await page.reload({ waitUntil: 'load' });
@@ -223,15 +223,15 @@ console.log('\n--- 8. Bloc repliable');
   const { page, errs, ctx } = await ouvre(base({ consentOuvert: false }));
   const t = await txt(page);
   ok('replié par défaut', !/Lu et approuvé/.test(t));
-  ok('un résumé reste visible', /Rien de signé/.test(t));
+  ok('un résumé compte les documents complets', /0 sur 5 complète/.test(t));
   const ferme = await page.evaluate(() => document.querySelector('.om-screen').scrollHeight);
-  await clic(page, 'Consentement des parents');
+  await clic(page, 'Autorisations des parents');
   await page.waitForTimeout(400);
   ok('un appui déplie', /Lu et approuvé/.test(await txt(page)));
   const ouvert = await page.evaluate(() => document.querySelector('.om-screen').scrollHeight);
   ok('le repli économise de la place', ouvert - ferme > 400, (ouvert - ferme) + ' px');
   ok("l'état est mémorisé", (await stock(page)).consentOuvert === true);
-  await clic(page, 'Consentement des parents');
+  await clic(page, 'Autorisations des parents');
   await page.waitForTimeout(400);
   ok('un second appui replie', !/Lu et approuvé/.test(await txt(page)));
   ok('aucune erreur console', errs.length === 0, errs.slice(0, 2).join(' | '));
@@ -290,8 +290,8 @@ console.log('\n--- 10. Noms des parents');
     en.nomPapa === 'Thomas Moreau' && en.nomMaman === 'Camille Moreau',
     JSON.stringify([en.nomPapa, en.nomMaman]));
   ok('rien n est dupliqué dans le consentement',
-    !en.consentement || en.consentement.parents === undefined,
-    JSON.stringify(en.consentement && en.consentement.parents));
+    !en.autorisations || !en.autorisations.photo || en.autorisations.photo.parents === undefined,
+    JSON.stringify(en.autorisations && en.autorisations.photo && en.autorisations.photo.parents));
   ok('le sous-titre de la fiche les reprend', /Thomas Moreau & Camille Moreau/.test(t));
   ok('les emplacements de signature portent leur nom',
     /papa/i.test(t) && /maman/i.test(t));

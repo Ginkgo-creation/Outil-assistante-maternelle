@@ -5,8 +5,14 @@
  * à l'écran est un complément, le papier reste obligatoire — et l'interface le
  * dit clairement.
  *
+ * ⚠️ **Cinq documents, pas un.** Le module portait la seule autorisation
+ * photo ; il porte maintenant les cinq de `data/autorisations.js`, repérés par
+ * leur `code`. Chaque méthode prend un code en dernier paramètre, qui vaut
+ * `photo` par défaut : les appels existants continuent donc de fonctionner
+ * sans changement, et c'est volontaire.
+ *
  * Forme des données, sur l'enfant :
- *   enfant.consentement = {
+ *   enfant.autorisations[code] = {
  *     version,                 // version du texte au moment de la signature
  *     texte,                   // le texte EXACTEMENT tel que signé, figé
  *     signatures: [ { nom, date, photoId } ],   // 0 = papa, 1 = maman
@@ -18,21 +24,45 @@
  */
 
 import { VERSION_TEXTE, TEXTE_CONSENTEMENT_DEFAUT, remplirTexte, MENTION_PAPIER } from '../data/consentement.js';
+import { AUTORISATIONS, AUTORISATION_DEFAUT, autorisationInfo } from '../data/autorisations.js';
 import { supprimerPhoto, lirePhoto } from '../lib/photostore.js';
 
 const auj = () => new Date().toISOString();
 
 export default {
-  /** Le modèle de texte en vigueur (modifiable dans les Réglages). */
-  modeleConsentement() {
-    const t = (this.state.consentementTexte || '').trim();
-    return t || TEXTE_CONSENTEMENT_DEFAUT;
+  /** Le document actuellement ouvert dans la fiche. */
+  codeAutorisation() { return this.state.autorisationOuverte || AUTORISATION_DEFAUT; },
+
+  /**
+   * Sélectionne un document. La liste des cinq se lit comme une bande
+   * d'onglets : le détail suit toujours la sélection, il n'y a pas de repli
+   * par document — c'est le bloc entier qui se replie, une fois.
+   */
+  ouvrirAutorisation(code) {
+    this.setState({ autorisationOuverte: code, consentOuvert: true, ancre: null });
+  },
+
+  /**
+   * Le modèle de texte d'un document.
+   *
+   * Seule l'autorisation photo est modifiable dans les Réglages — c'est celle
+   * qui existait, et son texte personnalisé doit continuer d'être respecté.
+   * Les quatre autres partent de leur modèle livré ; les rendre tous
+   * modifiables demanderait cinq champs dans les Réglages pour un besoin qui
+   * ne s'est pas manifesté.
+   */
+  modeleConsentement(code = AUTORISATION_DEFAUT) {
+    if (code === AUTORISATION_DEFAUT) {
+      const t = (this.state.consentementTexte || '').trim();
+      return t || TEXTE_CONSENTEMENT_DEFAUT;
+    }
+    return autorisationInfo(code).texte;
   },
 
   /** Texte à afficher pour un enfant, repères remplacés. */
-  texteConsentement(en) {
-    const c = this.consentementDe(en);
-    const brut = c.texte || this.modeleConsentement();
+  texteConsentement(en, code = AUTORISATION_DEFAUT) {
+    const c = this.consentementDe(en, code);
+    const brut = c.texte || this.modeleConsentement(code);
     return remplirTexte(brut, {
       // Les noms viennent de la fiche (« Nom du papa » / « Nom de la maman ») :
       // saisis une seule fois, ils remplissent le « Je soussigné(e) » du texte.
@@ -43,14 +73,35 @@ export default {
     });
   },
 
-  consentementDe(en) {
-    const c = (en && en.consentement) || {};
+  /**
+   * L'état d'un document pour un enfant.
+   *
+   * ⚠️ Repli sur `enfant.consentement` pour l'autorisation photo : c'est là
+   * qu'elle vivait. La migration la déplace (§5.2 duodecies), mais lire les
+   * deux emplacements évite de perdre une signature si une sauvegarde
+   * antérieure est restaurée sans repasser par la migration.
+   */
+  consentementDe(en, code = AUTORISATION_DEFAUT) {
+    const parCode = (en && en.autorisations) || {};
+    const c = parCode[code]
+      || (code === AUTORISATION_DEFAUT ? (en && en.consentement) : null)
+      || {};
     return {
+      code,
       version: c.version || VERSION_TEXTE,
       texte: c.texte || '',
       signatures: this._deuxEmplacements(c.signatures),
       papier: c.papier || { signe: false, date: null },
     };
+  },
+
+  /** Écrit l'état d'un document, sous `enfant.autorisations[code]`. */
+  _ecrireAutorisationEnfant(idEnfant, code, valeur) {
+    const en = (this.state.enfants || []).find((e) => e.id === idEnfant);
+    if (!en) return;
+    const tout = JSON.parse(JSON.stringify(en.autorisations || {}));
+    tout[code] = valeur;
+    this.setEnfant(idEnfant, { autorisations: tout });
   },
 
   /**
@@ -65,32 +116,32 @@ export default {
   },
 
   /** Enregistre une signature à l'emplacement demandé (0 ou 1). */
-  enregistrerConsentement(idEnfant, index, { nom, photoId }) {
+  enregistrerConsentement(idEnfant, index, { nom, photoId }, code = AUTORISATION_DEFAUT) {
     const en = (this.state.enfants || []).find((e) => e.id === idEnfant); if (!en) return;
-    const c = JSON.parse(JSON.stringify(this.consentementDe(en)));
+    const c = JSON.parse(JSON.stringify(this.consentementDe(en, code)));
     // Le texte est figé à la première signature : c'est lui qui fait foi.
-    if (!c.texte) { c.texte = this.modeleConsentement(); c.version = VERSION_TEXTE; }
+    if (!c.texte) { c.texte = this.modeleConsentement(code); c.version = VERSION_TEXTE; }
     c.signatures = this._deuxEmplacements(c.signatures);
     const ancienne = c.signatures[index];
     c.signatures[index] = { nom, date: auj(), photoId };
-    this.setEnfant(idEnfant, { consentement: c });
+    this._ecrireAutorisationEnfant(idEnfant, code, c);
     if (ancienne && ancienne.photoId) {
       this._oublierPhoto(ancienne.photoId);
       supprimerPhoto(ancienne.photoId).catch(() => {});
     }
   },
 
-  retirerSignature(idEnfant, index) {
+  retirerSignature(idEnfant, index, code = AUTORISATION_DEFAUT) {
     if (!window.confirm('Retirer cette signature ? Cette action est définitive.')) return;
     const en = (this.state.enfants || []).find((e) => e.id === idEnfant); if (!en) return;
-    const c = JSON.parse(JSON.stringify(this.consentementDe(en)));
+    const c = JSON.parse(JSON.stringify(this.consentementDe(en, code)));
     c.signatures = this._deuxEmplacements(c.signatures);
     const sig = c.signatures[index];
     // On VIDE l'emplacement, on ne le retire pas de la liste : sinon la
     // signature du parent 2 remonterait à la place du parent 1, et se
     // retrouverait attribuée à la mauvaise personne.
     c.signatures[index] = null;
-    this.setEnfant(idEnfant, { consentement: c });
+    this._ecrireAutorisationEnfant(idEnfant, code, c);
     if (sig && sig.photoId) {
       this._oublierPhoto(sig.photoId);
       supprimerPhoto(sig.photoId).catch(() => {}).then(() => this.rafraichirStatsPhotos());
@@ -98,20 +149,30 @@ export default {
   },
 
   /** Coche « exemplaire papier signé et conservé ». */
-  basculerPapier(idEnfant) {
+  basculerPapier(idEnfant, code = AUTORISATION_DEFAUT) {
     const en = (this.state.enfants || []).find((e) => e.id === idEnfant); if (!en) return;
-    const c = JSON.parse(JSON.stringify(this.consentementDe(en)));
+    const c = JSON.parse(JSON.stringify(this.consentementDe(en, code)));
     const signe = !(c.papier && c.papier.signe);
     c.papier = { signe, date: signe ? auj() : null };
-    if (!c.texte) { c.texte = this.modeleConsentement(); c.version = VERSION_TEXTE; }
-    this.setEnfant(idEnfant, { consentement: c });
+    if (!c.texte) { c.texte = this.modeleConsentement(code); c.version = VERSION_TEXTE; }
+    this._ecrireAutorisationEnfant(idEnfant, code, c);
   },
 
-  /** Identifiants d'image des signatures : à conserver au ménage et à sauvegarder. */
+  /**
+   * Identifiants d'image des signatures : à conserver au ménage et à
+   * sauvegarder (§5.2 quinquies).
+   *
+   * ⚠️ On balaie les DEUX formes : la nouvelle (`enfant.autorisations`) et
+   * l'ancienne (`enfant.consentement`). Une signature oubliée ici serait
+   * effacée par le ménage des orphelines. Balayer les deux coûte trois
+   * lignes et met la migration à l'abri de ses propres ratés.
+   */
   signaturesReferencees() {
     const out = [];
+    const ajouter = (liste) => (liste || []).forEach((s) => { if (s && s.photoId) out.push(s.photoId); });
     (this.state.enfants || []).forEach((e) => {
-      ((e.consentement && e.consentement.signatures) || []).forEach((s) => { if (s && s.photoId) out.push(s.photoId); });
+      ajouter(e.consentement && e.consentement.signatures);
+      Object.values(e.autorisations || {}).forEach((a) => ajouter(a && a.signatures));
     });
     return out;
   },
@@ -119,16 +180,17 @@ export default {
   // ---------- version imprimable ----------
   // Même mécanique que le cahier de vie : la fenêtre est ouverte AVANT le
   // travail asynchrone, sinon le navigateur la bloque (le geste est consommé).
-  async imprimerAutorisation(idEnfant) {
+  async imprimerAutorisation(idEnfant, code = AUTORISATION_DEFAUT) {
     const en = (this.state.enfants || []).find((e) => e.id === idEnfant) || this.getEn(this.state.selChild);
     if (!en || !en.id) return;
     const w = window.open('', '_blank');
     if (!w) { window.alert("Veuillez autoriser l'ouverture des fenêtres pour imprimer l'autorisation."); return; }
-    w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Autorisation photo</title>'
+    const titre = autorisationInfo(code).titre.replace(/[<>&"]/g, '');
+    w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + titre + '</title>'
       + '</head><body style="font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:#6E6884;padding:40px;'
       + 'text-align:center">Préparation du document…</body></html>');
     try {
-      await this._ecrireAutorisation(w, en);
+      await this._ecrireAutorisation(w, en, code);
     } catch (e) {
       w.document.open();
       w.document.write('<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;padding:32px">'
@@ -137,11 +199,12 @@ export default {
     }
   },
 
-  async _ecrireAutorisation(w, en) {
+  async _ecrireAutorisation(w, en, code = AUTORISATION_DEFAUT) {
     const esc = (s) => String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const c = this.consentementDe(en);
-    const texte = this.texteConsentement(en);
+    const c = this.consentementDe(en, code);
+    const texte = this.texteConsentement(en, code);
+    const modele = autorisationInfo(code);
     const nomEnfant = ((en.prenom || '') + ' ' + (en.nom || '')).trim();
 
     // Les signatures déjà recueillies sont reproduites ; les emplacements
@@ -176,7 +239,7 @@ export default {
 
     const doc = '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-      + '<title>Autorisation photo — ' + esc(nomEnfant) + '</title><style>'
+      + '<title>' + esc(modele.titre) + ' — ' + esc(nomEnfant) + '</title><style>'
       + '*{box-sizing:border-box;margin:0;padding:0}'
       + 'body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#2A2540;'
         + 'background:#fff;padding:22px 22px 60px;line-height:1.55;max-width:780px;margin:0 auto}'
@@ -213,7 +276,7 @@ export default {
       + '</div>'
       + '<div class="aide" id="aide" hidden>Votre navigateur n\'a pas pu fermer cette page. '
         + 'Fermez cet onglet pour revenir à l\'application.</div>'
-      + '<h1>Autorisation de photographier</h1>'
+      + '<h1>Autorisation — ' + esc(modele.titre) + '</h1>'
       + '<div class="enfant">' + esc(nomEnfant) + (en.dateNaissance ? ' · né(e) le ' + esc(en.dateNaissance) : '') + '</div>'
       + '<div class="texte">' + esc(texte) + '</div>'
       + '<div class="papier">' + esc(MENTION_PAPIER) + '</div>'

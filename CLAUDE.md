@@ -702,6 +702,61 @@ state.transmissions[idEnfant]['2026-09-03'] = {
 - Les `code` de `data/transmissions.js` sont enregistrés : ne pas les renommer
   sans migration, ajouter une option en fin de liste.
 
+### 5.2 duodecies Cinq autorisations — `src/data/autorisations.js`
+
+L'autorisation photo était aboutie mais seule. Quatre documents du même genre
+manquaient : **sorties, transport en véhicule, soins et médicaments, jeux
+d'eau**. Toute la machinerie existait — texte figé à la signature, deux
+emplacements, exemplaire papier, version imprimable : `logic/consentement.js`
+la porte désormais pour les cinq.
+
+**Chaque méthode prend un `code` en dernier paramètre, qui vaut `photo` par
+défaut.** Les appels existants continuent donc de fonctionner sans changement,
+et c'est volontaire : la généralisation ne devait rien casser.
+
+```js
+enfant.autorisations[code] = { version, texte, signatures: [.., ..], papier }
+```
+
+- ⚠️ **`enfant.consentement` n'est PAS supprimé par la migration.**
+  `signaturesReferencees()` balaie les deux formes. Une signature oubliée là
+  serait effacée par le ménage des orphelines (§5.2 quinquies) ; balayer les
+  deux coûte trois lignes et met la migration à l'abri de ses propres ratés,
+  notamment si une sauvegarde antérieure est restaurée sans repasser par elle.
+- ⚠️ **`ouvrirSignature` retient le code du document.** Sans cela, valider une
+  signature l'écrirait sur l'autorisation photo quel que soit le document
+  ouvert. Le bug aurait été silencieux et attribué au mauvais document.
+- **`photo` doit rester en tête de la liste et garder son code** : c'est là que
+  la migration range l'ancienne autorisation.
+- **Seule la photo est modifiable dans les Réglages** — c'est celle qui
+  existait, et son texte personnalisé doit continuer d'être respecté. Les
+  quatre autres partent de leur modèle livré ; cinq champs de texte dans les
+  Réglages répondraient à un besoin qui ne s'est pas manifesté.
+- **La liste se lit comme une bande d'onglets** : cinq lignes avec l'état de
+  chacune, et le détail suit toujours la sélection. Il n'y a pas de repli par
+  document — c'est le bloc entier qui se replie, une fois (§5.2 decies).
+
+⚠️ **Ce que les textes doivent dire, et pourquoi ne pas les alléger.**
+
+- **Soins et médicaments** suit les conditions du **décret n° 2021-1131 du
+  30 août 2021** : ordonnance au nom de l'enfant, pas d'intervention prescrite
+  d'un auxiliaire médical, médicament fourni par les parents, acte sans
+  difficulté particulière. L'autorisation doit préciser **le médicament, le
+  dosage et la durée**. Ces mentions sont la condition de la légalité de
+  l'acte, pas des précautions de style.
+- **Transport** : l'assureur doit avoir été informé du transport d'enfants dans
+  le cadre professionnel, et le dispositif de retenue être homologué et adapté.
+- **Jeux d'eau** : le texte reste volontairement restrictif — quelques
+  centimètres, surveillance au bord, eau vidée aussitôt — et rappelle que
+  **le règlement de l'agrément et la PMI tranchent**, pas les parents. Le
+  risque de noyade chez le jeune enfant est immédiat et silencieux.
+
+⚠️ **Reste à faire, et c'est une obligation légale** : le même décret impose un
+**registre des médicaments**, où chaque administration doit être inscrite
+immédiatement (identité de l'enfant, date, heure, médicament, dosage, identité
+du professionnel). L'autorisation « soins » l'annonce ; l'application ne le
+tient pas encore.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -751,6 +806,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
+| Ajouter un document d'autorisation | `src/data/autorisations.js`, en fin de liste — lire §5.2 duodecies |
 | Ajouter un champ aux transmissions du soir | `src/data/transmissions.js` puis `src/logic/transmissions.js` — lire §5.2 undecies |
 | Changer la taille ou la qualité des photos | `src/lib/image.js` (`TAILLE_MAX`, `TAILLE_VIGNETTE`) |
 | Changer la mise en page du cahier imprimable | `src/logic/cahier.js` (le bloc `<style>`) |
@@ -761,7 +817,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Seize suites, **632 contrôles**, environ huit minutes. Le détail de ce que couvre
+Dix-sept suites, **687 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

@@ -8,6 +8,7 @@
 
 import { fmtEur, fmtH, fmtEcartH, fmtProrata, JOURS_ABBR } from '../../lib/format.js';
 import { MENTION_PAPIER } from '../../data/consentement.js';
+import { AUTORISATIONS } from '../../data/autorisations.js';
 import { EMPLACEMENTS_PROFIL } from '../../logic/profil.js';
 import { SECTIONS_FICHE } from '../../logic/sections.js';
 
@@ -38,7 +39,9 @@ export function ficheVals(app, base) {
     + ' jour' + (j > 1 ? 's' : '');
   // Mois incomplet : le salaire mensualisé du mois affiché est proratisé.
   const proMois = fmtProrata(fb.prorata);
-  const consent = app.consentementDe(en);
+  // Cinq documents d'autorisation ; celui ouvert commande le bloc détaillé.
+  const codeAuto = app.codeAutorisation();
+  const consent = app.consentementDe(en, codeAuto);
   // Le renvoi depuis le cahier de vie doit OUVRIR la section, pas seulement y
   // faire défiler : sinon le lien conduirait à un bloc replié.
   const consentOuvert = !!st.consentOuvert || st.ancre === 'autorisationPhoto';
@@ -223,7 +226,50 @@ export function ficheVals(app, base) {
     ficheConsentChevron: consentOuvert ? '▾' : '▸',
     toggleConsent: () => app.setState({ consentOuvert: !consentOuvert, ancre: null }),
     ficheConsentResume: resumeConsentement(consent),
-    ficheConsentTexte: app.texteConsentement(en),
+    // Résumé du document sélectionné, sous la liste.
+    ficheDocResume: resumeConsentement(consent),
+    // Seule l'autorisation photo a son modèle dans les Réglages.
+    ficheDocModifiable: codeAuto === 'photo',
+    ficheDocSourceTexte: codeAuto === 'photo'
+      ? 'Modifiable dans les Réglages. Le texte réellement signé est conservé tel quel.'
+      : 'Texte fourni par l’application. Celui réellement signé est conservé tel quel.',
+    // --- les cinq documents d'autorisation ---
+    // Une ligne par document, avec son état : la liste tient dans un écran,
+    // là où cinq blocs dépliés en occuperaient cinq.
+    ficheAutorisations: AUTORISATIONS.map((a) => {
+      const c = app.consentementDe(en, a.code);
+      const nb = (c.signatures || []).filter(Boolean).length;
+      const papier = !!(c.papier && c.papier.signe);
+      const complet = papier && nb >= 1;
+      const ouvert = a.code === codeAuto && consentOuvert;
+      return {
+        code: a.code,
+        titre: a.titre,
+        court: a.court,
+        emoji: a.emoji,
+        etat: complet ? 'Complète' : nb ? 'Papier manquant' : papier ? 'Papier seul' : a.resume,
+        etatStyle: complet
+          ? 'flex:none;background:#E6F0E7;color:#2E7D63;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;'
+          : (nb || papier)
+            ? 'flex:none;background:#FCF1D8;color:#6B4405;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;'
+            : 'flex:none;background:#F1EFF7;color:#8C86A8;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;',
+        ouvert,
+        chevron: ouvert ? '▾' : '▸',
+        ligneStyle: 'display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;'
+          + 'cursor:pointer;' + (ouvert ? 'background:#F4F1FB;' : 'background:#FBFAFE;'),
+        onOuvrir: () => app.ouvrirAutorisation(a.code),
+      };
+    }),
+    // Combien sont complètes : la ligne de résumé du bloc replié.
+    ficheAutorisationsBilan: (() => {
+      const n = AUTORISATIONS.filter((a) => {
+        const c = app.consentementDe(en, a.code);
+        return !!(c.papier && c.papier.signe) && (c.signatures || []).filter(Boolean).length >= 1;
+      }).length;
+      return n + ' sur ' + AUTORISATIONS.length + ' complète' + (n > 1 ? 's' : '');
+    })(),
+    ficheAutorisationTitre: (AUTORISATIONS.find((a) => a.code === codeAuto) || AUTORISATIONS[0]).titre,
+    ficheConsentTexte: app.texteConsentement(en, codeAuto),
     ficheConsentMentionPapier: MENTION_PAPIER,
     // Les noms viennent de la fiche (bloc Identité) : les saisir deux fois
     // laisserait le texte signé et l'état civil diverger.
@@ -240,8 +286,8 @@ export function ficheVals(app, base) {
         nom: s ? s.nom : '',
         dateLabel: s ? 'Signé le ' + dateFr(s.date) : '',
         url: s && s.photoId ? app.urlVignette(s.photoId) : null,
-        onSigner: () => app.ouvrirSignature(en.id, i),
-        onRetirer: () => app.retirerSignature(en.id, i),
+        onSigner: () => app.ouvrirSignature(en.id, i, codeAuto),
+        onRetirer: () => app.retirerSignature(en.id, i, codeAuto),
       };
     }),
     ficheConsentNbSignatures: (consent.signatures || []).filter(Boolean).length,
@@ -255,8 +301,8 @@ export function ficheVals(app, base) {
       : 'width:24px;height:24px;flex:none;border-radius:8px;background:#fff;border:1.8px solid #D8D3E6;'
         + 'display:flex;align-items:center;justify-content:center;cursor:pointer;',
     fichePapierCoche: (consent.papier && consent.papier.signe) ? '✓' : '',
-    togglePapier: () => app.basculerPapier(en.id),
-    ficheConsentImprimer: () => app.imprimerAutorisation(en.id),
+    togglePapier: () => app.basculerPapier(en.id, codeAuto),
+    ficheConsentImprimer: () => app.imprimerAutorisation(en.id, codeAuto),
     // Bilan affiché : tant que le papier manque, l'autorisation est incomplète.
     ficheConsentBilan: bilanConsentement(consent),
     ficheConsentBilanStyle: bilanConsentement(consent).complet

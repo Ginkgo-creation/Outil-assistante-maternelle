@@ -104,6 +104,13 @@ export default {
             // Les noms des parents étaient saisis dans le bloc d'autorisation
             // (« Parent 1 » / « Parent 2 ») ; ils vivent maintenant dans la
             // fiche. On les reprend dans l'ordre, sans rien perdre.
+            // L'autorisation photo vivait seule sous `consentement` ; elle rejoint
+            // `autorisations.photo` avec les quatre autres documents.
+            // ⚠️ `consentement` n'est PAS supprimé : `signaturesReferencees()`
+            // balaie les deux formes, ce qui met les signatures à l'abri même
+            // si une sauvegarde antérieure est restaurée sans migration.
+            if (!m.autorisations || typeof m.autorisations !== 'object') m.autorisations = {};
+            if (!m.autorisations.photo && m.consentement) m.autorisations.photo = m.consentement;
             const anciens = (m.consentement && m.consentement.parents) || [];
             if (!m.nomPapa && typeof anciens[0] === 'string') m.nomPapa = anciens[0];
             if (!m.nomMaman && typeof anciens[1] === 'string') m.nomMaman = anciens[1];
@@ -129,6 +136,7 @@ export default {
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
       signature, signatureNom, signatureVide, stockageKo, transJour, transSieste,
+      autorisationOuverte,
       photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
     aEnregistrer.versionDonnees = VERSION_DONNEES;
     const ok = this.ecrireEtVerifier('am_outil_v3', JSON.stringify(aEnregistrer));
