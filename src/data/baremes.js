@@ -80,3 +80,36 @@ export function baremeCourant(aujourdhui = new Date()) {
   const iso = aujourdhui.toISOString().slice(0, 10);
   return BAREMES.find((b) => b.depuis <= iso) || BAREMES[0];
 }
+
+/**
+ * SMIC horaire brut retenu pour la déduction forfaitaire de l'impôt sur le
+ * revenu (art. 80 sexies du CGI), par année de perception.
+ *
+ * ⚠️ La déduction se calcule sur le SMIC horaire de l'année déclarée, pas sur
+ * celui du moment. Une année passée garde donc sa valeur : ne pas modifier une
+ * entrée, en ajouter une.
+ *
+ * ⚠️ Ces valeurs sont **indicatives** : l'écran laisse l'utilisatrice corriger
+ * le montant retenu, parce que c'est lui qui commande tout le calcul et que la
+ * référence exacte peut se discuter selon l'année.
+ */
+export const SMIC_FISCAL = {
+  2025: 11.88,
+  2026: 12.31,
+};
+
+/** Part du SMIC horaire déduite par jour et par enfant. */
+export const PART_SMIC_DEDUCTION = 3;
+
+/**
+ * Part majorée, pour un enfant ouvrant droit à la majoration de salaire
+ * prévue par le code de l'action sociale (handicap, maladie, inaptitude).
+ */
+export const PART_SMIC_DEDUCTION_MAJOREE = 4;
+
+/** Le SMIC fiscal d'une année, à défaut le plus récent connu. */
+export function smicFiscal(annee) {
+  if (SMIC_FISCAL[annee] != null) return SMIC_FISCAL[annee];
+  const annees = Object.keys(SMIC_FISCAL).map(Number).sort((a, b) => b - a);
+  return SMIC_FISCAL[annees[0]];
+}

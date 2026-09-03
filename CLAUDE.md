@@ -390,6 +390,50 @@ l'écart entre les deux.
   la suite 14.
 - Période de référence inchangée : 1ᵉʳ juin (N-1) → 31 mai (N).
 
+### 5.1 octies Déduction fiscale — `src/logic/impots.js`
+
+L'assistante maternelle ne déclare pas ce qu'elle a perçu : elle déclare la
+différence entre les sommes reçues et une déduction forfaitaire assise sur le
+SMIC horaire et le nombre de **journées de garde, enfant par enfant**
+(art. 80 sexies du CGI). Le calcul est fastidieux à la main, et l'application
+détenait déjà chacune de ces journées.
+
+```
+à déclarer = sommes reçues − (part × SMIC horaire × journées × par enfant)
+```
+
+⚠️ **Trois règles à ne pas perdre.**
+
+1. **La part est de 3 fois le SMIC horaire**, portée à **4** pour un enfant
+   ouvrant droit à la majoration de salaire du code de l'action sociale
+   (handicap, maladie, inaptitude) — `enfant.majorationHandicap`, bascule dans
+   la section Santé de la fiche. C'est le seul usage de ce champ.
+2. **La déduction ne peut pas dépasser les sommes reçues.** L'article le dit
+   explicitement : le montant déclaré ne devient jamais négatif. Le cas se
+   présente dès qu'une année est peu remplie — il l'est sur les données
+   d'exemple, et un test le couvre.
+3. **L'assiette est la rémunération et les indemnités d'entretien et
+   d'hébergement** : salaire, entretien, repas. Les **indemnités kilométriques
+   sont exclues** — elles remboursent un déplacement, pas de l'entretien. Le
+   montant écarté est affiché pour qu'on puisse en juger.
+
+⚠️ **Le SMIC retenu est celui de l'année déclarée**, pas celui du moment
+(`SMIC_FISCAL` dans `data/baremes.js`, une entrée par année). Il reste
+**corrigeable à l'écran** et la valeur saisie est enregistrée par année
+(`state.smicImpots`) : c'est lui qui commande tout le calcul, et la référence
+exacte peut se discuter selon l'année. Une valeur nulle ou vide revient à la
+valeur proposée — sans quoi la déduction tomberait à zéro sans le dire.
+
+- **Les journées de garde sont celles où des heures ont été saisies**
+  (`payBreakdown().jp`), c'est-à-dire exactement la même définition que pour
+  l'indemnité d'entretien. Une seule définition dans toute l'application.
+- Écran `screens/Impots.jsx`, atteint depuis le sommaire Récap. **Estimation**
+  destinée à préparer la déclaration, pas à la remplacer : l'écran le dit et
+  renvoie aux bulletins Pajemploi.
+- La déduction supplémentaire d'une fois le SMIC pour une garde de 24 heures
+  consécutives n'est pas traitée : elle concerne les assistants **familiaux**
+  (accueil permanent), pas l'accueil de jour.
+
 ### 5.2 Stockage des données — `src/logic/storage.js`
 
 - Une seule clé : **`am_outil_v3`** dans `localStorage`. Pas de serveur, pas de
@@ -803,6 +847,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
 | Calculer une régularisation de fin d'année | `src/logic/regularisation.js` — lire §5.1 sexies, deux pièges |
+| Toucher à la déduction fiscale | `src/logic/impots.js` — lire §5.1 octies, trois règles |
 | Toucher au stockage | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
@@ -817,7 +862,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Dix-sept suites, **687 contrôles**, environ huit minutes. Le détail de ce que couvre
+Dix-huit suites, **749 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

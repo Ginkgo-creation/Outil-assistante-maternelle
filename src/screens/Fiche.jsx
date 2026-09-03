@@ -463,6 +463,20 @@ export default function Fiche({ v }) {
             style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 12px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
           />
         </div>
+        {/* majoration de la déduction fiscale : 4 × SMIC au lieu de 3 */}
+        <div
+          style={{ marginTop: "11px", display: "flex", alignItems: "center", gap: "11px", background: "#FBFAFE", borderRadius: "13px", padding: "11px 12px" }}
+        >
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
+              Majoration de salaire (handicap, maladie)
+            </div>
+            <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+              {v.ficheMajorationHint}
+            </div>
+          </div>
+          <div onClick={v.toggleMajoration} style={css(v.ficheMajorationStyle)}>{v.ficheMajorationLabel}</div>
+        </div>
         <div style={{ marginTop: "11px" }}>
           <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Infos médicales / PAI</div>
           <input

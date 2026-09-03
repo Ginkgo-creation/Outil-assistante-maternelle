@@ -46,7 +46,7 @@ export function navVals(app, base) {
     navSaisieColor: navColor('saisie'),
     navEnfantsColor: (screen === 'enfants' || screen === 'fiche') ? ACT : INACT,
     navRecapColor: (screen === 'recapHome' || screen === 'recap' || screen === 'pajemploi' || screen === 'conges'
-      || screen === 'regularisation') ? ACT : INACT,
+      || screen === 'regularisation' || screen === 'impots') ? ACT : INACT,
     navObsColor: navColor('observations'),
     navReglColor: navColor('reglages'),
 

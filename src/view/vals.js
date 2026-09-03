@@ -20,6 +20,7 @@ import { pajeVals } from './parts/paje.js';
 import { recapVals } from './parts/recap.js';
 import { congesVals } from './parts/conges.js';
 import { regularisationVals } from './parts/regularisation.js';
+import { impotsVals } from './parts/impots.js';
 import { enfantsVals } from './parts/enfants.js';
 import { ficheVals } from './parts/fiche.js';
 import { observationsVals } from './parts/observations.js';
@@ -54,6 +55,7 @@ export function buildVals(app) {
     ...recapVals(app, base),
     ...congesVals(app, base),
     ...regularisationVals(app, base),
+    ...impotsVals(app, base),
     ...enfantsVals(app, base),
     ...ficheVals(app, base),
     ...observationsVals(app, base),

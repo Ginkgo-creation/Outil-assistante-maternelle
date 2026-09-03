@@ -213,6 +213,55 @@ export default function RecapHome({ v }) {
             <path d="M9 18l6-6-6-6" />
           </svg>
         </div>
+        <div
+          onClick={v.navImpots}
+          style={{ display: "flex", alignItems: "center", gap: "14px", background: "#fff", borderRadius: "20px", padding: "17px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
+        >
+          <div
+            style={{ width: "48px", height: "48px", flex: "none", borderRadius: "15px", background: "#DEF1E9", display: "flex", alignItems: "center", justifyContent: "center" }}
+          >
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2E7D63"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M9 15h6" />
+              <path d="M9 11h2" />
+            </svg>
+          </div>
+          <div style={{ flex: "1", minWidth: "0" }}>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16.5px", fontWeight: "700", color: "#3A3550" }}
+            >
+              Ma déclaration de revenus
+            </div>
+            <div
+              style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+            >
+              La déduction forfaitaire et le montant à reporter (à vérifier).
+            </div>
+          </div>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#C8C3D6"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ flex: "none" }}
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </div>
       </div>
     </>
   );

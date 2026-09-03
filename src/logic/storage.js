@@ -74,6 +74,8 @@ export default {
         if (data.accueilExplique == null) data.accueilExplique = false;
         // Transmissions quotidiennes : ajoutées après coup.
         if (!data.transmissions || typeof data.transmissions !== 'object') data.transmissions = {};
+        // Déduction fiscale : ajoutée après coup.
+        if (!data.smicImpots || typeof data.smicImpots !== 'object') data.smicImpots = {};
         delete data.stockageKo;
         data.natureSheetOpen = false;
         data.timeSheet = null;

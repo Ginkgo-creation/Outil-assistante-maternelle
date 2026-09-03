@@ -201,6 +201,16 @@ export function ficheVals(app, base) {
     ficheTraitements: en.traitements ?? '',
     ficheParticularites: en.particularites ?? '',
     ficheSuivis: en.suivis ?? '',
+    // Majoration de la déduction fiscale : 4 fois le SMIC au lieu de 3
+    // (voir logic/impots.js). Rien d'autre n'en dépend.
+    ficheMajorationLabel: en.majorationHandicap ? 'Oui' : 'Non',
+    ficheMajorationStyle: en.majorationHandicap
+      ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#EFEDF9;color:#4A3F8A;border:1.5px solid #B9B3F0;"
+      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+    ficheMajorationHint: en.majorationHandicap
+      ? 'Déduction fiscale majorée : 4 × SMIC par journée au lieu de 3.'
+      : 'À cocher si l’enfant ouvre droit à la majoration de salaire (handicap, maladie, inaptitude).',
+    toggleMajoration: () => app.basculerMajorationHandicap(en.id),
     onTraitements: (e) => app.setEnfant(en.id, { traitements: e.target.value }),
     onParticularites: (e) => app.setEnfant(en.id, { particularites: e.target.value }),
     onSuivis: (e) => app.setEnfant(en.id, { suivis: e.target.value }),

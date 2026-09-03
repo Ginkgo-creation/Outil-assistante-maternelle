@@ -95,6 +95,10 @@ export const initialState = {
   // vaut la date affichée dans l'onglet Journée ; vide = aujourd'hui.
   // Le document d'autorisation ouvert dans la fiche ; transitoire.
   autorisationOuverte: null,
+  // SMIC horaire retenu pour la déduction fiscale, par année, quand
+  // l'utilisatrice corrige la valeur proposée (voir logic/impots.js).
+  smicImpots: {},
+  impotsAnnee: null,
   transmissions: {},
   transJour: null,
   derniereSauvegarde: null,
