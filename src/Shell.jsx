@@ -35,6 +35,53 @@ export default function Shell({ v }) {
         className="om-screen"
         style={{ flex: "1", overflowY: "auto", paddingTop: "max(16px,env(safe-area-inset-top))", paddingBottom: "calc(98px + env(safe-area-inset-bottom))" }}
       >
+        {/* ===================== VEILLE SUR LES DONNÉES ===================== */}
+        {/* Trois bandeaux, du plus grave au plus anodin. Voir logic/veille.js. */}
+        {v.veilleStockageKo ? (
+          <div
+            style={{ margin: "0 22px 12px", background: "#FDE7E1", border: "1.5px solid #E9A392", borderRadius: "16px", padding: "13px 15px", display: "flex", flexDirection: "column", gap: "10px" }}
+          >
+            <div style={{ fontSize: "12.5px", color: "#8C2F1C", fontWeight: "800", lineHeight: "1.5" }}>
+              {v.veilleStockageTexte}
+            </div>
+            <div
+              onClick={v.veilleStockageAction}
+              style={{ alignSelf: "flex-start", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "10px", padding: "9px 15px", fontSize: "13px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
+            >
+              Télécharger une sauvegarde
+            </div>
+          </div>
+        ) : null}
+        {v.veilleAccueil ? (
+          <div
+            style={{ margin: "0 22px 12px", background: "#FCF1D8", borderRadius: "16px", padding: "13px 15px", display: "flex", alignItems: "flex-start", gap: "11px" }}
+          >
+            <div style={{ flex: "1", fontSize: "12.5px", color: "#6B4405", fontWeight: "700", lineHeight: "1.5" }}>
+              {v.veilleAccueilTexte}
+            </div>
+            <div
+              onClick={v.veilleAccueilFermer}
+              style={{ flex: "none", width: "26px", height: "26px", borderRadius: "9px", background: "rgba(255,255,255,.7)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "800", color: "#6B4405", cursor: "pointer" }}
+            >
+              ✕
+            </div>
+          </div>
+        ) : null}
+        {v.veilleSauvegarde ? (
+          <div
+            style={{ margin: "0 22px 12px", background: "#EFEDF9", borderRadius: "16px", padding: "13px 15px", display: "flex", flexDirection: "column", gap: "9px" }}
+          >
+            <div style={{ fontSize: "12.5px", color: "#5A5280", fontWeight: "700", lineHeight: "1.5" }}>
+              {v.veilleSauvegardeTexte}
+            </div>
+            <div
+              onClick={v.veilleSauvegardeAction}
+              style={{ alignSelf: "flex-start", background: "#fff", borderRadius: "10px", padding: "9px 15px", fontSize: "13px", fontWeight: "800", color: "#4A3F8A", cursor: "pointer", boxShadow: "0 3px 10px -6px rgba(60,50,90,.3)" }}
+            >
+              Télécharger une sauvegarde
+            </div>
+          </div>
+        ) : null}
         {/* ===================== SAISIE ===================== */}
         {v.isSaisie ? <Saisie v={v} /> : null}
         {/* ===================== ACCUEIL / RÉCAP ===================== */}

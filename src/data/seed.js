@@ -88,6 +88,12 @@ export const initialState = {
   // le minimum de rémunération (voir logic/remuneration.js).
   amTitre: false,
   amAlsaceMoselle: false,
+  // Veille sur les données (voir logic/veille.js). `stockageKo` est
+  // transitoire : il n'est pas enregistré, il se reconstate à chaque
+  // écriture.
+  derniereSauvegarde: null,
+  accueilExplique: false,
+  stockageKo: false,
   natureSheetOpen: false,
   natureSheetDay: 0,
   timeSheet: null,

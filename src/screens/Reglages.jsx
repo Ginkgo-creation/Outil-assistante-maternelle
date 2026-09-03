@@ -443,6 +443,7 @@ export default function Reglages({ v }) {
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div style={{ fontSize: "12.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>Pensez à télécharger une sauvegarde régulièrement (par exemple en fin de mois). Vous pourrez ainsi récupérer vos données en cas de souci, ou les transférer sur un nouveau téléphone.</div>
+        <div style={css(v.rSauvegardeStyle)}>{v.rDerniereSauvegarde}</div>
         <div
           style={{ marginTop: "10px", background: "#EEF3EC", borderRadius: "12px", padding: "10px 12px", fontSize: "11.5px", color: "#2E7D63", fontWeight: "700", lineHeight: "1.45" }}
         >

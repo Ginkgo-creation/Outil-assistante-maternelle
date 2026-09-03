@@ -13,6 +13,7 @@
 
 import { seedEnfants } from '../data/seed.js';
 import { makeZip, readZip } from '../lib/zip.js';
+import { VERSION_DONNEES } from './veille.js';
 import { listerPhotos, enregistrerPhoto, viderPhotos } from '../lib/photostore.js';
 
 export default {
@@ -67,6 +68,11 @@ export default {
         // pour tout le monde — ils décalent le minimum de rémunération.
         if (data.amTitre == null) data.amTitre = false;
         if (data.amAlsaceMoselle == null) data.amAlsaceMoselle = false;
+        // Veille sur les données : ajoutés après coup. `stockageKo` n'est
+        // jamais relu du stockage, il se reconstate à la première écriture.
+        if (data.derniereSauvegarde === undefined) data.derniereSauvegarde = null;
+        if (data.accueilExplique == null) data.accueilExplique = false;
+        delete data.stockageKo;
         data.natureSheetOpen = false;
         data.timeSheet = null;
         // Nom de l'assistante maternelle : ajouté après coup, valeur par défaut
@@ -109,7 +115,10 @@ export default {
 
   // Appelé à chaque mise à jour depuis App.componentDidUpdate. On n’écrit que si
   // l’état a réellement changé (un simple forceUpdate ne déclenche rien).
-  // try/catch : le stockage peut être indisponible (navigation privée, quota).
+  //
+  // ⚠️ L'écriture est RELUE pour vérifier qu'elle a abouti. Un `try/catch`
+  // muet laissait l'utilisatrice saisir tout un mois avant de tout perdre au
+  // rechargement, sans avoir rien vu (§5.2 bis).
   saveToStorage(prevState) {
     if (prevState === this.state) return;
     // L'état de l'écran d'accueil du lancement est purement transitoire : on ne
@@ -117,9 +126,11 @@ export default {
     // que l'utilisatrice télécharge, et le message tiré au sort provoquerait une
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
-      signature, signatureNom, signatureVide,
+      signature, signatureNom, signatureVide, stockageKo,
       photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
-    try { localStorage.setItem('am_outil_v3', JSON.stringify(aEnregistrer)); } catch (e) {}
+    aEnregistrer.versionDonnees = VERSION_DONNEES;
+    const ok = this.ecrireEtVerifier('am_outil_v3', JSON.stringify(aEnregistrer));
+    this.signalerStockage(ok);
   },
 
   // Remise à zéro : les photos aussi, sinon elles resteraient dans IndexedDB
@@ -133,6 +144,8 @@ export default {
   // seul fichier. Sans cela, les photos vivant dans IndexedDB seraient perdues
   // au changement de téléphone alors que l'utilisatrice croirait tout avoir
   // sauvegardé. Une archive écrite par `makeZip` est relisible par `readZip`.
+  // La date est retenue : sans elle, personne ne savait si la dernière
+  // sauvegarde remontait à trois jours ou à sept mois.
   async doBackup() {
     let data = '';
     try { data = localStorage.getItem('am_outil_v3') || JSON.stringify(this.state); } catch(e) { data = JSON.stringify(this.state); }
@@ -153,6 +166,7 @@ export default {
     const a = document.createElement('a'); a.href = url; a.download = 'sauvegarde-assistante-maternelle-' + stamp + '.zip';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);
+    this.noterSauvegarde();
   },
 
   triggerRestore() { if (this._restoreInput) this._restoreInput.click(); },

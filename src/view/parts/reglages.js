@@ -38,6 +38,12 @@ export function reglagesVals(app, base) {
     rMidi: app.nfVal('r.midi', st.reglages.midi), rGouter: app.nfVal('r.gouter', st.reglages.gouter), rKm: app.nfVal('r.km', st.reglages.km),
     onRTaux: (e) => app.nfChange('r.taux', e.target.value, v => app.setReglage('taux', v)),
     onRMajor: (e) => app.nfChange('r.major', e.target.value, v => app.setReglage('major', v)),
+    // --- veille sur les données ---
+    rDerniereSauvegarde: app.libelleDerniereSauvegarde(),
+    rSauvegardeAncienne: app.rappelerSauvegarde(),
+    rSauvegardeStyle: app.rappelerSauvegarde()
+      ? 'font-size:12px;font-weight:800;color:#6B4405;background:#FCF1D8;border-radius:9px;padding:8px 11px;line-height:1.45;'
+      : 'font-size:12px;font-weight:700;color:#2E7D63;background:#E6F0E7;border-radius:9px;padding:8px 11px;line-height:1.45;',
     // --- minimum de rémunération ---
     rTauxMiniNet: miniNet == null ? '—' : fmtEur(miniNet),
     rTauxMiniBrut: fmtEur(app.minimumBrutHoraire()),

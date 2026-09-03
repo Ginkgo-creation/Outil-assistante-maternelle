@@ -405,7 +405,52 @@ l'écart entre les deux.
 - Les identifiants d'exemple `lea`, `tom`, `jade` servent de clés dans les
   données déjà enregistrées : ne pas les changer.
 
-### 5.2 bis Écran d'accueil du lancement
+### 5.2 bis Veille sur les données — `src/logic/veille.js`, `src/screens/GardeFou.jsx`
+
+Tout vit dans le `localStorage` d'un seul navigateur (§5.2). C'est un choix
+assumé, mais il n'est tenable qu'accompagné. Quatre garde-fous, réunis ici
+parce qu'ils traitent le même risque et se lisent ensemble.
+
+⚠️ **1. L'écriture est RELUE.** `saveToStorage` écrivait sous
+`try { } catch (e) {}`. Quota atteint, navigation privée, réglages Safari
+restrictifs : l'utilisatrice saisissait ses heures tout le mois et ne perdait
+tout qu'au rechargement, **sans avoir rien vu**. Certains navigateurs acceptent
+même l'écriture sans rien conserver — seule la relecture le révèle, et c'est le
+cas que simule la suite 15. Un échec lève un bandeau qui ne se ferme pas.
+
+`signalerStockage` ne repasse par `setState` que si l'état change : sans cette
+garde, chaque écriture ratée en déclencherait une autre, donc une boucle.
+
+⚠️ **2. Un garde-fou de rendu entoure l'application** (`main.jsx`). Sans lui,
+une donnée inattendue dans un calcul rendait l'écran blanc : plus d'accès aux
+données, pas même pour les sauvegarder. `GardeFou.jsx` est volontairement
+**autonome** — ni modèle de vue, ni méthodes d'`App`, ni `lib/zip.js` : quand
+il s'affiche, c'est que quelque chose est cassé en amont, et s'appuyer dessus
+serait le meilleur moyen de tomber aussi. Il télécharge le `localStorage` brut
+en JSON. Les photos, qui vivent dans IndexedDB, n'y sont pas : c'est assumé et
+écrit à l'écran, ce qui compte ici ce sont les heures et les contrats.
+
+**3. La purge de Safari est expliquée.** Sur iOS, le stockage d'un site non
+ajouté à l'écran d'accueil est effacé après environ sept jours d'inactivité —
+exactement le profil d'une assistante maternelle qui saisit en fin de mois.
+`conseillerEcranAccueil()` ne déclenche que sur iOS, hors plein écran, et une
+seule fois : sur un ordinateur le conseil n'aurait aucun sens.
+
+**4. La date de la dernière sauvegarde est retenue** à chaque téléchargement,
+et rappelée passé `JOURS_AVANT_RAPPEL` (21 jours). `VERSION_DONNEES` est écrit
+à chaque enregistrement — les prochaines migrations pourront s'y fier ; les
+données antérieures n'en portent pas, donc **ne pas retirer** les étapes qui
+reconnaissent les anciens formats au contenu (§5.2).
+
+⚠️ **Trois conditions avant de déranger** (`rappelerSauvegarde`) : pas en mode
+démo, pas sans enfant, pas sans heure saisie. Un bandeau qui apparaît quand il
+n'y a rien à perdre apprend à l'ignorer, et il ne sera plus lu le jour où il
+compte. Pour la même raison, seule la panne de stockage suit l'utilisatrice sur
+tous les écrans ; les deux autres bandeaux attendent l'accueil.
+
+Rien ici ne change un montant : ce sont des avertissements.
+
+### 5.2 ter Écran d'accueil du lancement
 
 `src/screens/Splash.jsx`, piloté par `src/logic/splash.js`, réglé dans
 `src/data/accueil.js` (durée, messages, scène).
@@ -437,7 +482,7 @@ l'écart entre les deux.
 - `state.amNom` (par défaut `'Nadia'`) est saisi dans les Réglages et sert à la
   salutation. Valeur par défaut appliquée aux sauvegardes antérieures.
 
-### 5.2 ter Cahier de vie (activités) — `src/logic/activites.js`
+### 5.2 quater Cahier de vie (activités) — `src/logic/activites.js`
 
 L'onglet Observations contient **deux sous-onglets** (`state.obsTab`) :
 « Repères » (suivi du développement, existant) et « Activités » (cahier de vie).
@@ -464,14 +509,14 @@ Ils partagent l'en-tête et les pastilles enfants, le reste est cloisonné :
   - Quand le filtre masque tout alors que l'enfant a des activités, l'écran le
     dit et propose « Voir toutes les activités » — un écran vide laisserait
     croire à une perte de données.
-- `activite.photos` ne contient que des **identifiants**. Voir §5.2 quater.
+- `activite.photos` ne contient que des **identifiants**. Voir §5.2 quinquies.
 
-### 5.2 quater Photos — `src/logic/photos.js`, `src/lib/photostore.js`
+### 5.2 quinquies Photos — `src/logic/photos.js`, `src/lib/photostore.js`
 
 ⚠️ **Les images ne doivent jamais entrer dans `state`.** localStorage ne stocke
 que du texte, avec un quota d'environ 5 Mo : une seule photo de téléphone le
-saturerait, et comme l'échec d'écriture est silencieux (§5.2), l'utilisatrice
-perdrait ses heures de garde sans s'en apercevoir. Les images vivent donc dans
+saturerait — et même signalé (§5.2 bis), un stockage saturé reste un stockage
+qui ne garde rien. Les images vivent donc dans
 **IndexedDB** (`lib/photostore.js`, base `am_photos_v1`), et `state` ne connaît
 que leur identifiant.
 
@@ -498,9 +543,9 @@ que leur identifiant.
   données : si le stockage sature, l'appareil reste dans son état d'origine.
 - `enfant.autorisationPhoto` conditionne le rappel du droit à l'image affiché
   dans l'éditeur d'activité. C'est une protection pour l'utilisatrice : ne pas
-  la retirer. Voir §5.2 sexies pour le consentement signé.
+  la retirer. Voir §5.2 septies pour le consentement signé.
 
-### 5.2 quinquies bis Photos de présentation — `src/logic/profil.js`
+### 5.2 sexies Photos de présentation — `src/logic/profil.js`
 
 Trois emplacements par enfant (`enfant.photosProfil`), le premier servant de
 portrait : il remplace les initiales dans la pastille de la fiche et figure dans
@@ -515,7 +560,7 @@ l’en-tête du cahier de vie imprimé.
   signée porte sur « photographier mon enfant » et ne couvre pas l’image des
   parents. Ne pas retirer ce rappel.
 
-### 5.2 sexies Autorisation photo signée — `src/logic/consentement.js`
+### 5.2 septies Autorisation photo signée — `src/logic/consentement.js`
 
 ⚠️ **Portée juridique.** La signature tracée au doigt est une signature
 électronique *simple* : le règlement eIDAS (art. 25) lui reconnaît un effet
@@ -541,7 +586,7 @@ sécurité à l'utilisatrice.
 - Le canevas de signature n'est pas piloté par React (voir logic/signature.js) :
   chaque point tracé provoquerait sinon un rendu complet.
 
-### 5.2 septies Noms des parents — `src/logic/parents.js`
+### 5.2 octies Noms des parents — `src/logic/parents.js`
 
 `enfant.nomPapa` et `enfant.nomMaman` ont remplacé le champ libre
 « Parent(s) référent(s) » (`enfant.parents`). Deux champs distincts, parce
@@ -563,7 +608,7 @@ qu'ils alimentent automatiquement le texte de l'autorisation photo
 - Les noms saisis dans la fiche pré-remplissent la case du document imprimé même
   sans signature à l'écran : chaque parent retrouve la sienne sur le papier.
 
-### 5.2 quinquies Cahier de vie imprimable — `src/logic/cahier.js`
+### 5.2 nonies Cahier de vie imprimable — `src/logic/cahier.js`
 
 Page HTML complète écrite dans une nouvelle fenêtre, que l'utilisatrice imprime
 ou enregistre en PDF. Même principe que `printPaje` : le navigateur fabrique le
@@ -583,7 +628,7 @@ PDF, l'application n'embarque aucune bibliothèque pour cela.
 - Les activités sont triées du plus ancien au plus récent : un cahier de vie se
   lit dans l'ordre, alors que la liste de l'écran est antichronologique.
 
-### 5.2 octies Sections repliables de la fiche — `src/logic/sections.js`
+### 5.2 decies Sections repliables de la fiche — `src/logic/sections.js`
 
 La fiche enfant faisait **4 339 px** de défilement sur un téléphone (5,1 écrans,
 onze blocs) : atteindre « Santé & suivi » demandait plusieurs coups de pouce
@@ -659,7 +704,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
 | Calculer une régularisation de fin d'année | `src/logic/regularisation.js` — lire §5.1 sexies, deux pièges |
-| Toucher au stockage | `src/logic/storage.js` — lire §5.2 avant |
+| Toucher au stockage | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Changer la taille ou la qualité des photos | `src/lib/image.js` (`TAILLE_MAX`, `TAILLE_VIGNETTE`) |
@@ -671,7 +716,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Quatorze suites, **528 contrôles**, environ six minutes. Le détail de ce que couvre
+Quinze suites, **564 contrôles**, environ six minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

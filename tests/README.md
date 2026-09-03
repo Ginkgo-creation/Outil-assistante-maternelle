@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les quatorze suites, dans l'ordre (environ 7 min)
+npm test                      # les quinze suites, dans l'ordre (environ 8 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -19,18 +19,19 @@ développement : c'est ce qui est déployé qui est vérifié.
 | --- | --- | --- |
 | `01-contrat.mjs` | horaires → heures/jours par semaine, et surtout : aucun montant ne bouge tant que les horaires ne sont pas touchés (§5.1 bis) | 24 |
 | `02-activites.mjs` | cahier de vie : création, catégories, tri, suppression | 34 |
-| `03-photos.mjs` | photos en IndexedDB, jamais dans `localStorage` ; sauvegarde `.zip` et restauration des anciennes `.json` (§5.2 quater) | 41 |
+| `03-photos.mjs` | photos en IndexedDB, jamais dans `localStorage` ; sauvegarde `.zip` et restauration des anciennes `.json` (§5.2 quinquies) | 41 |
 | `04-cahier.mjs` | cahier imprimable : fenêtre ouverte avant l'`await`, images en URL d'objet, échappement du texte saisi | 27 |
 | `05-filtre-periode.mjs` | filtre de période : liste affichée et cahier imprimé, jamais désaccordés | 34 |
 | `06-accueil.mjs` | écran d'accueil du lancement, prénom de l'assistante maternelle | 28 |
-| `07-autorisation-photo.mjs` | texte figé à la signature, deux emplacements fixes, exemplaire papier, noms des parents (§5.2 sexies, §5.2 septies) | 77 |
-| `08-sections-fiche.mjs` | sections repliables : défauts, résumés, mémorisation, renvoi depuis le cahier (§5.2 octies) | 29 |
+| `07-autorisation-photo.mjs` | texte figé à la signature, deux emplacements fixes, exemplaire papier, noms des parents (§5.2 septies, §5.2 octies) | 77 |
+| `08-sections-fiche.mjs` | sections repliables : défauts, résumés, mémorisation, renvoi depuis le cahier (§5.2 decies) | 29 |
 | `09-fidelite-origine.mjs` | comparaison écran par écran avec `Outil assistante maternelle - v8.html` | 21 écrans |
 | `10-mois-incomplet.mjs` | proratisation du premier et du dernier mois de contrat — et surtout : aucun montant ne bouge sur un mois entier (§5.1 ter) | 39 |
 | `11-indemnite-entretien.mjs` | minimum conventionnel de l'indemnité d'entretien, barèmes datés, mode horaire (§5.1 quater) | 46 |
 | `12-minimum-remuneration.mjs` | minimum de rémunération, conversion brut ↔ net, titre professionnel, Alsace-Moselle (§5.1 quinquies) | 51 |
 | `13-regularisation.mjs` | régularisation annuelle : période anniversaire, heures déjà réglées non repayées, écart négatif jamais remboursé (§5.1 sexies) | 42 |
 | `14-conges-payes.mjs` | acquisition par quatre semaines travaillées, dixième et maintien de salaire comparés (§5.1 septies) | 35 |
+| `15-veille-donnees.mjs` | écriture relue, garde-fou de rendu, purge Safari, suivi de la sauvegarde (§5.2 bis) | 38 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

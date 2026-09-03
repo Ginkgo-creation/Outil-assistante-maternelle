@@ -13,6 +13,17 @@ export function navVals(app, base) {
   // ---- nav colors ----
   const navColor = (s) => (screen === s ? ACT : INACT);
 
+  // ---- veille sur les données (logic/veille.js) ----
+  // Trois bandeaux, du plus grave au plus anodin, affichés au-dessus de
+  // l'écran courant par Shell.jsx. Aucun ne change un montant.
+  const stockageKo = app.stockageEnPanne();
+  // Seule la panne de stockage suit l'utilisatrice partout : elle peut lui
+  // coûter son mois. Les deux autres attendent l'accueil, sans quoi ils
+  // seraient partout et ne seraient plus lus nulle part.
+  const surAccueil = screen === 'dashboard';
+  const conseilAccueil = surAccueil && app.conseillerEcranAccueil();
+  const rappelSauvegarde = surAccueil && !stockageKo && app.rappelerSauvegarde();
+
   return {
     isSaisie: screen === 'saisie',
     isDashboard: screen === 'dashboard',
@@ -38,5 +49,26 @@ export function navVals(app, base) {
       || screen === 'regularisation') ? ACT : INACT,
     navObsColor: navColor('observations'),
     navReglColor: navColor('reglages'),
+
+    // --- bandeaux de veille ---
+    // 1. L'écriture a échoué : c'est le seul cas où l'utilisatrice risque
+    // de perdre son travail sans le voir. Le bandeau ne se ferme pas.
+    veilleStockageKo: stockageKo,
+    veilleStockageTexte: 'Cet appareil refuse d’enregistrer vos données. Ce que vous saisissez'
+      + ' maintenant sera perdu au prochain rechargement. Téléchargez une sauvegarde tout de'
+      + ' suite, puis fermez la navigation privée ou libérez de l’espace.',
+    veilleStockageAction: () => app.doBackup(),
+    // 2. Safari purge le stockage des sites non ajoutés à l'écran d'accueil.
+    veilleAccueil: conseilAccueil,
+    veilleAccueilTexte: 'Ajoutez Doudou à votre écran d’accueil : appuyez sur Partager, puis'
+      + ' « Sur l’écran d’accueil ». Sans cela, iPhone efface vos données après environ une'
+      + ' semaine sans ouvrir l’application.',
+    veilleAccueilFermer: () => app.masquerConseilAccueil(),
+    // 3. Rappel de sauvegarde, une fois passé le délai.
+    veilleSauvegarde: rappelSauvegarde,
+    veilleSauvegardeTexte: app.libelleDerniereSauvegarde()
+      + ' Téléchargez-en une : si ce téléphone est perdu ou vidé, il n’y a pas d’autre copie.',
+    veilleSauvegardeAction: () => app.doBackup(),
+    veilleAucun: !stockageKo && !conseilAccueil && !rappelSauvegarde,
   };
 }
