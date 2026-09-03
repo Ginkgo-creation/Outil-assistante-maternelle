@@ -30,6 +30,7 @@ import conges from './logic/conges.js';
 import veille from './logic/veille.js';
 import transmissions from './logic/transmissions.js';
 import impots from './logic/impots.js';
+import registre from './logic/registre.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -115,6 +116,7 @@ Object.assign(
   veille,
   transmissions,
   impots,
+  registre,
   profil,
   exportsMixin,
   splash,

@@ -76,6 +76,8 @@ export default {
         if (!data.transmissions || typeof data.transmissions !== 'object') data.transmissions = {};
         // Déduction fiscale : ajoutée après coup.
         if (!data.smicImpots || typeof data.smicImpots !== 'object') data.smicImpots = {};
+        // Registre des médicaments : ajouté après coup.
+        if (!Array.isArray(data.registreSoins)) data.registreSoins = [];
         delete data.stockageKo;
         data.natureSheetOpen = false;
         data.timeSheet = null;
@@ -138,7 +140,7 @@ export default {
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
       signature, signatureNom, signatureVide, stockageKo, transJour, transSieste,
-      autorisationOuverte,
+      autorisationOuverte, soinBrouillon,
       photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
     aEnregistrer.versionDonnees = VERSION_DONNEES;
     const ok = this.ecrireEtVerifier('am_outil_v3', JSON.stringify(aEnregistrer));

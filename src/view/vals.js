@@ -29,6 +29,7 @@ import { sheetsVals } from './parts/sheets.js';
 import { splashVals } from './parts/splash.js';
 import { activitesVals } from './parts/activites.js';
 import { transmissionsVals } from './parts/transmissions.js';
+import { registreVals } from './parts/registre.js';
 
 export function buildVals(app) {
   const st = app.state;
@@ -63,6 +64,7 @@ export function buildVals(app) {
     ...sheetsVals(app, base),
     ...activitesVals(app, base),
     ...transmissionsVals(app, base),
+    ...registreVals(app, base),
     ...splashVals(app, base),
   };
 }

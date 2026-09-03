@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les dix-huit suites, dans l'ordre (environ 8 min)
+npm test                      # les dix-neuf suites, dans l'ordre (environ 9 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -35,6 +35,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `16-transmissions.mjs` | transmissions du soir : date locale, cloisonnement des trois carnets, page imprimée (§5.2 undecies) | 62 |
 | `17-autorisations.mjs` | les cinq documents, ce que chaque texte doit dire, migration sans perte de signature (§5.2 duodecies) | 58 |
 | `18-impots.mjs` | déduction forfaitaire : 3 ou 4 × SMIC, plafond aux sommes reçues, SMIC corrigeable (§5.1 octies) | 59 |
+| `19-registre-medicaments.mjs` | ce que le décret exige de chaque inscription, registre imprimé chronologique (§5.2 terdecies) | 63 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

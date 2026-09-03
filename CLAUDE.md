@@ -795,11 +795,53 @@ enfant.autorisations[code] = { version, texte, signatures: [.., ..], papier }
   **le règlement de l'agrément et la PMI tranchent**, pas les parents. Le
   risque de noyade chez le jeune enfant est immédiat et silencieux.
 
-⚠️ **Reste à faire, et c'est une obligation légale** : le même décret impose un
-**registre des médicaments**, où chaque administration doit être inscrite
-immédiatement (identité de l'enfant, date, heure, médicament, dosage, identité
-du professionnel). L'autorisation « soins » l'annonce ; l'application ne le
-tient pas encore.
+Le **registre des médicaments** que le même décret impose, et que
+l'autorisation « soins » annonce aux parents, est tenu depuis : voir
+§5.2 terdecies.
+
+### 5.2 terdecies Registre des médicaments — `src/logic/registre.js`
+
+⚠️ **Obligation légale.** Le décret n° 2021-1131 du 30 août 2021 impose
+d'inscrire **immédiatement** chaque soin ou médicament administré dans un
+registre mentionnant l'identité de l'enfant, la date et l'heure de l'acte, le
+médicament et son dosage, et l'identité du professionnel. L'autorisation
+« soins » (§5.2 duodecies) l'annonce aux parents : sans le registre,
+l'application promettait ce qu'elle ne tenait pas.
+
+```js
+state.registreSoins = [
+  { id, idEnfant, date: 'AAAA-MM-JJ', heure: 'HH:MM',
+    medicament, dosage, motif, par, ordonnance }
+]
+```
+
+- ⚠️ **Un tableau plat, un seul registre pour tous les enfants**, parce que
+  c'est ce que dit le décret : le registre porte l'identité de l'enfant, il n'y
+  en a pas un par enfant. C'est aussi la forme qui se présente à un contrôle.
+  Un arbre par enfant obligerait à tout réassembler pour l'imprimer.
+- ⚠️ **L'heure et la date sont locales**, comme les transmissions
+  (§5.2 undecies) : un médicament donné à 23 h se rangerait au mauvais jour
+  avec `toISOString()`.
+- ⚠️ **Rien ne se modifie en place.** Un registre se tient, il ne se réécrit
+  pas : aucune méthode de modification n'est exposée, une entrée fausse se
+  retire — sur confirmation — et se ressaisit. C'est aussi pourquoi
+  l'ordonnance est une **case à cocher** et non un texte libre : elle constate
+  une condition légale, elle ne la commente pas.
+- **La saisie part de l'instant même** — date du jour affiché, heure du moment,
+  professionnel pré-rempli — puisque le décret demande une inscription
+  immédiate.
+- **L'inscription reste possible sans autorisation « soins ».** Le registre doit
+  refléter ce qui s'est passé, pas ce qui aurait dû. L'absence d'autorisation
+  est affichée, l'absence d'ordonnance signalée en rouge dans la liste **et
+  comptée en tête du registre imprimé** : « N inscriptions sans ordonnance
+  présentée : à régulariser. »
+- **Le registre imprimé est en ordre chronologique CROISSANT**, contrairement à
+  la liste de l'écran : il se lit du début à la fin. Il est regroupé par mois,
+  sans quoi un an d'inscriptions donnerait une page illisible.
+- `soinBrouillon` est **transitoire** : une saisie non validée n'a pas à
+  survivre à une fermeture de l'application, elle n'est pas au registre.
+- La saisie vit dans l'onglet **Journée** : l'enfant et la date y sont déjà, et
+  c'est là qu'on se trouve au moment de donner le médicament.
 
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
@@ -852,6 +894,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Ajouter un document d'autorisation | `src/data/autorisations.js`, en fin de liste — lire §5.2 duodecies |
+| Inscrire un médicament au registre | `src/logic/registre.js` — lire §5.2 terdecies, obligation légale |
 | Ajouter un champ aux transmissions du soir | `src/data/transmissions.js` puis `src/logic/transmissions.js` — lire §5.2 undecies |
 | Changer la taille ou la qualité des photos | `src/lib/image.js` (`TAILLE_MAX`, `TAILLE_VIGNETTE`) |
 | Changer la mise en page du cahier imprimable | `src/logic/cahier.js` (le bloc `<style>`) |
@@ -862,7 +905,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Dix-huit suites, **749 contrôles**, environ huit minutes. Le détail de ce que couvre
+Dix-neuf suites, **810 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

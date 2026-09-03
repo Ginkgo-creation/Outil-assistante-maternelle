@@ -97,6 +97,10 @@ export const initialState = {
   autorisationOuverte: null,
   // SMIC horaire retenu pour la déduction fiscale, par année, quand
   // l'utilisatrice corrige la valeur proposée (voir logic/impots.js).
+  // Registre des médicaments : un tableau plat, tous enfants confondus
+  // (obligation du décret 2021-1131, voir logic/registre.js).
+  registreSoins: [],
+  soinBrouillon: null,
   smicImpots: {},
   impotsAnnee: null,
   transmissions: {},

@@ -209,6 +209,164 @@ export default function Transmissions({ v }) {
         />
       </Bloc>
 
+      {/* registre des médicaments — obligation du décret du 30 août 2021 */}
+      <Bloc titre="Médicaments" aide={v.registreLabel}>
+        {!v.soinsAutorises ? (
+          <div
+            style={{ background: "#FCF1D8", borderRadius: "11px", padding: "10px 12px", fontSize: "11.5px", color: "#6B4405", fontWeight: "700", lineHeight: "1.45" }}
+          >
+            {v.soinsAvertissement}
+          </div>
+        ) : null}
+
+        {v.soinsAucun ? (
+          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>{v.soinsAucunTexte}</div>
+        ) : null}
+
+        {(v.soinsDuJour || []).map((s, $index) => (
+          <Fragment key={$index}>
+            <div
+              style={{ display: "flex", alignItems: "flex-start", gap: "10px", background: "#FBFAFE", borderRadius: "12px", padding: "10px 11px" }}
+            >
+              <div
+                style={{ flex: "none", fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "800", color: "#2E7D63", paddingTop: "1px" }}
+              >
+                {s.heure}
+              </div>
+              <div style={{ flex: "1", minWidth: "0" }}>
+                <div style={{ fontSize: "13px", fontWeight: "800", color: "#3A3550" }}>{s.medicament}</div>
+                {s.detail ? (
+                  <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", marginTop: "1px" }}>{s.detail}</div>
+                ) : null}
+                {s.par ? (
+                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>{s.par}</div>
+                ) : null}
+              </div>
+              <div style={{ flex: "none", display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px" }}>
+                <span style={css(s.ordonnanceStyle)}>{s.ordonnanceLabel}</span>
+                <div
+                  onClick={s.onRetirer}
+                  style={{ fontSize: "11px", fontWeight: "800", color: "#C8C3D6", cursor: "pointer" }}
+                >
+                  Retirer
+                </div>
+              </div>
+            </div>
+          </Fragment>
+        ))}
+
+        {v.soinFormOuvert ? (
+          <>
+            <div
+              style={{ background: "#F4F1FB", borderRadius: "13px", padding: "12px 13px", display: "flex", flexDirection: "column", gap: "9px" }}
+            >
+              <div style={{ display: "flex", gap: "8px" }}>
+                <div style={{ flex: "none", width: "84px" }}>
+                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Heure</div>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={v.soinHeure}
+                    onChange={v.onSoinHeure}
+                    placeholder="14:00"
+                    style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 8px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#fff" }}
+                  />
+                </div>
+                <div style={{ flex: "1", minWidth: "0" }}>
+                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Médicament</div>
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    value={v.soinMedicament}
+                    onChange={v.onSoinMedicament}
+                    placeholder="ex : Doliprane"
+                    style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 11px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#fff" }}
+                  />
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: "8px" }}>
+                <div style={{ flex: "1", minWidth: "0" }}>
+                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Dosage</div>
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    value={v.soinDosage}
+                    onChange={v.onSoinDosage}
+                    placeholder="ex : 1 dose de 8 kg"
+                    style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 11px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#fff" }}
+                  />
+                </div>
+                <div style={{ flex: "1", minWidth: "0" }}>
+                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Motif</div>
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    value={v.soinMotif}
+                    onChange={v.onSoinMotif}
+                    placeholder="ex : fièvre 38,2"
+                    style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 11px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#fff" }}
+                  />
+                </div>
+              </div>
+              <div>
+                <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Donné par</div>
+                <input
+                  type="text"
+                  autoComplete="off"
+                  value={v.soinPar}
+                  onChange={v.onSoinPar}
+                  placeholder="Votre prénom"
+                  style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 11px", fontFamily: "'Nunito',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#fff" }}
+                />
+              </div>
+              <div
+                onClick={v.soinOrdonnanceBascule}
+                style={{ display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer" }}
+              >
+                <div style={css(v.soinOrdonnanceCheck)}>{v.soinOrdonnanceCoche}</div>
+                <div style={{ flex: "1", fontSize: "12.5px", fontWeight: "700", color: "#3A3550", lineHeight: "1.4" }}>
+                  Ordonnance présentée, au nom de l'enfant et en cours de validité
+                </div>
+              </div>
+              <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+                {v.soinFormAide}
+              </div>
+              <div style={{ display: "flex", gap: "8px" }}>
+                <div
+                  onClick={v.soinFermer}
+                  style={{ flex: "1", textAlign: "center", borderRadius: "13px", padding: "13px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", background: "#fff", color: "#6E6884" }}
+                >
+                  Annuler
+                </div>
+                <div onClick={v.soinInscrire} style={css(v.soinInscrireStyle)}>Inscrire</div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div
+            onClick={v.soinOuvrir}
+            style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#7C77A0", cursor: "pointer" }}
+          >
+            + Inscrire un médicament
+          </div>
+        )}
+
+        {v.registreTotal > 0 ? (
+          <>
+            <div
+              onClick={v.registreImprimer}
+              style={{ textAlign: "center", background: "#EFEDF9", borderRadius: "11px", padding: "11px", fontSize: "13px", fontWeight: "800", color: "#4A3F8A", cursor: "pointer" }}
+            >
+              {v.registreImprimerLabel}
+            </div>
+            <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+              {v.registreAide}
+            </div>
+          </>
+        ) : null}
+      </Bloc>
+
       <Bloc titre="Mot du soir">
         <textarea
           rows="3"
