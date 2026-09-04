@@ -532,13 +532,30 @@ Rien ici ne change un montant : ce sont des avertissements.
   illustration porte un décor jusqu'en haut, un ciel ou une cime. Il fait
   désormais 16 % : il masque le bord, ce qui est son seul travail.
 
-  `npm run illustrations` (`tools/illustrations.mjs`) convertit en WebP 1024 px
-  les PNG et JPEG déposés dans le dossier, et range les originaux dans
-  `originaux/` (ignoré par Git). Une image engendrée fait couramment 1 à 2 Mo
-  en PNG pour 70 Ko en WebP, et l'application s'ouvre parfois en 4G. La
-  conversion se fait dans le navigateur de Playwright, déjà installé pour les
-  suites : **aucune dépendance nouvelle**, le même raisonnement que
-  `lib/image.js` pour les photos des enfants.
+  `npm run illustrations` (`tools/illustrations.mjs`) convertit en WebP les PNG
+  et JPEG déposés dans le dossier, et range les originaux dans `originaux/`
+  (ignoré par Git). Une image engendrée fait couramment 1 à 2 Mo en PNG pour
+  200 Ko en WebP, et l’application s’ouvre parfois en 4G. La conversion se fait
+  dans le navigateur de Playwright, déjà installé pour les suites : **aucune
+  dépendance nouvelle**, le même raisonnement que `lib/image.js` pour les
+  photos des enfants.
+
+  Il fait deux choses moins évidentes, mesurées sur les illustrations livrées :
+
+  · **il détoure le liseré de papier** (16 à 21 px par côté). Une aquarelle
+    arrive avec une marge blanche irrégulière ; posée sur l’aplat crème de
+    l’écran, elle ressort comme un cadre blanc et fait « image collée » au lieu
+    du fond perdu des trois premières. ⚠️ Le papier n’est PAS blanc pur : son
+    écart au blanc vaut 14 à 16 en moyenne, 33 au maximum, quand la première
+    ligne dessinée monte à 123. D’où le seuil de 60 ; à 18, le grain du papier
+    passait pour du dessin et rien n’était détouré. Le cadre reste **carré**,
+    l’écran d’accueil en dépend, d’où une taille de sortie de 985 à 997 px
+    plutôt que 1024 pile ;
+  · **la qualité est à 0,72** et non 0,82 : mesuré 209 Ko contre 278 Ko sur la
+    plus détaillée, sans perte visible sur de l’aquarelle, dont les bords sont
+    doux. En dessous de 0,62, les dégradés de ciel montrent des paliers.
+    ⚠️ Ne pas compenser en réduisant la TAILLE : l’image occupe toute la
+    largeur, soit 1170 pixels physiques sur un téléphone 3×.
 
   La suite 6 mesure chaque fichier du dossier — décodable, carré, au plus
   1024 px — et signale ceux qui pèsent plus de 200 Ko. Elle ne vérifie plus que

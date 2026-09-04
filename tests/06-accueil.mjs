@@ -151,7 +151,12 @@ console.log('\n--- 7. Illustration');
     };
   });
   ok('une illustration est affichée', !!img && img.chargee, img && img.src);
-  ok('elle est bien décodée', img && img.largeur === 1024 && img.hauteur === 1024, img && (img.largeur + '×' + img.hauteur));
+  // Carrée et au plus 1024 px : le détourage du liseré de papier retire une
+  // vingtaine de pixels par côté, donc la taille exacte varie d'une image à
+  // l'autre. C'est le carré qui compte, l'écran d'accueil en dépend.
+  ok('elle est carrée et au plus 1024 px',
+    img && Math.abs(img.largeur - img.hauteur) <= 1 && img.largeur <= 1024 && img.largeur >= 900,
+    img && (img.largeur + '×' + img.hauteur));
   ok('cadre carré : aucun rognage latéral', img && img.cadreCarre);
   ok('pleine largeur, ancrée en bas', img && img.pleineLargeur && img.ancreeEnBas);
   ok('le texte ne chevauche jamais l\'image', img && img.texteAuDessus);
@@ -200,9 +205,11 @@ console.log('\n--- 8. Les illustrations du dossier');
     const taille = dim && dim.l <= 1024 && dim.h <= 1024;
     ok(nom + ' se décode, carrée, au plus 1024 px', !!dim && carre && taille,
       (dim ? dim.l + '×' + dim.h : 'illisible') + ' · ' + Math.round(octets.length / 1024) + ' Ko');
-    // Pas une erreur : un poids élevé se voit sur une ouverture en 4G, et la
-    // conversion est à un `npm run illustrations` d'ici.
-    if (octets.length > 200 * 1024) {
+    // Pas une erreur, et le seuil est haut exprès : il sert à repérer un
+    // fichier qui n'a jamais été converti — ceux-là pèsent des mégaoctets —,
+    // pas à chicaner sur quelques dizaines de kilo-octets. Une aquarelle très
+    // détaillée fait 240 Ko en WebP, et c'est normal.
+    if (octets.length > 400 * 1024) {
       console.log('      ℹ️ ' + nom + ' pèse ' + Math.round(octets.length / 1024)
         + ' Ko : `npm run illustrations` la convertirait en WebP.');
     }
