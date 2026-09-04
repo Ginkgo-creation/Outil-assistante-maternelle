@@ -176,11 +176,31 @@ export default {
   // sauvegardé. Une archive écrite par `makeZip` est relisible par `readZip`.
   // La date est retenue : sans elle, personne ne savait si la dernière
   // sauvegarde remontait à trois jours ou à sept mois.
+  //
+  // ⚠️ **Le nom du fichier porte la date ET l'heure**, dans cet ordre :
+  // `sauvegarde-assistante-maternelle-2026-09-04-1830.zip`.
+  //
+  //  · L'ordre AAAA-MM-JJ-hhmm fait qu'un tri alphabétique du dossier
+  //    Téléchargements donne l'ordre chronologique. C'est la seule chose qui
+  //    compte le jour où l'on cherche la dernière sauvegarde.
+  //  · **L'heure est là pour les sauvegardes du même jour.** Sans elle, le
+  //    navigateur ajoutait « (1) », « (2) » à un nom identique, et l'on ne
+  //    savait plus laquelle était la plus récente — or c'est justement le jour
+  //    où l'on sauvegarde plusieurs fois qu'on est en train de réparer quelque
+  //    chose.
+  //  · Le préfixe reste en tête pour que les anciennes sauvegardes se
+  //    regroupent avec les nouvelles dans la liste des fichiers.
+  //
+  // Le nom n'a aucune importance pour la restauration : `restoreFile`
+  // reconnaît le format au CONTENU (signature « PK »), pas à l'extension. Un
+  // fichier renommé à la main se restaure donc sans problème.
   async doBackup() {
     let data = '';
     try { data = localStorage.getItem('am_outil_v3') || JSON.stringify(this.state); } catch(e) { data = JSON.stringify(this.state); }
     const now = new Date();
-    const stamp = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    const d2 = (n) => String(n).padStart(2, '0');
+    const stamp = now.getFullYear() + '-' + d2(now.getMonth() + 1) + '-' + d2(now.getDate())
+      + '-' + d2(now.getHours()) + d2(now.getMinutes());
     const enc = new TextEncoder();
     const fichiers = [{ name: 'donnees.json', data: enc.encode(data) }];
     let photos = [];

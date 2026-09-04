@@ -43,7 +43,7 @@ npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-six suites, 1 209 contrôles, environ 13 min
+npm test              # vingt-six suites, 1 215 contrôles, environ 13 min
 npm test -- 07        # une seule suite
 ```
 

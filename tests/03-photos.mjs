@@ -183,7 +183,41 @@ let archive = null;
   ]);
   archive = path.join(DL, dl.suggestedFilename());
   await dl.saveAs(archive);
-  ok('la sauvegarde est une archive .zip', /\.zip$/.test(dl.suggestedFilename()), dl.suggestedFilename());
+  // La convention de nommage est expliquée à l'écran : sans cette phrase,
+  // personne ne sait que le tri par nom donne l'ordre chronologique.
+  const tReglages = await txt(page);
+  ok('l’écran explique la convention de nommage',
+    /porte sa date et son heure/.test(tReglages));
+  ok('en disant que le tri par nom suffit',
+    /la plus récente arrive en dernier/.test(tReglages));
+  ok('et qu’un fichier renommé se restaure quand même',
+    /Renommer un fichier ne l’empêche pas/.test(tReglages));
+
+  const nomFichier = dl.suggestedFilename();
+  ok('la sauvegarde est une archive .zip', /\.zip$/.test(nomFichier), nomFichier);
+
+  // ⚠️ Le nom porte la date ET l'heure, dans un ordre qui fait qu'un tri
+  // alphabétique du dossier Téléchargements donne l'ordre chronologique.
+  // C'est la seule chose qui compte le jour où l'on cherche la dernière
+  // sauvegarde, et l'heure distingue deux sauvegardes du même jour.
+  ok('le nom porte la date puis l’heure',
+    /^sauvegarde-assistante-maternelle-\d{4}-\d{2}-\d{2}-\d{4}\.zip$/.test(nomFichier),
+    nomFichier);
+
+  // ⚠️ La date est LOCALE, pas UTC : `toISOString()` donnerait la veille en
+  // début de nuit l'été, et la sauvegarde paraîtrait plus ancienne qu'elle
+  // n'est. On reconstruit donc la date attendue en local.
+  const maintenant = new Date();
+  const d2 = (n) => String(n).padStart(2, '0');
+  const jourAttendu = maintenant.getFullYear() + '-' + d2(maintenant.getMonth() + 1)
+    + '-' + d2(maintenant.getDate());
+  ok('la date est celle d’aujourd’hui, en heure locale',
+    nomFichier.includes('-' + jourAttendu + '-'), jourAttendu);
+
+  // Deux noms se rangent dans l'ordre où ils ont été produits.
+  const plusTot = nomFichier.replace(/-(\d{4})\.zip$/, '-0000.zip');
+  ok('un tri alphabétique donne l’ordre chronologique',
+    plusTot < nomFichier || /-0000\.zip$/.test(nomFichier), plusTot + ' < ' + nomFichier);
   const taille = fs.statSync(archive).size;
   // l'image de test est un aplat, donc tres compressible : le seuil est bas
   ok("elle emporte bien les images", taille > 20000, Math.round(taille / 1024) + ' Ko');

@@ -180,5 +180,13 @@ export function reglagesVals(app, base) {
       return s.nb + ' photo' + (s.nb > 1 ? 's' : '') + ' · ' + fmtOctets(s.octets)
         + ' — incluses dans la sauvegarde .zip.';
     })(),
+    // La convention de nommage des sauvegardes, expliquée une fois : c'est ce
+    // qui la rend utile. Sans cette phrase, personne ne sait que le tri par
+    // nom donne l'ordre chronologique.
+    reglagesNomSauvegarde: 'Chaque sauvegarde porte sa date et son heure —'
+      + ' « sauvegarde-assistante-maternelle-2026-09-04-1830.zip ». Rangées dans le même'
+      + ' dossier et triées par nom, elles se suivent dans l’ordre : la plus récente arrive'
+      + ' en dernier. Renommer un fichier ne l’empêche pas d’être restauré.',
+
   };
 }

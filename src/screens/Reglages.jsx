@@ -681,6 +681,11 @@ export default function Reglages({ v }) {
           ref={v.restoreInputRef}
           style={{ display: "none" }}
         />
+        <div
+          style={{ marginTop: "12px", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.55" }}
+        >
+          {v.reglagesNomSauvegarde}
+        </div>
       </div>
       <div
         style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}

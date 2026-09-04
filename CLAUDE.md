@@ -585,6 +585,17 @@ que leur identifiant.
   accepte encore les anciennes sauvegardes `.json`, reconnues **au contenu**
   (signature « PK ») et non à l'extension. Les photos sont écrites **avant** les
   données : si le stockage sature, l'appareil reste dans son état d'origine.
+- ⚠️ **Le nom du fichier porte la date ET l'heure** :
+  `sauvegarde-assistante-maternelle-2026-09-04-1830.zip`. L'ordre
+  AAAA-MM-JJ-hhmm fait qu'un tri alphabétique du dossier Téléchargements donne
+  l'ordre chronologique — la seule chose qui compte le jour où l'on cherche la
+  dernière sauvegarde. **L'heure est là pour les sauvegardes du même jour** :
+  sans elle, le navigateur ajoutait « (1) », « (2) » à un nom identique, et on
+  ne savait plus laquelle était la plus récente — or c'est justement le jour où
+  l'on sauvegarde plusieurs fois qu'on est en train de réparer quelque chose.
+  Le préfixe reste en tête pour que les anciennes sauvegardes se regroupent avec
+  les nouvelles. La convention est expliquée sous les boutons des Réglages :
+  sans cette phrase, personne ne sait que le tri par nom suffit.
 - `enfant.autorisationPhoto` conditionne le rappel du droit à l'image affiché
   dans l'éditeur d'activité. C'est une protection pour l'utilisatrice : ne pas
   la retirer. Voir §5.2 septies pour le consentement signé.
@@ -1332,7 +1343,7 @@ Ajouter une section ne doit pas diluer ces phrases.
 npm test
 ```
 
-Vingt-six suites, **1 209 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-six suites, **1 215 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
