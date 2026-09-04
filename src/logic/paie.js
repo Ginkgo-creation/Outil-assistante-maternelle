@@ -208,28 +208,93 @@ export default {
     let weeks;
     if (period === 'semaine') { const i = this.curWeek(); weeks = ws[i] ? [ws[i]] : []; }
     else weeks = ws;
+    if (period === 'annee') return this.aggAnnee(en, this.state.selMonth.split('-')[0]);
+    if (period === 'mois') {
+      const b = this.payBreakdown(en, this.state.selMonth);
+      return { hr: b.hr, jp: b.jp, midi: b.midi, gout: b.gout, km: b.kmCount, repasNb: b.midi+b.gout, salaire: b.salaireTotal, indemn: b.indemn, total: b.total, mois: 1, moisSaisis: 1 };
+    }
     const raw = this.rawAgg(weeks);
-    const mult = period === 'annee' ? 12 : 1;
-    const hr = raw.hr*mult, jp = raw.jp*mult, midi = raw.midi*mult, gout = raw.gout*mult, km = raw.km*mult;
     const t = this.p(en,'taux');
-    const entret = this.entretienMois(en, weeks) * mult;
-    const repas = midi*this.p(en,'midi') + gout*this.p(en,'gouter');
-    const kmInd = km * this.p(en,'km');
+    const entret = this.entretienMois(en, weeks);
+    const repas = raw.midi*this.p(en,'midi') + raw.gout*this.p(en,'gouter');
+    const kmInd = raw.km * this.p(en,'km');
     const indemn = entret + repas + kmInd;
-    let salaire;
-    if (period === 'semaine') salaire = raw.hr*t + raw.maj*t*(this.p(en,'major')/100);
-    else if (period === 'mois') { const b = this.payBreakdown(en, this.state.selMonth); return { hr: b.hr, jp: b.jp, midi: b.midi, gout: b.gout, km: b.kmCount, repasNb: b.midi+b.gout, salaire: b.salaireTotal, indemn: b.indemn, total: b.total }; }
-    else salaire = this.salaireFixe(en)*12;
-    return { hr, jp, midi, gout, km, repasNb: midi+gout, salaire, indemn, total: salaire + indemn };
+    const salaire = raw.hr*t + raw.maj*t*(this.p(en,'major')/100);
+    return { hr: raw.hr, jp: raw.jp, midi: raw.midi, gout: raw.gout, km: raw.km, repasNb: raw.midi+raw.gout, salaire, indemn, total: salaire + indemn };
   },
 
-  // Comptes de nature (absences / fériés) sur la portée de période du récap
+  /**
+   * L'année RÉELLE d'un enfant : la somme des mois effectivement saisis.
+   *
+   * ⚠️ **Ceci remplace une projection du mois courant × 12** (constat 20 de
+   * l'audit), qui était fausse de plusieurs façons à la fois : elle ignorait
+   * les données des autres mois — que l'application détient pourtant —,
+   * multipliait par douze les heures en plus d'un mois inhabituel, et comptait
+   * `salaireFixe` douze fois sans égard pour les dates du contrat, donc sans la
+   * proratisation des mois incomplets (§5.1 ter). Un contrat démarré en juin
+   * affichait une année pleine.
+   *
+   * ⚠️ **Un mois est « saisi » au même sens que dans `recapData`** : des heures
+   * y figurent, ou un encaissement y a été noté. Une seule définition dans
+   * toute l'application, sans quoi l'accueil et le récap annuel ne diraient pas
+   * le même nombre.
+   *
+   * Passer par `payBreakdown` mois par mois fait hériter de tout le reste : la
+   * proratisation, les natures de jours, les heures en plus, la majoration.
+   *
+   * `mois` dit combien de mois sont comptés — l'écran l'affiche, sans quoi le
+   * total ne serait pas interprétable.
+   */
+  aggAnnee(en, year) {
+    let hr = 0, jp = 0, midi = 0, gout = 0, km = 0, salaire = 0, indemn = 0, total = 0, mois = 0;
+    for (let m = 1; m <= 12; m++) {
+      const mk = year + '-' + String(m).padStart(2, '0');
+      if (!this.monthHasData(en.id, mk) && !(this.paidAmount(en.id, mk) > 0)) continue;
+      const b = this.payBreakdown(en, mk);
+      hr += b.hr; jp += b.jp; midi += b.midi; gout += b.gout; km += b.kmCount;
+      salaire += b.salaireTotal; indemn += b.indemn; total += b.total;
+      mois++;
+    }
+    return { hr, jp, midi, gout, km, repasNb: midi + gout, salaire, indemn, total, mois };
+  },
+
+  /** Les mois de l'année où au moins un enfant a été saisi. */
+  moisSaisisAnnee(year) {
+    let n = 0;
+    for (let m = 1; m <= 12; m++) {
+      const mk = year + '-' + String(m).padStart(2, '0');
+      if (this.state.enfants.some((c) => this.monthHasData(c.id, mk) || this.paidAmount(c.id, mk) > 0)) n++;
+    }
+    return n;
+  },
+
+  // Comptes de nature (absences / fériés) sur la portée de période du récap.
+  //
+  // La portée « année » balaie les douze mois saisis, comme `aggAnnee` : sans
+  // cela l'accueil annoncerait les absences d'un seul mois à côté du salaire de
+  // l'année entière.
   periodNatureCounts(en, period) {
+    if (period === 'annee') {
+      const year = this.state.selMonth.split('-')[0];
+      const c = { absE:0, congeAM:0, ferieC:0, ferieT:0 };
+      for (let m = 1; m <= 12; m++) {
+        const mk = year + '-' + String(m).padStart(2, '0');
+        if (!this.monthHasData(en.id, mk)) continue;
+        this._cumulNatures(this.getWeeks(en.id, mk) || [], c);
+      }
+      return c;
+    }
     const ws = this.getWeeks(en.id, this.state.selMonth);
     let weeks;
     if (period === 'semaine') { const i = this.curWeek(); weeks = ws[i] ? [ws[i]] : []; }
     else weeks = ws || [];
     const c = { absE:0, congeAM:0, ferieC:0, ferieT:0 };
+    this._cumulNatures(weeks, c);
+    return c;
+  },
+
+  /** Ajoute à `c` les natures de jours d'une liste de semaines. */
+  _cumulNatures(weeks, c) {
     weeks.forEach(w => {
       for (let i=0;i<7;i++) {
         const nat = this.dayNatureCode(w, i);
@@ -239,7 +304,6 @@ export default {
         else if (nat === 'ferieT') c.ferieT++;
       }
     });
-    return c;
   },
 
   paidAmount(childId, monthKey) { const p = this.state.paye && this.state.paye[childId]; return (p && p[monthKey] != null) ? +p[monthKey] : 0; },

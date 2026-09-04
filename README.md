@@ -43,7 +43,7 @@ npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-quatre suites, 1 096 contrôles, environ 12 min
+npm test              # vingt-cinq suites, 1 140 contrôles, environ 12 min
 npm test -- 07        # une seule suite
 ```
 
@@ -117,6 +117,11 @@ depuis la racine d'un domaine comme depuis un sous-dossier. En revanche il doit
 être **servi par un serveur web** (Netlify, `npm run preview`, …) : le simple
 double-clic sur `dist/index.html` ne fonctionne pas.
 
+L'ouverture **sans réseau** repose sur un service worker, que les navigateurs
+n'activent qu'en contexte sécurisé : **HTTPS**, ou `localhost`. C'est le cas sur
+Netlify sans rien faire. Servie en HTTP simple, l'application marche
+exactement pareil, mais il faudra du réseau pour l'ouvrir.
+
 ---
 
 ## Fonctionnalités
@@ -124,7 +129,7 @@ double-clic sur `dist/index.html` ne fonctionne pas.
 | Écran | Rôle |
 | --- | --- |
 | **Ouverture** | Écran de bienvenue (~1,8 s, ou un appui pour passer) : illustration tirée au sort parmi trois, salutation selon l'heure, prénom de l'assistante maternelle et message positif |
-| **Accueil** | Total à verser sur la semaine / le mois / l'année, répartition par enfant, suivi des encaissements |
+| **Accueil** | Total à verser sur la semaine, le mois, ou depuis janvier (somme des mois réellement saisis), répartition par enfant, suivi des encaissements |
 | **Saisie** | Heures jour par jour, repas, goûters, kilomètres, nature des jours (absence, congé, férié) |
 | **Enfants** | Liste des enfants accueillis |
 | **Fiche enfant** | Photos de présentation (portrait, en pied, doudou), identité, famille, santé, rythmes, contrat, horaires (avec cycle sur plusieurs semaines), paramètres de paie, paiement du mois, autorisation photo signée par les parents |
@@ -147,6 +152,8 @@ bibliothèque externe (voir `src/lib/zip.js` et `src/lib/ooxml.js`).
 index.html              page hôte (métadonnées, icône, point de montage)
 netlify.toml            configuration de déploiement
 public/icon.png         icône de l'application (écran d'accueil iOS / Android)
+public/manifest.webmanifest  ajout à l'écran d'accueil en mode autonome
+public/sw.js            service worker : l'application s'ouvre sans réseau
 
 src/
   main.jsx              montage de React
@@ -165,7 +172,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  vingt-quatre suites de vérification (npm test)
+tests/                  vingt-cinq suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```

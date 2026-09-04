@@ -153,7 +153,7 @@ export default function Dashboard({ v }) {
               <div
                 style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", textAlign: "center", lineHeight: "1.4" }}
               >
-                Estimation annuelle projetée à partir du mois en cours.
+                {v.dashAnneeNote}
               </div>
             </>
           ) : null}

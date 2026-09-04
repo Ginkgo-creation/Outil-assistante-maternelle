@@ -41,6 +41,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `22-planning-conges.mjs` | règle du 1ᵉʳ mars, jours ouvrables, note écrite, rien dans la saisie (§5.2 sexdecies) | 76 |
 | `23-rappels-echeances.mjs` | aucun rappel sans date renseignée, seuils, ordre de conséquence, échéances libres (§5.2 septdecies) | 63 |
 | `24-contraste.mjs` | contraste de chaque texte devant son fond réel, sur 21 écrans : dégradés, opacités et emoji compris (§5.8) | 29 |
+| `25-annee-et-hors-ligne.mjs` | l’année de l’accueil concorde au centime avec le récap annuel ; l’application s’ouvre réseau coupé (§5.9, §5.10) | 44 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

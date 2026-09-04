@@ -1119,6 +1119,97 @@ mot** — il s'applique aux vingt-deux écrans au lieu de dix, et le pourcentage
 pixels reste affiché à titre indicatif. Une comparaison de la géométrie des
 blocs a été essayée puis abandonnée : elle mesure le DOM et non la mise en page.
 
+### 5.9 Vue « année » de l'accueil — `aggAnnee` dans `src/logic/paie.js`
+
+Constat 20 de l'audit. Le sélecteur Semaine / Mois / Année de l'accueil
+affichait, pour « année », le mois courant **multiplié par douze**, sous le
+titre « Total à verser cette année ». Sur les données d'exemple, cela donnait
+**28 068 €** pour une année réelle de **6 534 €**.
+
+Le titre présentait donc une projection comme un fait, et la projection était
+fausse de plusieurs façons à la fois :
+
+- elle **ignorait les données des autres mois**, que l'application détient
+  pourtant — `recapData` les additionne déjà pour le Récap annuel ;
+- elle multipliait par douze les **heures en plus** d'un mois inhabituel ;
+- elle comptait `salaireFixe` douze fois **sans égard pour les dates du
+  contrat**, donc sans la proratisation des mois incomplets (§5.1 ter) : un
+  contrat démarré en juin affichait une année pleine.
+
+```
+année = somme des payBreakdown des mois RÉELLEMENT saisis
+```
+
+- ⚠️ **Un mois est « saisi » au même sens que dans `recapData`** : des heures y
+  figurent, ou un encaissement y a été noté. Une seule définition dans toute
+  l'application — sans quoi l'accueil et le Récap annuel ne diraient pas le même
+  nombre. La suite 25 vérifie leur concordance **au centime, enfant par
+  enfant** ; c'est son contrôle central.
+- **Passer par `payBreakdown` mois par mois fait hériter de tout le reste** :
+  la proratisation, les natures de jours, les heures en plus, la majoration.
+  Rien n'est recalculé à part.
+- **Le nombre de mois comptés est affiché** (« 2026 · 3 mois saisis ») : sans
+  lui, le total n'est pas interprétable — on ne sait pas s'il couvre deux mois
+  ou dix. Le titre dit « Total à verser **depuis janvier** » et non « cette
+  année », et la note précise que **les mois à venir ne sont pas projetés**.
+- **Une année sans rien de saisi le dit** et renvoie vers Saisie, plutôt
+  d'afficher 0 € sans explication.
+- `periodNatureCounts` suit la même portée : sur « année » elle balaie les douze
+  mois, sans quoi l'accueil annoncerait les absences d'un seul mois à côté du
+  salaire de l'année entière.
+
+`aggPeriod` reste le seul point d'entrée de l'accueil, et n'est utilisé que par
+lui : **aucun montant déclaré ne dépend de ce calcul** — Pajemploi est mensuel,
+le Récap annuel passe par `recapData`.
+
+### 5.10 Hors ligne — `public/sw.js`, `public/manifest.webmanifest`
+
+Constat 19 de l'audit. L'application ne fait aucun appel réseau une fois
+chargée — polices embarquées, aucune bibliothèque distante — mais il en fallait
+tout de même pour l'**ouvrir**. Sans signal, l'assistante maternelle ne pouvait
+pas consulter ses heures : la promesse « tout est local » n'était pas tenue
+jusqu'au bout, et la documentation annonçait un fonctionnement hors ligne qui
+n'existait pas.
+
+⚠️ **Un service worker mal conçu serait grave ici.** Servir indéfiniment une
+ancienne version d'une application qui calcule des rémunérations, c'est laisser
+déclarer avec un barème périmé (§5.1 quater). Deux règles l'évitent, et **elles
+ne doivent pas être inversées** :
+
+1. **`index.html` : le RÉSEAU d'abord.** C'est lui qui nomme les fichiers de
+   l'application. Tant qu'il y a du réseau, on prend le plus récent, donc on
+   charge toujours la dernière version publiée. Le cache ne sert qu'en cas
+   d'échec. La suite 25 vérifie que la page principale repasse bien par le
+   réseau à chaque ouverture.
+2. **`/assets/…` : le CACHE d'abord.** Ces fichiers portent une empreinte dans
+   leur nom (`index-C9ggxypL.js`) : à nom égal, contenu égal. Les servir depuis
+   le cache est sans risque, et c'est ce qui rend l'ouverture immédiate.
+
+Autrement dit : **le cache accélère et dépanne, il ne décide jamais de la
+version.** Une mise en ligne est prise dès le premier chargement avec du réseau,
+sans rien demander à l'utilisatrice (`skipWaiting` + `clients.claim`).
+
+- ⚠️ **Rien de ce que l'application enregistre ne passe par le cache du service
+  worker.** Les heures, les contrats et les photos vivent dans `localStorage` et
+  IndexedDB (§5.2, §5.2 quinquies) ; `sw.js` ne met en cache que les fichiers du
+  programme. Vider ce cache ne perd aucune donnée — c'est aussi pourquoi il ne
+  dispense pas des sauvegardes (§5.2 bis).
+- **Changer `VERSION` dans `sw.js` met au rebut tous les caches précédents.**
+  C'est le geste à faire si un fichier de programme devait être invalidé de
+  force.
+- **Le service worker n'est enregistré qu'en production** (`import.meta.env.PROD`
+  dans `main.jsx`) : en développement il masquerait le rechargement à chaud. Son
+  échec est **sans conséquence** — l'application fonctionne exactement pareil,
+  elle demande simplement du réseau pour s'ouvrir. D'où le `catch` silencieux :
+  il n'y a rien à dire à l'utilisatrice.
+- **Le manifeste** permet l'ajout à l'écran d'accueil en mode autonome, ce qui
+  compte doublement sur iOS : c'est la seule façon d'échapper à la purge du
+  stockage après sept jours d'inactivité (§5.2 bis). `short_name` est
+  « Doudou », qui tient sous une icône.
+- L'icône livrée fait 384 × 384 et le manifeste le déclare tel quel, sans
+  `maskable` : l'image n'a pas la marge de sécurité qu'exige ce mode, et
+  l'annoncer la ferait rogner.
+
 ## 6. Pour intervenir
 
 | Besoin | Où aller |
@@ -1127,6 +1218,8 @@ blocs a été essayée puis abandonnée : elle mesure le DOM et non la mise en p
 | Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
 | Choisir une couleur de texte | lire §5.8 — encre grise `#6B6580`, encre sur pastel `#221F33`, jamais d'opacité sur du texte |
 | Changer un calcul de montant | `src/logic/paie.js` |
+| Toucher à la vue « année » de l'accueil | `aggAnnee` dans `src/logic/paie.js` — lire §5.9, jamais de projection |
+| Toucher au cache hors ligne | `public/sw.js` — lire §5.10, ne pas inverser les deux règles |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
 | Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
@@ -1153,7 +1246,7 @@ blocs a été essayée puis abandonnée : elle mesure le DOM et non la mise en p
 npm test
 ```
 
-Vingt-quatre suites, **1 096 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-cinq suites, **1 140 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
@@ -1224,8 +1317,11 @@ tient toujours 15 écrans à l'identique.
 - **Pas de `<StrictMode>`** : le double-montage en développement rend le
   débogage confus sur un composant à effets de bord au montage.
 - **Polices embarquées** (`src/assets/fonts/`) : aucun appel à Google Fonts.
-  L'application fonctionne hors ligne et n'expose rien à un tiers — souhaitable
-  pour des données concernant des enfants.
+  L'application n'expose rien à un tiers — souhaitable pour des données
+  concernant des enfants — et ne demande le réseau que pour s'ouvrir, grâce au
+  service worker (§5.10). Avant celui-ci, « fonctionne hors ligne » était une
+  promesse en avance sur les faits : rien ne sortait, mais rien ne s'ouvrait
+  sans signal non plus.
 - **Dépôt Git** : le dossier du projet se trouve, au moment de la conversion,
   à l'intérieur d'un dépôt Git dont la racine est le dossier utilisateur
   (`C:\Users\NicolasMASSOT`). Le `.gitignore` de ce projet ne protège donc pas

@@ -1,0 +1,21 @@
+{
+  "name": "Doudou — Assistante maternelle",
+  "short_name": "Doudou",
+  "lang": "fr",
+  "dir": "ltr",
+  "description": "Heures de garde, salaire mensualisé, déclaration Pajemploi, fiches enfants et cahier de vie. Tout reste sur l'appareil.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF3EC",
+  "theme_color": "#5FA98C",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "type": "image/png",
+      "sizes": "384x384",
+      "purpose": "any"
+    }
+  ]
+}

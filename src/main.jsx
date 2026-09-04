@@ -17,3 +17,14 @@ createRoot(document.getElementById('root')).render(
     <App />
   </GardeFou>,
 );
+
+// Le service worker rend l'application consultable sans réseau (§5.10). Il
+// n'est enregistré qu'en production — en développement il masquerait le
+// rechargement à chaud — et son échec est sans conséquence : l'application
+// fonctionne exactement pareil, elle demande simplement du réseau pour
+// s'ouvrir. D'où le `catch` silencieux : rien à dire à l'utilisatrice.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
