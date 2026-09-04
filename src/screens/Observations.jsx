@@ -13,7 +13,7 @@ export default function Observations({ v }) {
   return (
     <>
       <div style={{ padding: "6px 22px 0" }}>
-        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Suivi de l'enfant</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Suivi de l'enfant</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
         >
@@ -34,7 +34,7 @@ export default function Observations({ v }) {
             <div onClick={c.onClick} style={css(c.style)}>
               <span style={{ fontSize: "15px", lineHeight: "1.05" }}>{c.initial}</span>
               <span
-                style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".03em", lineHeight: "1", marginTop: "1px", opacity: ".95" }}
+                style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".03em", lineHeight: "1", marginTop: "1px" }}
               >
                 {c.inits}
               </span>
@@ -63,7 +63,7 @@ export default function Observations({ v }) {
               <path d="M12 16v-4" />
               <path d="M12 8h.01" />
             </svg>
-            <div style={{ fontSize: "13px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>Renseignez la date de naissance de l'enfant dans sa fiche (onglet Enfants) pour activer les repères de développement adaptés à son âge.</div>
+            <div style={{ fontSize: "13px", color: "#806515", fontWeight: "700", lineHeight: "1.45" }}>Renseignez la date de naissance de l'enfant dans sa fiche (onglet Enfants) pour activer les repères de développement adaptés à son âge.</div>
           </div>
         </>
       ) : null}
@@ -71,13 +71,13 @@ export default function Observations({ v }) {
       {v.obsShowList ? (
         <>
           <div
-            style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "20px 22px", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.55)" }}
+            style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "20px 22px", color: "#221F33", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.55)" }}
           >
             <div
               style={{ position: "absolute", right: "-24px", top: "-24px", width: "110px", height: "110px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
             />
             <div
-              style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", opacity: ".9", fontFamily: "'Quicksand',sans-serif" }}
+              style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", fontFamily: "'Quicksand',sans-serif" }}
             >
               Âge {v.obsPremaLabel}· tranche de repères
             </div>
@@ -86,11 +86,11 @@ export default function Observations({ v }) {
             >
               {v.obsRangeLabel}
             </div>
-            <div style={{ fontSize: "12.5px", marginTop: "8px", opacity: ".92", fontWeight: "700" }}>Sélection automatique d'après l'âge : {v.obsAgeLabel}</div>
+            <div style={{ fontSize: "12.5px", marginTop: "8px", fontWeight: "700" }}>Sélection automatique d'après l'âge : {v.obsAgeLabel}</div>
           </div>
           <div
             onClick={v.obsNew}
-            style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
+            style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
           >
             <svg
               width="20"
@@ -112,7 +112,7 @@ export default function Observations({ v }) {
             </span>
           </div>
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
           >
             Historique
           </div>
@@ -131,7 +131,7 @@ export default function Observations({ v }) {
                           {h.dateLabel}
                         </div>
                         <div
-                          style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginTop: "2px" }}
+                          style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginTop: "2px" }}
                         >
                           {h.rangeLabel} · {h.countLabel}
                         </div>
@@ -178,7 +178,7 @@ export default function Observations({ v }) {
           {v.obsNoHistory ? (
             <>
               <div
-                style={{ margin: "12px 22px 0", textAlign: "center", fontSize: "12.5px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.5", padding: "20px 0" }}
+                style={{ margin: "12px 22px 0", textAlign: "center", fontSize: "12.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", padding: "20px 0" }}
               >
                 Aucune observation pour le moment.
                 <br />
@@ -215,7 +215,7 @@ export default function Observations({ v }) {
             </>
           ) : null}
           <div
-            style={{ margin: "18px 22px 0", fontSize: "11px", color: "#B3AEC2", fontWeight: "600", lineHeight: "1.5" }}
+            style={{ margin: "18px 22px 0", fontSize: "11px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
           >
             Repères indicatifs, jamais une norme : chaque enfant avance à son rythme. Cet outil sert une observation bienveillante, pas une évaluation.
           </div>
@@ -248,7 +248,7 @@ export default function Observations({ v }) {
               >
                 {v.obsCurDateLabel}
               </div>
-              <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>Tranche {v.obsCurRangeLabel} · âge {v.obsCurAgeLabel}</div>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>Tranche {v.obsCurRangeLabel} · âge {v.obsCurAgeLabel}</div>
             </div>
           </div>
           {/* bandeau contexte (lecture seule) */}
@@ -256,7 +256,7 @@ export default function Observations({ v }) {
             style={{ margin: "12px 22px 0", background: "#E6F0E7", borderRadius: "14px", padding: "12px 14px" }}
           >
             <div
-              style={{ fontSize: "10.5px", color: "#7C77A0", fontWeight: "800", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "4px" }}
+              style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "800", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "4px" }}
             >
               Contexte (fiche enfant)
             </div>
@@ -313,7 +313,7 @@ export default function Observations({ v }) {
             style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
             <div
-              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "8px" }}
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "8px" }}
             >
               Synthèse de l'observation
             </div>
@@ -328,7 +328,7 @@ export default function Observations({ v }) {
           </div>
           <div
             onClick={v.obsSaveBack}
-            style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#3FA37B", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(63,163,123,.6)" }}
+            style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#338464", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(63,163,123,.6)" }}
           >
             <svg
               width="19"

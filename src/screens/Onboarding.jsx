@@ -15,12 +15,12 @@ export default function Onboarding({ v }) {
         >
           <div style={{ fontSize: "46px", textAlign: "center" }}>🦊</div>
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "27px", fontWeight: "700", color: "#fff", textAlign: "center", marginTop: "12px", lineHeight: "1.15" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "27px", fontWeight: "700", color: "#221F33", textAlign: "center", marginTop: "12px", lineHeight: "1.15" }}
           >
             Bienvenue dans votre outil assistante maternelle
           </div>
           <div
-            style={{ fontSize: "14px", color: "rgba(255,255,255,.92)", fontWeight: "700", textAlign: "center", lineHeight: "1.5", marginTop: "12px" }}
+            style={{ fontSize: "14px", color: "#221F33", fontWeight: "700", textAlign: "center", lineHeight: "1.5", marginTop: "12px" }}
           >
             Suivez les heures de garde, calculez le salaire et les indemnités, et préparez votre déclaration Pajemploi — en toute simplicité.
           </div>
@@ -33,7 +33,7 @@ export default function Onboarding({ v }) {
               >
                 1
               </div>
-              <div style={{ fontSize: "14px", color: "#fff", fontWeight: "700", lineHeight: "1.3" }}>J'ajoute mes enfants</div>
+              <div style={{ fontSize: "14px", color: "#221F33", fontWeight: "700", lineHeight: "1.3" }}>J'ajoute mes enfants</div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "13px" }}>
               <div
@@ -41,7 +41,7 @@ export default function Onboarding({ v }) {
               >
                 2
               </div>
-              <div style={{ fontSize: "14px", color: "#fff", fontWeight: "700", lineHeight: "1.3" }}>Je saisis les heures</div>
+              <div style={{ fontSize: "14px", color: "#221F33", fontWeight: "700", lineHeight: "1.3" }}>Je saisis les heures</div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "13px" }}>
               <div
@@ -49,7 +49,7 @@ export default function Onboarding({ v }) {
               >
                 3
               </div>
-              <div style={{ fontSize: "14px", color: "#fff", fontWeight: "700", lineHeight: "1.3" }}>Je consulte le récap</div>
+              <div style={{ fontSize: "14px", color: "#221F33", fontWeight: "700", lineHeight: "1.3" }}>Je consulte le récap</div>
             </div>
           </div>
           <div
@@ -70,7 +70,7 @@ export default function Onboarding({ v }) {
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
             <div
-              style={{ fontSize: "12px", color: "rgba(255,255,255,.95)", fontWeight: "700", lineHeight: "1.45" }}
+              style={{ fontSize: "12px", color: "#221F33", fontWeight: "700", lineHeight: "1.45" }}
             >
               Vos données restent sur ce téléphone. Pensez à télécharger une sauvegarde de temps en temps.
             </div>
@@ -93,7 +93,7 @@ export default function Onboarding({ v }) {
               <path d="M5 12h14" />
             </svg>
             <span
-              style={{ color: "#2E7D63", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+              style={{ color: "#2B745C", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
             >
               Démarrer à vide avec mes enfants
             </span>
@@ -116,7 +116,7 @@ export default function Onboarding({ v }) {
               <circle cx="12" cy="12" r="3" />
             </svg>
             <span
-              style={{ color: "#fff", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+              style={{ color: "#221F33", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
             >
               Découvrir avec des exemples
             </span>

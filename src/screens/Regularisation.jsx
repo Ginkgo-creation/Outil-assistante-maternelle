@@ -29,7 +29,7 @@ export default function Regularisation({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Estimation indicative</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Estimation indicative</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -44,7 +44,7 @@ export default function Regularisation({ v }) {
       >
         <div
           onClick={v.regulPrev}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
         </div>
@@ -55,7 +55,7 @@ export default function Regularisation({ v }) {
         </div>
         <div
           onClick={v.regulNext}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ›
         </div>
@@ -95,7 +95,7 @@ export default function Regularisation({ v }) {
           <div
             style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "18px", padding: "26px 20px", textAlign: "center", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
-            <div style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>
+            <div style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}>
               Aucune heure saisie sur cette période. Choisissez une autre année, ou saisissez les heures du contrat.
             </div>
           </div>
@@ -113,7 +113,7 @@ export default function Regularisation({ v }) {
                 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                   <div style={css(r.avatarStyle)}>
                     <div>{r.initial}</div>
-                    <div style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".04em", opacity: ".95" }}>{r.inits}</div>
+                    <div style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".04em" }}>{r.inits}</div>
                   </div>
                   <div style={{ flex: "1", minWidth: "0" }}>
                     <div
@@ -121,7 +121,7 @@ export default function Regularisation({ v }) {
                     >
                       {r.prenom}
                     </div>
-                    <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>
+                    <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>
                       {r.periodeLabel}
                     </div>
                   </div>
@@ -130,25 +130,25 @@ export default function Regularisation({ v }) {
 
                 <div style={{ marginTop: "13px", display: "flex", flexDirection: "column", gap: "7px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                    <span style={{ color: "#6E6884", fontWeight: "700" }}>Heures réellement faites</span>
+                    <span style={{ color: "#6B6580", fontWeight: "700" }}>Heures réellement faites</span>
                     <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.reellesLabel}</span>
                   </div>
                   {r.dejaPayeesShow ? (
                     <>
                       <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                        <span style={{ color: "#6E6884", fontWeight: "700" }}>− heures en plus déjà réglées</span>
+                        <span style={{ color: "#6B6580", fontWeight: "700" }}>− heures en plus déjà réglées</span>
                         <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.dejaPayeesLabel}</span>
                       </div>
                     </>
                   ) : null}
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                    <span style={{ color: "#6E6884", fontWeight: "700" }}>− heures mensualisées</span>
+                    <span style={{ color: "#6B6580", fontWeight: "700" }}>− heures mensualisées</span>
                     <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.mensualiseesLabel}</span>
                   </div>
                   <div
                     style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: "8px", borderTop: "1px solid #F0EEF8" }}
                   >
-                    <span style={{ color: "#6E6884", fontWeight: "800", fontSize: "13px" }}>Écart</span>
+                    <span style={{ color: "#6B6580", fontWeight: "800", fontSize: "13px" }}>Écart</span>
                     <span style={css(r.ecartStyle)}>{r.ecartLabel}</span>
                   </div>
                 </div>
@@ -156,10 +156,10 @@ export default function Regularisation({ v }) {
                 {r.duShow ? (
                   <>
                     <div
-                      style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#E9A05B,#E2729C)", padding: "14px 16px", color: "#fff" }}
+                      style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#E9A05B,#E2729C)", padding: "14px 16px", color: "#221F33" }}
                     >
                       <div
-                        style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", opacity: ".92" }}
+                        style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase" }}
                       >
                         Complément à verser
                       </div>
@@ -168,13 +168,13 @@ export default function Regularisation({ v }) {
                       >
                         {r.montantLabel}
                       </div>
-                      <div style={{ fontSize: "11.5px", opacity: ".92", marginTop: "3px" }}>{r.calculLabel}</div>
+                      <div style={{ fontSize: "11.5px", marginTop: "3px" }}>{r.calculLabel}</div>
                     </div>
                   </>
                 ) : (
                   <>
                     <div
-                      style={{ marginTop: "12px", background: "#E6F0E7", borderRadius: "12px", padding: "11px 13px", fontSize: "12px", color: "#2E7D63", fontWeight: "700", lineHeight: "1.45" }}
+                      style={{ marginTop: "12px", background: "#E6F0E7", borderRadius: "12px", padding: "11px 13px", fontSize: "12px", color: "#2B745C", fontWeight: "700", lineHeight: "1.45" }}
                     >
                       {r.rienLabel}
                     </div>
@@ -182,7 +182,7 @@ export default function Regularisation({ v }) {
                 )}
 
                 <div
-                  style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "9px" }}
+                  style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginTop: "9px" }}
                 >
                   {r.moisLabel}
                 </div>
@@ -199,7 +199,7 @@ export default function Regularisation({ v }) {
           >
             <span style={{ fontSize: "13.5px", color: "#3A3550", fontWeight: "800" }}>Total à verser</span>
             <span
-              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "21px", fontWeight: "800", color: "#C2691C" }}
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "21px", fontWeight: "800", color: "#9F5617" }}
             >
               {v.regulTotal}
             </span>
@@ -208,7 +208,7 @@ export default function Regularisation({ v }) {
       ) : null}
 
       <div
-        style={{ margin: "14px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+        style={{ margin: "14px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
       >
         {v.regulPeriodeNote}
       </div>

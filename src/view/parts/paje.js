@@ -34,7 +34,7 @@ export function pajeVals(app, base) {
     const pajeMajoShow = b.majoFerie > 0.004;
     pajeRows.push({
       initial: app.childGlyph(c), inits: app.childInits(c),
-      avatarStyle: `width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`,
+      avatarStyle: `width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`,
       prenom: c.prenom,
       heuresLabel: fmtH(b.hr) + ' · ' + b.jp + ' jour' + (b.jp>1?'s':''),
       salaireLabel: fmtEur(b.salaire),

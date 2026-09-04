@@ -36,7 +36,7 @@ export default function Splash({ v }) {
           {v.splashNom ? (
             <>
               <br />
-              <span style={{ fontSize: "31px", color: "#2E7D63" }}>{v.splashNom}</span>
+              <span style={{ fontSize: "31px", color: "#2B745C" }}>{v.splashNom}</span>
             </>
           ) : null}
         </div>

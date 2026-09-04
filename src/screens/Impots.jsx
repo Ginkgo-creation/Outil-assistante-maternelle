@@ -29,7 +29,7 @@ export default function Impots({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Estimation indicative</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Estimation indicative</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -44,7 +44,7 @@ export default function Impots({ v }) {
       >
         <div
           onClick={v.impotsPrev}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
         </div>
@@ -55,7 +55,7 @@ export default function Impots({ v }) {
         </div>
         <div
           onClick={v.impotsNext}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ›
         </div>
@@ -90,10 +90,10 @@ export default function Impots({ v }) {
             style={{ width: "88px", flex: "none", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
           />
         </div>
-        <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+        <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45" }}>
           {v.impotsSmicAide}
         </div>
-        <div style={{ fontSize: "11.5px", color: "#2E7D63", fontWeight: "700", lineHeight: "1.45" }}>
+        <div style={{ fontSize: "11.5px", color: "#2B745C", fontWeight: "700", lineHeight: "1.45" }}>
           {v.impotsParJour}
         </div>
       </div>
@@ -103,7 +103,7 @@ export default function Impots({ v }) {
           <div
             style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "18px", padding: "26px 20px", textAlign: "center", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
-            <div style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>
+            <div style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}>
               Aucune heure saisie sur cette année. Choisissez une autre année.
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function Impots({ v }) {
                 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                   <div style={css(r.avatarStyle)}>
                     <div>{r.initial}</div>
-                    <div style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".04em", opacity: ".95" }}>{r.inits}</div>
+                    <div style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".04em" }}>{r.inits}</div>
                   </div>
                   <div style={{ flex: "1", minWidth: "0" }}>
                     <div
@@ -129,7 +129,7 @@ export default function Impots({ v }) {
                     >
                       {r.prenom}
                     </div>
-                    <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>
+                    <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>
                       {r.joursLabel} · {r.moisLabel}
                     </div>
                   </div>
@@ -144,26 +144,26 @@ export default function Impots({ v }) {
 
                 <div style={{ marginTop: "13px", display: "flex", flexDirection: "column", gap: "7px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                    <span style={{ color: "#6E6884", fontWeight: "700" }}>Salaire perçu</span>
+                    <span style={{ color: "#6B6580", fontWeight: "700" }}>Salaire perçu</span>
                     <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.salaireLabel}</span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                    <span style={{ color: "#6E6884", fontWeight: "700" }}>+ entretien et repas</span>
+                    <span style={{ color: "#6B6580", fontWeight: "700" }}>+ entretien et repas</span>
                     <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.entretienLabel}</span>
                   </div>
                   <div
                     style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", paddingTop: "6px", borderTop: "1px solid #F0EEF8" }}
                   >
-                    <span style={{ color: "#6E6884", fontWeight: "800" }}>Sommes reçues</span>
+                    <span style={{ color: "#6B6580", fontWeight: "800" }}>Sommes reçues</span>
                     <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.recuLabel}</span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                    <span style={{ color: "#6E6884", fontWeight: "700" }}>− déduction forfaitaire</span>
+                    <span style={{ color: "#6B6580", fontWeight: "700" }}>− déduction forfaitaire</span>
                     <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.deductionLabel}</span>
                   </div>
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>{r.calculLabel}</div>
+                  <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>{r.calculLabel}</div>
                   {r.kmShow ? (
-                    <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>
+                    <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>
                       Kilomètres non comptés : {r.kmLabel}
                     </div>
                   ) : null}
@@ -180,10 +180,10 @@ export default function Impots({ v }) {
                 ) : (
                   <>
                     <div
-                      style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "14px 16px", color: "#fff" }}
+                      style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "14px 16px", color: "#221F33" }}
                     >
                       <div
-                        style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", opacity: ".92" }}
+                        style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase" }}
                       >
                         À déclarer pour cet enfant
                       </div>
@@ -223,12 +223,12 @@ export default function Impots({ v }) {
             >
               <span style={{ fontSize: "14px", fontWeight: "800", color: "#3A3550" }}>Total à déclarer</span>
               <span
-                style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "23px", fontWeight: "800", color: "#2E7D63" }}
+                style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "23px", fontWeight: "800", color: "#2B745C" }}
               >
                 {v.impotsTotalADeclarer}
               </span>
             </div>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginTop: "5px" }}>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginTop: "5px" }}>
               {v.impotsTotalJours}
             </div>
           </div>
@@ -246,12 +246,12 @@ export default function Impots({ v }) {
       ) : null}
 
       <div
-        style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+        style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
       >
         {v.impotsPlafond}
       </div>
       <div
-        style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+        style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
       >
         {v.impotsAvertissement}
       </div>

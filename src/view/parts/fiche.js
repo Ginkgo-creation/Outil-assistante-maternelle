@@ -45,8 +45,8 @@ export function ficheVals(app, base) {
   // Le renvoi depuis le cahier de vie doit OUVRIR la section, pas seulement y
   // faire défiler : sinon le lien conduirait à un bloc replié.
   const consentOuvert = !!st.consentOuvert || st.ancre === 'autorisationPhoto';
-  const segOn = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);";
-  const segOff = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#9892AE;";
+  const segOn = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2B745C;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);";
+  const segOff = "padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#6B6580;";
   const paieDefs = [
     { key:'taux', label:'Taux horaire net /h', step:'0.05', money:true },
     { key:'major', label:'Majoration > 45 h/sem', step:'1', money:false },
@@ -95,7 +95,7 @@ export function ficheVals(app, base) {
     ficheFullName: en.prenom + ' ' + en.nom,
     ficheSub: [(app.ageFromDOB(en.dateNaissance) || 'âge à renseigner'), app.libelleParents(en)]
       .filter(Boolean).join(' · '),
-    ficheAvatarStyle: `width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});box-shadow:0 10px 22px -10px ${en.colors[0]};`,
+    ficheAvatarStyle: `width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});box-shadow:0 10px 22px -10px ${en.colors[0]};`,
     backToEnfants: () => app.setState({ screen: 'enfants' }),
 
     // --- sections repliables ---
@@ -177,7 +177,7 @@ export function ficheVals(app, base) {
     premaBtnLabel: en.premature ? 'Oui' : 'Non',
     premaBtnStyle: en.premature
       ? "padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#EEEDFE;color:#3C3489;border:1.5px solid #B9B3F0;"
-      : "padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+      : "padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#6B6580;border:1.5px solid #ECE9F6;",
     togglePremature: () => app.setEnfant(en.id, { premature: !en.premature }),
     // sélecteur d'animal repliable
     animalCurrent: en.animal || '🐾',
@@ -209,7 +209,7 @@ export function ficheVals(app, base) {
     ficheMajorationLabel: en.majorationHandicap ? 'Oui' : 'Non',
     ficheMajorationStyle: en.majorationHandicap
       ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#EFEDF9;color:#4A3F8A;border:1.5px solid #B9B3F0;"
-      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#6B6580;border:1.5px solid #ECE9F6;",
     ficheMajorationHint: en.majorationHandicap
       ? 'Déduction fiscale majorée : 4 × SMIC par journée au lieu de 3.'
       : 'À cocher si l’enfant ouvre droit à la majoration de salaire (handicap, maladie, inaptitude).',
@@ -224,8 +224,8 @@ export function ficheVals(app, base) {
       ? 'Vous pouvez photographier l’enfant pour le cahier de vie.'
       : 'À recueillir par écrit avant de photographier l’enfant.',
     ficheAutorisationStyle: en.autorisationPhoto
-      ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#E6F0E7;color:#2E7D63;border:1.5px solid #9ACBB4;"
-      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+      ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#E6F0E7;color:#2B745C;border:1.5px solid #9ACBB4;"
+      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#6B6580;border:1.5px solid #ECE9F6;",
     toggleAutorisationPhoto: () => app.setEnfant(en.id, { autorisationPhoto: !en.autorisationPhoto }),
     // Repère de destination pour le lien « Ouvrir la fiche de l'enfant » du
     // cahier de vie : la ligne défile jusqu'au centre et se surligne un instant.
@@ -262,10 +262,10 @@ export function ficheVals(app, base) {
         emoji: a.emoji,
         etat: complet ? 'Complète' : nb ? 'Papier manquant' : papier ? 'Papier seul' : a.resume,
         etatStyle: complet
-          ? 'flex:none;background:#E6F0E7;color:#2E7D63;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;'
+          ? 'flex:none;background:#E6F0E7;color:#2B745C;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;'
           : (nb || papier)
             ? 'flex:none;background:#FCF1D8;color:#6B4405;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;'
-            : 'flex:none;background:#F1EFF7;color:#8C86A8;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;',
+            : 'flex:none;background:#F1EFF7;color:#6B6580;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;',
         ouvert,
         chevron: ouvert ? '▾' : '▸',
         ligneStyle: 'display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;'
@@ -309,7 +309,7 @@ export function ficheVals(app, base) {
       ? 'Exemplaire papier signé et conservé' + (consent.papier.date ? ' — ' + dateFr(consent.papier.date) : '')
       : 'Exemplaire papier signé et conservé',
     fichePapierStyle: (consent.papier && consent.papier.signe)
-      ? 'width:24px;height:24px;flex:none;border-radius:8px;background:#5FA98C;border:1.8px solid #5FA98C;'
+      ? 'width:24px;height:24px;flex:none;border-radius:8px;background:#48806A;border:1.8px solid #5FA98C;'
         + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;cursor:pointer;'
       : 'width:24px;height:24px;flex:none;border-radius:8px;background:#fff;border:1.8px solid #D8D3E6;'
         + 'display:flex;align-items:center;justify-content:center;cursor:pointer;',
@@ -320,7 +320,7 @@ export function ficheVals(app, base) {
     ficheConsentBilan: bilanConsentement(consent),
     ficheConsentBilanStyle: bilanConsentement(consent).complet
       ? 'margin-top:11px;background:#E6F0E7;border-radius:11px;padding:10px 12px;font-size:12px;'
-        + 'font-weight:700;color:#2E7D63;line-height:1.45;'
+        + 'font-weight:700;color:#2B745C;line-height:1.45;'
       : 'margin-top:11px;background:#FAEEDA;border-radius:11px;padding:10px 12px;font-size:12px;'
         + 'font-weight:700;color:#633806;line-height:1.45;',
 
@@ -342,7 +342,7 @@ export function ficheVals(app, base) {
     signatureEtat: st.signatureVide ? 'Zone vide' : 'Signature tracée',
     signatureValiderStyle: (st.signatureVide || !(st.signatureNom || "").trim())
       ? "flex:2;text-align:center;border-radius:15px;padding:14px;cursor:not-allowed;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#DCE7DE;color:#9BB3A4;"
-      : "flex:2;text-align:center;border-radius:15px;padding:14px;cursor:pointer;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#5FA98C;color:#fff;box-shadow:0 10px 20px -10px rgba(95,169,140,.8);",
+      : "flex:2;text-align:center;border-radius:15px;padding:14px;cursor:pointer;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#48806A;color:#fff;box-shadow:0 10px 20px -10px rgba(95,169,140,.8);",
 
     ficheAutorisationRef: (el) => app.signalerAncre(el, 'autorisationPhoto'),
     ficheAutorisationEncadre: st.ancre === 'autorisationPhoto'
@@ -366,23 +366,23 @@ export function ficheVals(app, base) {
     cycleMemes: !app.cycleOn(en),
     cycleActif: app.cycleOn(en),
     cycleCheckStyle: 'width:22px;height:22px;flex:none;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;'
-      + (app.cycleOn(en) ? 'background:#fff;border:1.8px solid #D8D3E6;' : 'background:#5FA98C;border:1.8px solid #5FA98C;'),
+      + (app.cycleOn(en) ? 'background:#fff;border:1.8px solid #D8D3E6;' : 'background:#48806A;border:1.8px solid #5FA98C;'),
     cycleCheckMark: app.cycleOn(en) ? '' : '✓',
     toggleCycleMemes: () => app.setCycleActif(en.id, app.cycleOn(en) ? false : true),
     cycleNbOptions: [2,3,4].map(n => ({
       label: String(n),
       onPick: () => app.setCycleNb(en.id, n),
       style: "min-width:34px;text-align:center;padding:7px 10px;border-radius:9px;font-family:'Quicksand',sans-serif;font-size:13px;font-weight:800;cursor:pointer;"
-        + (app.cycleNb(en) === n ? 'background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);' : 'background:transparent;color:#8E9A92;'),
+        + (app.cycleNb(en) === n ? 'background:#fff;color:#2B745C;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);' : 'background:transparent;color:#8E9A92;'),
     })),
     cycleTabs: app.cycleWeeks(en).map((w, i) => ({
       label: 'S' + (i+1),
       hours: fmtH(app.heuresSemGrille(w)),
       onPick: () => app.setState({ cycleSel: i }),
       style: "flex:1;min-width:0;text-align:center;padding:7px 3px;border-radius:11px;font-family:'Quicksand',sans-serif;font-size:13px;font-weight:800;cursor:pointer;line-height:1.15;"
-        + (app.cycleSelIdx(en) === i ? 'background:#5FA98C;color:#fff;box-shadow:0 4px 10px -5px rgba(47,125,99,.7);' : 'background:#fff;color:#6E6884;border:1.5px solid #ECE9F6;'),
+        + (app.cycleSelIdx(en) === i ? 'background:#48806A;color:#fff;box-shadow:0 4px 10px -5px rgba(47,125,99,.7);' : 'background:#fff;color:#6B6580;border:1.5px solid #ECE9F6;'),
       hoursStyle: 'display:block;font-size:10.5px;font-weight:800;margin-top:2px;white-space:nowrap;'
-        + (app.cycleSelIdx(en) === i ? 'opacity:.85;' : 'color:#9892AE;'),
+        + (app.cycleSelIdx(en) === i ? '' : 'color:#6B6580;'),
     })),
     cycleHint: 'Le cycle tourne en boucle (sem. 1 → ' + app.cycleNb(en) + ' → sem. 1), à partir du début de contrat'
       + (app.cycleAnchor(en).auto ? ' — début de contrat non renseigné : le repère part du 1ᵉʳ mois d\'utilisation' : '')
@@ -396,7 +396,7 @@ export function ficheVals(app, base) {
       fin: d.fin || '17:00',
       duree: d.on ? fmtH(app.hDuree(d)) : '',
       options: app.timeOptions(),
-      dayStyle: 'width:42px;flex:none;text-align:center;border-radius:9px;padding:8px 0;font-family:\'Quicksand\',sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;' + (d.on ? 'background:#E6F0E7;color:#2E7D63;' : 'background:#F1EFF7;color:#B3AEC2;'),
+      dayStyle: 'width:42px;flex:none;text-align:center;border-radius:9px;padding:8px 0;font-family:\'Quicksand\',sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;' + (d.on ? 'background:#E6F0E7;color:#2B745C;' : 'background:#F1EFF7;color:#6B6580;'),
       onToggle: () => app.setHoraireJour(en.id, i, { on: !d.on }),
       onPickDebut: () => app.setState({ timeSheet: { day: i, field: 'debut' } }),
       onPickFin: () => app.setState({ timeSheet: { day: i, field: 'fin' } }),
@@ -423,14 +423,14 @@ export function ficheVals(app, base) {
       style: 'flex:1;text-align:center;border-radius:9px;padding:8px 6px;font-size:12.5px;'
         + "font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;"
         + ((o.code === 'prise' ? en.congesModalite === 'prise' : en.congesModalite !== 'prise')
-          ? 'background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);'
-          : 'background:transparent;color:#9892AE;'),
+          ? 'background:#fff;color:#2B745C;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);'
+          : 'background:transparent;color:#6B6580;'),
       onPick: () => app.setEnfant(en.id, { congesModalite: o.code }),
     })),
     ficheFeriesLabel: en.ferieTravailles ? 'Travaillés' : 'Non travaillés',
     ficheFeriesStyle: en.ferieTravailles
       ? "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FDE7E1;color:#8C2F1C;border:1.5px solid #E9A392;"
-      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;",
+      : "flex:none;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#FBFAFE;color:#6B6580;border:1.5px solid #ECE9F6;",
     toggleFeries: () => app.setEnfant(en.id, { ferieTravailles: !en.ferieTravailles }),
     // --- le projet de contrat ---
     ficheContratImprimer: () => app.imprimerContrat(en.id),
@@ -496,11 +496,11 @@ export function ficheVals(app, base) {
     ficheHPrevMois: fmtH(fb.heuresPrevues),
     ficheHReelMois: fmtH(fb.hr),
     ficheEcartMois: fmtEcartH(fb.ecart),
-    ficheEcartMoisColor: ecMoisOrange ? '#C2691C' : '#2E7D63',
+    ficheEcartMoisColor: ecMoisOrange ? '#9F5617' : '#2B745C',
     ficheEcartMoisBg: ecMoisOrange ? '#FAEEDA' : '#E6F0E7',
     ficheCumulDetail: fmtH(cumReel) + ' réelles / ' + fmtH(cumPrev) + ' prévues',
     ficheEcartCumul: fmtEcartH(cumReel - cumPrev),
-    ficheEcartCumulColor: ecCumulOrange ? '#C2691C' : '#2E7D63',
+    ficheEcartCumulColor: ecCumulOrange ? '#9F5617' : '#2B745C',
     ficheEcartCumulBg: ecCumulOrange ? '#FAEEDA' : '#E6F0E7',
     // paiement du mois (sélecteur de mois propre)
     fichePayMonth: app.monthFull(pm),
@@ -516,7 +516,7 @@ export function ficheVals(app, base) {
     fichePaidValue: app.nfVal('f.paid', app.paidAmount(en.id, pm) || ''),
     onFichePaid: (e) => app.nfChange('f.paid', e.target.value, v => app.setPaid(en.id, pm, v)),
     ficheResteLabel: fmtEur(Math.max(0, ficheDue - fichePaid)),
-    ficheResteColor: (ficheDue - fichePaid) <= 0.5 ? '#36906D' : '#E26A50',
+    ficheResteColor: (ficheDue - fichePaid) <= 0.5 ? '#2C7558' : '#A74E3B',
     ficheResteCaption: (ficheDue - fichePaid) <= 0.5 ? 'Solde réglé · à jour' : 'Reste à payer',
     fichePayPctLabel: (ficheDue > 0 ? Math.min(100, Math.round(fichePaid/ficheDue*100)) : 0) + '% payé',
     ficheProgressWidth: (ficheDue > 0 ? Math.min(100, Math.round(fichePaid/ficheDue*100)) : 0) + '%',

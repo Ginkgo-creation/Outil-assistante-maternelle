@@ -95,7 +95,7 @@ export default class GardeFou extends Component {
         <div
           style={{ fontSize: '14.5px', color: '#4A4463', fontWeight: '600', lineHeight: '1.55', textAlign: 'center' }}
         >
-          <b style={{ color: '#2E7D63' }}>Vos données sont intactes.</b>
+          <b style={{ color: '#2B745C' }}>Vos données sont intactes.</b>
           {' '}
           Rien n'a été effacé : c'est l'affichage qui a échoué, pas
           l'enregistrement. Téléchargez une sauvegarde par précaution, puis
@@ -107,7 +107,7 @@ export default class GardeFou extends Component {
         </button>
 
         {this.state.telecharge === true ? (
-          <div style={{ fontSize: '12.5px', color: '#2E7D63', fontWeight: '700', textAlign: 'center' }}>
+          <div style={{ fontSize: '12.5px', color: '#2B745C', fontWeight: '700', textAlign: 'center' }}>
             Sauvegarde téléchargée. Les photos n'y sont pas — elles restent sur
             l'appareil et repartiront dans la sauvegarde complète des Réglages.
           </div>
@@ -129,7 +129,7 @@ export default class GardeFou extends Component {
         </button>
 
         <div
-          style={{ fontSize: '11.5px', color: '#6E6884', fontWeight: '600', lineHeight: '1.5', textAlign: 'center', marginTop: '4px' }}
+          style={{ fontSize: '11.5px', color: '#6B6580', fontWeight: '600', lineHeight: '1.5', textAlign: 'center', marginTop: '4px' }}
         >
           Si le problème revient à chaque ouverture, restaurez votre dernière
           sauvegarde depuis les Réglages.

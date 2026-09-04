@@ -49,7 +49,7 @@ export function planningVals(app, base) {
       communique: !!p.communique,
       communiqueCheck: 'width:22px;height:22px;flex:none;border-radius:7px;'
         + (p.communique
-          ? 'background:#5FA98C;border:1.8px solid #5FA98C;'
+          ? 'background:#48806A;border:1.8px solid #5FA98C;'
           : 'background:#fff;border:1.8px solid #D8D3E6;')
         + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:900;cursor:pointer;',
       communiqueCoche: p.communique ? '✓' : '',
@@ -111,7 +111,7 @@ export function planningVals(app, base) {
     planEnfantsPourAjout: (st.enfants || []).map((en) => ({
       prenom: en.prenom,
       initial: app.childGlyph(en),
-      style: `display:flex;align-items:center;gap:7px;background:#FBFAFE;border:1.5px dashed #C8C3D6;border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:800;color:#7C77A0;cursor:pointer;`,
+      style: `display:flex;align-items:center;gap:7px;background:#FBFAFE;border:1.5px dashed #C8C3D6;border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:800;color:#6B6580;cursor:pointer;`,
       onAjouter: () => app.ajouterPeriode('famille', en.id),
     })),
 

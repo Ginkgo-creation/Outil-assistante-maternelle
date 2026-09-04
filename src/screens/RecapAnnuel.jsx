@@ -28,7 +28,7 @@ export default function RecapAnnuel({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Vue d'ensemble · année</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Vue d'ensemble · année</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -82,13 +82,13 @@ export default function RecapAnnuel({ v }) {
       </div>
       {/* year totals */}
       <div
-        style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "20px 22px", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.6)" }}
+        style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "20px 22px", color: "#221F33", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.6)" }}
       >
         <div
           style={{ position: "absolute", right: "-24px", top: "-24px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
         />
         <div
-          style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", opacity: ".9", fontFamily: "'Quicksand',sans-serif" }}
+          style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", fontFamily: "'Quicksand',sans-serif" }}
         >
           Total dû en {v.recapYearLabel}
         </div>
@@ -118,22 +118,22 @@ export default function RecapAnnuel({ v }) {
           style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr 1fr 1fr", alignItems: "center", padding: "12px 14px 8px" }}
         >
           <span
-            style={{ fontSize: "10.5px", fontWeight: "800", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".03em" }}
+            style={{ fontSize: "10.5px", fontWeight: "800", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".03em" }}
           >
             Mois
           </span>
           <span
-            style={{ fontSize: "10.5px", fontWeight: "800", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".03em", textAlign: "right" }}
+            style={{ fontSize: "10.5px", fontWeight: "800", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".03em", textAlign: "right" }}
           >
             Dû
           </span>
           <span
-            style={{ fontSize: "10.5px", fontWeight: "800", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".03em", textAlign: "right" }}
+            style={{ fontSize: "10.5px", fontWeight: "800", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".03em", textAlign: "right" }}
           >
             Payé
           </span>
           <span
-            style={{ fontSize: "10.5px", fontWeight: "800", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".03em", textAlign: "right" }}
+            style={{ fontSize: "10.5px", fontWeight: "800", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".03em", textAlign: "right" }}
           >
             Reste
           </span>
@@ -143,9 +143,9 @@ export default function RecapAnnuel({ v }) {
             <div style={css(r.rowStyle)}>
               <span style={css(r.nameStyle)}>{r.name}</span>
               {" "}
-              <span style={{ fontSize: "13px", fontWeight: "700", color: "#6E6884", textAlign: "right" }}>{r.dueLabel}</span>
+              <span style={{ fontSize: "13px", fontWeight: "700", color: "#6B6580", textAlign: "right" }}>{r.dueLabel}</span>
               {" "}
-              <span style={{ fontSize: "13px", fontWeight: "700", color: "#6E6884", textAlign: "right" }}>{r.paidLabel}</span>
+              <span style={{ fontSize: "13px", fontWeight: "700", color: "#6B6580", textAlign: "right" }}>{r.paidLabel}</span>
               {" "}
               <span style={css(`font-size:12.5px;font-weight:800;color:${r.resteColor};text-align:right;`)}>{r.resteLabel}</span>
             </div>
@@ -155,17 +155,17 @@ export default function RecapAnnuel({ v }) {
           style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr 1fr 1fr", alignItems: "center", padding: "13px 14px", background: "#F7F5FD", borderTop: "2px solid #ECE9F6" }}
         >
           <span
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13.5px", fontWeight: "700", color: "#2E7D63" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13.5px", fontWeight: "700", color: "#2B745C" }}
           >
             Total
           </span>
           <span
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#2E7D63", textAlign: "right" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#2B745C", textAlign: "right" }}
           >
             {v.recapTotalDue}
           </span>
           <span
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#2E7D63", textAlign: "right" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#2B745C", textAlign: "right" }}
           >
             {v.recapTotalPaid}
           </span>
@@ -179,7 +179,7 @@ export default function RecapAnnuel({ v }) {
       {/* export */}
       <div
         onClick={v.doExport}
-        style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "#3FA37B", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(63,163,123,.6)" }}
+        style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "#338464", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(63,163,123,.6)" }}
       >
         <svg
           width="20"
@@ -202,7 +202,7 @@ export default function RecapAnnuel({ v }) {
         </span>
       </div>
       <div
-        style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "11.5px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.4" }}
+        style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4" }}
       >
         Télécharge le tableau {v.recapYearLabel} (mois × enfant) ouvrable dans Excel.
       </div>

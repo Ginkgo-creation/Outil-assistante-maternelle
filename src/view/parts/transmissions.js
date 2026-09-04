@@ -39,7 +39,7 @@ export function transmissionsVals(app, base) {
     retenue: t[champ] === o.code,
     style: pastille(o, t[champ] === o.code),
     labelStyle: 'font-size:10.5px;font-weight:800;line-height:1.15;'
-      + (t[champ] === o.code ? 'color:' + o.color + ';' : 'color:#8C86A8;'),
+      + (t[champ] === o.code ? 'color:' + o.color + ';' : 'color:#6B6580;'),
     onPick: () => app.basculerTrans(champ, o.code),
   }));
 
@@ -91,8 +91,8 @@ export function transmissionsVals(app, base) {
       style: 'flex:1;text-align:center;border-radius:11px;padding:9px 6px;font-size:12.5px;'
         + "font-weight:800;font-family:'Quicksand',sans-serif;cursor:pointer;"
         + (t.propreteMode === o.code
-          ? 'background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);'
-          : 'background:transparent;color:#9892AE;'),
+          ? 'background:#fff;color:#2B745C;box-shadow:0 2px 6px -2px rgba(60,50,90,.3);'
+          : 'background:transparent;color:#6B6580;'),
       onPick: () => app.basculerTrans('propreteMode', o.code),
     })),
     transPipis: compteur('pipis', t.propreteMode === 'pot' ? 'Pipis au pot' : 'Pipis'),

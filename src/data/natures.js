@@ -10,9 +10,9 @@
 
 // ---- nature des jours (absences / fériés) — additif, non destructif ----
 export const JOUR_NATURES = [
-  { code:'',        label:'Présence',                short:'Présence',  emoji:'🧒', color:'#36906D', bg:'#DEF1E9' },
-  { code:'absE',    label:"Absence de l'enfant",      short:'Absence',   emoji:'🚫', color:'#C99423', bg:'#FCF1D8' },
-  { code:'congeAM', label:'Congé / absence (AM)',     short:'Congé AM',  emoji:'🌴', color:'#9354C9', bg:'#F3E5FB' },
-  { code:'ferieC',  label:'Jour férié chômé',         short:'Férié chômé', emoji:'🎌', color:'#5867C9', bg:'#E2EAFB' },
-  { code:'ferieT',  label:'Jour férié travaillé',     short:'Férié travaillé', emoji:'⭐', color:'#E26A50', bg:'#FDE7E1' },
+  { code:'',        label:'Présence',                short:'Présence',  emoji:'🧒', color:'#2C7558', bg:'#DEF1E9' },
+  { code:'absE',    label:"Absence de l'enfant",      short:'Absence',   emoji:'🚫', color:'#876317', bg:'#FCF1D8' },
+  { code:'congeAM', label:'Congé / absence (AM)',     short:'Congé AM',  emoji:'🌴', color:'#874DB9', bg:'#F3E5FB' },
+  { code:'ferieC',  label:'Jour férié chômé',         short:'Férié chômé', emoji:'🎌', color:'#5361BD', bg:'#E2EAFB' },
+  { code:'ferieT',  label:'Jour férié travaillé',     short:'Férié travaillé', emoji:'⭐', color:'#A74E3B', bg:'#FDE7E1' },
 ];

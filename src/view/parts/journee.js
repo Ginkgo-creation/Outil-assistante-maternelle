@@ -60,7 +60,7 @@ export function journeeVals(app, base) {
         prenom: en.prenom,
         initial: app.childGlyph(en),
         inits: app.childInits(en),
-        avatarStyle: `width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:15px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});`,
+        avatarStyle: `width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:15px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});`,
         // La barre n'existe que si un créneau est prévu : on ne place pas sur
         // une frise des heures dont on ignore le début.
         barre: !!l.prevu,
@@ -78,8 +78,8 @@ export function journeeVals(app, base) {
         saisiLabel: l.saisi > 0 ? fmtH(l.saisi) + ' saisies' : 'rien de saisi',
         ecartLabel: l.prevu && Math.abs(l.ecart) > 0.004 ? fmtEcartH(l.ecart) : '',
         ecartStyle: Math.abs(l.ecart) >= 1
-          ? 'font-size:11px;font-weight:800;color:#C2691C;'
-          : 'font-size:11px;font-weight:800;color:#2E7D63;',
+          ? 'font-size:11px;font-weight:800;color:#9F5617;'
+          : 'font-size:11px;font-weight:800;color:#2B745C;',
         natureShow: !!ni,
         natureLabel: ni ? ni.emoji + ' ' + ni.short : '',
         natureStyle: ni
@@ -107,7 +107,7 @@ export function journeeVals(app, base) {
       : '',
     journeeCapaciteStyle: d.depassement
       ? 'background:#FDE7E1;color:#8C2F1C;border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:800;line-height:1.45;'
-      : 'background:#E6F0E7;color:#2E7D63;border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:700;line-height:1.45;',
+      : 'background:#E6F0E7;color:#2B745C;border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:700;line-height:1.45;',
     // Sans capacité renseignée, on invite à la saisir plutôt que de se taire.
     journeeCapaciteAbsente: !d.capaciteConnue && d.lignes.length > 0,
     journeeCapaciteAbsenteTexte: 'Renseignez le nombre d’enfants autorisés par votre agrément'

@@ -19,7 +19,7 @@ export function impotsVals(app, base) {
       prenom: en.prenom,
       initial: app.childGlyph(en),
       inits: app.childInits(en),
-      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});`,
+      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});`,
       hasData: r.mois > 0,
       joursLabel: r.jours + ' journée' + (r.jours > 1 ? 's' : '') + ' de garde',
       moisLabel: r.mois + ' mois saisi' + (r.mois > 1 ? 's' : ''),

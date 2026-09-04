@@ -9,13 +9,13 @@
  * Les couleurs reprennent la palette de l'application (voir data/natures.js).
  */
 export const ACT_CATEGORIES = [
-  { key: 'dessin',    label: 'Dessin & peinture',   court: 'Dessin',    emoji: '🎨', color: '#C2691C', bg: '#FAEEDA' },
-  { key: 'motricite', label: 'Motricité',           court: 'Motricité', emoji: '🤸', color: '#36906D', bg: '#DEF1E9' },
-  { key: 'jeuLibre',  label: 'Jeu libre',           court: 'Jeu',       emoji: '🧩', color: '#5867C9', bg: '#E2EAFB' },
-  { key: 'lecture',   label: 'Lecture & comptines', court: 'Lecture',   emoji: '📚', color: '#9354C9', bg: '#F3E5FB' },
+  { key: 'dessin',    label: 'Dessin & peinture',   court: 'Dessin',    emoji: '🎨', color: '#9F5617', bg: '#FAEEDA' },
+  { key: 'motricite', label: 'Motricité',           court: 'Motricité', emoji: '🤸', color: '#2C7558', bg: '#DEF1E9' },
+  { key: 'jeuLibre',  label: 'Jeu libre',           court: 'Jeu',       emoji: '🧩', color: '#5361BD', bg: '#E2EAFB' },
+  { key: 'lecture',   label: 'Lecture & comptines', court: 'Lecture',   emoji: '📚', color: '#874DB9', bg: '#F3E5FB' },
   { key: 'musique',   label: 'Musique & danse',     court: 'Musique',   emoji: '🎵', color: '#3C3489', bg: '#EEEDFE' },
   { key: 'sortie',    label: 'Sortie & extérieur',  court: 'Sortie',    emoji: '🌳', color: '#27500A', bg: '#EAF3DE' },
-  { key: 'cuisine',   label: 'Cuisine & goûter',    court: 'Cuisine',   emoji: '🍪', color: '#C99423', bg: '#FCF1D8' },
+  { key: 'cuisine',   label: 'Cuisine & goûter',    court: 'Cuisine',   emoji: '🍪', color: '#876317', bg: '#FCF1D8' },
   { key: 'eveil',     label: 'Éveil sensoriel',     court: 'Éveil',     emoji: '🖐️', color: '#712B13', bg: '#FAECE7' },
   { key: 'autre',     label: 'Autre moment',        court: 'Autre',     emoji: '✨', color: '#5C5685', bg: '#EEEDF2' },
 ];

@@ -38,7 +38,7 @@ export function buildVals(app) {
   const st = app.state;
   const en = app.getEn(st.selChild);
   const screen = st.screen;
-  const ACT = '#2E7D63', INACT = '#B3AEC2';
+  const ACT = '#2B745C', INACT = '#6B6580';
 
   // Semaine courante du mois sélectionné (partagée par Saisie et Accueil).
   const ws = app.getWeeks(en.id, st.selMonth);

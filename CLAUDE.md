@@ -1049,12 +1049,83 @@ sécurité iOS passent par `env(safe-area-inset-*)`. `#root { height: 100% }` da
 main (ZIP sans compression + XML). Ça fonctionne et c'est testé : ne pas
 remplacer par une bibliothèque sans raison, cela réintroduirait une dépendance.
 
+### 5.8 Contraste des textes — le seuil AA
+
+Constat 18 de l'audit. Deux gris portaient du texte à **2,15:1** et **2,98:1**,
+très en dessous des 4,5:1 que demande le niveau AA pour du texte de taille
+ordinaire. Sur un téléphone en plein soleil, ce n'est pas une question de
+conformité : c'est du texte qu'on ne lit pas — et l'application affiche des
+montants qui servent à déclarer de vraies rémunérations.
+
+La mesure a montré bien plus large que les deux gris : **20 écrans sur 21**
+portaient au moins un texte sous le seuil, et 53 couples encre/fond distincts.
+La cause principale n'était pas les gris mais le **texte blanc sur les aplats
+pastel** — blanc sur le jaune d'une pastille enfant vaut 1,83:1.
+
+⚠️ **Les teintes n'ont pas bougé.** Assombrir les aplats jusqu'au seuil aurait
+dénaturé l'application : le jaune `#EBB84D` serait devenu `#8F702F`, un brun.
+Quatre règles ont été appliquées à la place, dans cet ordre.
+
+**1. Une seule encre grise, `#6B6580`.** Les six gris de texte (`#9892AE`,
+`#B3AEC2`, `#7C77A0`, `#8C86A8`, `#C0BBCF`, `#A7A2B8`, `#C8C3D6`) devaient tous
+être assombris jusqu'à la même valeur pour passer : ramenés au seuil, ils
+devenaient indiscernables. Mieux vaut une encre que six presque identiques. La
+hiérarchie est portée par la taille, la graisse, la casse et l'interlettrage,
+comme elle l'était déjà. `#6B6580` est **le plus clair** des gris de cette
+teinte qui passe sur **tous** les fonds clairs de l'application (pire cas 4,54:1
+sur `#E3EBE2`) : l'assombrissement est celui que le seuil impose, pas un de
+plus.
+
+**2. Sur un aplat pastel, l'encre passe au foncé — `#221F33`.** Les grandes
+cartes en dégradé, l'écran de bienvenue et les pastilles enfants gardent leur
+couleur exacte et reçoivent une encre sombre. C'est ce qui préserve le mieux
+l'application, et c'est aussi la seule voie possible pour les pastilles :
+⚠️ **les couleurs des enfants sont des DONNÉES** (`enfant.colors`), propres à
+chaque enfant et déjà enregistrées — on ne peut pas les changer. `#221F33` est
+la seule encre qui passe sur les quinze aplats de la palette, y compris
+l'indigo `#7C83DB`, le plus sombre (4,67:1).
+
+**3. Les BOUTONS gardent l'encre blanche, leur aplat s'assombrit.** Du blanc sur
+une couleur est l'idiome d'une action : c'est le seul endroit où l'aplat bouge,
+et seulement autant qu'il faut, à teinte constante — `#5FA98C` → `#48806A`,
+`#3FA37B` → `#338464`, `#7C83DB` → `#696FBA`. Ces couleurs restent inchangées
+partout où elles servent d'arrêt de dégradé.
+
+⚠️ **4. L'opacité ne s'applique plus à du texte.** C'était le piège le plus
+sournois : `opacity:.9` sur un sous-titre de carte le faisait tomber de 4,67:1 à
+4,08:1, et rien ne le disait. Trente occurrences retirées. Deux conséquences à
+ne pas défaire :
+
+- la **pastille enfant non sélectionnée** était atténuée à 45 %, ce qui rendait
+  ses initiales illisibles ; la sélection se marque par l'anneau, les autres
+  pastilles restent lisibles (`filter:saturate(.55)` remplace l'opacité) ;
+- la **ligne d'un mois vide** du récap annuel était à 50 % ; elle porte
+  maintenant un fond `#FBFAFE`, et les « — » des trois colonnes disaient déjà
+  que le mois est vide.
+
+**La suite 24 mesure tout cela dans le navigateur, pas dans le code source.**
+Une couleur ne se juge que devant son fond, et le fond vient souvent d'un
+ancêtre, parfois translucide, souvent en dégradé. Deux angles morts sont traités
+et vérifiés par des témoins : `backgroundColor` renvoie « transparent » sur un
+dégradé (on relève les arrêts et on retient le pire), et **les emoji n'obéissent
+pas à `color`** — mesurer le contraste d'un 🦊 n'a aucun sens.
+
+⚠️ **Conséquence sur la suite 9**, à lire avant de la « réparer » : la couleur
+d'un texte a changé sur tous les écrans sans en déplacer un seul, donc le relevé
+de pixels annonce 1 à 5 % d'écart partout. Le garder comme critère aurait obligé
+à inscrire les vingt-deux écrans dans `ECARTS_VOULUS`, et un écran inscrit n'est
+plus vérifié du tout. **Le critère est désormais le texte affiché, mot pour
+mot** — il s'applique aux vingt-deux écrans au lieu de dix, et le pourcentage de
+pixels reste affiché à titre indicatif. Une comparaison de la géométrie des
+blocs a été essayée puis abandonnée : elle mesure le DOM et non la mise en page.
+
 ## 6. Pour intervenir
 
 | Besoin | Où aller |
 | --- | --- |
 | Changer un libellé, une couleur, une mise en page | `src/screens/<Écran>.jsx` |
 | Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
+| Choisir une couleur de texte | lire §5.8 — encre grise `#6B6580`, encre sur pastel `#221F33`, jamais d'opacité sur du texte |
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
 | Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
@@ -1082,7 +1153,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Vingt-trois suites, **1 067 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-quatre suites, **1 096 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
@@ -1098,8 +1169,13 @@ chaque écran à l'export d'origine et porte la liste des écarts voulus
 (`ECARTS_VOULUS`, avec la raison de chacun). Elle échoue dans deux cas : un
 écran dérive sans être dans la liste (régression), ou un écran de la liste
 redevient identique (évolution perdue). Après une évolution assumée sur un
-nouvel écran, **ajouter son nom et sa raison** — ne pas élargir le seuil de
-tolérance.
+nouvel écran, **ajouter son nom et sa raison**.
+
+Son critère est le **texte affiché, mot pour mot** ; le relevé de pixels est
+affiché mais n'est plus un critère depuis la mise au seuil de contraste, qui a
+changé la couleur d'un texte sur tous les écrans sans en déplacer un seul. Le
+détail et les raisons sont en §5.8 — **ne pas tenter d'y remettre une
+comparaison d'image sans l'avoir lu**, la question a déjà été instruite.
 
 ### Ce que les tests ne couvrent pas
 

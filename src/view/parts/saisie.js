@@ -19,14 +19,14 @@ export function saisieVals(app, base) {
       label: w.label,
       totalLabel: tot > 0 ? fmtH(tot) : '—',
       rowStyle: 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:14px;cursor:pointer;' + (active ? 'background:#E6F0E7;border:1.5px solid #C9CDF1;' : 'background:#F8F7FC;border:1.5px solid transparent;'),
-      labelStyle: "font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;color:" + (active ? '#2E7D63' : '#3A3550') + ";",
-      valStyle: 'font-size:13px;font-weight:700;color:' + (tot > 0 ? '#7C77A0' : '#C8C3D6') + ";",
+      labelStyle: "font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;color:" + (active ? '#2B745C' : '#3A3550') + ";",
+      valStyle: 'font-size:13px;font-weight:700;color:' + (tot > 0 ? '#6B6580' : '#6B6580') + ";",
       onClick: () => app.pickWeek(st.pickerMonth, i),
     };
   });
   const dayNames = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
   const dayFull = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-  const tints = [['#FDE7E1','#E26A50'],['#FCF1D8','#C99423'],['#DEF1E9','#36906D'],['#E2EAFB','#2E7D63'],['#F3E5FB','#9354C9'],['#EEEDF2','#A7A2B8'],['#EEEDF2','#A7A2B8']];
+  const tints = [['#FDE7E1','#A74E3B'],['#FCF1D8','#876317'],['#DEF1E9','#2C7558'],['#E2EAFB','#2B745C'],['#F3E5FB','#874DB9'],['#EEEDF2','#6B6580'],['#EEEDF2','#6B6580']];
   const saisieDays = dayNames.map((dn,i) => {
     const code = app.dayNatureCode(wk, i);
     const ni = app.natureInfo(code);
@@ -82,8 +82,10 @@ export function saisieVals(app, base) {
 
   const childChips = st.enfants.map(c => {
     const active = c.id === st.selChild;
-    const base = `width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`;
-    const ring = active ? 'box-shadow:0 0 0 3px #EEF3EC,0 0 0 5px ' + c.colors[0] + ';' : 'opacity:.5;';
+    const base = `width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`;
+    // Même règle que dans Observations : l'anneau marque la sélection, le
+    // texte des autres pastilles reste pleinement lisible (§5.8).
+    const ring = active ? 'box-shadow:0 0 0 3px #EEF3EC,0 0 0 5px ' + c.colors[0] + ';' : 'filter:saturate(.55);';
     return { initial: app.childGlyph(c), inits: app.childInits(c), style: base + ring, onClick: () => app.setState({ selChild: c.id, selWeek: app.curWeek() }) };
   });
 

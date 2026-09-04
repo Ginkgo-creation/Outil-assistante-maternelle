@@ -18,8 +18,10 @@ export function observationsVals(app, base) {
   const rangeLabelOf = (rk) => rk ? rk.replace('-',' à ') + ' mois' : '';
   const obsChildChips = st.enfants.map(c => {
     const active = c.id === st.selChild;
-    const base = `width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:17px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`;
-    const ring = active ? 'box-shadow:0 0 0 3px #EEF3EC,0 0 0 5px ' + c.colors[0] + ';' : 'opacity:.45;';
+    const base = `width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:17px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`;
+    // La pastille active se marque par son anneau, jamais en atténuant les
+    // autres : une opacité sur du texte le fait passer sous le seuil (§5.8).
+    const ring = active ? 'box-shadow:0 0 0 3px #EEF3EC,0 0 0 5px ' + c.colors[0] + ';' : 'filter:saturate(.55);';
     return { initial: app.childGlyph(c), inits: app.childInits(c), style: base + ring, onClick: () => app.setState({ selChild: c.id, selObs: null }) };
   });
   const obsHistory = app.obsList(st.selChild).map(o => {
@@ -61,7 +63,7 @@ export function observationsVals(app, base) {
                 onClick: () => app.setObsStatus(rk, s.key),
                 style: on
                   ? `flex:1;text-align:center;padding:7px 4px;border-radius:9px;font-size:11.5px;font-weight:800;font-family:'Figtree',sans-serif;cursor:pointer;background:${s.bg};color:${s.text};border:1.5px solid ${s.border};`
-                  : 'flex:1;text-align:center;padding:7px 4px;border-radius:9px;font-size:11.5px;font-weight:700;font-family:\'Figtree\',sans-serif;cursor:pointer;background:#FBFAFE;color:#A7A2B8;border:1.5px solid #ECE9F6;',
+                  : 'flex:1;text-align:center;padding:7px 4px;border-radius:9px;font-size:11.5px;font-weight:700;font-family:\'Figtree\',sans-serif;cursor:pointer;background:#FBFAFE;color:#6B6580;border:1.5px solid #ECE9F6;',
               };
             }),
             comment: cur.comments[rk] || '',

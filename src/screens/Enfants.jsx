@@ -10,7 +10,7 @@ export default function Enfants({ v }) {
   return (
     <>
       <div style={{ padding: "6px 22px 0" }}>
-        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Mes accueillis</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Mes accueillis</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
         >
@@ -29,7 +29,7 @@ export default function Enfants({ v }) {
               Aucun enfant pour l'instant
             </div>
             <div
-              style={{ fontSize: "13px", color: "#9892AE", fontWeight: "700", lineHeight: "1.5", marginTop: "6px" }}
+              style={{ fontSize: "13px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", marginTop: "6px" }}
             >
               Touchez le bouton ci-dessous pour créer votre première fiche enfant.
             </div>
@@ -49,7 +49,7 @@ export default function Enfants({ v }) {
                 <div style={css(e.avatarStyle)}>
                   <span style={{ fontSize: "24px", lineHeight: "1.05" }}>{e.initial}</span>
                   <span
-                    style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "2px", opacity: ".95" }}
+                    style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "2px" }}
                   >
                     {e.inits}
                   </span>
@@ -64,14 +64,14 @@ export default function Enfants({ v }) {
                     {v.showDemoBadge ? (
                       <>
                         <span
-                          style={{ fontSize: "9.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", color: "#A9802B", background: "#FCF1D8", borderRadius: "7px", padding: "2px 7px", flex: "none" }}
+                          style={{ fontSize: "9.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", color: "#846422", background: "#FCF1D8", borderRadius: "7px", padding: "2px 7px", flex: "none" }}
                         >
                           Exemple
                         </span>
                       </>
                     ) : null}
                   </div>
-                  <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>{e.subLabel}</div>
+                  <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{e.subLabel}</div>
                 </div>
               </div>
               <div
@@ -130,7 +130,7 @@ export default function Enfants({ v }) {
             <path d="M5 12h14" />
           </svg>
           <span
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#2E7D63" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#2B745C" }}
           >
             Ajouter un enfant
           </span>

@@ -29,7 +29,7 @@ export default function Conges({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Estimation indicative</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Estimation indicative</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -60,7 +60,7 @@ export default function Conges({ v }) {
         </div>
         <div style={{ textAlign: "center", padding: "0 6px" }}>
           <div
-            style={{ fontSize: "10px", fontWeight: "800", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em" }}
+            style={{ fontSize: "10px", fontWeight: "800", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em" }}
           >
             Période de référence
           </div>
@@ -137,7 +137,7 @@ export default function Conges({ v }) {
                     <div style={css(r.avatarStyle)}>
                       <span style={{ fontSize: "18px", lineHeight: "1.05" }}>{r.initial}</span>
                       <span
-                        style={{ fontSize: "9px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "1px", opacity: ".95" }}
+                        style={{ fontSize: "9px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "1px" }}
                       >
                         {r.inits}
                       </span>
@@ -148,14 +148,14 @@ export default function Conges({ v }) {
                       >
                         {r.prenom}
                       </div>
-                      <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>{r.moisLabel}</div>
+                      <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>{r.moisLabel}</div>
                     </div>
                   </div>
                   <div
-                    style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#7C83DB,#9D7CDB)", padding: "14px 16px", color: "#fff" }}
+                    style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#7C83DB,#9D7CDB)", padding: "14px 16px", color: "#221F33" }}
                   >
                     <div
-                      style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", opacity: ".92" }}
+                      style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase" }}
                     >
                       Indemnité estimée · {r.methodeLabel}
                     </div>
@@ -164,41 +164,41 @@ export default function Conges({ v }) {
                     >
                       {r.indemnLabel}
                     </div>
-                    <div style={{ fontSize: "11.5px", opacity: ".9", marginTop: "3px" }}>{r.methodeSousTitre}</div>
+                    <div style={{ fontSize: "11.5px", marginTop: "3px" }}>{r.methodeSousTitre}</div>
                   </div>
                   {/* les deux méthodes, celle retenue en vert */}
                   <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "3px" }}>
                     <div style={css(r.dixiemeStyle)}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>
                         Dixième de la rémunération
-                        {r.dixiemeRetenu ? <b style={{ color: "#2E7D63" }}>{"  · retenu"}</b> : null}
+                        {r.dixiemeRetenu ? <b style={{ color: "#2B745C" }}>{"  · retenu"}</b> : null}
                       </span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.dixiemeLabel}</span>
                     </div>
                     <div style={css(r.maintienStyle)}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>
                         Maintien de salaire
-                        {r.maintienRetenu ? <b style={{ color: "#2E7D63" }}>{"  · retenu"}</b> : null}
+                        {r.maintienRetenu ? <b style={{ color: "#2B745C" }}>{"  · retenu"}</b> : null}
                       </span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.maintienLabel}</span>
                     </div>
                     <div
-                      style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", padding: "3px 11px 0", lineHeight: "1.45" }}
+                      style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", padding: "3px 11px 0", lineHeight: "1.45" }}
                     >
                       {r.ecartLabel}
                     </div>
                   </div>
                   <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "7px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>Salaire net cumulé</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>Salaire net cumulé</span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.cumulLabel}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>Jours ouvrables acquis</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>Jours ouvrables acquis</span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.joursLabel}</span>
                     </div>
                     <div
-                      style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}
+                      style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45" }}
                     >
                       {r.joursDetail}
                     </div>
@@ -220,7 +220,7 @@ export default function Conges({ v }) {
                   <span>{v.congesTotalCumul}</span>
                 </div>
                 <div
-                  style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700", color: "#9892AE", padding: "2px 0" }}
+                  style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700", color: "#6B6580", padding: "2px 0" }}
                 >
                   <span>Jours acquis cumulés</span>
                   <span>{v.congesTotalJours}</span>
@@ -235,7 +235,7 @@ export default function Conges({ v }) {
             </>
           ) : null}
           <div
-            style={{ margin: "14px 22px 0", textAlign: "center", fontSize: "11px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.5" }}
+            style={{ margin: "14px 22px 0", textAlign: "center", fontSize: "11px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}
           >
             Jours acquis : 2,5 jours ouvrables par mois travaillé, plafonnés à 30 jours.
             <br />
@@ -246,7 +246,7 @@ export default function Conges({ v }) {
       {v.congesNoRows ? (
         <>
           <div
-            style={{ margin: "18px 22px 0", textAlign: "center", fontSize: "13px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.5", padding: "24px 0" }}
+            style={{ margin: "18px 22px 0", textAlign: "center", fontSize: "13px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", padding: "24px 0" }}
           >
             Aucun salaire enregistré sur cette période de référence.
             <br />

@@ -29,7 +29,7 @@ export default function Rappels({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Échéances et points d'attention</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Échéances et points d'attention</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -44,7 +44,7 @@ export default function Rappels({ v }) {
       >
         {v.rapVide ? (
           <div
-            style={{ background: "#E6F0E7", borderRadius: "14px", padding: "13px 15px", fontSize: "12.5px", color: "#2E7D63", fontWeight: "700", lineHeight: "1.5" }}
+            style={{ background: "#E6F0E7", borderRadius: "14px", padding: "13px 15px", fontSize: "12.5px", color: "#2B745C", fontWeight: "700", lineHeight: "1.5" }}
           >
             {v.rapVideTexte}
           </div>
@@ -70,11 +70,11 @@ export default function Rappels({ v }) {
       >
         <div>
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em" }}
           >
             Mes échéances
           </div>
-          <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginTop: "2px", lineHeight: "1.45" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", marginTop: "2px", lineHeight: "1.45" }}>
             {v.rapEcheancesAide}
           </div>
         </div>
@@ -106,12 +106,12 @@ export default function Rappels({ v }) {
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <div onClick={e.onFait} style={css(e.faitCheck)}>{e.faitCoche}</div>
-                <div style={{ flex: "1", fontSize: "12px", color: "#6E6884", fontWeight: "700" }}>
+                <div style={{ flex: "1", fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>
                   Démarche accomplie
                 </div>
                 <div
                   onClick={e.onRetirer}
-                  style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#C8C3D6", cursor: "pointer" }}
+                  style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
                 >
                   Retirer
                 </div>
@@ -138,14 +138,14 @@ export default function Rappels({ v }) {
 
         <div
           onClick={v.rapAjouterVide}
-          style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#7C77A0", cursor: "pointer" }}
+          style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           + Ajouter une échéance
         </div>
       </div>
 
       <div
-        style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+        style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
       >
         Cette liste ne remplace pas vos propres rappels : elle ne connaît que ce qui est
         renseigné dans l'application. Les dates de l'agrément et de l'assurance se saisissent

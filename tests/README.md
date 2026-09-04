@@ -40,6 +40,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `21-vue-journee.mjs` | repérage d'une date dans les semaines, respect du cycle, simultanéité et capacité (§5.2 quindecies) | 59 |
 | `22-planning-conges.mjs` | règle du 1ᵉʳ mars, jours ouvrables, note écrite, rien dans la saisie (§5.2 sexdecies) | 76 |
 | `23-rappels-echeances.mjs` | aucun rappel sans date renseignée, seuils, ordre de conséquence, échéances libres (§5.2 septdecies) | 63 |
+| `24-contraste.mjs` | contraste de chaque texte devant son fond réel, sur 21 écrans : dégradés, opacités et emoji compris (§5.8) | 29 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.
@@ -105,7 +106,7 @@ process.exit(ko ? 1 : 0);
 Le `detail` est affiché même quand le contrôle passe : c'est ce qui permet de
 lire une valeur réelle sans relancer avec un débogueur.
 
-### Quatre pièges déjà rencontrés
+### Cinq pièges déjà rencontrés
 
 - **`innerText` renvoie le texte mis en majuscules par la CSS.** Un titre en
   `text-transform: uppercase` ressort en capitales : comparer sans tenir compte
@@ -120,3 +121,9 @@ lire une valeur réelle sans relancer avec un débogueur.
 - **Une suite qui écrit ses dates en dur cesse de mesurer ce qu'elle croit.**
   Tout ce qui dépend d'une échéance — la suite 23 — construit ses dates à partir
   d'aujourd'hui : `dansNJours(-3)`, jamais `'29/08/2026'`.
+- **Une couleur ne se juge que devant son fond, et le fond n'est pas toujours
+  celui qu'on croit.** `backgroundColor` renvoie « transparent » sur un élément
+  dont le fond est un dégradé, et les emoji ignorent `color`. La suite 24 relève
+  donc les arrêts du dégradé, compose les couches translucides, cumule l'opacité
+  de toute la lignée, et écarte les pictogrammes — chacun de ces cas a son
+  témoin dans la partie 1.

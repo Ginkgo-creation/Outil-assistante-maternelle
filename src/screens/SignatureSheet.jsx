@@ -32,7 +32,7 @@ export default function SignatureSheet({ v }) {
             {v.signatureTitre}
           </div>
           <div
-            style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "4px" }}
+            style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", marginTop: "4px" }}
           >
             {v.signatureSousTitre}
           </div>
@@ -50,7 +50,7 @@ export default function SignatureSheet({ v }) {
         </div>
 
         <div style={{ padding: "13px 22px 0" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Nom du parent qui signe</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Nom du parent qui signe</div>
           <input
             type="text"
             autoComplete="off"
@@ -62,7 +62,7 @@ export default function SignatureSheet({ v }) {
         </div>
 
         <div style={{ padding: "13px 22px 0" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Signature — tracez avec le doigt</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Signature — tracez avec le doigt</div>
           <canvas
             ref={v.signatureCanvasRef}
             onPointerDown={v.onSignatureDown}
@@ -75,10 +75,10 @@ export default function SignatureSheet({ v }) {
           <div
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "8px" }}
           >
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>{v.signatureEtat}</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>{v.signatureEtat}</div>
             <div
               onClick={v.signatureEffacer}
-              style={{ fontSize: "12.5px", fontWeight: "800", color: "#7C77A0", cursor: "pointer", padding: "4px 8px" }}
+              style={{ fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer", padding: "4px 8px" }}
             >
               Effacer
             </div>
@@ -95,7 +95,7 @@ export default function SignatureSheet({ v }) {
         <div style={{ display: "flex", gap: "10px", padding: "14px 22px 0" }}>
           <div
             onClick={v.signatureFermer}
-            style={{ flex: "1", textAlign: "center", background: "#fff", borderRadius: "15px", padding: "14px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#7C77A0" }}
+            style={{ flex: "1", textAlign: "center", background: "#fff", borderRadius: "15px", padding: "14px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#6B6580" }}
           >
             Annuler
           </div>

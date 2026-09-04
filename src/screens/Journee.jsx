@@ -28,7 +28,7 @@ export default function Journee({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Tous les enfants</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Tous les enfants</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -43,7 +43,7 @@ export default function Journee({ v }) {
       >
         <div
           onClick={v.journeePrec}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
         </div>
@@ -54,12 +54,12 @@ export default function Journee({ v }) {
             {v.journeeLabel}
           </div>
           {v.journeeSous ? (
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>{v.journeeSous}</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>{v.journeeSous}</div>
           ) : null}
         </div>
         <div
           onClick={v.journeeSuiv}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ›
         </div>
@@ -68,7 +68,7 @@ export default function Journee({ v }) {
       {!v.journeeEstAujourdhui ? (
         <div
           onClick={v.journeeRetour}
-          style={{ margin: "8px 22px 0", textAlign: "center", fontSize: "12.5px", fontWeight: "800", color: "#2E7D63", cursor: "pointer" }}
+          style={{ margin: "8px 22px 0", textAlign: "center", fontSize: "12.5px", fontWeight: "800", color: "#2B745C", cursor: "pointer" }}
         >
           Revenir à aujourd'hui
         </div>
@@ -79,7 +79,7 @@ export default function Journee({ v }) {
           <div
             style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "18px", padding: "26px 20px", textAlign: "center", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
-            <div style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>
+            <div style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}>
               {v.journeeVideTexte}
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function Journee({ v }) {
               {(v.journeeGraduations || []).map((g, $index) => (
                 <Fragment key={$index}>
                   <div
-                    style={{ position: "absolute", left: g.gauche, transform: "translateX(-50%)", fontSize: "9.5px", color: "#B3AEC2", fontWeight: "800" }}
+                    style={{ position: "absolute", left: g.gauche, transform: "translateX(-50%)", fontSize: "9.5px", color: "#6B6580", fontWeight: "800" }}
                   >
                     {g.label}
                   </div>
@@ -136,11 +136,11 @@ export default function Journee({ v }) {
                 >
                   <span style={{ fontSize: "12.5px", fontWeight: "800", color: "#3A3550" }}>{l.prenom}</span>
                   {l.creneau ? (
-                    <span style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700" }}>
+                    <span style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>
                       {l.creneau} ({l.dureePrevue})
                     </span>
                   ) : null}
-                  <span style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>{l.saisiLabel}</span>
+                  <span style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>{l.saisiLabel}</span>
                   {l.ecartLabel ? <span style={css(l.ecartStyle)}>{l.ecartLabel}</span> : null}
                   {l.natureShow ? <span style={css(l.natureStyle)}>{l.natureLabel}</span> : null}
                 </div>
@@ -154,16 +154,16 @@ export default function Journee({ v }) {
           >
             <div style={{ fontSize: "13px", fontWeight: "800", color: "#3A3550" }}>{v.journeeSimultaneLabel}</div>
             {v.journeeAmplitude ? (
-              <div style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700" }}>{v.journeeAmplitude}</div>
+              <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>{v.journeeAmplitude}</div>
             ) : null}
-            <div style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700" }}>{v.journeeTotalPrevu}</div>
+            <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>{v.journeeTotalPrevu}</div>
             {v.journeeTotalSaisi ? (
-              <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>{v.journeeTotalSaisi}</div>
+              <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>{v.journeeTotalSaisi}</div>
             ) : null}
           </div>
 
           <div
-            style={{ margin: "10px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+            style={{ margin: "10px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
           >
             {v.journeeDeuxHorloges}
           </div>

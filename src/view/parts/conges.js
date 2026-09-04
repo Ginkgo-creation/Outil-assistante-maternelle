@@ -24,7 +24,7 @@ export function congesVals(app, base) {
     return {
       prenom: r.enfant.prenom,
       initial: app.childGlyph(r.enfant), inits: app.childInits(r.enfant),
-      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${r.enfant.colors[0]},${r.enfant.colors[1]});`,
+      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${r.enfant.colors[0]},${r.enfant.colors[1]});`,
       hasData: r.mois > 0 || r.semaines > 0,
       moisLabel: r.semaines + ' semaine' + (r.semaines > 1 ? 's' : '') + ' travaillée'
         + (r.semaines > 1 ? 's' : '') + ' sur la période',

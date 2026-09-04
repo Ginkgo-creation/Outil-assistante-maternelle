@@ -26,14 +26,14 @@ export function dashboardVals(app, base) {
     return {
       initial: app.childGlyph(c), inits: app.childInits(c),
       prenom: c.prenom,
-      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:17px;font-weight:700;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`,
+      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:17px;font-weight:700;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`,
       hoursLabel: fmtH(a.hr) + ' · ' + a.jp + ' jours',
       totalLabel: fmtEur0(a.total),
     };
   });
   const segP = (val) => (period === val
-    ? "flex:1;text-align:center;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);"
-    : "flex:1;text-align:center;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#9892AE;");
+    ? "flex:1;text-align:center;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:#fff;color:#2B745C;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);"
+    : "flex:1;text-align:center;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;font-family:'Quicksand',sans-serif;cursor:pointer;background:transparent;color:#6B6580;");
   const recapStats = [
     { icon:'⏱️', tint:'#E2EAFB', label:'Heures', value:fmtH(totHr), hint:'' },
     { icon:'📅', tint:'#F3E5FB', label:'Jours de présence', value:String(totJp), hint:'' },
@@ -57,9 +57,9 @@ export function dashboardVals(app, base) {
     const reste = Math.max(0, due - paid);
     payRemaining.push({
       initial: app.childGlyph(c), inits: app.childInits(c), prenom: c.prenom,
-      avatarStyle: `width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`,
+      avatarStyle: `width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;background:linear-gradient(135deg,${c.colors[0]},${c.colors[1]});`,
       resteLabel: reste <= 0.5 ? 'À jour' : fmtEur0(reste) + ' dû',
-      resteColor: reste <= 0.5 ? '#36906D' : '#E26A50',
+      resteColor: reste <= 0.5 ? '#2C7558' : '#A74E3B',
     });
   });
   const payReste = Math.max(0, payDue - payPaid);
@@ -83,7 +83,7 @@ export function dashboardVals(app, base) {
     payDueLabel: fmtEur0(payDue),
     payPaidLabel: fmtEur0(payPaid),
     payResteLabel: fmtEur0(payReste),
-    payResteColor: payReste <= 0.5 ? '#36906D' : '#E26A50',
+    payResteColor: payReste <= 0.5 ? '#2C7558' : '#A74E3B',
     payPctLabel: payPct + '% encaissé',
     payProgressWidth: payPct + '%',
     payProgressColor: payReste <= 0.5 ? '#3FA37B' : 'linear-gradient(90deg,#5FA98C,#7FB6CC)',

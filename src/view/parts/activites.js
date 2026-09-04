@@ -121,7 +121,7 @@ export function activitesVals(app, base) {
           + "font-family:'Figtree',sans-serif;font-size:12px;font-weight:800;"
           + (on
             ? `background:${c.bg};color:${c.color};box-shadow:0 0 0 2px ${c.color} inset;`
-            : 'background:#FBFAFE;color:#9892AE;border:1.5px solid #ECE9F6;'),
+            : 'background:#FBFAFE;color:#6B6580;border:1.5px solid #ECE9F6;'),
       };
     }),
     actBackList: () => app.setState({ selAct: null }),
@@ -170,6 +170,6 @@ function segStyle(actif) {
   return "flex:1;text-align:center;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;"
     + "font-family:'Quicksand',sans-serif;cursor:pointer;"
     + (actif
-      ? 'background:#fff;color:#2E7D63;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);'
-      : 'background:transparent;color:#9892AE;');
+      ? 'background:#fff;color:#2B745C;box-shadow:0 2px 6px -2px rgba(60,50,90,.25);'
+      : 'background:transparent;color:#6B6580;');
 }

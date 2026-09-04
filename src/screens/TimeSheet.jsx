@@ -29,7 +29,7 @@ export default function TimeSheet({ v }) {
             >
               {v.timeSheetTitle}
             </div>
-            <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>{v.timeSheetSub}</div>
+            <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{v.timeSheetSub}</div>
           </div>
           <div
             onClick={v.closeTimeSheet}

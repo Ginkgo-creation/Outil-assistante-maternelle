@@ -11,7 +11,7 @@ const NIVEAUX = {
   depasse: { fond: '#FDE7E1', encre: '#8C2F1C', mot: 'Dépassé' },
   urgent: { fond: '#FCF1D8', encre: '#6B4405', mot: 'Bientôt' },
   bientot: { fond: '#EFEDF9', encre: '#4A3F8A', mot: 'À prévoir' },
-  info: { fond: '#E6F0E7', encre: '#2E7D63', mot: '' },
+  info: { fond: '#E6F0E7', encre: '#2B745C', mot: '' },
 };
 
 export function rappelsVals(app, base) {
@@ -50,7 +50,7 @@ export function rappelsVals(app, base) {
           + (r.ecran ? 'cursor:pointer;' : ''),
         titreStyle: 'font-size:13.5px;font-weight:800;color:' + n.encre + ';line-height:1.35;',
         detailStyle: 'font-size:12px;font-weight:600;color:' + n.encre
-          + ';opacity:.85;line-height:1.45;',
+          + ';line-height:1.45;',
         // Chaque rappel mène là où l'on peut agir, quand un tel écran existe.
         onAller: r.ecran ? (() => app.setState({ screen: r.ecran })) : null,
         aUnEcran: !!r.ecran,
@@ -74,14 +74,14 @@ export function rappelsVals(app, base) {
           : j < 0 ? 'échue depuis ' + Math.abs(j) + ' jour' + (Math.abs(j) > 1 ? 's' : '')
             : 'dans ' + j + ' jour' + (j > 1 ? 's' : ''),
         joursStyle: j === null
-          ? 'font-size:11px;font-weight:700;color:#B3AEC2;'
+          ? 'font-size:11px;font-weight:700;color:#6B6580;'
           : j < 0 ? 'font-size:11px;font-weight:800;color:#8C2F1C;'
             : j <= 15 ? 'font-size:11px;font-weight:800;color:#6B4405;'
-              : 'font-size:11px;font-weight:700;color:#6E6884;',
+              : 'font-size:11px;font-weight:700;color:#6B6580;',
         fait: !!e.fait,
         faitCheck: 'width:22px;height:22px;flex:none;border-radius:7px;'
           + (e.fait
-            ? 'background:#5FA98C;border:1.8px solid #5FA98C;'
+            ? 'background:#48806A;border:1.8px solid #5FA98C;'
             : 'background:#fff;border:1.8px solid #D8D3E6;')
           + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:900;cursor:pointer;',
         faitCoche: e.fait ? '✓' : '',

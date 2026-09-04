@@ -52,14 +52,14 @@ export default {
     }
     w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8">'
       + '<title>Cahier de vie</title></head><body style="font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;'
-      + 'color:#6E6884;padding:40px;text-align:center">Préparation du cahier de vie…</body></html>');
+      + 'color:#6B6580;padding:40px;text-align:center">Préparation du cahier de vie…</body></html>');
 
     try {
       await this._ecrireCahier(w, en, liste);
     } catch (e) {
       w.document.open();
       w.document.write('<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;padding:32px">'
-        + "<p>La préparation du cahier a échoué.</p><p style=\"color:#8C86A8\">" + esc(e.message) + '</p></body>');
+        + "<p>La préparation du cahier a échoué.</p><p style=\"color:#6B6580\">" + esc(e.message) + '</p></body>');
       w.document.close();
     }
   },
@@ -144,7 +144,7 @@ export default {
         + 'break-inside:avoid;page-break-inside:avoid}'
       + 'article header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}'
       + '.cat{border-radius:8px;padding:4px 10px;font-size:12px;font-weight:800}'
-      + '.date{font-size:12.5px;color:#8C86A8;font-weight:700}'
+      + '.date{font-size:12.5px;color:#6B6580;font-weight:700}'
       + 'article h2{font-size:18px;font-weight:700;margin-top:9px}'
       + 'article p{font-size:14px;color:#4A4463;margin-top:6px;white-space:pre-line}'
       + '.photos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}'
@@ -160,7 +160,7 @@ export default {
       + '.barre button{border:none;border-radius:10px;padding:11px 17px;font-size:14px;'
         + 'font-weight:700;cursor:pointer;font-family:inherit}'
       + '.fermer{background:#F1EFF8;color:#5A5280}'
-      + '.imprimer{background:#5FA98C;color:#fff;box-shadow:0 6px 16px -6px rgba(95,169,140,.7)}'
+      + '.imprimer{background:#48806A;color:#fff;box-shadow:0 6px 16px -6px rgba(95,169,140,.7)}'
       + '.aide{margin:0 0 14px;background:#FAEEDA;border-radius:10px;padding:10px 13px;'
         + 'font-size:12.5px;color:#633806}'
       + '@page{margin:1cm}'

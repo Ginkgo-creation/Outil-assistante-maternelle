@@ -19,7 +19,7 @@ export default function Activites({ v }) {
             style={{ margin: "18px 22px 0", background: "#FCF1D8", borderRadius: "16px", padding: "16px", display: "flex", gap: "11px", alignItems: "flex-start" }}
           >
             <div style={{ fontSize: "18px", lineHeight: "1", flex: "none" }}>🐣</div>
-            <div style={{ fontSize: "12.5px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>Ajoutez d'abord un enfant dans l'onglet Enfants pour pouvoir noter des activités.</div>
+            <div style={{ fontSize: "12.5px", color: "#806515", fontWeight: "700", lineHeight: "1.45" }}>Ajoutez d'abord un enfant dans l'onglet Enfants pour pouvoir noter des activités.</div>
           </div>
         </>
       ) : null}
@@ -89,7 +89,7 @@ export default function Activites({ v }) {
 
           <div
             onClick={v.actNew}
-            style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
+            style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
           >
             <svg
               width="19"
@@ -114,7 +114,7 @@ export default function Activites({ v }) {
           {v.actHasList ? (
             <>
               <div
-                style={{ margin: "20px 22px 6px", fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#9892AE", textTransform: "uppercase" }}
+                style={{ margin: "20px 22px 6px", fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#6B6580", textTransform: "uppercase" }}
               >
                 {v.actCountLabel}
               </div>
@@ -128,7 +128,7 @@ export default function Activites({ v }) {
                       <div onClick={a.onOpen} style={{ flex: "1", minWidth: "0", cursor: "pointer" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "7px", flexWrap: "wrap" }}>
                           <span style={css(a.categorieStyle)}>{a.categorieLabel}</span>
-                          <span style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>{a.dateLabel}</span>
+                          <span style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>{a.dateLabel}</span>
                         </div>
                         <div
                           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", marginTop: "5px", lineHeight: "1.25" }}
@@ -136,7 +136,7 @@ export default function Activites({ v }) {
                           {a.titre}
                         </div>
                         <div
-                          style={{ fontSize: "12px", color: "#8C86A8", fontWeight: "700", lineHeight: "1.4", marginTop: "3px" }}
+                          style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "3px" }}
                         >
                           {a.apercu}
                         </div>
@@ -176,7 +176,7 @@ export default function Activites({ v }) {
               >
                 <div style={{ fontSize: "30px", lineHeight: "1" }}>🗓️</div>
                 <div
-                  style={{ fontSize: "13px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5", marginTop: "10px" }}
+                  style={{ fontSize: "13px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", marginTop: "10px" }}
                 >
                   {v.actFiltreVideTexte}
                 </div>
@@ -203,7 +203,7 @@ export default function Activites({ v }) {
                     Aucune activité pour l'instant
                   </div>
                   <div
-                    style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.5", marginTop: "7px" }}
+                    style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", marginTop: "7px" }}
                   >
                     Notez ce que vous avez fait avec l'enfant : un dessin, une sortie, une comptine. De quoi raconter la journée aux parents.
                   </div>
@@ -239,7 +239,7 @@ export default function Activites({ v }) {
                 </span>
               </div>
               <div
-                style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
+                style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
               >
                 {v.actImprimerSous}
               </div>
@@ -247,7 +247,7 @@ export default function Activites({ v }) {
           ) : null}
 
           <div
-            style={{ margin: "16px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
+            style={{ margin: "16px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
           >
             Ces notes restent sur votre téléphone, comme le reste de vos données.
           </div>
@@ -276,7 +276,7 @@ export default function Activites({ v }) {
               </svg>
             </div>
             <div style={{ flex: "1", minWidth: "0" }}>
-              <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>Activité</div>
+              <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>Activité</div>
               <div
                 style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "19px", fontWeight: "700", color: "#3A3550" }}
               >
@@ -301,7 +301,7 @@ export default function Activites({ v }) {
             style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
             <div
-              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
             >
               Type d'activité
             </div>
@@ -321,7 +321,7 @@ export default function Activites({ v }) {
           <div
             style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Date</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Date</div>
             <input
               type="date"
               value={v.actCurDate}
@@ -329,7 +329,7 @@ export default function Activites({ v }) {
               style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "11px 13px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
             />
             <div
-              style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", margin: "13px 0 5px" }}
+              style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", margin: "13px 0 5px" }}
             >
               Titre
             </div>
@@ -342,7 +342,7 @@ export default function Activites({ v }) {
               style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "11px 13px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
             />
             <div
-              style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", margin: "13px 0 5px" }}
+              style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", margin: "13px 0 5px" }}
             >
               Ce qu'on a fait
             </div>
@@ -360,7 +360,7 @@ export default function Activites({ v }) {
             style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
             <div
-              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
             >
               Photos
             </div>
@@ -378,7 +378,7 @@ export default function Activites({ v }) {
                   </div>
                   <div
                     onClick={v.actOuvrirFiche}
-                    style={{ marginTop: "9px", textAlign: "center", background: "#fff", borderRadius: "10px", padding: "8px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#C2691C" }}
+                    style={{ marginTop: "9px", textAlign: "center", background: "#fff", borderRadius: "10px", padding: "8px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#9F5617" }}
                   >
                     Ouvrir la fiche de l'enfant
                   </div>
@@ -467,7 +467,7 @@ export default function Activites({ v }) {
             {v.actPhotoImport ? (
               <>
                 <div
-                  style={{ marginTop: "9px", textAlign: "center", fontSize: "11.5px", color: "#7C77A0", fontWeight: "700" }}
+                  style={{ marginTop: "9px", textAlign: "center", fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}
                 >
                   {v.actPhotoImportLabel}
                 </div>
@@ -475,7 +475,7 @@ export default function Activites({ v }) {
             ) : null}
 
             <div
-              style={{ marginTop: "9px", fontSize: "11px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45" }}
+              style={{ marginTop: "9px", fontSize: "11px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45" }}
             >
               Les photos sont réduites automatiquement et restent sur ce téléphone. Elles sont incluses dans la sauvegarde.
             </div>
@@ -483,7 +483,7 @@ export default function Activites({ v }) {
 
           <div
             onClick={v.actBackList}
-            style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
+            style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
           >
             <svg
               width="19"
@@ -506,7 +506,7 @@ export default function Activites({ v }) {
 
           <div
             onClick={v.actCurDelete}
-            style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "12.5px", color: "#C8C3D6", fontWeight: "700", cursor: "pointer" }}
+            style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "12.5px", color: "#6B6580", fontWeight: "700", cursor: "pointer" }}
           >
             Supprimer cette activité
           </div>

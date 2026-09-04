@@ -26,13 +26,13 @@ export default function Saisie({ v }) {
               Aucun enfant pour l'instant
             </div>
             <div
-              style={{ fontSize: "13.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.5", marginTop: "8px", maxWidth: "280px" }}
+              style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", marginTop: "8px", maxWidth: "280px" }}
             >
               Ajoutez d'abord un enfant accueilli pour pouvoir saisir ses heures.
             </div>
             <div
               onClick={v.addChild}
-              style={{ marginTop: "22px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "16px", padding: "14px 26px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
+              style={{ marginTop: "22px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "14px 26px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
             >
               <svg
                 width="20"
@@ -60,7 +60,7 @@ export default function Saisie({ v }) {
         <>
           <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "13px" }}>
             <div style={{ flex: "1" }}>
-              <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Saisie des heures</div>
+              <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Saisie des heures</div>
               <div
                 style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "22px", fontWeight: "700", color: "#3A3550" }}
               >
@@ -75,7 +75,7 @@ export default function Saisie({ v }) {
                 <div onClick={c.onClick} style={css(c.style)}>
                   <span style={{ fontSize: "15px", lineHeight: "1.05" }}>{c.initial}</span>
                   <span
-                    style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".03em", lineHeight: "1", marginTop: "1px", opacity: ".95" }}
+                    style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".03em", lineHeight: "1", marginTop: "1px" }}
                   >
                     {c.inits}
                   </span>
@@ -127,10 +127,10 @@ export default function Saisie({ v }) {
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </div>
-              <div style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>{v.weekSubLabel}</div>
+              <div style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{v.weekSubLabel}</div>
               {v.weekCycleShow ? (
                 <>
-                  <div style={{ fontSize: "10.5px", color: "#5FA98C", fontWeight: "800", marginTop: "2px" }}>{v.weekCycleLabel}</div>
+                  <div style={{ fontSize: "10.5px", color: "#40715E", fontWeight: "800", marginTop: "2px" }}>{v.weekCycleLabel}</div>
                 </>
               ) : null}
             </div>
@@ -154,13 +154,13 @@ export default function Saisie({ v }) {
           </div>
           {/* week total hero */}
           <div
-            style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "18px 22px", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 14px 26px -14px rgba(124,131,219,.6)" }}
+            style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "18px 22px", color: "#221F33", position: "relative", overflow: "hidden", boxShadow: "0 14px 26px -14px rgba(124,131,219,.6)" }}
           >
             <div
               style={{ position: "absolute", right: "-20px", top: "-20px", width: "100px", height: "100px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
             />
             <div
-              style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", opacity: ".9", fontFamily: "'Quicksand',sans-serif" }}
+              style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", fontFamily: "'Quicksand',sans-serif" }}
             >
               Total de la semaine
             </div>
@@ -218,7 +218,7 @@ export default function Saisie({ v }) {
                     style={css(d.inputStyle)}
                   />
                   <span
-                    style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", width: "30px", textAlign: "left", flex: "none" }}
+                    style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", width: "30px", textAlign: "left", flex: "none" }}
                   >
                     {d.unitLabel}
                   </span>
@@ -228,7 +228,7 @@ export default function Saisie({ v }) {
           </div>
           {/* extras */}
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "20px 22px 0" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "20px 22px 0" }}
           >
             Repas & déplacements
           </div>
@@ -253,7 +253,7 @@ export default function Saisie({ v }) {
                 style={{ width: "60px", border: "1.5px solid #ECE9F6", borderRadius: "12px", padding: "9px 8px", fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
               />
               <span
-                style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", width: "78px", textAlign: "left" }}
+                style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", width: "78px", textAlign: "left" }}
               >
                 {v.unitMidi}
               </span>
@@ -278,7 +278,7 @@ export default function Saisie({ v }) {
                 style={{ width: "60px", border: "1.5px solid #ECE9F6", borderRadius: "12px", padding: "9px 8px", fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
               />
               <span
-                style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", width: "78px", textAlign: "left" }}
+                style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", width: "78px", textAlign: "left" }}
               >
                 {v.unitGouter}
               </span>
@@ -303,7 +303,7 @@ export default function Saisie({ v }) {
                 style={{ width: "60px", border: "1.5px solid #ECE9F6", borderRadius: "12px", padding: "9px 8px", fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
               />
               <span
-                style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", width: "78px", textAlign: "left" }}
+                style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", width: "78px", textAlign: "left" }}
               >
                 {v.unitKm}
               </span>
@@ -313,19 +313,19 @@ export default function Saisie({ v }) {
             style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#E6F0E7", borderRadius: "16px", padding: "14px 18px" }}
           >
             <span
-              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13.5px", fontWeight: "700", color: "#2E7D63" }}
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13.5px", fontWeight: "700", color: "#2B745C" }}
             >
               Total à verser ce mois
             </span>
             <span
-              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "18px", fontWeight: "700", color: "#2E7D63" }}
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "18px", fontWeight: "700", color: "#2B745C" }}
             >
               {v.childMonthTotalLabel}
             </span>
           </div>
           {/* nature des jours : récap du mois */}
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "24px 22px 0" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "24px 22px 0" }}
           >
             Nature des jours · {v.monthLabel}
           </div>
@@ -342,7 +342,7 @@ export default function Saisie({ v }) {
                       {n.count}
                     </div>
                     <div
-                      style={{ fontSize: "10.5px", fontWeight: "700", color: "#6E6884", marginTop: "2px", lineHeight: "1.15" }}
+                      style={{ fontSize: "10.5px", fontWeight: "700", color: "#6B6580", marginTop: "2px", lineHeight: "1.15" }}
                     >
                       {n.label}
                     </div>
@@ -358,7 +358,7 @@ export default function Saisie({ v }) {
                 style={{ margin: "14px 22px 0", background: "#fff", border: "1.5px solid #ECE9F6", borderRadius: "16px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
               >
                 <div
-                  style={{ fontSize: "11px", fontWeight: "800", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".03em" }}
+                  style={{ fontSize: "11px", fontWeight: "800", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".03em" }}
                 >
                   Incidence sur le montant ce mois
                 </div>
@@ -367,8 +367,8 @@ export default function Saisie({ v }) {
                     <div
                       style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", marginTop: "9px" }}
                     >
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>{v.saisieDedLabel}</span>
-                      <span style={{ color: "#C99423", fontWeight: "800" }}>{v.saisieDedAmount}</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>{v.saisieDedLabel}</span>
+                      <span style={{ color: "#876317", fontWeight: "800" }}>{v.saisieDedAmount}</span>
                     </div>
                   </>
                 ) : null}
@@ -377,13 +377,13 @@ export default function Saisie({ v }) {
                     <div
                       style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", marginTop: "9px" }}
                     >
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>{v.saisieMajoLabel}</span>
-                      <span style={{ color: "#E26A50", fontWeight: "800" }}>{v.saisieMajoAmount}</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>{v.saisieMajoLabel}</span>
+                      <span style={{ color: "#A74E3B", fontWeight: "800" }}>{v.saisieMajoAmount}</span>
                     </div>
                   </>
                 ) : null}
                 <div
-                  style={{ fontSize: "11px", color: "#B3AEC2", fontWeight: "700", marginTop: "9px", lineHeight: "1.4" }}
+                  style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginTop: "9px", lineHeight: "1.4" }}
                 >
                   Ces lignes proviennent de vos options (Réglages) et sont déjà comprises dans le total ci-dessus.
                 </div>
@@ -408,7 +408,7 @@ export default function Saisie({ v }) {
               <path d="M12 16v-4" />
               <path d="M12 8h.01" />
             </svg>
-            <div style={{ fontSize: "11.5px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>Estimation indicative, à vérifier selon le contrat et la convention collective des assistants maternels. Aucune déduction ni majoration n'est appliquée sans votre choix (Réglages).</div>
+            <div style={{ fontSize: "11.5px", color: "#806515", fontWeight: "700", lineHeight: "1.45" }}>Estimation indicative, à vérifier selon le contrat et la convention collective des assistants maternels. Aucune déduction ni majoration n'est appliquée sans votre choix (Réglages).</div>
           </div>
         </>
       ) : null}

@@ -24,7 +24,7 @@ export function sheetsVals(app, base) {
     timeSheetOptions = app.timeOptions().map(t => ({
       label: t,
       style: "text-align:center;border-radius:11px;padding:11px 0;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;cursor:pointer;" + (t === cur
-        ? 'background:#5FA98C;color:#fff;box-shadow:0 4px 10px -4px rgba(47,125,99,.6);'
+        ? 'background:#48806A;color:#fff;box-shadow:0 4px 10px -4px rgba(47,125,99,.6);'
         : 'background:#fff;color:#3A3550;box-shadow:0 2px 6px -4px rgba(60,50,90,.25);'),
       onClick: () => { app.setHoraireJour(en.id, ts.day, { [ts.field]: t }); app.setState({ timeSheet: null }); },
     }));
@@ -40,7 +40,7 @@ export function sheetsVals(app, base) {
     timeSheetOptions = app.timeOptions().map((t) => ({
       label: t,
       style: "text-align:center;border-radius:11px;padding:11px 0;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;cursor:pointer;" + (t === cur
-        ? 'background:#5FA98C;color:#fff;box-shadow:0 4px 10px -4px rgba(47,125,99,.6);'
+        ? 'background:#48806A;color:#fff;box-shadow:0 4px 10px -4px rgba(47,125,99,.6);'
         : 'background:#fff;color:#3A3550;box-shadow:0 2px 6px -4px rgba(60,50,90,.25);'),
       onClick: () => { app.setSieste(sieste.index, sieste.field, t); app.setState({ transSieste: null }); },
     }));

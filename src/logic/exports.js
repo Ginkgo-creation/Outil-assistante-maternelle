@@ -56,27 +56,27 @@ export default {
 '*{box-sizing:border-box;margin:0;padding:0;}'+
 'body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#2A2540;background:#fff;padding:28px 22px 60px;line-height:1.5;}'+
 'h1{font-size:22px;color:#5A4F9E;margin-bottom:2px;}'+
-'.sub{color:#8C86A8;font-size:13px;font-weight:600;}'+
+'.sub{color:#6B6580;font-size:13px;font-weight:600;}'+
 '.prorata{background:#FCF1D8;color:#6B4405;border-radius:9px;padding:9px 11px;font-size:12px;font-weight:700;line-height:1.45;margin-top:10px;}'+
 '.note{margin:16px 0 22px;background:#F1EFFA;border-left:4px solid #9D7CDB;border-radius:8px;padding:12px 14px;font-size:12.5px;color:#5A5280;}'+
 '.note b{color:#4A3F8A;}'+
 '.card{border:1px solid #E6E2F3;border-radius:14px;padding:16px 18px;margin-bottom:16px;page-break-inside:avoid;}'+
 '.cardhead{font-size:17px;font-weight:700;color:#3A3550;}'+
-'.meta{font-size:12.5px;color:#8C86A8;font-weight:600;margin-top:2px;}'+
+'.meta{font-size:12.5px;color:#6B6580;font-weight:600;margin-top:2px;}'+
 '.salbox{margin:12px 0;background:linear-gradient(150deg,#7C83DB,#9D7CDB);border-radius:12px;padding:14px 16px;color:#fff;}'+
-'.sallbl{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.92;}'+
+'.sallbl{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;}'+
 '.salval{font-size:28px;font-weight:800;line-height:1.1;margin-top:3px;}'+
-'.salsub{font-size:12px;opacity:.9;margin-top:3px;}'+
+'.salsub{font-size:12px;margin-top:3px;}'+
 'table.lines{width:100%;border-collapse:collapse;font-size:13.5px;}'+
 'table.lines td{padding:6px 0;border-bottom:1px solid #F0EEF8;}'+
 'table.lines td:last-child{text-align:right;font-weight:700;color:#3A3550;white-space:nowrap;}'+
-'table.lines tr.sub td{font-weight:700;color:#6E6884;border-bottom:none;padding-top:8px;}'+
+'table.lines tr.sub td{font-weight:700;color:#6B6580;border-bottom:none;padding-top:8px;}'+
 '.totline{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid #EDEAF6;font-family:inherit;font-size:16px;font-weight:800;color:#5A4F9E;}'+
 '.grandtotal{border:2px solid #9D7CDB;border-radius:14px;padding:16px 18px;margin-top:6px;}'+
 '.gtrow{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#3A3550;padding:3px 0;}'+
-'.gtrow.small{color:#8C86A8;font-size:13px;}'+
+'.gtrow.small{color:#6B6580;font-size:13px;}'+
 '.gtrow.big{font-size:18px;font-weight:800;color:#5A4F9E;border-top:1px solid #EDEAF6;margin-top:6px;padding-top:10px;}'+
-'.gtmeta{font-size:12px;color:#8C86A8;font-weight:600;margin-top:6px;}'+
+'.gtmeta{font-size:12px;color:#6B6580;font-weight:600;margin-top:6px;}'+
 '.foot{margin-top:24px;font-size:11px;color:#A8A3BE;}'+
 // Barre collante : sans bouton « Fermer », la page s'ouvrant dans une nouvelle
 // fenêtre, il n'y a aucun moyen de revenir à l'application quand le navigateur
@@ -84,7 +84,7 @@ export default {
 '.barre{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0 14px;background:#fff;}'+
 '.barre button{border:none;border-radius:10px;padding:11px 17px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}'+
 '.fermer{background:#F1EFF8;color:#5A5280;}'+
-'.printbtn{background:#7C83DB;color:#fff;box-shadow:0 6px 16px -6px rgba(124,131,219,.7);}'+
+'.printbtn{background:#696FBA;color:#fff;box-shadow:0 6px 16px -6px rgba(124,131,219,.7);}'+
 '.aide{margin:0 0 14px;background:#FAEEDA;border-radius:10px;padding:10px 13px;font-size:12.5px;color:#633806;}'+
 '@media print{.barre,.aide{display:none;}body{padding:0;}}'+
 '</style></head><body>'+
@@ -211,17 +211,17 @@ totalHtml+
     body += wpara('Suivi du développement — ' + (en.prenom+' '+en.nom).trim(), { bold:true, size:36, after:60 });
     const ageReel=this.ageLabelMonths(this.chronoMonths(en.dateNaissance));
     const ageCorr=(en.premature && (+en.semainesAmenorrhee)>0) ? (' · âge corrigé : '+this.ageLabelMonths(this.correctedMonths(en))) : '';
-    body += wpara('Né(e) le ' + (en.dateNaissance||'—') + ' · âge réel : ' + ageReel + ageCorr, { color:'#6E6884', size:20, after:40 });
-    body += wpara('Langue(s) : ' + (en.langues||'—') + ' · Suivis en cours : ' + (en.suivis||'—'), { color:'#6E6884', size:20, after:120 });
-    body += wpara('Repères indicatifs, jamais une norme : chaque enfant avance à son rythme.', { color:'#9892AE', size:18, after:160 });
+    body += wpara('Né(e) le ' + (en.dateNaissance||'—') + ' · âge réel : ' + ageReel + ageCorr, { color:'#6B6580', size:20, after:40 });
+    body += wpara('Langue(s) : ' + (en.langues||'—') + ' · Suivis en cours : ' + (en.suivis||'—'), { color:'#6B6580', size:20, after:120 });
+    body += wpara('Repères indicatifs, jamais une norme : chaque enfant avance à son rythme.', { color:'#6B6580', size:18, after:160 });
 
     if (!list.length) {
-      body += wpara("Aucune observation enregistrée pour cet enfant.", { color:'#6E6884', size:22 });
+      body += wpara("Aucune observation enregistrée pour cet enfant.", { color:'#6B6580', size:22 });
     }
     list.forEach((o, idx) => {
       if (idx>0) body += wpara('', { after:60 });
       body += wpara('Observation du ' + this.fmtObsDate(o.date), { bold:true, size:28, shade:'#E6F0E7', before:160, after:60 });
-      body += wpara('Tranche de repères : ' + (o.range? o.range.replace('-',' à ')+' mois' : '—') + ' · âge : ' + this.ageLabelMonths(o.ageMonths), { color:'#6E6884', size:20, after:80 });
+      body += wpara('Tranche de repères : ' + (o.range? o.range.replace('-',' à ')+' mois' : '—') + ' · âge : ' + this.ageLabelMonths(o.ageMonths), { color:'#6B6580', size:20, after:80 });
       const reps=REPERES[o.range]||{};
       ['autonomie','dev','langage'].forEach(catKey => {
         const cat=catMap[catKey]; const items=reps[catKey]||[];
@@ -236,7 +236,7 @@ totalHtml+
       });
       const syn=(o.synthese||'').trim();
       body += wpara('Synthèse de l\'observation', { bold:true, size:24, before:120, after:40 });
-      body += wpara(syn || '(non renseignée)', { color: syn?'#3A3550':'#9892AE', size:21, after:60 });
+      body += wpara(syn || '(non renseignée)', { color: syn?'#3A3550':'#6B6580', size:21, after:60 });
     });
 
     const docXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>';

@@ -10,7 +10,7 @@ export default function Reglages({ v }) {
   return (
     <>
       <div style={{ padding: "6px 22px 0" }}>
-        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Valeurs par défaut</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Valeurs par défaut</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
         >
@@ -22,11 +22,11 @@ export default function Reglages({ v }) {
         style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
         >
           Assistante maternelle
         </div>
-        <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Votre prénom</div>
+        <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Votre prénom</div>
         <input
           type="text"
           autoComplete="off"
@@ -35,7 +35,7 @@ export default function Reglages({ v }) {
           placeholder="Votre prénom"
           style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "11px 13px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#FBFAFE" }}
         />
-        <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "8px" }}>Utilisé pour vous accueillir à l'ouverture de l'application.</div>
+        <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", marginTop: "8px" }}>Utilisé pour vous accueillir à l'ouverture de l'application.</div>
       </div>
 
       {/* modèle du texte d'autorisation photo */}
@@ -43,7 +43,7 @@ export default function Reglages({ v }) {
         style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
         >
           Texte de l'autorisation photo
         </div>
@@ -54,7 +54,7 @@ export default function Reglages({ v }) {
           style={{ width: "100%", border: "1.5px solid #ECE9F6", borderRadius: "12px", padding: "11px 13px", fontFamily: "'Figtree',sans-serif", fontSize: "12.5px", fontWeight: "600", color: "#3A3550", lineHeight: "1.55", outline: "none", background: "#FBFAFE", resize: "vertical" }}
         />
         <div
-          style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "8px" }}
+          style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", marginTop: "8px" }}
         >
           Repères remplacés automatiquement : {"{"}enfant{"}"}, {"{"}naissance{"}"}, {"{"}am{"}"}, {"{"}parent{"}"}. Modifier ce
           modèle ne change rien aux autorisations déjà signées : le texte signé est
@@ -89,10 +89,10 @@ export default function Reglages({ v }) {
           <path d="M12 16v-4" />
           <path d="M12 8h.01" />
         </svg>
-        <div style={{ fontSize: "12px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>Ces valeurs s'appliquent à tous les enfants (sauf taux personnalisé). Vérifiez les minimums sur pajemploi.urssaf.fr.</div>
+        <div style={{ fontSize: "12px", color: "#806515", fontWeight: "700", lineHeight: "1.45" }}>Ces valeurs s'appliquent à tous les enfants (sauf taux personnalisé). Vérifiez les minimums sur pajemploi.urssaf.fr.</div>
       </div>
       <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
       >
         Rémunération
       </div>
@@ -121,7 +121,7 @@ export default function Reglages({ v }) {
         <div
           style={{ background: "#fff", borderRadius: "16px", padding: "13px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "10px" }}
         >
-          <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.45" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45" }}>
             {v.rTauxBaremeLigne}
           </div>
           {v.rTauxSous ? (
@@ -152,7 +152,7 @@ export default function Reglages({ v }) {
               </div>
             </>
           ) : null}
-          <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45" }}>
             {v.rTauxConversion}
           </div>
           <div
@@ -164,7 +164,7 @@ export default function Reglages({ v }) {
               <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
                 Je détiens le titre professionnel de la branche
               </div>
-              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
                 Le minimum de rémunération est alors majoré de 4 %.
               </div>
             </div>
@@ -178,12 +178,12 @@ export default function Reglages({ v }) {
               <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
                 Je travaille en Alsace-Moselle
               </div>
-              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
                 Une cotisation salariale de plus s'y applique : à brut égal, le net est un peu plus bas.
               </div>
             </div>
           </div>
-          <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", background: "#F4F1FB", borderRadius: "9px", padding: "9px 11px" }}>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45", background: "#F4F1FB", borderRadius: "9px", padding: "9px 11px" }}>
             {v.rTauxIndicatif}
           </div>
         </div>
@@ -209,7 +209,7 @@ export default function Reglages({ v }) {
         </div>
       </div>
       <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
       >
         Indemnités
       </div>
@@ -238,7 +238,7 @@ export default function Reglages({ v }) {
         <div
           style={{ background: "#fff", borderRadius: "16px", padding: "13px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "10px" }}
         >
-          <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.45" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45" }}>
             {v.rEntretienBareme}
           </div>
           {v.rEntretienSous ? (
@@ -278,7 +278,7 @@ export default function Reglages({ v }) {
               <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
                 Calculer l'entretien sur la durée réelle de chaque journée
               </div>
-              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
                 Au lieu d'un forfait par journée d'accueil. Plus juste sur des journées de durées inégales, jamais en dessous de 2,65 € par journée. Cette option change les montants — laissez-la décochée si votre contrat prévoit un forfait.
               </div>
             </div>
@@ -346,7 +346,7 @@ export default function Reglages({ v }) {
         </div>
       </div>
       <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
       >
         Absences & jours fériés
       </div>
@@ -368,7 +368,7 @@ export default function Reglages({ v }) {
           <path d="M12 9v4" />
           <path d="M12 17h.01" />
         </svg>
-        <div style={{ fontSize: "11.5px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>
+        <div style={{ fontSize: "11.5px", color: "#806515", fontWeight: "700", lineHeight: "1.45" }}>
           {"Par défaut, "}
           <b>aucune déduction</b>
           {" ni "}
@@ -388,14 +388,14 @@ export default function Reglages({ v }) {
             </div>
             <div style={{ flex: "1", minWidth: "0" }}>
               <div style={{ fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Déduire les absences du salaire</div>
-              <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "2px" }}>Absences de l'enfant uniquement</div>
+              <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginTop: "2px" }}>Absences de l'enfant uniquement</div>
             </div>
             <div onClick={v.toggleDeduire} style={css(v.deduireTrackStyle)}>
               <div style={css(v.deduireKnobStyle)} />
             </div>
           </div>
           <div
-            style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5", marginTop: "11px", background: "#F8F7FC", borderRadius: "11px", padding: "10px 12px" }}
+            style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", marginTop: "11px", background: "#F8F7FC", borderRadius: "11px", padding: "10px 12px" }}
           >
             {v.deduireExplain}
           </div>
@@ -411,7 +411,7 @@ export default function Reglages({ v }) {
             </div>
             <div style={{ flex: "1", minWidth: "0" }}>
               <div style={{ fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Majoration jour férié travaillé</div>
-              <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "2px" }}>0 % = aucune majoration</div>
+              <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginTop: "2px" }}>0 % = aucune majoration</div>
             </div>
             <input
               type="text"
@@ -423,10 +423,10 @@ export default function Reglages({ v }) {
               onChange={v.onMajoFerie}
               style={{ width: "74px", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "8px", fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550", textAlign: "center", outline: "none", background: "#FBFAFE" }}
             />
-            <span style={{ fontSize: "13px", color: "#9892AE", fontWeight: "800" }}>%</span>
+            <span style={{ fontSize: "13px", color: "#6B6580", fontWeight: "800" }}>%</span>
           </div>
           <div
-            style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5", marginTop: "11px", background: "#F8F7FC", borderRadius: "11px", padding: "10px 12px" }}
+            style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", marginTop: "11px", background: "#F8F7FC", borderRadius: "11px", padding: "10px 12px" }}
           >
             {"Applique cette majoration aux heures des jours marqués « férié travaillé », affichée comme une ligne distincte. Selon votre contrat. Un jour férié "}
             <b>chômé</b>
@@ -436,19 +436,19 @@ export default function Reglages({ v }) {
       </div>
       {/* identité professionnelle : le contrat de travail l'exige */}
       <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
       >
         Mon identité professionnelle
       </div>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 17px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "11px" }}
       >
-        <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+        <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45" }}>
           {v.rIdentiteAide}
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Prénom</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Prénom</div>
             <input
               type="text"
               autoComplete="off"
@@ -459,7 +459,7 @@ export default function Reglages({ v }) {
             />
           </div>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Nom de famille</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Nom de famille</div>
             <input
               type="text"
               autoComplete="off"
@@ -470,7 +470,7 @@ export default function Reglages({ v }) {
           </div>
         </div>
         <div>
-          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Adresse</div>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Adresse</div>
           <textarea
             rows="2"
             value={v.rAmAdresse}
@@ -481,7 +481,7 @@ export default function Reglages({ v }) {
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Téléphone</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Téléphone</div>
             <input
               type="tel"
               autoComplete="off"
@@ -491,7 +491,7 @@ export default function Reglages({ v }) {
             />
           </div>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Email</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Email</div>
             <input
               type="email"
               autoComplete="off"
@@ -513,7 +513,7 @@ export default function Reglages({ v }) {
           Mon agrément
         </div>
         <div>
-          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Numéro d'agrément</div>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Numéro d'agrément</div>
           <input
             type="text"
             autoComplete="off"
@@ -524,7 +524,7 @@ export default function Reglages({ v }) {
           />
         </div>
         <div>
-          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Délivré par</div>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Délivré par</div>
           <input
             type="text"
             autoComplete="off"
@@ -536,7 +536,7 @@ export default function Reglages({ v }) {
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Valable jusqu'au</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Valable jusqu'au</div>
             <input
               type="text"
               inputMode="numeric"
@@ -548,7 +548,7 @@ export default function Reglages({ v }) {
             />
           </div>
           <div style={{ flex: "none", width: "108px" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Enfants autorisés</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Enfants autorisés</div>
             <input
               type="text"
               inputMode="numeric"
@@ -576,7 +576,7 @@ export default function Reglages({ v }) {
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Compagnie</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Compagnie</div>
             <input
               type="text"
               autoComplete="off"
@@ -586,7 +586,7 @@ export default function Reglages({ v }) {
             />
           </div>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>N° de police</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>N° de police</div>
             <input
               type="text"
               autoComplete="off"
@@ -597,7 +597,7 @@ export default function Reglages({ v }) {
           </div>
         </div>
         <div>
-          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Valable jusqu'au</div>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Valable jusqu'au</div>
           <input
             type="text"
             inputMode="numeric"
@@ -611,23 +611,23 @@ export default function Reglages({ v }) {
       </div>
 
       <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
       >
         Sauvegarde de mes données
       </div>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div style={{ fontSize: "12.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>Pensez à télécharger une sauvegarde régulièrement (par exemple en fin de mois). Vous pourrez ainsi récupérer vos données en cas de souci, ou les transférer sur un nouveau téléphone.</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}>Pensez à télécharger une sauvegarde régulièrement (par exemple en fin de mois). Vous pourrez ainsi récupérer vos données en cas de souci, ou les transférer sur un nouveau téléphone.</div>
         <div style={css(v.rSauvegardeStyle)}>{v.rDerniereSauvegarde}</div>
         <div
-          style={{ marginTop: "10px", background: "#EEF3EC", borderRadius: "12px", padding: "10px 12px", fontSize: "11.5px", color: "#2E7D63", fontWeight: "700", lineHeight: "1.45" }}
+          style={{ marginTop: "10px", background: "#EEF3EC", borderRadius: "12px", padding: "10px 12px", fontSize: "11.5px", color: "#2B745C", fontWeight: "700", lineHeight: "1.45" }}
         >
           {v.photosResume}
         </div>
         <div
           onClick={v.doBackup}
-          style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#7C83DB", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
+          style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#696FBA", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
         >
           <svg
             width="20"
@@ -668,7 +668,7 @@ export default function Reglages({ v }) {
             <path d="M5 3h14" />
           </svg>
           <span
-            style={{ color: "#5867C9", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+            style={{ color: "#5361BD", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
           >
             Restaurer depuis un fichier
           </span>
@@ -683,14 +683,14 @@ export default function Reglages({ v }) {
         />
       </div>
       <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
       >
         Repartir de zéro
       </div>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div style={{ fontSize: "12.5px", color: "#6E6884", fontWeight: "700", lineHeight: "1.5" }}>Efface définitivement toutes les données de cet appareil (enfants, heures, paiements, observations, y compris les exemples) et repart sur une base vierge. Pensez à télécharger une sauvegarde au préalable.</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}>Efface définitivement toutes les données de cet appareil (enfants, heures, paiements, observations, y compris les exemples) et repart sur une base vierge. Pensez à télécharger une sauvegarde au préalable.</div>
         <div
           onClick={v.repartirZero}
           style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#FDECE7", borderRadius: "16px", padding: "15px", cursor: "pointer" }}
@@ -712,7 +712,7 @@ export default function Reglages({ v }) {
             <path d="M14 11v6" />
           </svg>
           <span
-            style={{ color: "#E26A50", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+            style={{ color: "#A74E3B", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
           >
             Effacer les exemples et repartir de zéro
           </span>

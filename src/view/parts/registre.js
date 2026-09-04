@@ -25,7 +25,7 @@ export function registreVals(app, base) {
       ordonnance: s.ordonnance,
       // L'absence d'ordonnance est signalée : c'est la condition légale.
       ordonnanceStyle: s.ordonnance
-        ? 'flex:none;background:#E6F0E7;color:#2E7D63;border-radius:7px;padding:2px 7px;font-size:10px;font-weight:800;'
+        ? 'flex:none;background:#E6F0E7;color:#2B745C;border-radius:7px;padding:2px 7px;font-size:10px;font-weight:800;'
         : 'flex:none;background:#FBE9E5;color:#A8362A;border-radius:7px;padding:2px 7px;font-size:10px;font-weight:800;',
       ordonnanceLabel: s.ordonnance ? 'ordonnance' : 'sans ordonnance',
       onRetirer: () => app.retirerSoin(s.id),
@@ -58,7 +58,7 @@ export function registreVals(app, base) {
     soinOrdonnance: !!(b && b.ordonnance),
     soinOrdonnanceCheck: 'width:24px;height:24px;flex:none;border-radius:8px;'
       + ((b && b.ordonnance)
-        ? 'background:#5FA98C;border:1.8px solid #5FA98C;'
+        ? 'background:#48806A;border:1.8px solid #5FA98C;'
         : 'background:#fff;border:1.8px solid #D8D3E6;')
       + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;cursor:pointer;',
     soinOrdonnanceCoche: (b && b.ordonnance) ? '✓' : '',
@@ -66,7 +66,7 @@ export function registreVals(app, base) {
     soinInscrire: () => app.inscrireSoin(),
     soinValide: app.soinValide(),
     soinInscrireStyle: app.soinValide()
-      ? "flex:2;text-align:center;border-radius:13px;padding:13px;cursor:pointer;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#5FA98C;color:#fff;box-shadow:0 10px 20px -10px rgba(95,169,140,.8);"
+      ? "flex:2;text-align:center;border-radius:13px;padding:13px;cursor:pointer;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#48806A;color:#fff;box-shadow:0 10px 20px -10px rgba(95,169,140,.8);"
       : "flex:2;text-align:center;border-radius:13px;padding:13px;cursor:not-allowed;font-family:'Quicksand',sans-serif;font-size:14.5px;font-weight:700;background:#DCE7DE;color:#9BB3A4;",
     soinFormAide: 'Le décret demande une inscription immédiate. L’heure est celle du moment,'
       + ' corrigez-la si besoin.',

@@ -11,16 +11,16 @@
 
 /** Comment le repas s'est passé. Sert au midi comme au goûter. */
 export const APPETITS = [
-  { code: 'tout', label: 'Tout mangé', court: 'Tout', emoji: '😋', color: '#2E7D63', bg: '#DEF1E9' },
+  { code: 'tout', label: 'Tout mangé', court: 'Tout', emoji: '😋', color: '#2B745C', bg: '#DEF1E9' },
   { code: 'partie', label: 'Une bonne partie', court: 'Bonne partie', emoji: '🙂', color: '#3C7A5A', bg: '#E6F0E7' },
   { code: 'peu', label: 'Peu mangé', court: 'Peu', emoji: '😐', color: '#8A5A0B', bg: '#FCF1D8' },
   { code: 'rien', label: 'N’a pas mangé', court: 'Rien', emoji: '😕', color: '#A8362A', bg: '#FBE9E5' },
-  { code: 'napas', label: 'Pas concerné', court: '—', emoji: '·', color: '#6E6884', bg: '#F1EFF7' },
+  { code: 'napas', label: 'Pas concerné', court: '—', emoji: '·', color: '#6B6580', bg: '#F1EFF7' },
 ];
 
 /** Humeur générale de la journée. */
 export const HUMEURS = [
-  { code: 'super', label: 'Journée joyeuse', court: 'Joyeuse', emoji: '🌟', color: '#2E7D63', bg: '#DEF1E9' },
+  { code: 'super', label: 'Journée joyeuse', court: 'Joyeuse', emoji: '🌟', color: '#2B745C', bg: '#DEF1E9' },
   { code: 'bien', label: 'Bonne journée', court: 'Bonne', emoji: '🙂', color: '#3C7A5A', bg: '#E6F0E7' },
   { code: 'calme', label: 'Journée calme', court: 'Calme', emoji: '😌', color: '#4A3F8A', bg: '#EFEDF9' },
   { code: 'grognon', label: 'Un peu grognon', court: 'Grognon', emoji: '😤', color: '#8A5A0B', bg: '#FCF1D8' },

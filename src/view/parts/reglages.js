@@ -11,7 +11,7 @@ import { fmtOctets } from '../../lib/image.js';
 
 /** Le style d'une case à cocher, cochée ou non. */
 const caseACocher = (on) => 'width:24px;height:24px;flex:none;border-radius:8px;'
-  + (on ? 'background:#5FA98C;border:1.8px solid #5FA98C;' : 'background:#fff;border:1.8px solid #D8D3E6;')
+  + (on ? 'background:#48806A;border:1.8px solid #5FA98C;' : 'background:#fff;border:1.8px solid #D8D3E6;')
   + 'display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;cursor:pointer;';
 
 export function reglagesVals(app, base) {
@@ -75,7 +75,7 @@ export function reglagesVals(app, base) {
       : '',
     rCapaciteStyle: cap.depassee
       ? 'font-size:12px;font-weight:800;color:#8C2F1C;background:#FDE7E1;border-radius:9px;padding:8px 11px;line-height:1.45;'
-      : 'font-size:12px;font-weight:700;color:#2E7D63;background:#E6F0E7;border-radius:9px;padding:8px 11px;line-height:1.45;',
+      : 'font-size:12px;font-weight:700;color:#2B745C;background:#E6F0E7;border-radius:9px;padding:8px 11px;line-height:1.45;',
     // --- assurance responsabilité civile professionnelle ---
     rAsCompagnie: asr.compagnie,
     onRAsCompagnie: (e) => app.setAssurance('compagnie', e.target.value),
@@ -90,7 +90,7 @@ export function reglagesVals(app, base) {
     rSauvegardeAncienne: app.rappelerSauvegarde(),
     rSauvegardeStyle: app.rappelerSauvegarde()
       ? 'font-size:12px;font-weight:800;color:#6B4405;background:#FCF1D8;border-radius:9px;padding:8px 11px;line-height:1.45;'
-      : 'font-size:12px;font-weight:700;color:#2E7D63;background:#E6F0E7;border-radius:9px;padding:8px 11px;line-height:1.45;',
+      : 'font-size:12px;font-weight:700;color:#2B745C;background:#E6F0E7;border-radius:9px;padding:8px 11px;line-height:1.45;',
     // --- minimum de rémunération ---
     rTauxMiniNet: miniNet == null ? '—' : fmtEur(miniNet),
     rTauxMiniBrut: fmtEur(app.minimumBrutHoraire()),

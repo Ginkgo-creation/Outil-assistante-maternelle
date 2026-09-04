@@ -29,7 +29,7 @@ export default function Paje({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Récap parents / Pajemploi</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Récap parents / Pajemploi</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -114,7 +114,7 @@ export default function Paje({ v }) {
               <path d="M12 16v-4" />
               <path d="M12 8h.01" />
             </svg>
-            <div style={{ fontSize: "11.5px", color: "#8A6D17", fontWeight: "700", lineHeight: "1.45" }}>Des déductions / majorations issues de vos options (Réglages) sont incluses ci-dessous. Estimation indicative, à vérifier selon le contrat et la convention collective des assistants maternels.</div>
+            <div style={{ fontSize: "11.5px", color: "#806515", fontWeight: "700", lineHeight: "1.45" }}>Des déductions / majorations issues de vos options (Réglages) sont incluses ci-dessous. Estimation indicative, à vérifier selon le contrat et la convention collective des assistants maternels.</div>
           </div>
         </>
       ) : null}
@@ -131,7 +131,7 @@ export default function Paje({ v }) {
                     <div style={css(r.avatarStyle)}>
                       <span style={{ fontSize: "18px", lineHeight: "1.05" }}>{r.initial}</span>
                       <span
-                        style={{ fontSize: "9px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "1px", opacity: ".95" }}
+                        style={{ fontSize: "9px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "1px" }}
                       >
                         {r.inits}
                       </span>
@@ -142,14 +142,14 @@ export default function Paje({ v }) {
                       >
                         {r.prenom}
                       </div>
-                      <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>{r.heuresLabel}</div>
+                      <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>{r.heuresLabel}</div>
                     </div>
                   </div>
                   <div
-                    style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#7C83DB,#9D7CDB)", padding: "14px 16px", color: "#fff" }}
+                    style={{ marginTop: "12px", borderRadius: "14px", background: "linear-gradient(150deg,#7C83DB,#9D7CDB)", padding: "14px 16px", color: "#221F33" }}
                   >
                     <div
-                      style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", opacity: ".92" }}
+                      style={{ fontSize: "10.5px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase" }}
                     >
                       Salaire net à déclarer sur Pajemploi
                     </div>
@@ -158,7 +158,7 @@ export default function Paje({ v }) {
                     >
                       {r.salaireLabel}
                     </div>
-                    <div style={{ fontSize: "11.5px", opacity: ".9", marginTop: "3px" }}>{r.salaireSub}</div>
+                    <div style={{ fontSize: "11.5px", marginTop: "3px" }}>{r.salaireSub}</div>
                   </div>
                   {/* mois incomplet : dire pourquoi le montant n'est pas celui du contrat */}
                   {r.proShow ? (
@@ -172,22 +172,22 @@ export default function Paje({ v }) {
                   ) : null}
                   <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "7px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>Indemnité d'entretien</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>Indemnité d'entretien</span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.entretienLabel}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>Repas & goûters</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>Repas & goûters</span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.repasLabel}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                      <span style={{ color: "#6E6884", fontWeight: "700" }}>Frais kilométriques</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>Frais kilométriques</span>
                       <span style={{ color: "#3A3550", fontWeight: "800" }}>{r.kmLabel}</span>
                     </div>
                     <div
                       style={{ display: "flex", justifyContent: "space-between", fontSize: "12.5px", paddingTop: "6px", borderTop: "1px solid #F0EEF8" }}
                     >
-                      <span style={{ color: "#9892AE", fontWeight: "700" }}>Total indemnités (non salariales)</span>
-                      <span style={{ color: "#6E6884", fontWeight: "800" }}>{r.indemnLabel}</span>
+                      <span style={{ color: "#6B6580", fontWeight: "700" }}>Total indemnités (non salariales)</span>
+                      <span style={{ color: "#6B6580", fontWeight: "800" }}>{r.indemnLabel}</span>
                     </div>
                   </div>
                   {r.pajeAdjShow ? (
@@ -198,16 +198,16 @@ export default function Paje({ v }) {
                         {r.pajeDedShow ? (
                           <>
                             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                              <span style={{ color: "#6E6884", fontWeight: "700" }}>{r.pajeDedLabel}</span>
-                              <span style={{ color: "#C99423", fontWeight: "800" }}>{r.pajeDedAmount}</span>
+                              <span style={{ color: "#6B6580", fontWeight: "700" }}>{r.pajeDedLabel}</span>
+                              <span style={{ color: "#876317", fontWeight: "800" }}>{r.pajeDedAmount}</span>
                             </div>
                           </>
                         ) : null}
                         {r.pajeMajoShow ? (
                           <>
                             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                              <span style={{ color: "#6E6884", fontWeight: "700" }}>{r.pajeMajoLabel}</span>
-                              <span style={{ color: "#E26A50", fontWeight: "800" }}>{r.pajeMajoAmount}</span>
+                              <span style={{ color: "#6B6580", fontWeight: "700" }}>{r.pajeMajoLabel}</span>
+                              <span style={{ color: "#A74E3B", fontWeight: "800" }}>{r.pajeMajoAmount}</span>
                             </div>
                           </>
                         ) : null}
@@ -259,7 +259,7 @@ export default function Paje({ v }) {
               <span>{v.pajeTotalSalaire}</span>
             </div>
             <div
-              style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700", color: "#9892AE", padding: "2px 0" }}
+              style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700", color: "#6B6580", padding: "2px 0" }}
             >
               <span>Total indemnités</span>
               <span>{v.pajeTotalIndemn}</span>
@@ -270,11 +270,11 @@ export default function Paje({ v }) {
               <span>Total — tous enfants</span>
               <span>{v.pajeTotalDue}</span>
             </div>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginTop: "6px" }}>{v.pajeTotalMeta}</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginTop: "6px" }}>{v.pajeTotalMeta}</div>
           </div>
           <div
             onClick={v.pajePrint}
-            style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "#7C83DB", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
+            style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "#696FBA", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
           >
             <svg
               width="20"
@@ -297,7 +297,7 @@ export default function Paje({ v }) {
             </span>
           </div>
           <div
-            style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "11.5px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.4" }}
+            style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4" }}
           >
             Ouvre une page propre, prête à imprimer ou enregistrer en PDF pour les parents.
           </div>
@@ -306,7 +306,7 @@ export default function Paje({ v }) {
       {v.pajeNoRows ? (
         <>
           <div
-            style={{ margin: "18px 22px 0", textAlign: "center", fontSize: "13px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.5", padding: "24px 0" }}
+            style={{ margin: "18px 22px 0", textAlign: "center", fontSize: "13px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", padding: "24px 0" }}
           >
             Aucune heure saisie pour ce mois.
             <br />

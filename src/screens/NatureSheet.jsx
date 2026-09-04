@@ -28,7 +28,7 @@ export default function NatureSheet({ v }) {
             >
               Nature du jour
             </div>
-            <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>{v.natureSheetDayLabel}</div>
+            <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{v.natureSheetDayLabel}</div>
           </div>
           <div
             onClick={v.closeNatureSheet}
@@ -65,7 +65,7 @@ export default function NatureSheet({ v }) {
                   >
                     {o.label}
                   </div>
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>{o.note}</div>
+                  <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{o.note}</div>
                 </div>
                 {o.selected ? (
                   <>
@@ -88,7 +88,7 @@ export default function NatureSheet({ v }) {
           ))}
         </div>
         <div
-          style={{ margin: "14px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
+          style={{ margin: "14px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
         >
           {"Congé AM et férié chômé ferment l'accueil pour "}
           <b>tous les enfants</b>

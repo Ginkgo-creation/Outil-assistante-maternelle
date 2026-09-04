@@ -11,7 +11,7 @@ export default function Dashboard({ v }) {
   return (
     <>
       <div style={{ padding: "6px 22px 0" }}>
-        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Vue d'ensemble · tous les enfants</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Vue d'ensemble · tous les enfants</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
         >
@@ -34,13 +34,13 @@ export default function Dashboard({ v }) {
               Bienvenue !
             </div>
             <div
-              style={{ fontSize: "13.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.5", marginTop: "8px", maxWidth: "290px" }}
+              style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5", marginTop: "8px", maxWidth: "290px" }}
             >
               Commencez par ajouter les enfants que vous accueillez. Vous pourrez ensuite saisir leurs heures et suivre les montants à verser.
             </div>
             <div
               onClick={v.addChild}
-              style={{ marginTop: "22px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "16px", padding: "14px 26px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
+              style={{ marginTop: "22px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "14px 26px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
             >
               <svg
                 width="20"
@@ -76,13 +76,13 @@ export default function Dashboard({ v }) {
           </div>
           {/* hero total */}
           <div
-            style={{ margin: "14px 22px 0", borderRadius: "26px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "22px", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.6)" }}
+            style={{ margin: "14px 22px 0", borderRadius: "26px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "22px", color: "#221F33", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.6)" }}
           >
             <div
               style={{ position: "absolute", right: "-24px", top: "-24px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
             />
             <div
-              style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", opacity: ".9", fontFamily: "'Quicksand',sans-serif" }}
+              style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", fontFamily: "'Quicksand',sans-serif" }}
             >
               {v.dashHeroLabel}
             </div>
@@ -91,7 +91,7 @@ export default function Dashboard({ v }) {
             >
               {v.dashTotalLabel}
             </div>
-            <div style={{ fontSize: "12.5px", marginTop: "10px", opacity: ".9", fontWeight: "700" }}>{v.dashSubLabel}</div>
+            <div style={{ fontSize: "12.5px", marginTop: "10px", fontWeight: "700" }}>{v.dashSubLabel}</div>
             <div style={{ position: "relative", marginTop: "16px", display: "flex", flexDirection: "column" }}>
               {(v.dashChildren || []).map((c, $index) => (
                 <Fragment key={$index}>
@@ -109,7 +109,7 @@ export default function Dashboard({ v }) {
                       >
                         {c.prenom}
                       </div>
-                      <div style={{ fontSize: "11px", fontWeight: "700", opacity: ".85", marginTop: "1px" }}>{c.hoursLabel}</div>
+                      <div style={{ fontSize: "11px", fontWeight: "700", marginTop: "1px" }}>{c.hoursLabel}</div>
                     </div>
                     <div
                       style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", flex: "none" }}
@@ -123,7 +123,7 @@ export default function Dashboard({ v }) {
           </div>
           {/* essential stats grid */}
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
           >
             Données essentielles
           </div>
@@ -140,8 +140,8 @@ export default function Dashboard({ v }) {
                     >
                       {s.value}
                     </div>
-                    <div style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", marginTop: "2px" }}>{s.label}</div>
-                    <div style={{ fontSize: "9.5px", color: "#C0BBCF", fontWeight: "600", marginTop: "1px" }}>{s.hint}</div>
+                    <div style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "700", marginTop: "2px" }}>{s.label}</div>
+                    <div style={{ fontSize: "9.5px", color: "#6B6580", fontWeight: "600", marginTop: "1px" }}>{s.hint}</div>
                   </div>
                 </div>
               </Fragment>
@@ -151,7 +151,7 @@ export default function Dashboard({ v }) {
           {v.isAnnee ? (
             <>
               <div
-                style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#B3AEC2", fontWeight: "700", textAlign: "center", lineHeight: "1.4" }}
+                style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", textAlign: "center", lineHeight: "1.4" }}
               >
                 Estimation annuelle projetée à partir du mois en cours.
               </div>
@@ -188,7 +188,7 @@ export default function Dashboard({ v }) {
             </div>
             {v.rapBadgeShow ? <span style={css(v.rapBadgeStyle)}>{v.rapBadgeLabel}</span> : null}
           </div>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
             {v.rapBadgeShow ? v.rapPremierTitre : "Agrément, assurance, formations, fins de contrat."}
           </div>
         </div>
@@ -234,7 +234,7 @@ export default function Dashboard({ v }) {
           >
             Ma journée
           </div>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
             Tous les enfants sur une frise, et la limite de l'agrément.
           </div>
         </div>
@@ -282,7 +282,7 @@ export default function Dashboard({ v }) {
           >
             Mes congés
           </div>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
             Poser ses dates avant le 1er mars, et la note à remettre.
           </div>
         </div>
@@ -302,7 +302,7 @@ export default function Dashboard({ v }) {
       </div>
           {/* paiements */}
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
           >
             Suivi des paiements
           </div>
@@ -354,14 +354,14 @@ export default function Dashboard({ v }) {
           >
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
               <div>
-                <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>Reste à encaisser</div>
+                <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>Reste à encaisser</div>
                 <div
                   style={css(`font-family:'Quicksand',sans-serif;font-size:32px;font-weight:700;line-height:1;margin-top:3px;color:${v.payResteColor};`)}
                 >
                   {v.payResteLabel}
                 </div>
               </div>
-              <span style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "800" }}>{v.payPctLabel}</span>
+              <span style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "800" }}>{v.payPctLabel}</span>
             </div>
             <div
               style={{ height: "9px", borderRadius: "5px", background: "#EEEDF2", margin: "13px 0 14px", overflow: "hidden" }}
@@ -372,7 +372,7 @@ export default function Dashboard({ v }) {
             </div>
             <div style={{ display: "flex", gap: "10px" }}>
               <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
-                <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Total dû</div>
+                <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>Total dû</div>
                 <div
                   style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
                 >
@@ -380,9 +380,9 @@ export default function Dashboard({ v }) {
                 </div>
               </div>
               <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
-                <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Déjà payé</div>
+                <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>Déjà payé</div>
                 <div
-                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#36906D", marginTop: "2px" }}
+                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#2C7558", marginTop: "2px" }}
                 >
                   {v.payPaidLabel}
                 </div>

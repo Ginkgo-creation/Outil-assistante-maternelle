@@ -19,7 +19,7 @@ function Compteur({ c }) {
       <div style={{ flex: "1", fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>{c.label}</div>
       <div
         onClick={c.onMoins}
-        style={{ width: "34px", height: "34px", flex: "none", borderRadius: "11px", background: "#fff", boxShadow: "0 2px 6px -3px rgba(60,50,90,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: "800", color: "#7C77A0", cursor: "pointer" }}
+        style={{ width: "34px", height: "34px", flex: "none", borderRadius: "11px", background: "#fff", boxShadow: "0 2px 6px -3px rgba(60,50,90,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
       >
         −
       </div>
@@ -30,7 +30,7 @@ function Compteur({ c }) {
       </div>
       <div
         onClick={c.onPlus}
-        style={{ width: "34px", height: "34px", flex: "none", borderRadius: "11px", background: "#fff", boxShadow: "0 2px 6px -3px rgba(60,50,90,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: "800", color: "#5FA98C", cursor: "pointer" }}
+        style={{ width: "34px", height: "34px", flex: "none", borderRadius: "11px", background: "#fff", boxShadow: "0 2px 6px -3px rgba(60,50,90,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: "800", color: "#40715E", cursor: "pointer" }}
       >
         +
       </div>
@@ -62,12 +62,12 @@ function Bloc({ titre, aide, children }) {
     >
       <div>
         <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em" }}
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em" }}
         >
           {titre}
         </div>
         {aide ? (
-          <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginTop: "2px" }}>{aide}</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", marginTop: "2px" }}>{aide}</div>
         ) : null}
       </div>
       {children}
@@ -84,7 +84,7 @@ export default function Transmissions({ v }) {
       >
         <div
           onClick={v.transPrec}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
         </div>
@@ -95,13 +95,13 @@ export default function Transmissions({ v }) {
             {v.transJourLabel}
           </div>
           {v.transJourSous ? (
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>{v.transJourSous}</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>{v.transJourSous}</div>
           ) : null}
         </div>
         {v.transSuivPossible ? (
           <div
             onClick={v.transSuiv}
-            style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+            style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
           >
             ›
           </div>
@@ -113,7 +113,7 @@ export default function Transmissions({ v }) {
       {!v.transEstAujourdhui ? (
         <div
           onClick={v.transRetourJour}
-          style={{ margin: "8px 22px 0", textAlign: "center", fontSize: "12.5px", fontWeight: "800", color: "#2E7D63", cursor: "pointer" }}
+          style={{ margin: "8px 22px 0", textAlign: "center", fontSize: "12.5px", fontWeight: "800", color: "#2B745C", cursor: "pointer" }}
         >
           Revenir à aujourd'hui
         </div>
@@ -138,7 +138,7 @@ export default function Transmissions({ v }) {
               >
                 {s.debut}
               </div>
-              <span style={{ fontSize: "12px", color: "#B3AEC2", fontWeight: "700" }}>→</span>
+              <span style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>→</span>
               <div
                 onClick={s.onPickFin}
                 style={{ flex: "1", minWidth: "0", textAlign: "center", background: "#FBFAFE", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 6px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", cursor: "pointer" }}
@@ -146,13 +146,13 @@ export default function Transmissions({ v }) {
                 {s.fin}
               </div>
               <div
-                style={{ flex: "none", minWidth: "48px", textAlign: "center", fontSize: "12px", fontWeight: "800", color: "#2E7D63" }}
+                style={{ flex: "none", minWidth: "48px", textAlign: "center", fontSize: "12px", fontWeight: "800", color: "#2B745C" }}
               >
                 {s.duree}
               </div>
               <div
                 onClick={s.onRetirer}
-                style={{ flex: "none", width: "28px", height: "28px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: "#9892AE", cursor: "pointer" }}
+                style={{ flex: "none", width: "28px", height: "28px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
               >
                 ✕
               </div>
@@ -161,7 +161,7 @@ export default function Transmissions({ v }) {
         ))}
         <div
           onClick={v.transAjouterSieste}
-          style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#7C77A0", cursor: "pointer" }}
+          style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           + Ajouter une sieste
         </div>
@@ -220,7 +220,7 @@ export default function Transmissions({ v }) {
         ) : null}
 
         {v.soinsAucun ? (
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>{v.soinsAucunTexte}</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>{v.soinsAucunTexte}</div>
         ) : null}
 
         {(v.soinsDuJour || []).map((s, $index) => (
@@ -229,24 +229,24 @@ export default function Transmissions({ v }) {
               style={{ display: "flex", alignItems: "flex-start", gap: "10px", background: "#FBFAFE", borderRadius: "12px", padding: "10px 11px" }}
             >
               <div
-                style={{ flex: "none", fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "800", color: "#2E7D63", paddingTop: "1px" }}
+                style={{ flex: "none", fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "800", color: "#2B745C", paddingTop: "1px" }}
               >
                 {s.heure}
               </div>
               <div style={{ flex: "1", minWidth: "0" }}>
                 <div style={{ fontSize: "13px", fontWeight: "800", color: "#3A3550" }}>{s.medicament}</div>
                 {s.detail ? (
-                  <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", marginTop: "1px" }}>{s.detail}</div>
+                  <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", marginTop: "1px" }}>{s.detail}</div>
                 ) : null}
                 {s.par ? (
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginTop: "1px" }}>{s.par}</div>
+                  <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{s.par}</div>
                 ) : null}
               </div>
               <div style={{ flex: "none", display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px" }}>
                 <span style={css(s.ordonnanceStyle)}>{s.ordonnanceLabel}</span>
                 <div
                   onClick={s.onRetirer}
-                  style={{ fontSize: "11px", fontWeight: "800", color: "#C8C3D6", cursor: "pointer" }}
+                  style={{ fontSize: "11px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
                 >
                   Retirer
                 </div>
@@ -262,7 +262,7 @@ export default function Transmissions({ v }) {
             >
               <div style={{ display: "flex", gap: "8px" }}>
                 <div style={{ flex: "none", width: "84px" }}>
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Heure</div>
+                  <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Heure</div>
                   <input
                     type="text"
                     inputMode="numeric"
@@ -274,7 +274,7 @@ export default function Transmissions({ v }) {
                   />
                 </div>
                 <div style={{ flex: "1", minWidth: "0" }}>
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Médicament</div>
+                  <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Médicament</div>
                   <input
                     type="text"
                     autoComplete="off"
@@ -287,7 +287,7 @@ export default function Transmissions({ v }) {
               </div>
               <div style={{ display: "flex", gap: "8px" }}>
                 <div style={{ flex: "1", minWidth: "0" }}>
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Dosage</div>
+                  <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Dosage</div>
                   <input
                     type="text"
                     autoComplete="off"
@@ -298,7 +298,7 @@ export default function Transmissions({ v }) {
                   />
                 </div>
                 <div style={{ flex: "1", minWidth: "0" }}>
-                  <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Motif</div>
+                  <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Motif</div>
                   <input
                     type="text"
                     autoComplete="off"
@@ -310,7 +310,7 @@ export default function Transmissions({ v }) {
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Donné par</div>
+                <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Donné par</div>
                 <input
                   type="text"
                   autoComplete="off"
@@ -329,13 +329,13 @@ export default function Transmissions({ v }) {
                   Ordonnance présentée, au nom de l'enfant et en cours de validité
                 </div>
               </div>
-              <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+              <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45" }}>
                 {v.soinFormAide}
               </div>
               <div style={{ display: "flex", gap: "8px" }}>
                 <div
                   onClick={v.soinFermer}
-                  style={{ flex: "1", textAlign: "center", borderRadius: "13px", padding: "13px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", background: "#fff", color: "#6E6884" }}
+                  style={{ flex: "1", textAlign: "center", borderRadius: "13px", padding: "13px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", background: "#fff", color: "#6B6580" }}
                 >
                   Annuler
                 </div>
@@ -346,7 +346,7 @@ export default function Transmissions({ v }) {
         ) : (
           <div
             onClick={v.soinOuvrir}
-            style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#7C77A0", cursor: "pointer" }}
+            style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
           >
             + Inscrire un médicament
           </div>
@@ -360,7 +360,7 @@ export default function Transmissions({ v }) {
             >
               {v.registreImprimerLabel}
             </div>
-            <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45" }}>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45" }}>
               {v.registreAide}
             </div>
           </>
@@ -380,7 +380,7 @@ export default function Transmissions({ v }) {
       {/* impression */}
       <div
         onClick={v.transImprimer}
-        style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.7)" }}
+        style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.7)" }}
       >
         <span
           style={{ color: "#fff", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
@@ -389,14 +389,14 @@ export default function Transmissions({ v }) {
         </span>
       </div>
       <div
-        style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+        style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
       >
         {v.transImprimerAide}
       </div>
 
       {v.transHistoriqueLabel ? (
         <div
-          style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700", textAlign: "center" }}
+          style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", textAlign: "center" }}
         >
           {v.transHistoriqueLabel}
         </div>

@@ -1,5 +1,25 @@
-// Compare, ecran par ecran, l'export d'origine et la version Vite :
-// texte affiche (identique attendu) + difference de pixels.
+// Compare, écran par écran, l'export d'origine et la version Vite.
+//
+// ⚠️ **Le critère est le TEXTE affiché, mot pour mot. Les pixels ne le sont
+// plus.** La mise au seuil de contraste (§5.8) a changé la couleur d'un texte
+// sur tous les écrans sans en déplacer un seul : le relevé de pixels annonce
+// désormais 1 à 5 % d'écart partout, y compris là où rien n'a bougé.
+//
+// Le garder comme critère aurait obligé à inscrire les vingt-deux écrans dans
+// ECARTS_VOULUS — et un écran inscrit n'est plus vérifié du tout. La suite
+// aurait cessé de servir le jour même où elle avait le plus à dire.
+//
+// Une comparaison de la géométrie des blocs a été essayée puis abandonnée :
+// elle mesure le DOM et non la mise en page. L'original coupe « Total dû en
+// 2026 » en deux nœuds de texte là où la version Vite n'en fait qu'un, et
+// donne à « Juin 2026 » une boîte de 100 px quand l'autre en fait 346 — deux
+// écrans identiques à l'œil et au pixel. Mieux vaut un critère honnête qu'une
+// métrique de plus en plus astucieuse.
+//
+// Ce que la suite garde donc, et qui reste ce pour quoi elle a été écrite :
+// **rien n'a changé dans ce qui est écrit à l'écran, sauf là où nous l'avons
+// voulu**. Le pourcentage de pixels reste affiché, à titre indicatif : c'est
+// lui qui donne d'un coup d'œil l'ampleur d'un changement voulu.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -118,7 +138,7 @@ for (const [nom, state] of Object.entries(CAS)) {
   const B = await capture(NEW, state, fb);
   const d = await pixelDiff(fa, fb);
   const sameText = A.text === B.text;
-  const identique = sameText && d.pct < 0.15;
+  const identique = sameText;
   const voulu = Object.prototype.hasOwnProperty.call(ECARTS_VOULUS, nom);
   if (!identique) diverge.push(nom);
 
@@ -129,7 +149,7 @@ for (const [nom, state] of Object.entries(CAS)) {
   else { flag = '\u2717'; ko++; note = '  D\u00c9RIVE NON PR\u00c9VUE'; }
 
   console.log(flag + ' ' + nom.padEnd(22) + ' texte=' + (sameText ? 'identique' : 'DIFFERENT')
-    + '  pixels=' + d.pct + '%  (' + (d.diffPixels ?? '?') + ' px)' + note);
+    + '  (pixels ' + d.pct + '%, pour information)' + note);
   if (!sameText && !voulu) {
     const la = A.text.split('\n'), lb = B.text.split('\n');
     for (let i = 0; i < Math.max(la.length, lb.length); i++) {
@@ -143,8 +163,8 @@ await browser.close();
 
 const identiques = Object.keys(CAS).length - diverge.length;
 console.log('');
-console.log(identiques + ' \u00e9cran(s) identique(s) \u00e0 l\'export d\'origine, '
-  + diverge.length + ' \u00e9cart(s) attendu(s).');
+console.log(identiques + ' écran(s) dont le texte est identique à l\'export d\'origine, '
+  + diverge.length + ' écart(s) attendu(s).');
 console.log(ko === 0
   ? 'Toutes les v\u00e9rifications passent.'
   : ko + ' v\u00e9rification(s) en \u00e9chec.');

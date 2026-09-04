@@ -18,7 +18,7 @@ function Periode({ p }) {
           {p.resume}
         </div>
         {p.joursLabel ? (
-          <span style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#2E7D63" }}>
+          <span style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#2B745C" }}>
             {p.joursLabel}
           </span>
         ) : null}
@@ -38,7 +38,7 @@ function Periode({ p }) {
           onChange={p.onDebut}
           style={{ flex: "1", minWidth: "0", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 8px", fontFamily: "'Nunito',sans-serif", fontSize: "13px", fontWeight: "700", color: "#3A3550", outline: "none", background: "#fff" }}
         />
-        <span style={{ fontSize: "12px", color: "#B3AEC2", fontWeight: "700" }}>→</span>
+        <span style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>→</span>
         <input
           type="date"
           value={p.fin}
@@ -61,7 +61,7 @@ function Periode({ p }) {
         {p.estMienne ? (
           <>
             <div onClick={p.onCommunique} style={css(p.communiqueCheck)}>{p.communiqueCoche}</div>
-            <div style={{ flex: "1", fontSize: "12px", color: "#6E6884", fontWeight: "700" }}>
+            <div style={{ flex: "1", fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>
               Communiquée par écrit aux familles
             </div>
           </>
@@ -70,7 +70,7 @@ function Periode({ p }) {
         )}
         <div
           onClick={p.onRetirer}
-          style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#C8C3D6", cursor: "pointer" }}
+          style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           Retirer
         </div>
@@ -101,7 +101,7 @@ export default function Planning({ v }) {
           </svg>
         </div>
         <div style={{ flex: "1", minWidth: "0" }}>
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>À poser à l'avance</div>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>À poser à l'avance</div>
           <div
             style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
           >
@@ -116,7 +116,7 @@ export default function Planning({ v }) {
       >
         <div
           onClick={v.planPrec}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
         </div>
@@ -127,7 +127,7 @@ export default function Planning({ v }) {
         </div>
         <div
           onClick={v.planSuiv}
-          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#7C77A0", cursor: "pointer" }}
+          style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ›
         </div>
@@ -148,17 +148,17 @@ export default function Planning({ v }) {
       >
         <div>
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em" }}
           >
             Mes congés
           </div>
-          <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginTop: "2px" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", marginTop: "2px" }}>
             {v.planOuvrables} · {v.planOuvrablesEte}
           </div>
         </div>
 
         {v.planAucuneMienne ? (
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>
             Aucune période posée pour cette année.
           </div>
         ) : null}
@@ -171,7 +171,7 @@ export default function Planning({ v }) {
 
         <div
           onClick={v.planAjouterMienne}
-          style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#7C77A0", cursor: "pointer" }}
+          style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           + Ajouter une période
         </div>
@@ -184,7 +184,7 @@ export default function Planning({ v }) {
               {v.planQuatreSemainesLabel}
             </div>
             {v.planAcquisShow ? (
-              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "700" }}>{v.planAcquisLabel}</div>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>{v.planAcquisLabel}</div>
             ) : null}
             {v.planDepasse ? (
               <div
@@ -203,17 +203,17 @@ export default function Planning({ v }) {
       >
         <div>
           <div
-            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em" }}
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em" }}
           >
             Absences des familles
           </div>
-          <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginTop: "2px" }}>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", marginTop: "2px" }}>
             Les vacances qu'elles vous annoncent
           </div>
         </div>
 
         {v.planAucuneFamille ? (
-          <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>
+          <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>
             Rien d'annoncé pour cette année.
           </div>
         ) : null}
@@ -239,7 +239,7 @@ export default function Planning({ v }) {
       {/* la note écrite */}
       <div
         onClick={v.planImprimer}
-        style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#5FA98C", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.7)" }}
+        style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.7)" }}
       >
         <span
           style={{ color: "#fff", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
@@ -248,19 +248,19 @@ export default function Planning({ v }) {
         </span>
       </div>
       <div
-        style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+        style={{ margin: "8px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
       >
         {v.planNoteAide}
       </div>
       {v.planCommuniqueLabel ? (
         <div
-          style={{ margin: "6px 22px 0", fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}
+          style={{ margin: "6px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}
         >
           {v.planCommuniqueLabel}
         </div>
       ) : null}
       <div
-        style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.5" }}
+        style={{ margin: "12px 22px 0", fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5" }}
       >
         {v.planRienEcrit}
       </div>

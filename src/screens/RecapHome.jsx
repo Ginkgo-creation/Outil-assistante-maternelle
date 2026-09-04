@@ -8,7 +8,7 @@ export default function RecapHome({ v }) {
   return (
     <>
       <div style={{ padding: "6px 22px 0" }}>
-        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700" }}>Vos récapitulatifs</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Vos récapitulatifs</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
         >
@@ -46,7 +46,7 @@ export default function RecapHome({ v }) {
               Récap mensuel
             </div>
             <div
-              style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+              style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
             >
               Vue du mois : heures, salaire et indemnités, dû / payé / reste par enfant.
             </div>
@@ -95,7 +95,7 @@ export default function RecapHome({ v }) {
               Récap parents / Pajemploi
             </div>
             <div
-              style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+              style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
             >
               Le document à transmettre aux parents et les montants à déclarer sur Pajemploi.
             </div>
@@ -144,7 +144,7 @@ export default function RecapHome({ v }) {
               Congés payés
             </div>
             <div
-              style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+              style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
             >
               Estimation de l'indemnité de congés, par enfant (à vérifier).
             </div>
@@ -194,7 +194,7 @@ export default function RecapHome({ v }) {
               Régularisation annuelle
             </div>
             <div
-              style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+              style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
             >
               Heures faites contre heures payées, à la date anniversaire du contrat.
             </div>
@@ -243,7 +243,7 @@ export default function RecapHome({ v }) {
               Ma déclaration de revenus
             </div>
             <div
-              style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+              style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
             >
               La déduction forfaitaire et le montant à reporter (à vérifier).
             </div>

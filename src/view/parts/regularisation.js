@@ -31,7 +31,7 @@ export function regularisationVals(app, base) {
       prenom: en.prenom,
       initial: app.childGlyph(en),
       inits: app.childInits(en),
-      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});`,
+      avatarStyle: `width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#221F33;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,${en.colors[0]},${en.colors[1]});`,
       hasData: r.moisSaisis > 0,
       periodeLabel: moisLong(keys[0]) + ' → ' + moisLong(keys[11]),
       typeLabel: r.incomplete ? 'Année incomplète' : 'Année complète',
@@ -46,8 +46,8 @@ export function regularisationVals(app, base) {
       mensualiseesLabel: fmtH(r.mensualisees),
       ecartLabel: fmtEcartH(r.ecart),
       ecartStyle: r.heuresDues > 0.004
-        ? 'font-family:\'Quicksand\',sans-serif;font-size:19px;font-weight:800;color:#C2691C;'
-        : 'font-family:\'Quicksand\',sans-serif;font-size:19px;font-weight:800;color:#2E7D63;',
+        ? 'font-family:\'Quicksand\',sans-serif;font-size:19px;font-weight:800;color:#9F5617;'
+        : 'font-family:\'Quicksand\',sans-serif;font-size:19px;font-weight:800;color:#2B745C;',
       duShow: r.heuresDues > 0.004,
       montantLabel: fmtEur(r.montant),
       calculLabel: fmtH(r.heuresDues) + ' × ' + fmtEur(r.taux) + ' /h',

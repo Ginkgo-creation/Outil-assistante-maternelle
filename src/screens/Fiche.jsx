@@ -52,7 +52,7 @@ export default function Fiche({ v }) {
             <>
               <span style={{ fontSize: "22px", lineHeight: "1.05" }}>{v.ficheInitial}</span>
               <span
-                style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "2px", opacity: ".95" }}
+                style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", lineHeight: "1", marginTop: "2px" }}
               >
                 {v.ficheInits}
               </span>
@@ -67,13 +67,13 @@ export default function Fiche({ v }) {
         {v.showDemoBadge ? (
           <>
             <span
-              style={{ marginTop: "7px", fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", color: "#A9802B", background: "#FCF1D8", borderRadius: "8px", padding: "3px 10px" }}
+              style={{ marginTop: "7px", fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", textTransform: "uppercase", color: "#846422", background: "#FCF1D8", borderRadius: "8px", padding: "3px 10px" }}
             >
               Fiche exemple
             </span>
           </>
         ) : null}
-        <div style={{ fontSize: "12.5px", color: "#9892AE", fontWeight: "700", marginTop: "3px" }}>{v.ficheSub}</div>
+        <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", marginTop: "3px" }}>{v.ficheSub}</div>
       </div>
 
       {/* photos de présentation : portrait, en pied, doudou */}
@@ -103,7 +103,7 @@ export default function Fiche({ v }) {
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#B3AEC2"
+                        stroke="#6E6884"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -112,7 +112,7 @@ export default function Fiche({ v }) {
                         <circle cx="12" cy="13" r="3.2" />
                       </svg>
                       <div
-                        style={{ fontSize: "9.5px", color: "#B3AEC2", fontWeight: "800", textAlign: "center", lineHeight: "1.2" }}
+                        style={{ fontSize: "9.5px", color: "#6B6580", fontWeight: "800", textAlign: "center", lineHeight: "1.2" }}
                       >
                         {p.aide}
                       </div>
@@ -144,7 +144,7 @@ export default function Fiche({ v }) {
                 ) : null}
               </div>
               <div
-                style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "800", textAlign: "center", marginTop: "5px" }}
+                style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "800", textAlign: "center", marginTop: "5px" }}
               >
                 {p.titre}
               </div>
@@ -162,14 +162,14 @@ export default function Fiche({ v }) {
       {v.fichePhotoProfilEnCours ? (
         <>
           <div
-            style={{ padding: "8px 22px 0", textAlign: "center", fontSize: "11.5px", color: "#7C77A0", fontWeight: "700" }}
+            style={{ padding: "8px 22px 0", textAlign: "center", fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}
           >
             Préparation de la photo…
           </div>
         </>
       ) : null}
       <div
-        style={{ padding: "8px 22px 0", fontSize: "10.5px", color: "#B3AEC2", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
+        style={{ padding: "8px 22px 0", fontSize: "10.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", textAlign: "center" }}
       >
         {v.fichePhotoProfilAide}
       </div>
@@ -183,7 +183,7 @@ export default function Fiche({ v }) {
           <>
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Prénom</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Prénom</div>
             {" "}
             <input
               type="text"
@@ -193,7 +193,7 @@ export default function Fiche({ v }) {
             />
           </div>
           <div style={{ flex: "1" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Nom</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Nom</div>
             {" "}
             <input
               type="text"
@@ -205,7 +205,7 @@ export default function Fiche({ v }) {
         </div>
         <div style={{ marginTop: "11px", display: "flex", gap: "14px" }}>
           <div style={{ flex: "1" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "6px" }}>Animal</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "6px" }}>Animal</div>
             <div
               onClick={v.toggleAnimalPicker}
               style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content", padding: "5px 12px 5px 6px", borderRadius: "12px", background: "#FBFAFE", border: "2px solid #ECE9F6", cursor: "pointer" }}
@@ -220,7 +220,7 @@ export default function Fiche({ v }) {
                 height="14"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#9892AE"
+                stroke="#6E6884"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -241,7 +241,7 @@ export default function Fiche({ v }) {
             ) : null}
           </div>
           <div style={{ flex: "1" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "6px" }}>Couleur de la pastille</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "6px" }}>Couleur de la pastille</div>
             <div
               onClick={v.toggleColorPicker}
               style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content", padding: "5px 12px 5px 6px", borderRadius: "12px", background: "#FBFAFE", border: "2px solid #ECE9F6", cursor: "pointer" }}
@@ -252,7 +252,7 @@ export default function Fiche({ v }) {
                 height="14"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#9892AE"
+                stroke="#6E6884"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -277,7 +277,7 @@ export default function Fiche({ v }) {
           <div
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "5px" }}
           >
-            <span style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>Date de naissance</span>
+            <span style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>Date de naissance</span>
             <span style={{ fontSize: "11px", color: "#9D7CDB", fontWeight: "800" }}>Âge réel : {v.ficheAgeReel}</span>
           </div>
           {" "}
@@ -292,14 +292,14 @@ export default function Fiche({ v }) {
         <div
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "13px" }}
         >
-          <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Né(e) prématuré(e)</span>
+          <span style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700" }}>Né(e) prématuré(e)</span>
           <div onClick={v.togglePremature} style={css(v.premaBtnStyle)}>{v.premaBtnLabel}</div>
         </div>
         {v.fichePremature ? (
           <>
             <div style={{ display: "flex", gap: "10px", marginTop: "11px", alignItems: "flex-end" }}>
               <div style={{ flex: "1", minWidth: "0" }}>
-                <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Semaines d'aménorrhée (SA)</div>
+                <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Semaines d'aménorrhée (SA)</div>
                 {" "}
                 <input
                   type="text"
@@ -341,7 +341,7 @@ export default function Fiche({ v }) {
         {v.ficheSecs.famille.ouvert ? (
           <>
         <div>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Langue(s) parlée(s) à la maison</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Langue(s) parlée(s) à la maison</div>
           <input
             type="text"
             value={v.ficheLangues}
@@ -350,7 +350,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Structure familiale</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Structure familiale</div>
           <input
             type="text"
             value={v.ficheStructure}
@@ -360,7 +360,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Personnes autorisées</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Personnes autorisées</div>
           <input
             type="text"
             value={v.fichePersonnes}
@@ -372,7 +372,7 @@ export default function Fiche({ v }) {
             photo et pré-remplissent les emplacements de signature. */}
         <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Nom du papa</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Nom du papa</div>
             <input
               type="text"
               value={v.ficheNomPapa}
@@ -382,7 +382,7 @@ export default function Fiche({ v }) {
             />
           </div>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Nom de la maman</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Nom de la maman</div>
             <input
               type="text"
               value={v.ficheNomMaman}
@@ -399,7 +399,7 @@ export default function Fiche({ v }) {
         ) : null}
         <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Téléphone</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Téléphone</div>
             <input
               type="tel"
               value={v.ficheTel}
@@ -409,7 +409,7 @@ export default function Fiche({ v }) {
           </div>
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Email</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Email</div>
           <input
             type="email"
             value={v.ficheEmail}
@@ -428,7 +428,7 @@ export default function Fiche({ v }) {
         {v.ficheSecs.sante.ouvert ? (
           <>
         <div>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Allergies / régime</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Allergies / régime</div>
           <input
             type="text"
             value={v.ficheAllergies}
@@ -437,7 +437,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Traitements</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Traitements</div>
           <input
             type="text"
             value={v.ficheTraitements}
@@ -446,7 +446,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Particularités santé / développement</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Particularités santé / développement</div>
           <input
             type="text"
             value={v.ficheParticularites}
@@ -455,7 +455,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Suivis en cours (orthophonie, psychomotricité…)</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Suivis en cours (orthophonie, psychomotricité…)</div>
           <input
             type="text"
             value={v.ficheSuivis}
@@ -471,14 +471,14 @@ export default function Fiche({ v }) {
             <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>
               Majoration de salaire (handicap, maladie)
             </div>
-            <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
               {v.ficheMajorationHint}
             </div>
           </div>
           <div onClick={v.toggleMajoration} style={css(v.ficheMajorationStyle)}>{v.ficheMajorationLabel}</div>
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Infos médicales / PAI</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Infos médicales / PAI</div>
           <input
             type="text"
             value={v.ficheMedical}
@@ -494,7 +494,7 @@ export default function Fiche({ v }) {
           <div style={{ flex: "1", minWidth: "0" }}>
             <div style={{ fontSize: "13.5px", color: "#3A3550", fontWeight: "700" }}>Autorisation photo des parents</div>
             <div
-              style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
+              style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "2px" }}
             >
               {v.ficheAutorisationHint}
             </div>
@@ -511,18 +511,18 @@ export default function Fiche({ v }) {
           >
             <div style={{ flex: "1", minWidth: "0" }}>
               <div
-                style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#9892AE", textTransform: "uppercase" }}
+                style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".05em", color: "#6B6580", textTransform: "uppercase" }}
               >
                 Autorisations des parents
               </div>
               <div
-                style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700", marginTop: "3px" }}
+                style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "3px" }}
               >
                 {v.ficheAutorisationsBilan}
               </div>
             </div>
             <div
-              style={{ flex: "none", width: "28px", height: "28px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#7C77A0" }}
+              style={{ flex: "none", width: "28px", height: "28px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", color: "#6B6580" }}
             >
               {v.ficheConsentChevron}
             </div>
@@ -540,7 +540,7 @@ export default function Fiche({ v }) {
                     <div style={{ fontSize: "13px", fontWeight: "800", color: "#3A3550" }}>{a.titre}</div>
                   </div>
                   <span style={css(a.etatStyle)}>{a.etat}</span>
-                  <span style={{ flex: "none", fontSize: "12px", color: "#7C77A0" }}>{a.chevron}</span>
+                  <span style={{ flex: "none", fontSize: "12px", color: "#6B6580" }}>{a.chevron}</span>
                 </div>
               </Fragment>
             ))}
@@ -553,7 +553,7 @@ export default function Fiche({ v }) {
             >
               {v.ficheAutorisationTitre}
             </div>
-            <div style={{ flex: "none", fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>
+            <div style={{ flex: "none", fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>
               {v.ficheDocResume}
             </div>
           </div>
@@ -574,7 +574,7 @@ export default function Fiche({ v }) {
             </div>
           </div>
           <div
-            style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "6px" }}
+            style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "6px" }}
           >
             {v.ficheDocSourceTexte}
           </div>
@@ -587,7 +587,7 @@ export default function Fiche({ v }) {
                   style={{ flex: "1", minWidth: "0", border: "1.5px solid #ECE9F6", borderRadius: "13px", padding: "10px", background: "#fff" }}
                 >
                   <div
-                    style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", color: "#9892AE", textTransform: "uppercase" }}
+                    style={{ fontSize: "10px", fontWeight: "800", letterSpacing: ".04em", color: "#6B6580", textTransform: "uppercase" }}
                   >
                     {s.rang}
                   </div>
@@ -611,10 +611,10 @@ export default function Fiche({ v }) {
                       >
                         {s.nom}
                       </div>
-                      <div style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700" }}>{s.dateLabel}</div>
+                      <div style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "700" }}>{s.dateLabel}</div>
                       <div
                         onClick={s.onRetirer}
-                        style={{ marginTop: "7px", textAlign: "center", fontSize: "11.5px", fontWeight: "800", color: "#C8C3D6", cursor: "pointer" }}
+                        style={{ marginTop: "7px", textAlign: "center", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
                       >
                         Retirer
                       </div>
@@ -623,12 +623,12 @@ export default function Fiche({ v }) {
                     <>
                       <div
                         onClick={s.onSigner}
-                        style={{ marginTop: "6px", height: "54px", border: "1.5px dashed #C8C3D6", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: "11.5px", fontWeight: "800", color: "#7C77A0", textAlign: "center", padding: "4px" }}
+                        style={{ marginTop: "6px", height: "54px", border: "1.5px dashed #C8C3D6", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", textAlign: "center", padding: "4px" }}
                       >
                         Faire signer
                       </div>
                       <div
-                        style={{ fontSize: "10.5px", color: "#C8C3D6", fontWeight: "700", marginTop: "6px" }}
+                        style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "700", marginTop: "6px" }}
                       >
                         {s.nomAttendu || "Aucune signature"}
                       </div>
@@ -647,7 +647,7 @@ export default function Fiche({ v }) {
             <div style={css(v.fichePapierStyle)}>{v.fichePapierCoche}</div>
             <div style={{ flex: "1", fontSize: "12.5px", fontWeight: "700", color: "#3A3550", lineHeight: "1.35" }}>{v.fichePapierLabel}</div>
           </div>
-          <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", lineHeight: "1.45", marginTop: "6px" }}>{v.ficheConsentMentionPapier}</div>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", marginTop: "6px" }}>{v.ficheConsentMentionPapier}</div>
 
           <div style={css(v.ficheConsentBilanStyle)}>{v.ficheConsentBilan.texte}</div>
 
@@ -690,7 +690,7 @@ export default function Fiche({ v }) {
         {v.ficheSecs.rythmes.ouvert ? (
           <>
         <div>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Sommeil (siestes, rituels)</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Sommeil (siestes, rituels)</div>
           <input
             type="text"
             value={v.ficheSommeil}
@@ -699,7 +699,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Repas (régime, autonomie à table)</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Repas (régime, autonomie à table)</div>
           <input
             type="text"
             value={v.ficheRepas}
@@ -708,7 +708,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Propreté</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Propreté</div>
           <input
             type="text"
             value={v.ficheProprete}
@@ -717,7 +717,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Doudou / objet transitionnel</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Doudou / objet transitionnel</div>
           <input
             type="text"
             value={v.ficheDoudou}
@@ -726,7 +726,7 @@ export default function Fiche({ v }) {
           />
         </div>
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Rituels de séparation et de réconfort</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Rituels de séparation et de réconfort</div>
           <input
             type="text"
             value={v.ficheRituels}
@@ -750,7 +750,7 @@ export default function Fiche({ v }) {
             style={{ display: "flex", alignItems: "center", gap: "9px", cursor: "pointer", marginBottom: "10px" }}
           >
             <div style={css(v.cycleCheckStyle)}>{v.cycleCheckMark}</div>
-            <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Mêmes horaires toutes les semaines</span>
+            <span style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700" }}>Mêmes horaires toutes les semaines</span>
           </div>
           {v.cycleActif ? (
             <>
@@ -760,7 +760,7 @@ export default function Fiche({ v }) {
                 <div
                   style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}
                 >
-                  <span style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>Nombre de semaines du cycle</span>
+                  <span style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>Nombre de semaines du cycle</span>
                   <div
                     style={{ display: "flex", background: "#EEF3EC", borderRadius: "11px", padding: "3px", gap: "2px" }}
                   >
@@ -782,14 +782,14 @@ export default function Fiche({ v }) {
                   ))}
                 </div>
                 <div
-                  style={{ fontSize: "10.5px", color: "#9892AE", fontWeight: "700", marginTop: "9px", lineHeight: "1.4", textWrap: "pretty" }}
+                  style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "700", marginTop: "9px", lineHeight: "1.4", textWrap: "pretty" }}
                 >
                   {v.cycleHint}
                 </div>
               </div>
             </>
           ) : null}
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "7px" }}>Jours & horaires habituels</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "7px" }}>Jours & horaires habituels</div>
           <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
             {(v.ficheHorairesJours || []).map((d, $index) => (
               <Fragment key={$index}>
@@ -807,7 +807,7 @@ export default function Fiche({ v }) {
                           height="11"
                           viewBox="0 0 24 24"
                           fill="none"
-                          stroke="#9892AE"
+                          stroke="#6E6884"
                           strokeWidth="2.8"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -817,7 +817,7 @@ export default function Fiche({ v }) {
                         </svg>
                       </div>
                       {" "}
-                      <span style={{ fontSize: "13px", color: "#B3AEC2", fontWeight: "700", flex: "none" }}>→</span>
+                      <span style={{ fontSize: "13px", color: "#6B6580", fontWeight: "700", flex: "none" }}>→</span>
                       {" "}
                       <div
                         onClick={d.onPickFin}
@@ -829,7 +829,7 @@ export default function Fiche({ v }) {
                           height="11"
                           viewBox="0 0 24 24"
                           fill="none"
-                          stroke="#9892AE"
+                          stroke="#6E6884"
                           strokeWidth="2.8"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -840,7 +840,7 @@ export default function Fiche({ v }) {
                       </div>
                       {" "}
                       <span
-                        style={{ fontSize: "12px", color: "#5FA98C", fontWeight: "800", flex: "none", width: "48px", textAlign: "right" }}
+                        style={{ fontSize: "12px", color: "#40715E", fontWeight: "800", flex: "none", width: "48px", textAlign: "right" }}
                       >
                         {d.duree}
                       </span>
@@ -850,7 +850,7 @@ export default function Fiche({ v }) {
                     <>
                       <div
                         onClick={d.onToggle}
-                        style={{ flex: "1", fontSize: "12.5px", color: "#C0BBCF", fontWeight: "700", cursor: "pointer", padding: "9px 4px" }}
+                        style={{ flex: "1", fontSize: "12.5px", color: "#6B6580", fontWeight: "700", cursor: "pointer", padding: "9px 4px" }}
                       >
                         Pas d'accueil — toucher pour activer
                       </div>
@@ -860,7 +860,7 @@ export default function Fiche({ v }) {
               </Fragment>
             ))}
           </div>
-          <div style={{ fontSize: "11.5px", color: "#5FA98C", fontWeight: "800", marginTop: "8px" }}>{v.ficheHorairesResume}</div>
+          <div style={{ fontSize: "11.5px", color: "#40715E", fontWeight: "800", marginTop: "8px" }}>{v.ficheHorairesResume}</div>
           {v.cycleActif ? (
             <>
               <div style={{ fontSize: "11px", color: "#7C83DB", fontWeight: "800", marginTop: "4px" }}>{v.cycleMoyenne}</div>
@@ -869,7 +869,7 @@ export default function Fiche({ v }) {
         </div>
         <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Début de contrat</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Début de contrat</div>
             {" "}
             <input
               type="text"
@@ -880,7 +880,7 @@ export default function Fiche({ v }) {
             />
           </div>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Fin de contrat</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Fin de contrat</div>
             {" "}
             <input
               type="text"
@@ -894,7 +894,7 @@ export default function Fiche({ v }) {
         <div
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "13px", padding: "2px 0" }}
         >
-          <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Type d'année</span>
+          <span style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700" }}>Type d'année</span>
           <div style={{ display: "flex", background: "#EEF3EC", borderRadius: "11px", padding: "3px" }}>
             <div onClick={v.setComplete} style={css(v.btnCompleteStyle)}>Complète</div>
             <div onClick={v.setIncomplete} style={css(v.btnIncompleteStyle)}>Incomplète</div>
@@ -905,7 +905,7 @@ export default function Fiche({ v }) {
             <div
               style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "11px" }}
             >
-              <span style={{ fontSize: "13.5px", color: "#6E6884", fontWeight: "700" }}>Semaines d'accueil / an</span>
+              <span style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700" }}>Semaines d'accueil / an</span>
               <input
                 type="text"
                 inputMode="decimal"
@@ -921,7 +921,7 @@ export default function Fiche({ v }) {
         ) : null}
         <div style={{ display: "flex", gap: "10px", marginTop: "13px" }}>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Heures / semaine</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Heures / semaine</div>
             {" "}
             <input
               type="text"
@@ -935,7 +935,7 @@ export default function Fiche({ v }) {
             />
           </div>
           <div style={{ flex: "1", minWidth: "0" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Jours / semaine</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Jours / semaine</div>
             {" "}
             <input
               type="text"
@@ -953,7 +953,7 @@ export default function Fiche({ v }) {
         {v.ficheContratSuitHoraires ? (
           <>
             <div
-              style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "9px", fontSize: "11.5px", color: "#5FA98C", fontWeight: "800" }}
+              style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "9px", fontSize: "11.5px", color: "#40715E", fontWeight: "800" }}
             >
               <svg
                 width="13"
@@ -1003,7 +1003,7 @@ export default function Fiche({ v }) {
                 style={{ marginTop: "9px", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", background: "#fff", borderRadius: "10px", padding: "9px", cursor: "pointer", boxShadow: "0 2px 6px -4px rgba(60,50,90,.3)" }}
               >
                 <span
-                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#C2691C" }}
+                  style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#9F5617" }}
                 >
                   Reprendre les horaires du contrat
                 </span>
@@ -1013,7 +1013,7 @@ export default function Fiche({ v }) {
         ) : null}
           {/* ce que le contrat de travail exige en plus */}
           <div style={{ marginTop: "11px" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Adresse des parents</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Adresse des parents</div>
             <textarea
               rows="2"
               value={v.ficheAdresseParents}
@@ -1024,7 +1024,7 @@ export default function Fiche({ v }) {
           </div>
           <div style={{ display: "flex", gap: "10px", marginTop: "11px" }}>
             <div style={{ flex: "1", minWidth: "0" }}>
-              <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>N° Pajemploi de l'employeur</div>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>N° Pajemploi de l'employeur</div>
               <input
                 type="text"
                 inputMode="numeric"
@@ -1035,7 +1035,7 @@ export default function Fiche({ v }) {
               />
             </div>
             <div style={{ flex: "1", minWidth: "0" }}>
-              <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Période d'essai</div>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Période d'essai</div>
               <input
                 type="text"
                 autoComplete="off"
@@ -1046,11 +1046,11 @@ export default function Fiche({ v }) {
               />
             </div>
           </div>
-          <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.4", marginTop: "5px" }}>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", lineHeight: "1.4", marginTop: "5px" }}>
             {v.fichePeriodeEssaiAide}
           </div>
           <div style={{ marginTop: "11px" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Date de paiement du salaire</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Date de paiement du salaire</div>
             <input
               type="text"
               autoComplete="off"
@@ -1061,7 +1061,7 @@ export default function Fiche({ v }) {
             />
           </div>
           <div style={{ marginTop: "11px" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Indemnité de congés payés versée</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Indemnité de congés payés versée</div>
             <div style={{ display: "flex", background: "#F4F1FB", borderRadius: "11px", padding: "3px", gap: "3px" }}>
               {(v.ficheCongesModaliteOptions || []).map((o, $index) => (
                 <Fragment key={$index}>
@@ -1075,7 +1075,7 @@ export default function Fiche({ v }) {
           >
             <div style={{ flex: "1", minWidth: "0" }}>
               <div style={{ fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>Jours fériés</div>
-              <div style={{ fontSize: "11.5px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
+              <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45", marginTop: "2px" }}>
                 Le 1ᵉʳ mai travaillé est payé double.
               </div>
             </div>
@@ -1107,7 +1107,7 @@ export default function Fiche({ v }) {
           >
             Projet de contrat de travail
           </div>
-          <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", lineHeight: "1.45", marginTop: "6px" }}>
+          <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", lineHeight: "1.45", marginTop: "6px" }}>
             {v.ficheContratAide}
           </div>
           </>
@@ -1129,7 +1129,7 @@ export default function Fiche({ v }) {
           <>
             <div style={{ display: "flex", gap: "10px" }}>
               <div style={{ flex: "1", minWidth: "0" }}>
-                <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Salaire mensualisé net (€/mois)</div>
+                <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Salaire mensualisé net (€/mois)</div>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -1143,7 +1143,7 @@ export default function Fiche({ v }) {
                 />
               </div>
               <div style={{ flex: "1", minWidth: "0" }}>
-                <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Heures mensualisées (h/mois)</div>
+                <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Heures mensualisées (h/mois)</div>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -1161,7 +1161,7 @@ export default function Fiche({ v }) {
           </>
         ) : null}
         <div style={{ marginTop: "11px" }}>
-          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", marginBottom: "5px" }}>Heures prévues sur l'année (optionnel)</div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Heures prévues sur l'année (optionnel)</div>
           <input
             type="text"
             inputMode="decimal"
@@ -1184,10 +1184,10 @@ export default function Fiche({ v }) {
         <SectionTitre s={v.ficheSecs.paie} />
         {v.ficheSecs.paie.ouvert ? (
           <>
-        <div style={{ fontSize: "11.5px", color: "#B3AEC2", fontWeight: "600", marginBottom: "6px" }}>{v.fichePaieHint}</div>
+        <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", marginBottom: "6px" }}>{v.fichePaieHint}</div>
         {v.ficheTauxBrut ? (
           <>
-            <div style={{ fontSize: "11px", color: "#6E6884", fontWeight: "600", marginBottom: "6px" }}>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", marginBottom: "6px" }}>
               {v.ficheTauxBrut}
             </div>
           </>
@@ -1199,7 +1199,7 @@ export default function Fiche({ v }) {
             >
               <div style={{ flex: "1" }}>
                 <div style={{ fontSize: "13.5px", color: "#3A3550", fontWeight: "700" }}>{p.label}</div>
-                <div style={{ fontSize: "11px", color: "#B3AEC2", fontWeight: "600", marginTop: "1px" }}>{p.hint}</div>
+                <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "600", marginTop: "1px" }}>{p.hint}</div>
               </div>
               <input
                 type="text"
@@ -1238,24 +1238,24 @@ export default function Fiche({ v }) {
       </div>
       {/* auto calc */}
       <div
-        style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "20px 22px", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.55)" }}
+        style={{ margin: "14px 22px 0", borderRadius: "24px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "20px 22px", color: "#221F33", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.55)" }}
       >
         <div
           style={{ position: "absolute", right: "-24px", bottom: "-30px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
         />
         <div
-          style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".06em", textTransform: "uppercase", opacity: ".9", fontFamily: "'Quicksand',sans-serif" }}
+          style={{ fontSize: "11px", fontWeight: "800", letterSpacing: ".06em", textTransform: "uppercase", fontFamily: "'Quicksand',sans-serif" }}
         >
           {v.ficheSalaireTag}
         </div>
-        <div style={{ fontSize: "13px", fontWeight: "700", opacity: ".92", marginTop: "8px" }}>Salaire mensualisé net (fixe)</div>
+        <div style={{ fontSize: "13px", fontWeight: "700", marginTop: "8px" }}>Salaire mensualisé net (fixe)</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "34px", fontWeight: "700", lineHeight: "1", marginTop: "4px" }}
         >
           {v.ficheSalaireMensuLabel}
-          <span style={{ fontSize: "16px", opacity: ".85" }}>/mois</span>
+          <span style={{ fontSize: "16px" }}>/mois</span>
         </div>
-        <div style={{ fontSize: "12px", marginTop: "10px", opacity: ".9", fontWeight: "600" }}>{v.ficheCalcDetail}</div>
+        <div style={{ fontSize: "12px", marginTop: "10px", fontWeight: "600" }}>{v.ficheCalcDetail}</div>
       </div>
       {/* suivi heures réelles vs prévues */}
       <div
@@ -1268,7 +1268,7 @@ export default function Fiche({ v }) {
           <div
             style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 8px", textAlign: "center" }}
           >
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Prévues</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>Prévues</div>
             <div
               style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
             >
@@ -1278,7 +1278,7 @@ export default function Fiche({ v }) {
           <div
             style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 8px", textAlign: "center" }}
           >
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Réelles</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>Réelles</div>
             <div
               style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
             >
@@ -1288,7 +1288,7 @@ export default function Fiche({ v }) {
           <div
             style={css(`flex:1;border-radius:13px;padding:11px 8px;text-align:center;background:${v.ficheEcartMoisBg};`)}
           >
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Écart</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>Écart</div>
             <div
               style={css(`font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;margin-top:2px;color:${v.ficheEcartMoisColor};`)}
             >
@@ -1300,13 +1300,13 @@ export default function Fiche({ v }) {
           style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid #F4F2FA" }}
         >
           <div style={{ flex: "1" }}>
-            <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700" }}>Cumul {v.ficheYearLabel}</div>
-            <div style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700", marginTop: "2px" }}>{v.ficheCumulDetail}</div>
+            <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>Cumul {v.ficheYearLabel}</div>
+            <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "2px" }}>{v.ficheCumulDetail}</div>
           </div>
           <div
             style={css(`flex:none;border-radius:11px;padding:8px 12px;background:${v.ficheEcartCumulBg};text-align:center;`)}
           >
-            <div style={{ fontSize: "10px", color: "#9892AE", fontWeight: "700" }}>Écart cumulé</div>
+            <div style={{ fontSize: "10px", color: "#6B6580", fontWeight: "700" }}>Écart cumulé</div>
             <div
               style={css(`font-family:'Quicksand',sans-serif;font-size:15px;font-weight:800;margin-top:1px;color:${v.ficheEcartCumulColor};`)}
             >
@@ -1315,7 +1315,7 @@ export default function Fiche({ v }) {
           </div>
         </div>
         <div
-          style={{ fontSize: "10.5px", color: "#B3AEC2", fontWeight: "600", marginTop: "10px", lineHeight: "1.4" }}
+          style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "600", marginTop: "10px", lineHeight: "1.4" }}
         >
           Estimation indicative, à vérifier selon le contrat et la convention collective des assistants maternels.
         </div>
@@ -1374,14 +1374,14 @@ export default function Fiche({ v }) {
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
           <div>
-            <div style={{ fontSize: "12px", color: "#9892AE", fontWeight: "700" }}>{v.ficheResteCaption}</div>
+            <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>{v.ficheResteCaption}</div>
             <div
               style={css(`font-family:'Quicksand',sans-serif;font-size:30px;font-weight:700;line-height:1;margin-top:3px;color:${v.ficheResteColor};`)}
             >
               {v.ficheResteLabel}
             </div>
           </div>
-          <span style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "800" }}>{v.fichePayPctLabel}</span>
+          <span style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "800" }}>{v.fichePayPctLabel}</span>
         </div>
         <div
           style={{ height: "8px", borderRadius: "5px", background: "#EEEDF2", margin: "12px 0 14px", overflow: "hidden" }}
@@ -1402,7 +1402,7 @@ export default function Fiche({ v }) {
         ) : null}
         <div style={{ display: "flex", gap: "10px" }}>
           <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700" }}>Total dû</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>Total dû</div>
             <div
               style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "16px", fontWeight: "700", color: "#3A3550", marginTop: "2px" }}
             >
@@ -1410,7 +1410,7 @@ export default function Fiche({ v }) {
             </div>
           </div>
           <div style={{ flex: "1", background: "#F8F7FC", borderRadius: "13px", padding: "11px 13px" }}>
-            <div style={{ fontSize: "11px", color: "#9892AE", fontWeight: "700", marginBottom: "4px" }}>Déjà payé (€)</div>
+            <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginBottom: "4px" }}>Déjà payé (€)</div>
             {" "}
             <input
               type="text"
@@ -1447,20 +1447,20 @@ function SectionTitre({ s }) {
     >
       <div style={{ flex: "1", minWidth: "0" }}>
         <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#9892AE", textTransform: "uppercase", letterSpacing: ".04em" }}
+          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em" }}
         >
           {s.titre}
         </div>
         {s.resume ? (
           <div
-            style={{ fontSize: "12px", color: "#6E6884", fontWeight: "700", marginTop: "3px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+            style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "3px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
           >
             {s.resume}
           </div>
         ) : null}
       </div>
       <div
-        style={{ flex: "none", width: "26px", height: "26px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", color: "#7C77A0" }}
+        style={{ flex: "none", width: "26px", height: "26px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", color: "#6B6580" }}
       >
         {s.chevron}
       </div>
