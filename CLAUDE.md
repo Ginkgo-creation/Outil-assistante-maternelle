@@ -1046,8 +1046,17 @@ sécurité iOS passent par `env(safe-area-inset-*)`. `#root { height: 100% }` da
 ### 5.7 Exports Office
 
 `src/lib/zip.js` et `src/lib/ooxml.js` fabriquent les `.xlsx` / `.docx` à la
-main (ZIP sans compression + XML). Ça fonctionne et c'est testé : ne pas
-remplacer par une bibliothèque sans raison, cela réintroduirait une dépendance.
+main (ZIP sans compression + XML). Ne pas remplacer par une bibliothèque sans
+raison, cela réintroduirait une dépendance.
+
+⚠️ **Ce qui est couvert, et ce qui ne l'est pas.** `zip.js` est éprouvé par la
+suite 3, qui télécharge la sauvegarde `.zip`, la relit avec `readZip` et la
+restaure. **`ooxml.js` n'a en revanche aucune couverture** : les scripts qui
+comparaient les `.xlsx` / `.docx` octet pour octet à ceux de l'export d'origine
+ont quitté le dépôt avec la conversion (§7), et aucune suite ne les remplace.
+Une modification de `ooxml.js` pourrait donc produire un fichier qu'Excel
+refuse d'ouvrir sans que rien ne le signale — **le vérifier à la main après
+toute retouche**, en ouvrant réellement le fichier produit.
 
 ### 5.8 Contraste des textes — le seuil AA
 
@@ -1220,6 +1229,7 @@ sans rien demander à l'utilisatrice (`skipWaiting` + `clients.claim`).
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Toucher à la vue « année » de l'accueil | `aggAnnee` dans `src/logic/paie.js` — lire §5.9, jamais de projection |
 | Toucher au cache hors ligne | `public/sw.js` — lire §5.10, ne pas inverser les deux règles |
+| Retoucher un export Excel / Word | `src/lib/ooxml.js` — lire §5.7 : aucune suite ne le couvre, ouvrir le fichier produit |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
 | Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
@@ -1306,8 +1316,12 @@ chacune) identiques, 22 écrans identiques au pixel, et exports `.xlsx` /
 Les deux scripts qui l'ont établie ne sont **pas** dans le dépôt : ils
 dépendaient d'un dépaquetage de l'export d'origine (manifeste compressé,
 reconstitution de la classe `Component`) qui n'a plus d'usage. La suite 9
-conserve la partie qui garde de la valeur : la comparaison écran par écran, qui
-tient toujours 15 écrans à l'identique.
+conserve la partie qui garde de la valeur : la comparaison écran par écran.
+
+Elle tient aujourd'hui **10 écrans au texte identique** et 11 écarts voulus.
+La comparaison d'image, elle, n'a plus cours : voir §5.8. Et la validation des
+exports `.xlsx` / `.docx` est partie avec ces scripts — c'est le trou de
+couverture signalé en §5.7.
 
 ## 8. À savoir aussi
 
