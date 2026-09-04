@@ -975,6 +975,47 @@ d'édition, qui fait la preuve.
   l'enfant ; le type `'am'` les congés de l'assistante maternelle, qui valent
   pour tous les employeurs.
 
+### 5.2 septdecies Rappels et échéances — `src/logic/rappels.js`
+
+Traite ensemble les constats 15 et 17 de l'audit, parce qu'ils sont le même
+sujet : les dates de l'agrément, de l'assurance et des formations sont
+précisément ce qu'un rappel doit annoncer, aux côtés des fins de contrat, du
+1ᵉʳ mars des congés, de la sauvegarde et des anniversaires. Écran atteint depuis
+l'accueil.
+
+Ce module ne détient presque aucune donnée : il **interroge les autres** —
+agrément, contrats, veille, planning, entretien, rémunération — et rend une
+liste unique triée par urgence. C'est le seul endroit de l'application qui
+regarde tout à la fois.
+
+⚠️ **Un rappel n'invente jamais une échéance.** Sans date renseignée, il n'y a
+pas de rappel : le premier contrôle de la suite 23 vérifie qu'une base neuve
+n'en produit **aucun**. Une alerte fondée sur une date devinée apprendrait à
+ignorer les alertes, et la prochaine — celle qui compte — ne serait plus lue.
+Même règle que la capacité d'agrément (§5.2 quaterdecies) et que le rappel de
+sauvegarde (§5.2 bis). Pour la même raison, la pastille de l'accueil **ne
+s'affiche que s'il y a quelque chose à dire**.
+
+⚠️ **Aucun rappel ne modifie quoi que ce soit** — un test compare l'état et le
+salaire du mois avant et après. Chacun porte au mieux un chemin vers l'écran où
+agir : l'agrément vers les Réglages, la capacité vers la vue journée, une fin de
+contrat vers la régularisation.
+
+- **Quatre niveaux** : `depasse`, `urgent` (≤ 15 jours), `bientot` (≤ 90 jours,
+  ou ≤ 60 pour une fin de contrat) et `info`. Au-delà, rien : trois mois avant,
+  c'est trop tôt pour déranger. L'ordre de la liste est celui de la
+  **conséquence** — ce qui expose l'utilisatrice passe avant ce qui l'embête.
+- **Les échéances libres** (`state.echeances = [{ id, libelle, date, fait }]`)
+  couvrent ce que l'application ne peut pas connaître : formation continue,
+  recyclage secourisme, visite médicale. `ECHEANCES_SUGGEREES` les propose d'un
+  appui à qui n'en a aucune — les quatre que le métier impose. Cochée « faite »,
+  une échéance cesse de déranger sans être perdue : la démarche se refait, la
+  date se remet.
+- **Elles se modifient sur cet écran même**, d'où leur `ecran: null` : un rappel
+  qui renverrait à l'écran où l'on se trouve déjà serait un cul-de-sac.
+- **Les anniversaires sont le seul rappel qui fait plaisir**, et le seul de
+  niveau `info` : ils ne lèvent pas d'alerte. Deux semaines avant, pas plus.
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -1027,6 +1068,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Ajouter un document d'autorisation | `src/data/autorisations.js`, en fin de liste — lire §5.2 duodecies |
 | Poser des congés à l'avance | `src/logic/planning.js` — lire §5.2 sexdecies, jours ouvrables |
+| Ajouter un rappel ou une échéance | `src/logic/rappels.js` — lire §5.2 septdecies, rien ne s'invente |
 | Toucher à la vue journée | `src/logic/journee.js` — lire §5.2 quindecies, deux horloges |
 | Toucher au projet de contrat | `src/logic/contrat.js` — lire §5.2 quaterdecies, les mentions obligatoires |
 | Inscrire un médicament au registre | `src/logic/registre.js` — lire §5.2 terdecies, obligation légale |
@@ -1040,7 +1082,7 @@ remplacer par une bibliothèque sans raison, cela réintroduirait une dépendanc
 npm test
 ```
 
-Vingt-deux suites, **1 004 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-trois suites, **1 067 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

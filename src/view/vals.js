@@ -23,6 +23,7 @@ import { regularisationVals } from './parts/regularisation.js';
 import { impotsVals } from './parts/impots.js';
 import { journeeVals } from './parts/journee.js';
 import { planningVals } from './parts/planning.js';
+import { rappelsVals } from './parts/rappels.js';
 import { enfantsVals } from './parts/enfants.js';
 import { ficheVals } from './parts/fiche.js';
 import { observationsVals } from './parts/observations.js';
@@ -61,6 +62,7 @@ export function buildVals(app) {
     ...impotsVals(app, base),
     ...journeeVals(app, base),
     ...planningVals(app, base),
+    ...rappelsVals(app, base),
     ...enfantsVals(app, base),
     ...ficheVals(app, base),
     ...observationsVals(app, base),

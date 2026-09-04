@@ -157,10 +157,59 @@ export default function Dashboard({ v }) {
               </div>
             </>
           ) : null}
+      {/* ce qui demande de l'attention — voir src/logic/rappels.js */}
+      <div
+        onClick={v.navRappels}
+        style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
+      >
+        <div
+          style={{ width: "42px", height: "42px", flex: "none", borderRadius: "14px", background: v.rapAlerte ? "#FDE7E1" : "#EFEDF9", display: "flex", alignItems: "center", justifyContent: "center" }}
+        >
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={v.rapAlerte ? "#8C2F1C" : "#4A3F8A"}
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+          </svg>
+        </div>
+        <div style={{ flex: "1", minWidth: "0" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <div
+              style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700", color: "#3A3550" }}
+            >
+              À vérifier
+            </div>
+            {v.rapBadgeShow ? <span style={css(v.rapBadgeStyle)}>{v.rapBadgeLabel}</span> : null}
+          </div>
+          <div style={{ fontSize: "11.5px", color: "#9892AE", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
+            {v.rapBadgeShow ? v.rapPremierTitre : "Agrément, assurance, formations, fins de contrat."}
+          </div>
+        </div>
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#C8C3D6"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ flex: "none" }}
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </div>
       {/* accès à la vue journée, tous enfants confondus */}
       <div
         onClick={v.navJournee}
-        style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
+        style={{ margin: "10px 22px 0", display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
       >
         <div
           style={{ width: "42px", height: "42px", flex: "none", borderRadius: "14px", background: "#DEF1E9", display: "flex", alignItems: "center", justifyContent: "center" }}

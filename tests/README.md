@@ -39,6 +39,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `20-contrat.mjs` | les 29 mentions obligatoires du contrat, ce qui manque annoncé avant, capacité d'agrément (§5.2 quaterdecies) | 59 |
 | `21-vue-journee.mjs` | repérage d'une date dans les semaines, respect du cycle, simultanéité et capacité (§5.2 quindecies) | 59 |
 | `22-planning-conges.mjs` | règle du 1ᵉʳ mars, jours ouvrables, note écrite, rien dans la saisie (§5.2 sexdecies) | 76 |
+| `23-rappels-echeances.mjs` | aucun rappel sans date renseignée, seuils, ordre de conséquence, échéances libres (§5.2 septdecies) | 63 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.
@@ -104,7 +105,7 @@ process.exit(ko ? 1 : 0);
 Le `detail` est affiché même quand le contrôle passe : c'est ce qui permet de
 lire une valeur réelle sans relancer avec un débogueur.
 
-### Trois pièges déjà rencontrés
+### Quatre pièges déjà rencontrés
 
 - **`innerText` renvoie le texte mis en majuscules par la CSS.** Un titre en
   `text-transform: uppercase` ressort en capitales : comparer sans tenir compte
@@ -116,3 +117,6 @@ lire une valeur réelle sans relancer avec un débogueur.
 - **Les dates viennent du fuseau local, pas d'UTC.** `toISOString()` donne la
   veille en début de nuit l'été : construire la date attendue en local, sans
   quoi le test échoue une fois par jour.
+- **Une suite qui écrit ses dates en dur cesse de mesurer ce qu'elle croit.**
+  Tout ce qui dépend d'une échéance — la suite 23 — construit ses dates à partir
+  d'aujourd'hui : `dansNJours(-3)`, jamais `'29/08/2026'`.

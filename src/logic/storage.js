@@ -80,6 +80,8 @@ export default {
         if (!Array.isArray(data.registreSoins)) data.registreSoins = [];
         // Planification des congés : ajoutée après coup.
         if (!Array.isArray(data.conges)) data.conges = [];
+        // Échéances libres : ajoutées après coup.
+        if (!Array.isArray(data.echeances)) data.echeances = [];
         // Identité professionnelle : ajoutée après coup, vide par défaut.
         if (data.amNomFamille == null) data.amNomFamille = '';
         if (data.amAdresse == null) data.amAdresse = '';

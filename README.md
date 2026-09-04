@@ -43,7 +43,7 @@ npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-deux suites, 1 004 contrôles, environ 10 min
+npm test              # vingt-trois suites, 1 067 contrôles, environ 10 min
 npm test -- 07        # une seule suite
 ```
 
@@ -128,9 +128,13 @@ double-clic sur `dist/index.html` ne fonctionne pas.
 | **Saisie** | Heures jour par jour, repas, goûters, kilomètres, nature des jours (absence, congé, férié) |
 | **Enfants** | Liste des enfants accueillis |
 | **Fiche enfant** | Photos de présentation (portrait, en pied, doudou), identité, famille, santé, rythmes, contrat, horaires (avec cycle sur plusieurs semaines), paramètres de paie, paiement du mois, autorisation photo signée par les parents |
-| **Observations & activités** | Deux sous-onglets : le suivi du développement par repères d'âge (export Word), et le cahier de vie — les activités faites avec l'enfant, avec photos, filtrable par mois ou par année et imprimable pour les parents |
-| **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés |
-| **Réglages** | Prénom de l'assistante maternelle, tarifs par défaut, options absences / fériés, espace occupé par les photos, sauvegarde et restauration, remise à zéro |
+| **Observations & activités** | Trois sous-onglets : le suivi du développement par repères d'âge (export Word), le cahier de vie — les activités faites avec l'enfant, avec photos, imprimable pour les parents — et les transmissions du soir (siestes, repas, propreté, humeur, mot du soir) |
+| **Journée** | Tous les enfants d'une même journée sur une frise, simultanéité et limite de l'agrément |
+| **Mes congés** | Poser ses semaines à l'avance, noter les absences annoncées par les familles, note écrite à remettre avant le 1ᵉʳ mars |
+| **À vérifier** | Échéances de l'agrément, de l'assurance et des formations, fins de contrat, sauvegarde, anniversaires |
+| **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés, régularisation annuelle, déduction fiscale |
+| **Documents** | Projet de contrat de travail, cinq autorisations parentales signées à l'écran, registre des médicaments administrés |
+| **Réglages** | Identité professionnelle et agrément, prénom, tarifs par défaut, options absences / fériés, espace occupé par les photos, sauvegarde et restauration, remise à zéro |
 
 Les exports Excel (`.xlsx`) et Word (`.docx`) sont fabriqués sans aucune
 bibliothèque externe (voir `src/lib/zip.js` et `src/lib/ooxml.js`).
@@ -149,11 +153,11 @@ src/
   App.jsx               état de l'application + logique greffée
   Shell.jsx             cadre commun et aiguillage entre écrans
 
-  screens/              22 composants d'affichage, un par écran ou surcouche
+  screens/              26 composants d'affichage, un par écran ou surcouche
   view/                 modèle de vue : état -> valeurs prêtes à afficher
     vals.js               assembleur
     parts/                une partie par écran
-  logic/                logique métier, par domaine (25 modules)
+  logic/                logique métier, par domaine (32 modules)
   lib/                  utilitaires purs (formatage, CSS, ZIP, OOXML, images,
                         rangement des photos dans IndexedDB)
   data/                 constantes et données d'exemple
@@ -161,7 +165,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  vingt-deux suites de vérification (npm test)
+tests/                  vingt-trois suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```

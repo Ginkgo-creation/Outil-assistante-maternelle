@@ -117,6 +117,9 @@ export const initialState = {
   jourVue: null,
   // Planification des congés (logic/planning.js). `congesAnnee` est
   // transitoire : l'année consultée n'a pas à être figée.
+  // Échéances libres : formation, secourisme, visite médicale…
+  // (voir logic/rappels.js).
+  echeances: [],
   conges: [],
   congesAnnee: null,
   derniereSauvegarde: null,

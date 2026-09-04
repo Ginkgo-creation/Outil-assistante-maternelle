@@ -92,9 +92,10 @@ async function pixelDiff(fa, fb) {
 // raison — c'est la trace de ce qui a été décidé.
 // ---------------------------------------------------------------------------
 const ECARTS_VOULUS = {
-  // Les trois vues de l'accueil portent la carte « Ma journée ». Elle est sous
-  // la ligne de flottaison : le texte diffère, les pixels visibles non.
-  'accueil': 'carte « Ma journée » (vue tous enfants)',
+  // Les trois vues de l'accueil portent les cartes « À vérifier », « Ma journée »
+  // et « Mes congés ». Elles sont sous la ligne de flottaison : le texte
+  // diffère, les pixels visibles non.
+  'accueil': 'cartes « À vérifier », « Ma journée » et « Mes congés »',
   'accueil-annee': 'idem',
   'accueil-semaine': 'idem',
   'fiche': 'photos de présentation, noms papa/maman, sections repliables, autorisation photo',
