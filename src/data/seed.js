@@ -120,6 +120,7 @@ export const initialState = {
   // Échéances libres : formation, secourisme, visite médicale…
   // (voir logic/rappels.js).
   echeances: [],
+  guideSections: {},
   conges: [],
   congesAnnee: null,
   derniereSauvegarde: null,

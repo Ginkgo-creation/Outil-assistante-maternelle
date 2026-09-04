@@ -1224,6 +1224,76 @@ sans rien demander à l'utilisatrice (`skipWaiting` + `clients.claim`).
   `maskable` : l'image n'a pas la marge de sécurité qu'exige ce mode, et
   l'annoncer la ferait rogner.
 
+### 5.11 Le guide — `src/data/guide.js`, `src/logic/guide.js`
+
+Seize sections repliables qui expliquent, en mots simples, ce que
+l'application calcule, ce que la loi et la convention prévoient, et ce dont
+l'utilisatrice reste responsable. Atteint depuis le **bas des Réglages**,
+après « Repartir de zéro » : un endroit qu'on trouve quand on le cherche et qui
+ne s'impose pas à chaque ouverture.
+
+⚠️ **Aucun montant n'est écrit dans le contenu.** Les chiffres légaux
+apparaissent sous forme de repères entre accolades — `{smicBrut}`,
+`{entretien9h}`, `{deductionJour}` — que `view/parts/guide.js` remplace par les
+valeurs que l'application **utilise réellement pour calculer**. Même principe
+que les repères `{enfant}` / `{parent}` des autorisations (§5.2 duodecies).
+
+La raison n'est pas l'élégance : un guide qui recopierait les chiffres
+deviendrait faux à la première revalorisation, et il vaudrait alors **moins que
+rien** — il ferait croire à un montant périmé, avec l'autorité d'un document
+d'explication. Une entrée de plus dans `data/baremes.js` (§5.1 quater) met le
+guide à jour sans qu'on y touche.
+
+**La suite 26 rend cette règle exécutoire, par deux contrôles qui se
+complètent :**
+
+1. **`src/data/guide.js` ne contient aucun symbole `€`** — contrôle statique sur
+   le fichier. Rien ne peut y être recopié par construction.
+2. **Chaque montant affiché égale ce que l'application calcule** — le SMIC, le
+   plancher légal, les deux minimums, le minimum garanti, l'indemnité
+   d'entretien de référence, le SMIC fiscal, la déduction par journée.
+
+Un troisième contrôle attrape les fautes de frappe : **aucun repère entre
+accolades ne doit subsister** dans l'écran rendu. Un repère mal orthographié
+reste visible tel quel, ce qui est voulu — mieux vaut un `{smicBrut}` qui saute
+aux yeux qu'un trou silencieux — mais il ne doit jamais atteindre
+l'utilisatrice.
+
+⚠️ **Le seuil de 45 h fait exception**, et c'est instructif : il est écrit en
+dur dans `weekExtra` (`logic/paie.js`) et n'y est pas une constante nommée. On
+ne touche pas au cœur de la paie pour un libellé — la suite 26 vérifie donc le
+**comportement** en mesurant une semaine de 46 h sur un contrat de 35 h, et une
+de 45 h pile. C'est mieux qu'une constante partagée : si la règle changeait, le
+test tomberait.
+
+Règles d'écriture, à tenir si on ajoute une section :
+
+- **on s'adresse à l'utilisatrice**, « vous », jamais à la troisième personne ;
+- **une idée par phrase**, le chiffre d'abord, l'explication ensuite ;
+- **aucun mot de métier sans sa traduction** dans la même phrase ;
+- **rien n'est présenté comme certain quand c'est une estimation** — c'est la
+  règle de toute l'application, et un guide est justement l'endroit où on serait
+  le plus tenté d'y déroger.
+
+La suite 26 vérifie aussi que le guide **ne surpromet pas** : que Pajemploi fait
+foi, que les montants sont des estimations, que tout peut être perdu et que
+personne ne peut le restituer, que le contrat prime sur la convention, que
+l'exemplaire papier protège, que le guide n'est pas un texte de référence.
+Ajouter une section ne doit pas diluer ces phrases.
+
+- **Une seule section est ouverte au départ**, et chaque section repliée montre
+  un résumé d'une ligne — même raison que la fiche enfant (§5.2 decies) : sans
+  résumé, replier cacherait l'information au lieu de dégager de la place.
+- `state.guideSections` est **enregistré** : le guide reste arrangé comme on
+  l'a laissé.
+- Les clés de section sont enregistrées : **ne pas les renommer** sans
+  migration, ajouter une section en fin de liste.
+- Les mentions légales citées sont vérifiées une par une par la suite 26 :
+  IDCC 3239, art. 80 sexies du CGI, décret n° 2021-1131, eIDAS art. 25,
+  art. 1367 du code civil, art. D. 423-9 du CASF, art. L. 3141-3 du code du
+  travail. **Retirer une citation demande de retirer son contrôle** — donc de
+  le faire exprès.
+
 ## 6. Pour intervenir
 
 | Besoin | Où aller |
@@ -1234,6 +1304,7 @@ sans rien demander à l'utilisatrice (`skipWaiting` + `clients.claim`).
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Toucher à la vue « année » de l'accueil | `aggAnnee` dans `src/logic/paie.js` — lire §5.9, jamais de projection |
 | Toucher au cache hors ligne | `public/sw.js` — lire §5.10, ne pas inverser les deux règles |
+| Compléter le guide ou une mention légale | `src/data/guide.js` — lire §5.11 : aucun montant recopié, des repères |
 | Retoucher un export Excel / Word | `src/lib/ooxml.js` — lire §5.7 : aucune suite ne le couvre, ouvrir le fichier produit |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
 | Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
@@ -1261,7 +1332,7 @@ sans rien demander à l'utilisatrice (`skipWaiting` + `clients.claim`).
 npm test
 ```
 
-Vingt-cinq suites, **1 146 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-six suites, **1 209 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

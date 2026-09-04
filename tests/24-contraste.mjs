@@ -24,6 +24,7 @@ import { URL_APP, SRC } from './lib/env.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
+const { SECTIONS_GUIDE } = await import(SRC + '/data/guide.js');
 const S = () => JSON.parse(JSON.stringify(initialState));
 const ecran = (screen, extra = {}) => ({ ...S(), onboarded: true, screen, ...extra });
 
@@ -49,6 +50,9 @@ const ECRANS = {
   'planning': ecran('planning'),
   'rappels': ecran('rappels'),
   'reglages': ecran('reglages'),
+  // Le guide, toutes ses sections dépliées : c'est l'écran le plus dense en
+  // texte de l'application.
+  'guide': ecran('guide', { guideSections: Object.fromEntries(SECTIONS_GUIDE.map((x) => [x.cle, true])) }),
   'premier-lancement': { ...S(), onboarded: false },
   // Les surcouches : elles couvrent l'écran et portent leur propre texte, donc
   // leur propre contraste. Les oublier laissait cinq surfaces non mesurées.

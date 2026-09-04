@@ -13,6 +13,7 @@ import Impots from './screens/Impots.jsx';
 import Journee from './screens/Journee.jsx';
 import Planning from './screens/Planning.jsx';
 import Rappels from './screens/Rappels.jsx';
+import Guide from './screens/Guide.jsx';
 import BottomNav from './screens/BottomNav.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import WeekPickerSheet from './screens/WeekPickerSheet.jsx';
@@ -111,6 +112,7 @@ export default function Shell({ v }) {
         {v.isJournee ? <Journee v={v} /> : null}
         {v.isPlanning ? <Planning v={v} /> : null}
         {v.isRappels ? <Rappels v={v} /> : null}
+        {v.isGuide ? <Guide v={v} /> : null}
       </div>
       {/* BOTTOM NAV */}
       <BottomNav v={v} />

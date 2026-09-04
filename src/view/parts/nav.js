@@ -50,7 +50,7 @@ export function navVals(app, base) {
     navRecapColor: (screen === 'recapHome' || screen === 'recap' || screen === 'pajemploi' || screen === 'conges'
       || screen === 'regularisation' || screen === 'impots') ? ACT : INACT,
     navObsColor: navColor('observations'),
-    navReglColor: navColor('reglages'),
+    navReglColor: (screen === 'reglages' || screen === 'guide') ? ACT : INACT,
 
     // --- bandeaux de veille ---
     // 1. L'écriture a échoué : c'est le seul cas où l'utilisatrice risque

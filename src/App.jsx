@@ -36,6 +36,7 @@ import contrat from './logic/contrat.js';
 import journee from './logic/journee.js';
 import planning from './logic/planning.js';
 import rappels from './logic/rappels.js';
+import guide from './logic/guide.js';
 
 /**
  * Composant racine — et unique porteur d'état de l'application.
@@ -127,6 +128,7 @@ Object.assign(
   journee,
   planning,
   rappels,
+  guide,
   profil,
   exportsMixin,
   splash,

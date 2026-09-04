@@ -43,7 +43,7 @@ npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-cinq suites, 1 146 contrôles, environ 12 min
+npm test              # vingt-six suites, 1 209 contrôles, environ 13 min
 npm test -- 07        # une seule suite
 ```
 
@@ -140,6 +140,7 @@ exactement pareil, mais il faudra du réseau pour l'ouvrir.
 | **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés, régularisation annuelle, déduction fiscale |
 | **Documents** | Projet de contrat de travail, cinq autorisations parentales signées à l'écran, registre des médicaments administrés |
 | **Réglages** | Identité professionnelle et agrément, prénom, tarifs par défaut, options absences / fériés, espace occupé par les photos, sauvegarde et restauration, remise à zéro |
+| **Guide** | Seize sections expliquant simplement les calculs, les minimums légaux, les congés, les impôts, les papiers obligatoires et le sort des données — les montants y suivent le barème, ils ne sont pas recopiés |
 
 Les exports Excel (`.xlsx`) et Word (`.docx`) sont fabriqués sans aucune
 bibliothèque externe (voir `src/lib/zip.js` et `src/lib/ooxml.js`).
@@ -172,7 +173,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  vingt-cinq suites de vérification (npm test)
+tests/                  vingt-six suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```

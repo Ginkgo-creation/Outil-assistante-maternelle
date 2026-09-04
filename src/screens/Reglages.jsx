@@ -718,6 +718,54 @@ export default function Reglages({ v }) {
           </span>
         </div>
       </div>
+      {/* le guide, discret, tout en bas : on ne le cherche pas, on le trouve */}
+      <div
+        onClick={v.navGuide}
+        style={{ margin: "26px 22px 0", display: "flex", alignItems: "center", gap: "12px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
+      >
+        <div
+          style={{ width: "38px", height: "38px", flex: "none", borderRadius: "13px", background: "#EFEDF9", display: "flex", alignItems: "center", justifyContent: "center" }}
+        >
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#4A3F8A"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M4 5a2 2 0 0 1 2-2h9l5 5v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z" />
+            <path d="M14 3v6h6" />
+            <path d="M8 13h8" />
+            <path d="M8 17h5" />
+          </svg>
+        </div>
+        <div style={{ flex: "1", minWidth: "0" }}>
+          <div
+            style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#3A3550" }}
+          >
+            {v.reglagesGuideTitre}
+          </div>
+          <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.4", marginTop: "1px" }}>
+            {v.reglagesGuideSous}
+          </div>
+        </div>
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#C8C3D6"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ flex: "none" }}
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </div>
     </>
   );
 }
