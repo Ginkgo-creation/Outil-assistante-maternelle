@@ -1112,7 +1112,12 @@ ne pas défaire :
   maintenant un fond `#FBFAFE`, et les « — » des trois colonnes disaient déjà
   que le mois est vide.
 
-**La suite 24 mesure tout cela dans le navigateur, pas dans le code source.**
+**La suite 24 mesure tout cela dans le navigateur, pas dans le code source**, sur
+vingt-cinq surfaces — les surcouches comprises : choix de la semaine, feuille de
+signature, écran d'ouverture, saisie du registre. Deux restent hors de portée
+d'un test et sont à vérifier à la main si on y touche : la visionneuse de
+photos, qui demande une image dans IndexedDB, et le garde-fou de rendu, qui
+demande une erreur de rendu.
 Une couleur ne se juge que devant son fond, et le fond vient souvent d'un
 ancêtre, parfois translucide, souvent en dégradé. Deux angles morts sont traités
 et vérifiés par des témoins : `backgroundColor` renvoie « transparent » sur un
@@ -1256,7 +1261,7 @@ sans rien demander à l'utilisatrice (`skipWaiting` + `clients.claim`).
 npm test
 ```
 
-Vingt-cinq suites, **1 140 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-cinq suites, **1 146 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

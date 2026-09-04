@@ -12,6 +12,13 @@
 //
 // Le seuil suit la règle : 4,5:1 pour le texte courant, 3:1 pour le grand texte
 // (24 px, ou 18,66 px en gras).
+//
+// ⚠️ **Deux surfaces restent hors de portée d'ici**, et c'est assumé : la
+// visionneuse de photos demande une image dans IndexedDB, et le garde-fou de
+// rendu (`screens/GardeFou.jsx`) demande une erreur de rendu. Leurs couleurs
+// sont écrites en dur dans leur propre fichier et ne dépendent d'aucun modèle
+// de vue — mais elles ne sont pas mesurées ici. À vérifier à la main si on y
+// touche.
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 const URL = URL_APP;
@@ -43,6 +50,12 @@ const ECRANS = {
   'rappels': ecran('rappels'),
   'reglages': ecran('reglages'),
   'premier-lancement': { ...S(), onboarded: false },
+  // Les surcouches : elles couvrent l'écran et portent leur propre texte, donc
+  // leur propre contraste. Les oublier laissait cinq surfaces non mesurées.
+  'choix-semaine': ecran('saisie', { pickerOpen: true, pickerMonth: '2026-06' }),
+  'signature': ecran('fiche', { selChild: 'lea', signature: { idEnfant: 'lea', index: 0, code: 'photo' }, signatureNom: 'Marc Moreau', signatureVide: true }),
+  'ouverture': { ...S(), onboarded: true, screen: 'dashboard', splash: true, splashMsg: 0 },
+  'registre': ecran('observations', { obsTab: 'journee', soinBrouillon: { idEnfant: 'lea', date: '2026-06-15', heure: '14:30', medicament: 'Doliprane', dosage: '2,5 ml', motif: 'Fièvre', par: 'Nadia', ordonnance: true } }),
 };
 
 let ko = 0;
