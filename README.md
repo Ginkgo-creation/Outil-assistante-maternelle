@@ -38,12 +38,13 @@ modifications de code s'appliquent immédiatement, sans recharger la page.
 ```bash
 npm run build      # génère le dossier dist/
 npm run preview    # sert dist/ en local pour vérifier avant mise en ligne
+npm run illustrations  # convertit en WebP les images de l’écran d’ouverture
 ```
 
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-six suites, 1 215 contrôles, environ 13 min
+npm test              # vingt-six suites, 1 235 contrôles, environ 13 min
 npm test -- 07        # une seule suite
 ```
 

@@ -37,3 +37,8 @@ desktop.ini
 
 # Captures et téléchargements produits par npm test
 tests/captures/
+
+# Originaux des illustrations de l'écran d'accueil : `npm run illustrations`
+# y range le PNG ou le JPEG de départ après l'avoir converti en WebP. Utile
+# pour refaire une conversion, inutile dans le dépôt (plusieurs Mo).
+src/assets/accueil/originaux/

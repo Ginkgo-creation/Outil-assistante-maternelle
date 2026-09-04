@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "watch": "vite build --watch",
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "illustrations": "node tools/illustrations.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

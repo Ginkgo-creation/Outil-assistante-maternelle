@@ -30,22 +30,40 @@ export const MESSAGES_ACCUEIL = [
 /**
  * Illustrations de l'écran d'accueil, tirées au sort à chaque ouverture.
  *
- * Elles sont composées pour cet usage : les enfants et les animaux occupent la
- * moitié basse, la moitié haute est un aplat crème (#FDF6E3) où vient se poser
- * le message. L'image est donc ancrée en bas de l'écran, et le texte au-dessus.
+ * ⚠️ **Pour en ajouter une : la déposer dans `src/assets/accueil/`. C'est
+ * tout.** Le dossier est lu au moment de la construction (`import.meta.glob`
+ * de Vite, qui produit des imports statiques : aucune dépendance à
+ * l'exécution, aucun appel réseau). Il n'y a plus d'import ni de tableau à
+ * tenir à jour — c'était deux endroits de plus à ne pas oublier.
  *
- * Format : WebP 1024 px (66 à 82 Ko pièce, contre 156 à 177 Ko pour les JPEG
- * d'origine en 1264 px). Vite s'occupe de leur donner une URL finale.
+ * Les noms sont triés, donc l'ordre est stable d'une construction à l'autre.
+ * `state.splashImg` ne garde qu'un index, et il est transitoire (§5.2 ter) :
+ * ajouter ou retirer une illustration ne peut pas laisser un index invalide
+ * dans une sauvegarde.
  *
- * Pour en ajouter une : la déposer dans src/assets/accueil/, l'importer ici et
- * l'ajouter au tableau. Rien d'autre à modifier. Veiller à ce que la moitié
- * haute reste dégagée, sans quoi le texte deviendrait illisible.
+ * **Ce que doit respecter une illustration :**
+ *
+ *  · elle est **carrée**, et ancrée en BAS de l'écran ;
+ *  · ce qui compte — enfants, animaux — est dans sa **moitié basse** : sur un
+ *    écran court, c'est le haut qui est rogné ;
+ *  · son **bord supérieur** est clair, un fondu court le raccorde au fond de
+ *    l'écran (`FOND_ACCUEIL`). Le texte, lui, ne recouvre jamais l'image : il
+ *    occupe l'espace laissé libre au-dessus.
+ *
+ * Format conseillé : **WebP, 1024 px** (66 à 82 Ko pièce, contre 156 à 177 Ko
+ * pour les JPEG d'origine en 1264 px). `npm run illustrations` convertit les
+ * PNG et JPEG déposés dans le dossier. Les autres formats fonctionnent aussi,
+ * ils pèsent seulement plus lourd.
  */
-import illustration1 from '../assets/accueil/illustration-1.webp';
-import illustration2 from '../assets/accueil/illustration-2.webp';
-import illustration3 from '../assets/accueil/illustration-3.webp';
+const fichiers = import.meta.glob('../assets/accueil/*.{webp,png,jpg,jpeg,avif}', {
+  eager: true,
+  import: 'default',
+});
 
-export const ILLUSTRATIONS_ACCUEIL = [illustration1, illustration2, illustration3];
+export const ILLUSTRATIONS_ACCUEIL = Object.keys(fichiers)
+  // Tri « naturel » : illustration-2 avant illustration-10.
+  .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }))
+  .map((chemin) => fichiers[chemin]);
 
 /** Fond de l'écran d'accueil : la teinte du haut des illustrations, pour que
  *  le raccord entre l'image et le reste de l'écran ne se voie pas. */

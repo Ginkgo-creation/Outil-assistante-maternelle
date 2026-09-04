@@ -15,14 +15,18 @@ développement : c'est ce qui est déployé qui est vérifié.
 
 ## Ce que couvre chaque suite
 
+Les nombres de la colonne « Contrôles » sont indicatifs : ils bougent à chaque
+ajout et le compte exact est celui que `npm test` affiche. La suite 9 ne compte
+pas en contrôles mais en écrans comparés.
+
 | Suite | Sujet | Contrôles |
 | --- | --- | --- |
 | `01-contrat.mjs` | horaires → heures/jours par semaine, et surtout : aucun montant ne bouge tant que les horaires ne sont pas touchés (§5.1 bis) | 24 |
 | `02-activites.mjs` | cahier de vie : création, catégories, tri, suppression | 34 |
-| `03-photos.mjs` | photos en IndexedDB, jamais dans `localStorage` ; sauvegarde `.zip` et restauration des anciennes `.json` (§5.2 quinquies) | 41 |
+| `03-photos.mjs` | photos en IndexedDB, jamais dans `localStorage` ; sauvegarde `.zip` et restauration des anciennes `.json` (§5.2 quinquies) | 47 |
 | `04-cahier.mjs` | cahier imprimable : fenêtre ouverte avant l'`await`, images en URL d'objet, échappement du texte saisi | 27 |
 | `05-filtre-periode.mjs` | filtre de période : liste affichée et cahier imprimé, jamais désaccordés | 34 |
-| `06-accueil.mjs` | écran d'accueil du lancement, prénom de l'assistante maternelle | 28 |
+| `06-accueil.mjs` | écran d'accueil du lancement, prénom de l'assistante maternelle, et chaque illustration du dossier (carrée, décodable, ≤ 1024 px) | 35 |
 | `07-autorisation-photo.mjs` | texte figé à la signature, deux emplacements fixes, exemplaire papier, noms des parents (§5.2 septies, §5.2 octies) | 77 |
 | `08-sections-fiche.mjs` | sections repliables : défauts, résumés, mémorisation, renvoi depuis le cahier (§5.2 decies) | 29 |
 | `09-fidelite-origine.mjs` | comparaison écran par écran avec `Outil assistante maternelle - v8.html` | 21 écrans |
@@ -40,7 +44,7 @@ développement : c'est ce qui est déployé qui est vérifié.
 | `21-vue-journee.mjs` | repérage d'une date dans les semaines, respect du cycle, simultanéité et capacité (§5.2 quindecies) | 59 |
 | `22-planning-conges.mjs` | règle du 1ᵉʳ mars, jours ouvrables, note écrite, rien dans la saisie (§5.2 sexdecies) | 76 |
 | `23-rappels-echeances.mjs` | aucun rappel sans date renseignée, seuils, ordre de conséquence, échéances libres (§5.2 septdecies) | 63 |
-| `24-contraste.mjs` | contraste de chaque texte devant son fond réel, sur 21 écrans : dégradés, opacités et emoji compris (§5.8) | 36 |
+| `24-contraste.mjs` | contraste de chaque texte devant son fond réel, sur 25 écrans et surcouches : dégradés, opacités et emoji compris (§5.8) | 37 |
 | `25-annee-et-hors-ligne.mjs` | l’année de l’accueil concorde au centime avec le récap annuel ; l’application s’ouvre réseau coupé (§5.9, §5.10) | 44 |
 | `26-guide.mjs` | le guide ne recopie aucun montant, ses repères sont tous résolus, ses mentions légales sont citées (§5.11) | 62 |
 

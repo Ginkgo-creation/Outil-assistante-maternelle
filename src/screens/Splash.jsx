@@ -7,9 +7,16 @@ import { css } from '../lib/css.js';
  * qu'on appuie dessus. Les animations sont dans src/styles/global.css.
  *
  * Mise en page : l'illustration est ancrée en BAS, à la largeur de l'écran, et
- * le message occupe l'espace laissé libre au-dessus. Les illustrations sont
- * composées ainsi — enfants en bas, aplat crème en haut. Un dégradé recouvre le
- * haut de l'image pour que son bord supérieur ne se voie pas.
+ * le message occupe l'espace laissé libre au-dessus. **Le texte ne recouvre
+ * donc jamais l'image** — c'est la colonne flexible qui les sépare, et le
+ * chevauchement est structurellement impossible.
+ *
+ * Un fondu court raccorde le bord supérieur de l'image au fond de l'écran.
+ * ⚠️ Il faisait 42 % de la hauteur de l'image, ce qui délavait presque la
+ * moitié de l'illustration — invisible sur les trois premières, dont le haut
+ * est un aplat crème de la même couleur que le fond, mais très visible dès
+ * qu'une illustration porte un décor jusqu'en haut (un ciel, une cime). Il ne
+ * fait plus que masquer le bord, ce qui est son seul travail.
  *
  * `object-fit: cover` ancré en bas : sur un écran court, c'est le haut de
  * l'image (vide) qui est rogné, jamais les enfants.
@@ -63,7 +70,7 @@ export default function Splash({ v }) {
         />
         {/* fondu vers le fond : masque le bord haut de l'image */}
         <div
-          style={css('position:absolute;left:0;right:0;top:0;height:42%;'
+          style={css('position:absolute;left:0;right:0;top:0;height:16%;'
             + 'background:linear-gradient(to bottom,' + v.splashFond + ' 0%,' + v.splashFond + '00 100%);')}
         />
       </div>

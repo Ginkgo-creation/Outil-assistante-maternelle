@@ -1,6 +1,8 @@
 // Vérifie l'écran d'accueil du lancement et le champ « prénom » des Réglages.
 import { chromium } from 'playwright';
-import { URL_APP, SRC } from './lib/env.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { URL_APP, SRC, RACINE } from './lib/env.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -158,9 +160,69 @@ console.log('\n--- 7. Illustration');
   await ctx.close();
 }
 
-// ---------- 8. rotation des illustrations ----------
-console.log('\n--- 8. Rotation');
+// ---------- 8. les illustrations du dossier ----------
+//
+// ⚠️ La liste n'est plus écrite dans le code : `src/data/accueil.js` lit le
+// dossier au moment de la construction. La suite fait donc de même, et vérifie
+// que le dossier ne contient rien qui ferait mauvaise figure à l'écran.
+console.log('\n--- 8. Les illustrations du dossier');
 {
+  const DOSSIER = path.join(RACINE, 'src', 'assets', 'accueil');
+  const fichiers = fs.readdirSync(DOSSIER, { withFileTypes: true })
+    .filter((e) => e.isFile() && /\.(webp|png|jpe?g|avif)$/i.test(e.name))
+    .map((e) => e.name)
+    .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+
+  ok('le dossier contient au moins trois illustrations', fichiers.length >= 3,
+    fichiers.length + ' : ' + fichiers.join(', '));
+
+  // Chaque fichier est mesuré par le NAVIGATEUR : il sait décoder tous les
+  // formats, là où lire les en-têtes demanderait un analyseur par variante
+  // (VP8X, VP8 simple, PNG…).
+  const { ctx, page } = await ouvre(base());
+  for (const nom of fichiers) {
+    const octets = fs.readFileSync(path.join(DOSSIER, nom));
+    const ext = nom.split('.').pop().toLowerCase();
+    const mime = ext === 'jpg' ? 'jpeg' : ext;
+    const dim = await page.evaluate(async (src) => {
+      try {
+        const i = await new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = () => rej(new Error('illisible'));
+          im.src = src;
+        });
+        return { l: i.naturalWidth, h: i.naturalHeight };
+      } catch (e) { return null; }
+    }, 'data:image/' + mime + ';base64,' + octets.toString('base64'));
+
+    const carre = dim && Math.abs(dim.l - dim.h) <= 1;
+    const taille = dim && dim.l <= 1024 && dim.h <= 1024;
+    ok(nom + ' se décode, carrée, au plus 1024 px', !!dim && carre && taille,
+      (dim ? dim.l + '×' + dim.h : 'illisible') + ' · ' + Math.round(octets.length / 1024) + ' Ko');
+    // Pas une erreur : un poids élevé se voit sur une ouverture en 4G, et la
+    // conversion est à un `npm run illustrations` d'ici.
+    if (octets.length > 200 * 1024) {
+      console.log('      ℹ️ ' + nom + ' pèse ' + Math.round(octets.length / 1024)
+        + ' Ko : `npm run illustrations` la convertirait en WebP.');
+    }
+  }
+  await ctx.close();
+}
+
+// ---------- 9. le tirage au sort ----------
+//
+// On ne vérifie plus que TOUTES les illustrations sortent : avec huit images,
+// seize lancements n'y suffiraient plus statistiquement, et le test échouerait
+// une fois de temps en temps sans que rien ne soit cassé. On vérifie ce qui
+// compte : que le tirage change, et qu'il ne sort jamais du dossier.
+console.log('\n--- 9. Le tirage au sort');
+{
+  const DOSSIER = path.join(RACINE, 'src', 'assets', 'accueil');
+  const attendues = fs.readdirSync(DOSSIER)
+    .filter((n) => /\.(webp|png|jpe?g|avif)$/i.test(n))
+    .map((n) => n.replace(/\.[^.]+$/, ''));
+
   const vues = new Set();
   for (let i = 0; i < 16; i++) {
     const { page, ctx } = await ouvre(base());
@@ -171,7 +233,12 @@ console.log('\n--- 8. Rotation');
     if (src) vues.add(src);
     await ctx.close();
   }
-  ok('les trois illustrations apparaissent sur 16 lancements', vues.size === 3, vues.size + ' distinctes');
+  ok('plusieurs illustrations différentes sortent sur 16 lancements',
+    vues.size >= Math.min(3, attendues.length), vues.size + ' distinctes');
+  // Vite ajoute une empreinte au nom : « illustration-2-BRqMxcga.webp ».
+  const inconnues = [...vues].filter((v) => !attendues.some((a) => v.startsWith(a + '-')));
+  ok('et toutes viennent du dossier des illustrations', inconnues.length === 0,
+    inconnues.join(', '));
   console.log('   ' + [...vues].join('\n   '));
 }
 

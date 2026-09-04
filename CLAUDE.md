@@ -509,13 +509,43 @@ Rien ici ne change un montant : ce sont des avertissements.
   sont retirés par `saveToStorage` avant écriture, et supprimés des données
   relues par `loadFromStorage`. Sans cela ils encombreraient le fichier de
   sauvegarde `.json` et provoqueraient une écriture à chaque ouverture.
-- **Illustrations** (`src/assets/accueil/`, WebP 1024 px, 66 à 82 Ko pièce) :
-  l'une des trois est tirée au sort à chaque ouverture, en même temps que le
-  message. Elles sont composées pour cet usage — enfants en bas, aplat crème
-  (`FOND_ACCUEIL`, #FDF6E3) en haut — d'où la mise en page : image ancrée en bas,
-  texte dans la zone dégagée. Pour en ajouter une : la déposer dans ce dossier,
-  l'importer dans `data/accueil.js` et l'ajouter au tableau ; veiller à ce que sa
-  moitié haute reste dégagée, sans quoi le texte deviendrait illisible.
+- **Illustrations** (`src/assets/accueil/`) : l'une d'elles est tirée au sort à
+  chaque ouverture, en même temps que le message. L'image est ancrée en bas de
+  l'écran, le texte occupe l'espace laissé libre au-dessus — **le texte ne
+  recouvre donc jamais l'illustration**, la colonne flexible les sépare et le
+  chevauchement est structurellement impossible.
+
+  ⚠️ **Pour en ajouter une : la déposer dans le dossier. C'est tout.** La liste
+  n'est plus écrite dans le code : `data/accueil.js` lit le dossier à la
+  construction (`import.meta.glob`, qui produit des imports statiques — aucune
+  dépendance à l'exécution). Il n'y a plus d'import ni de tableau à tenir à
+  jour, c'étaient deux endroits de plus à ne pas oublier.
+
+  Ce qu'une illustration doit respecter : être **carrée** ; porter dans sa
+  **moitié basse** ce qui compte, puisque c'est le haut qui est rogné sur un
+  écran court ; avoir un **bord supérieur clair**, qu'un fondu court raccorde au
+  fond de l'écran.
+
+  ⚠️ **Le fondu faisait 42 % de la hauteur de l'image** et en délavait donc
+  presque la moitié. C'était invisible sur les trois premières, dont le haut est
+  un aplat crème de la même couleur que le fond — mais très visible dès qu'une
+  illustration porte un décor jusqu'en haut, un ciel ou une cime. Il fait
+  désormais 16 % : il masque le bord, ce qui est son seul travail.
+
+  `npm run illustrations` (`tools/illustrations.mjs`) convertit en WebP 1024 px
+  les PNG et JPEG déposés dans le dossier, et range les originaux dans
+  `originaux/` (ignoré par Git). Une image engendrée fait couramment 1 à 2 Mo
+  en PNG pour 70 Ko en WebP, et l'application s'ouvre parfois en 4G. La
+  conversion se fait dans le navigateur de Playwright, déjà installé pour les
+  suites : **aucune dépendance nouvelle**, le même raisonnement que
+  `lib/image.js` pour les photos des enfants.
+
+  La suite 6 mesure chaque fichier du dossier — décodable, carré, au plus
+  1024 px — et signale ceux qui pèsent plus de 200 Ko. Elle ne vérifie plus que
+  *toutes* les illustrations sortent sur seize lancements : au-delà de quatre
+  images, cela échouerait de temps en temps sans que rien ne soit cassé. Elle
+  vérifie ce qui compte : que le tirage change, et qu'il ne sort jamais du
+  dossier.
 - **Cadre carré, colonne flexible.** Le cadre de l'image a le ratio de l'image :
   rien n'est rogné sur les côtés, où se trouvent des enfants. Sur un écran court,
   `max-height` l'aplatit et `object-fit: cover` rogne alors le HAUT — la partie
@@ -1343,7 +1373,7 @@ Ajouter une section ne doit pas diluer ces phrases.
 npm test
 ```
 
-Vingt-six suites, **1 215 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-six suites, **1 235 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
