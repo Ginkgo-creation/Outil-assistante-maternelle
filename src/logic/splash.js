@@ -12,7 +12,7 @@
  * `Math.random()` là-bas ferait changer le message plusieurs fois par seconde.
  */
 
-import { MESSAGES_ACCUEIL, ILLUSTRATIONS_ACCUEIL, SPLASH_DUREE, SPLASH_FONDU } from '../data/accueil.js';
+import { ILLUSTRATIONS_ACCUEIL, SPLASH_DUREE, SPLASH_FONDU } from '../data/accueil.js';
 
 export default {
   startSplash() {
@@ -21,7 +21,8 @@ export default {
       splashLeaving: false,
       // Message ET illustration sont tirés au sort ici, une seule fois, pour la
       // même raison : le modèle de vue est recalculé à chaque rendu.
-      splashMsg: Math.floor(Math.random() * MESSAGES_ACCUEIL.length),
+      // Sur l’assortiment du thème, messages de saison compris (§5.12).
+      splashMsg: Math.floor(Math.random() * this.messagesAccueil().length),
       splashImg: Math.floor(Math.random() * ILLUSTRATIONS_ACCUEIL.length),
     });
     this._splashT1 = setTimeout(() => this.setState({ splashLeaving: true }), Math.max(0, SPLASH_DUREE - SPLASH_FONDU));

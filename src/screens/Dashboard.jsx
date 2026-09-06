@@ -68,12 +68,20 @@ export default function Dashboard({ v }) {
         <>
           {/* period selector */}
           <div
-            style={{ margin: "16px 22px 0", display: "flex", background: "#E3EBE2", borderRadius: "14px", padding: "4px", gap: "3px" }}
+            style={{ margin: "16px 22px 0", display: "flex", background: v.themeFondCreux, borderRadius: "14px", padding: "4px", gap: "3px" }}
           >
             <div onClick={v.setPeriodWeek} style={css(v.segWeekStyle)}>Semaine</div>
             <div onClick={v.setPeriodMonth} style={css(v.segMonthStyle)}>Mois</div>
             <div onClick={v.setPeriodYear} style={css(v.segYearStyle)}>Année</div>
           </div>
+          {/* note de saison, discrète : elle ne doit pas concurrencer les
+              montants qui suivent (§5.12) */}
+          {v.themeBandeauShow ? (
+            <div style={css(v.themeBandeauStyle)}>
+              <span style={{ flex: "none", fontSize: "16px", lineHeight: "1" }}>{v.themeEmoji}</span>
+              <span style={css(v.themeBandeauTexte)}>{v.themeBandeau}</span>
+            </div>
+          ) : null}
           {/* hero total */}
           <div
             style={{ margin: "14px 22px 0", borderRadius: "26px", background: "linear-gradient(150deg,#5FA98C,#7FB6CC)", padding: "22px", color: "#221F33", position: "relative", overflow: "hidden", boxShadow: "0 16px 30px -14px rgba(124,131,219,.6)" }}

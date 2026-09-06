@@ -25,6 +25,7 @@ const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
 const { SECTIONS_GUIDE } = await import(SRC + '/data/guide.js');
+const { THEMES, THEME_NEUTRE } = await import(SRC + '/data/themes.js');
 const S = () => JSON.parse(JSON.stringify(initialState));
 const ecran = (screen, extra = {}) => ({ ...S(), onboarded: true, screen, ...extra });
 
@@ -60,6 +61,16 @@ const ECRANS = {
   'signature': ecran('fiche', { selChild: 'lea', signature: { idEnfant: 'lea', index: 0, code: 'photo' }, signatureNom: 'Marc Moreau', signatureVide: true }),
   'ouverture': { ...S(), onboarded: true, screen: 'dashboard', splash: true, splashMsg: 0 },
   'registre': ecran('observations', { obsTab: 'journee', soinBrouillon: { idEnfant: 'lea', date: '2026-06-15', heure: '14:30', medicament: 'Doliprane', dosage: '2,5 ml', motif: 'Fièvre', par: 'Nadia', ordonnance: true } }),
+  // ⚠️ **Chaque thème de saison est mesuré.** Un thème ne change que des fonds
+  // (§5.12), mais un fond plus sombre ferait passer une encre sous le seuil sans
+  // que rien ne le dise. C'est la garantie qui rend les thèmes sûrs : en ajouter
+  // un qui assombrit le fond fait échouer les tests.
+  ...Object.fromEntries([...THEMES, THEME_NEUTRE].map((t) => [
+    'theme-' + t.code, ecran('dashboard', { theme: t.code }),
+  ])),
+  // Les Réglages portent la liste des thèmes, donc beaucoup de petit texte sur
+  // des pastilles teintées.
+  'reglages-themes': ecran('reglages', { theme: 'halloween' }),
 };
 
 let ko = 0;

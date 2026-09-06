@@ -83,6 +83,7 @@ export default {
         // Échéances libres : ajoutées après coup.
         if (!Array.isArray(data.echeances)) data.echeances = [];
         if (!data.guideSections || typeof data.guideSections !== 'object') data.guideSections = {};
+        if (typeof data.theme !== 'string' || !data.theme) data.theme = 'auto';
         // Identité professionnelle : ajoutée après coup, vide par défaut.
         if (data.amNomFamille == null) data.amNomFamille = '';
         if (data.amAdresse == null) data.amAdresse = '';

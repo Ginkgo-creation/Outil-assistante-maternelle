@@ -8,9 +8,7 @@
  *  - sinon → « Bon retour ».
  */
 
-import {
-  MESSAGES_ACCUEIL, ILLUSTRATIONS_ACCUEIL, FOND_ACCUEIL, SPLASH_FONDU,
-} from '../../data/accueil.js';
+import { ILLUSTRATIONS_ACCUEIL, SPLASH_FONDU } from '../../data/accueil.js';
 
 export function splashVals(app, base) {
   const { st } = base;
@@ -24,10 +22,18 @@ export function splashVals(app, base) {
     // il faut une animation CSS (voir styles/global.css).
     splashClass: 'am-splash' + (st.splashLeaving ? ' am-splash-part' : ''),
     splashFonduMs: SPLASH_FONDU,
-    splashFond: FOND_ACCUEIL,
+    // La teinte vient du thème (§5.12). Hors saison, c'est celle d'origine.
+    splashFond: app.theme().fondAccueil,
     splashSalutation: nom ? salutation + ',' : salutation,
     splashNom: nom,
-    splashMessage: MESSAGES_ACCUEIL[st.splashMsg % MESSAGES_ACCUEIL.length] || MESSAGES_ACCUEIL[0],
+    // ⚠️ Le tirage se fait sur le MÊME assortiment que dans `startSplash` :
+    // les messages de saison s'ajoutent aux messages généraux, et l'index
+    // rangé dans l'état doit porter sur la liste complète, sinon les messages
+    // de saison ne sortiraient jamais.
+    splashMessage: (() => {
+      const pool = app.messagesAccueil();
+      return pool[st.splashMsg % pool.length] || pool[0];
+    })(),
     splashImage: ILLUSTRATIONS_ACCUEIL[(st.splashImg || 0) % ILLUSTRATIONS_ACCUEIL.length],
     splashDismiss: () => app.dismissSplash(),
   };

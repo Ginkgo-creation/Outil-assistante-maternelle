@@ -1352,6 +1352,113 @@ Ajouter une section ne doit pas diluer ces phrases.
   travail. **Retirer une citation demande de retirer son contrôle** — donc de
   le faire exprès.
 
+### 5.12 Thèmes de saison — `src/data/themes.js`, `src/logic/themes.js`
+
+L'application prend l'air de la saison : Noël, les vacances d'hiver, le
+carnaval, Pâques, l'été, la rentrée, Halloween. Le réglage par défaut est
+`auto` — le thème suit la date — et les Réglages permettent d'en fixer un si la
+saison ne convient pas, ou de revenir à l'aspect habituel.
+
+⚠️ **Ce qu'un thème change, et ce qu'il ne change JAMAIS.** Il ne fournit que
+des **fonds** et du **décor** : la teinte du fond de l'application, celle des
+pistes en creux, celle de l'écran d'ouverture, un petit motif de quatre
+pictogrammes, deux ou trois messages de saison, un bandeau discret sur
+l'accueil. Il ne touche pas :
+
+- aux **encres** (§5.8) — un texte reste lisible en décembre comme en juin ;
+- aux **couleurs de sens** : rouge = alerte, vert = à jour, orange = à
+  vérifier. Un thème qui repeindrait une alerte en vert serait dangereux ;
+- aux **pastilles des enfants**, qui sont des données (§5.2 quinquies) ;
+- à **aucun montant**.
+
+**Trois contrôles rendent cette limite exécutoire**, et c'est ce qui rend les
+thèmes sûrs plutôt que risqués :
+
+1. ⚠️ **La suite 24 mesure le contraste sur CHAQUE thème**, dans le navigateur.
+   Un fond de thème plus sombre ferait passer une encre sous 4,5:1 sans que
+   rien ne le dise : ajouter un tel thème fait désormais échouer les tests.
+2. **La suite 27 vérifie la liste des champs autorisés** d'un thème. Un thème
+   qui voudrait repeindre un texte devrait ajouter un champ, et le contrôle
+   tomberait.
+3. **Elle compare aussi le salaire du mois d'un thème à l'autre** : identique
+   sur les huit.
+
+Les teintes ont été choisies par mesure, pas au jugé : les fonds tiennent
+4,88:1 au pire (`#6B6580` sur le carnaval), les creux 4,62:1. `fondCreux` vaut
+le fond assombri de **2,5 %** — à 4 %, quatre thèmes passaient sous le seuil.
+Sans lui, la piste du sélecteur Semaine/Mois/Année restait verdâtre sur un fond
+chaud et trahissait un thème appliqué à moitié.
+
+**Le calendrier.**
+
+| Thème | Fenêtre | Note |
+| --- | --- | --- |
+| Carnaval | 10 j avant → 2 j après Mardi gras | **mobile** |
+| Pâques | 24 j avant → lundi de Pâques | **mobile** |
+| Rentrée | 1ᵉʳ → 7 septembre | |
+| Halloween | 15 octobre → 1ᵉʳ novembre | |
+| Noël | 1ᵉʳ → 26 décembre | |
+| Vacances d'hiver | 1ᵉʳ février → 8 mars | large, les trois zones |
+| Vacances d'été | 5 juillet → 31 août | |
+
+⚠️ **L'ordre de `THEMES` EST la priorité** : le premier dont la fenêtre contient
+la date gagne. La règle est qu'un événement daté prime sur une saison — le
+carnaval tombe en pleines vacances d'hiver et doit passer devant. Déplacer une
+entrée dans la liste change donc le comportement, ce n'est pas de la mise en
+forme.
+
+⚠️ **La rentrée commence le 1ᵉʳ septembre, l'été s'arrête le 31 août.** Une
+rentrée pendant les vacances n'aurait aucun sens ; la suite 27 vérifie que les
+deux fenêtres ne se recouvrent sur aucune des trois prochaines années.
+
+⚠️ **Pâques est calculée** (algorithme de Meeus / Jones / Butcher), et le Mardi
+gras s'en déduit à 47 jours. Ces deux dates commandent deux thèmes : une erreur
+d'un jour les décalerait tous les deux. La suite 27 les vérifie sur 2024 à 2030,
+et contrôle en plus que Pâques tombe un dimanche et le Mardi gras un mardi.
+
+⚠️ **Les bornes se jugent à minuit, en heure LOCALE.** Une fenêtre qui commence
+le 1ᵉʳ décembre doit s'ouvrir le 1ᵉʳ décembre pour l'utilisatrice, pas la veille
+au soir — le même piège que les transmissions (§5.2 undecies) et le nom des
+sauvegardes (§5.2 quinquies). Quatre contrôles encadrent les bornes de Noël à la
+minute.
+
+⚠️ **Les fenêtres des vacances sont APPROXIMATIVES, et c'est un choix.** Les
+vacances scolaires françaises dépendent de la zone (A, B, C) et changent chaque
+année. Les inscrire exactement demanderait un réglage de zone et un tableau à
+compléter chaque année, comme les barèmes (§5.1 quater) — pour de la décoration.
+Un thème qui se trompe de trois jours ne gêne personne ; un tableau périmé, si :
+plus aucun thème ne sortirait, sans que rien ne le signale. C'est une ambiance,
+pas un calendrier, et l'écran le dit.
+
+**Environ la moitié de l'année n'a pas de thème** — mi-janvier, mai, juin,
+septembre, novembre. Ce n'est pas un manque : c'est l'application telle qu'elle
+a toujours été.
+
+⚠️ **`messagesAccueil()` vit dans `logic/themes.js`, et les messages dans
+`src/data/messages.js` et non dans `data/accueil.js`.** Ce n'est pas cosmétique :
+`data/accueil.js` importe les illustrations, donc tout module qui le charge
+devient inutilisable hors navigateur — or le calendrier des thèmes est
+justement ce qu'on veut vérifier sans écran. Les mots d'un côté, les images de
+l'autre. `data/accueil.js` réexporte `MESSAGES_ACCUEIL` pour ne rien casser.
+
+⚠️ **Les messages de saison s'AJOUTENT aux messages généraux**, et le tirage
+porte sur l'assortiment complet — `startSplash` et le modèle de vue appellent
+tous deux `messagesAccueil()`. Si l'index était tiré sur les seuls messages
+généraux, les vœux de saison ne sortiraient jamais. Deux ou trois messages de
+Noël contre dix généraux : on tombe sur un vœu environ une ouverture sur
+quatre, assez pour faire plaisir, pas assez pour lasser au bout de trois
+semaines.
+
+- `state.theme` vaut `'auto'` (défaut) ou le code d'un thème, et il est
+  **enregistré** : un choix explicite survit au rechargement.
+- **Un code inconnu retombe sur l'automatique**, pas sur une page blanche : un
+  thème retiré d'une version à l'autre ne doit rien casser.
+- Les Réglages annoncent, pour chaque thème, sa prochaine fenêtre — et pour
+  l'automatique, ce qu'il applique en ce moment.
+- Pour ajouter un thème : une entrée dans `THEMES`, à la bonne place dans
+  l'ordre de priorité. Vérifier les teintes avec la suite 27, qui échouera
+  d'elle-même si elles sont trop sombres.
+
 ## 6. Pour intervenir
 
 | Besoin | Où aller |
@@ -1362,6 +1469,7 @@ Ajouter une section ne doit pas diluer ces phrases.
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Toucher à la vue « année » de l'accueil | `aggAnnee` dans `src/logic/paie.js` — lire §5.9, jamais de projection |
 | Toucher au cache hors ligne | `public/sw.js` — lire §5.10, ne pas inverser les deux règles |
+| Ajouter un thème de saison ou changer une date | `src/data/themes.js` — lire §5.12 : l'ordre est la priorité, les fonds sont mesurés |
 | Compléter le guide ou une mention légale | `src/data/guide.js` — lire §5.11 : aucun montant recopié, des repères |
 | Retoucher un export Excel / Word | `src/lib/ooxml.js` — lire §5.7 : aucune suite ne le couvre, ouvrir le fichier produit |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
@@ -1390,7 +1498,7 @@ Ajouter une section ne doit pas diluer ces phrases.
 npm test
 ```
 
-Vingt-six suites, **1 235 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-sept suites, **1 358 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

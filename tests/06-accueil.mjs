@@ -6,7 +6,17 @@ import { URL_APP, SRC, RACINE } from './lib/env.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
-const base = (extra = {}) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarded: true, screen: 'dashboard', ...extra });
+// ⚠️ **Le thème est fixé à « neutre ».** Un thème de saison ajoute un motif de
+// pictogrammes sous le message et des vœux à l'assortiment (§5.12) : sans
+// l'épingler, cette suite mesurerait autre chose selon le jour où on la lance,
+// et tomberait chaque décembre. Le décor de saison est vérifié par la suite 27.
+const base = (extra = {}) => ({
+  ...JSON.parse(JSON.stringify(initialState)),
+  onboarded: true,
+  screen: 'dashboard',
+  theme: 'neutre',
+  ...extra,
+});
 
 const browser = await chromium.launch();
 let ko = 0;
@@ -160,7 +170,12 @@ console.log('\n--- 7. Illustration');
   ok('cadre carré : aucun rognage latéral', img && img.cadreCarre);
   ok('pleine largeur, ancrée en bas', img && img.pleineLargeur && img.ancreeEnBas);
   ok('le texte ne chevauche jamais l\'image', img && img.texteAuDessus);
-  ok('plus aucun emoji de décor', !/[\u{1F300}-\u{1FAFF}]/u.test(await texteSplash(page)), JSON.stringify(await texteSplash(page)));
+  // Hors saison seulement : le motif d'un thème EST fait de pictogrammes, et
+  // c'est voulu (§5.12). Ce contrôle garde l'écran d'ouverture d'origine, celui
+  // où les emoji avaient été remplacés par des illustrations.
+  ok('aucun emoji de décor hors saison',
+    !/[\u{1F300}-\u{1FAFF}]/u.test(await texteSplash(page)),
+    JSON.stringify(await texteSplash(page)));
   ok('aucune erreur console', errs.length === 0, errs.slice(0, 2).join(' | '));
   await ctx.close();
 }

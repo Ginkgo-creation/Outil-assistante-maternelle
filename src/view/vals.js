@@ -25,6 +25,7 @@ import { journeeVals } from './parts/journee.js';
 import { planningVals } from './parts/planning.js';
 import { rappelsVals } from './parts/rappels.js';
 import { guideVals } from './parts/guide.js';
+import { themesVals } from './parts/themes.js';
 import { enfantsVals } from './parts/enfants.js';
 import { ficheVals } from './parts/fiche.js';
 import { observationsVals } from './parts/observations.js';
@@ -65,6 +66,7 @@ export function buildVals(app) {
     ...planningVals(app, base),
     ...rappelsVals(app, base),
     ...guideVals(app, base),
+    ...themesVals(app, base),
     ...enfantsVals(app, base),
     ...ficheVals(app, base),
     ...observationsVals(app, base),

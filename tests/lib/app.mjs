@@ -18,7 +18,7 @@ export const MIXINS = [
   'storage', 'numeric', 'dates', 'enfants', 'horaires', 'paie', 'saisie',
   'observations', 'activites', 'photos', 'cahier', 'focus', 'consentement',
   'signature', 'profil', 'parents', 'sections', 'entretien', 'remuneration',
-  'regularisation', 'conges', 'veille', 'transmissions', 'impots', 'registre', 'agrement', 'contrat', 'journee', 'planning', 'rappels', 'guide', 'exports',
+  'regularisation', 'conges', 'veille', 'transmissions', 'impots', 'registre', 'agrement', 'contrat', 'journee', 'planning', 'rappels', 'guide', 'themes', 'exports',
 ];
 
 /**

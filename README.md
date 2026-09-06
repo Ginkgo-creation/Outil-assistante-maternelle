@@ -44,7 +44,7 @@ npm run illustrations  # convertit en WebP les images de l’écran d’ouvertur
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-six suites, 1 235 contrôles, environ 13 min
+npm test              # vingt-sept suites, 1 358 contrôles, environ 15 min
 npm test -- 07        # une seule suite
 ```
 
@@ -140,7 +140,7 @@ exactement pareil, mais il faudra du réseau pour l'ouvrir.
 | **À vérifier** | Échéances de l'agrément, de l'assurance et des formations, fins de contrat, sauvegarde, anniversaires |
 | **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés, régularisation annuelle, déduction fiscale |
 | **Documents** | Projet de contrat de travail, cinq autorisations parentales signées à l'écran, registre des médicaments administrés |
-| **Réglages** | Identité professionnelle et agrément, prénom, tarifs par défaut, options absences / fériés, espace occupé par les photos, sauvegarde et restauration, remise à zéro |
+| **Réglages** | Identité professionnelle et agrément, prénom, tarifs par défaut, options absences / fériés, thème de saison, espace occupé par les photos, sauvegarde et restauration, remise à zéro |
 | **Guide** | Seize sections expliquant simplement les calculs, les minimums légaux, les congés, les impôts, les papiers obligatoires et le sort des données — les montants y suivent le barème, ils ne sont pas recopiés |
 
 Les exports Excel (`.xlsx`) et Word (`.docx`) sont fabriqués sans aucune
@@ -174,7 +174,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  vingt-six suites de vérification (npm test)
+tests/                  vingt-sept suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```

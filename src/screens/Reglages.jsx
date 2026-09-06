@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { css } from '../lib/css.js';
 
 /**
@@ -721,6 +722,34 @@ export default function Reglages({ v }) {
           >
             Effacer les exemples et repartir de zéro
           </span>
+        </div>
+      </div>
+      {/* le thème de saison */}
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+      >
+        Thème de saison
+      </div>
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 16px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "8px" }}
+      >
+        <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "600", lineHeight: "1.55" }}>
+          {v.themeAide}
+        </div>
+        {(v.themeLignes || []).map((t, $index) => (
+          <Fragment key={$index}>
+            <div onClick={t.onChoisir} style={css(t.style)}>
+              <div style={css(t.pastille)}>{t.emoji}</div>
+              <div style={{ flex: "1", minWidth: "0" }}>
+                <div style={css(t.nomStyle)}>{t.nom}</div>
+                <div style={css(t.detailStyle)}>{t.detail}</div>
+              </div>
+              {t.actif ? <span style={css(t.cocheStyle)}>✓</span> : null}
+            </div>
+          </Fragment>
+        ))}
+        <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5", marginTop: "2px" }}>
+          {v.themeAideVacances}
         </div>
       </div>
       {/* le guide, discret, tout en bas : on ne le cherche pas, on le trouve */}

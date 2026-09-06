@@ -13,19 +13,11 @@ export const SPLASH_DUREE = 1800;
 /** Durée du fondu de sortie. Doit rester inférieure à SPLASH_DUREE. */
 export const SPLASH_FONDU = 350;
 
-/** Petits messages positifs. En ajouter ou en retirer librement. */
-export const MESSAGES_ACCUEIL = [
-  'Votre travail compte, chaque jour.',
-  'Les enfants ont de la chance de vous avoir.',
-  'Encore une belle journée d\'accueil qui commence.',
-  'Prenez soin de vous aussi, aujourd\'hui.',
-  'Vous faites un métier essentiel.',
-  'Un sourire d\'enfant, ça vaut tous les bilans.',
-  'Votre patience fait grandir ces enfants.',
-  'Ici, vos données restent chez vous. Tranquille.',
-  'Doucement le matin, pas trop vite le soir.',
-  'Merci pour tout ce que vous faites.',
-];
+// Les messages sont dans `data/messages.js`, pas ici : un module qui charge
+// ce fichier charge aussi les illustrations, donc devient inutilisable hors
+// navigateur. Le calendrier des thèmes en a besoin et doit rester testable
+// sans écran (§5.12). On les réexporte pour ne rien casser ailleurs.
+export { MESSAGES_ACCUEIL } from './messages.js';
 
 /**
  * Illustrations de l'écran d'accueil, tirées au sort à chaque ouverture.

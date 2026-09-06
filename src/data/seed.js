@@ -121,6 +121,7 @@ export const initialState = {
   // (voir logic/rappels.js).
   echeances: [],
   guideSections: {},
+  theme: 'auto',
   conges: [],
   congesAnnee: null,
   derniereSauvegarde: null,

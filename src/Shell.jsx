@@ -33,7 +33,7 @@ import SignatureSheet from './screens/SignatureSheet.jsx';
 export default function Shell({ v }) {
   return (
     <div
-      style={{ position: "relative", width: "100%", maxWidth: "560px", margin: "0 auto", height: "100dvh", background: "#EEF3EC", display: "flex", flexDirection: "column", overflow: "hidden", fontFamily: "'Nunito',sans-serif" }}
+      style={{ position: "relative", width: "100%", maxWidth: "560px", margin: "0 auto", height: "100dvh", background: v.themeFondAppli, display: "flex", flexDirection: "column", overflow: "hidden", fontFamily: "'Nunito',sans-serif" }}
     >
       {/* CONTENT */}
       <div

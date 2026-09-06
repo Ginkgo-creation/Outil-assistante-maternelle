@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { css } from '../lib/css.js';
 
 /**
@@ -52,6 +53,16 @@ export default function Splash({ v }) {
         >
           {v.splashMessage}
         </div>
+        {/* motif de saison : quelques pictogrammes, pas un décor (§5.12) */}
+        {v.themeMotifShow ? (
+          <div style={{ display: "flex", gap: "12px", marginTop: "16px", fontSize: "19px", lineHeight: "1" }}>
+            {(v.themeMotif || []).map((m, $index) => (
+              <Fragment key={$index}>
+                <span>{m}</span>
+              </Fragment>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       {/* Illustration, en bas. Le cadre est CARRÉ comme l'image : rien n'est
