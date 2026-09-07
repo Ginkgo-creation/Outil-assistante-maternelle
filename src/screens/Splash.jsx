@@ -49,7 +49,7 @@ export default function Splash({ v }) {
           ) : null}
         </div>
         <div
-          style={{ fontSize: "14px", color: "#7C6F52", fontWeight: "700", lineHeight: "1.5", marginTop: "13px", maxWidth: "300px" }}
+          style={{ fontSize: "14px", color: "#70644A", fontWeight: "700", lineHeight: "1.5", marginTop: "13px", maxWidth: "300px" }}
         >
           {v.splashMessage}
         </div>

@@ -1383,11 +1383,28 @@ thèmes sûrs plutôt que risqués :
 3. **Elle compare aussi le salaire du mois d'un thème à l'autre** : identique
    sur les huit.
 
-Les teintes ont été choisies par mesure, pas au jugé : les fonds tiennent
-4,88:1 au pire (`#6B6580` sur le carnaval), les creux 4,62:1. `fondCreux` vaut
-le fond assombri de **2,5 %** — à 4 %, quatre thèmes passaient sous le seuil.
-Sans lui, la piste du sélecteur Semaine/Mois/Année restait verdâtre sur un fond
-chaud et trahissait un thème appliqué à moitié.
+**Quatre teintes par thème**, et une contrainte qui explique tout le reste :
+`fondAppli` (toutes les pages), `fondCreux` (les pistes en creux, le fond
+assombri de 1 %), `fondAccueil` (l’écran d’ouverture) et `fondBandeau` (le
+bandeau de l’accueil).
+
+⚠️ **Le fond des pages ne peut pas être très coloré, et le bandeau si.** C’est
+la même contrainte vue de deux côtés. Sur le fond des pages se pose le gris
+`#6B6580`, qui ne vaut que 5,53:1 sur du blanc : il ne reste presque pas de
+marge avant 4,5:1, et les fonds plafonnent donc à un écart de 13 à 33 sur 255.
+Le bandeau, lui, porte l’encre foncée `#3A3550` (10,9:1 sur blanc) : il peut
+être **trois à quatre fois plus teinté**, avec un écart de 46 à 68.
+
+⚠️ **C’est pourquoi le bandeau est le signal principal d’un thème.** La
+première version ne teintait que les fonds, avec un écart de 5 à 11 sur 255 :
+le thème était **invisible**, et l’usage l’a montré immédiatement. La suite 27
+fixe désormais un **plancher de visibilité** — écart d’au moins 30 entre le
+bandeau d’un thème et le fond habituel — pour que la même erreur ne se refasse
+pas en silence. Un thème qu’on ne voit pas est un thème raté, et cela se
+vérifie comme le reste.
+
+L’encre du message de l’écran d’ouverture est passée de `#7C6F52` à `#70644A` :
+à 4,58:1 sur le crème, elle ne laissait aucune marge pour teinter cet écran.
 
 **Le calendrier.**
 
@@ -1498,7 +1515,7 @@ semaines.
 npm test
 ```
 
-Vingt-sept suites, **1 358 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-sept suites, **1 372 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

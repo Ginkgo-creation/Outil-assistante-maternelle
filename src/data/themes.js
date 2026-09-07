@@ -80,11 +80,24 @@ const decale = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n
  * traverse jamais le 31 décembre, ce qui évite d'avoir à raisonner sur deux
  * années à la fois.
  */
-// `fondCreux` : la teinte des pistes en creux — celle du sélecteur
-// Semaine/Mois/Année. Elle vaut le fond du thème assombri de 2,5 %, valeur
-// choisie par mesure : à 4 %, quatre thèmes passaient sous 4,5:1 pour l'encre
-// grise. Sans elle, la piste restait verdâtre sur un fond chaud et trahissait
-// un thème appliqué à moitié.
+// **Les quatre teintes d’un thème, et ce qui les limite.**
+//
+//  · `fondAppli`   le fond de toutes les pages ;
+//  · `fondCreux`   les pistes en creux (le sélecteur Semaine/Mois/Année),
+//                  soit le fond assombri de 1 % ;
+//  · `fondAccueil` l’écran d’ouverture, un mélange de la teinte et du crème
+//                  d’origine ;
+//  · `fondBandeau` le bandeau de l’accueil, **franchement** coloré.
+//
+// ⚠️ **Le fond des pages ne peut pas être très coloré, et le bandeau si.**
+// C’est la même contrainte vue de deux côtés : sur le fond des pages se pose
+// le gris `#6B6580`, qui ne vaut que 5,53:1 sur du blanc — il ne reste donc
+// presque pas de marge avant 4,5:1. Le bandeau, lui, porte l’encre foncée
+// `#3A3550` (10,9:1 sur blanc) : il peut être trois à quatre fois plus teinté.
+//
+// C’est pourquoi le bandeau est le signal principal d’un thème. Une première
+// version ne teintait que les fonds, avec un écart de 5 à 11 sur 255 : le
+// thème était invisible, et c’est exactement ce que l’usage a montré.
 export const THEMES = [
   {
     code: 'carnaval',
@@ -93,9 +106,10 @@ export const THEMES = [
     // Mardi gras est mobile. Dix jours avant, deux après : de quoi couvrir le
     // défilé de l'école et les déguisements qui traînent.
     fenetre: (a) => [decale(mardiGras(a), -10), decale(mardiGras(a), 2)],
-    fondAppli: '#F4EFF7',
-    fondCreux: '#EEE9F1',
-    fondAccueil: '#FBF4F7',
+    fondAppli: '#F2E7FA',
+    fondCreux: '#F0E5F8',
+    fondAccueil: '#F6ECF2',
+    fondBandeau: '#D7BCF0',
     motif: ['🎭', '🎊', '🤡', '🎉'],
     messages: [
       'Confettis partout, souvenirs pour longtemps.',
@@ -109,9 +123,10 @@ export const THEMES = [
     emoji: '🐣',
     // Mobile aussi. Trois semaines et demie avant, jusqu'au lundi de Pâques.
     fenetre: (a) => [decale(paques(a), -24), decale(paques(a), 1)],
-    fondAppli: '#F3F5E9',
-    fondCreux: '#EDEFE3',
-    fondAccueil: '#FBF8E8',
+    fondAppli: '#E8F4D0',
+    fondCreux: '#E6F2CE',
+    fondAccueil: '#EFF5D7',
+    fondBandeau: '#DDEFBE',
     motif: ['🐣', '🌸', '🥚', '🐰'],
     messages: [
       'Joyeuses Pâques à vous et aux enfants.',
@@ -127,9 +142,10 @@ export const THEMES = [
     // s'arrêtent le 31 août, et une rentrée pendant les vacances n'aurait
     // aucun sens. Une semaine, la date exacte variant d'une année à l'autre.
     fenetre: (a) => [jour(a, 9, 1), jour(a, 9, 7)],
-    fondAppli: '#EFF2F6',
-    fondCreux: '#E9ECF0',
-    fondAccueil: '#F7F6EC',
+    fondAppli: '#E7EEF9',
+    fondCreux: '#E5ECF7',
+    fondAccueil: '#EFF1F1',
+    fondBandeau: '#BFD2F0',
     motif: ['🎒', '✏️', '📚', '🍎'],
     messages: [
       'Bonne rentrée à vos petits.',
@@ -142,9 +158,10 @@ export const THEMES = [
     nom: 'Halloween',
     emoji: '🎃',
     fenetre: (a) => [jour(a, 10, 15), jour(a, 11, 1)],
-    fondAppli: '#F8F1E6',
-    fondCreux: '#F2EBE0',
-    fondAccueil: '#FDF3E2',
+    fondAppli: '#FDECD5',
+    fondCreux: '#FAEAD3',
+    fondAccueil: '#FDF0DA',
+    fondBandeau: '#FADFB6',
     motif: ['🎃', '🦇', '👻', '🕸️'],
     messages: [
       'Des bonbons ou un sort !',
@@ -158,9 +175,10 @@ export const THEMES = [
     emoji: '🎄',
     // Trois semaines et demie : tout décembre jusqu'au lendemain de Noël.
     fenetre: (a) => [jour(a, 12, 1), jour(a, 12, 26)],
-    fondAppli: '#F6F0EA',
-    fondCreux: '#F0EAE4',
-    fondAccueil: '#FCF3EA',
+    fondAppli: '#FBEAE2',
+    fondCreux: '#F8E8E0',
+    fondAccueil: '#FCEEE2',
+    fondBandeau: '#F3C6B6',
     motif: ['🎄', '⭐', '🎁', '❄️'],
     messages: [
       'Joyeux Noël à vous et à vos petits.',
@@ -176,9 +194,10 @@ export const THEMES = [
     // Fenêtre volontairement large : les trois zones s'étalent du début
     // février au début mars. Le carnaval, qui tombe dedans, passe devant.
     fenetre: (a) => [jour(a, 2, 1), jour(a, 3, 8)],
-    fondAppli: '#EDF2F7',
-    fondCreux: '#E7ECF1',
-    fondAccueil: '#F4F7FB',
+    fondAppli: '#E6F0FA',
+    fondCreux: '#E4EEF8',
+    fondAccueil: '#EEF2F2',
+    fondBandeau: '#BCD6EE',
     motif: ['❄️', '⛄', '🧣', '☕'],
     messages: [
       'Au chaud, bien couverts, tout va bien.',
@@ -192,9 +211,10 @@ export const THEMES = [
     emoji: '🏖️',
     // S'arrête le 31 août pour laisser la rentrée commencer le 1ᵉʳ septembre.
     fenetre: (a) => [jour(a, 7, 5), jour(a, 8, 31)],
-    fondAppli: '#F7F2E7',
-    fondCreux: '#F1ECE1',
-    fondAccueil: '#FDF7E6',
+    fondAppli: '#FCEECB',
+    fondCreux: '#F9ECC9',
+    fondAccueil: '#FCF1D3',
+    fondBandeau: '#FBE3A8',
     motif: ['🏖️', '☀️', '🍉', '🐚'],
     messages: [
       'Bel été à vous et aux enfants.',
@@ -215,8 +235,9 @@ export const THEME_NEUTRE = {
   emoji: '🌿',
   fenetre: null,
   fondAppli: '#EEF3EC',
-    fondCreux: '#E8EDE6',
+  fondCreux: '#ECF1EA',
   fondAccueil: '#FDF6E3',
+  fondBandeau: null,
   motif: [],
   messages: [],
   bandeau: '',

@@ -18,6 +18,9 @@ const { THEMES, THEME_NEUTRE, THEME_AUTO, paques, mardiGras } = await import(SRC
 
 let ko = 0;
 const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : '')); };
+// La couleur attendue est LUE dans les données : recopier un hexadécimal ici
+// le ferait dériver dès qu'une teinte change, comme cela vient d'arriver.
+const enRgb = (hex) => 'rgb(' + [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ') + ')';
 const fr = (d) => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
 const jour = (a, m, j) => new Date(a, m - 1, j);
 
@@ -179,7 +182,7 @@ console.log('\n--- 7. Un thème ne peut pas toucher à une encre');
   // voudrait repeindre un texte ou une alerte devrait ajouter un champ, et ce
   // contrôle tomberait. C'est ce qui empêche la dérive.
   const AUTORISES = ['code', 'nom', 'emoji', 'fenetre', 'fondAppli', 'fondCreux',
-    'fondAccueil', 'motif', 'messages', 'bandeau'];
+    'fondAccueil', 'fondBandeau', 'motif', 'messages', 'bandeau'];
   for (const t of [...THEMES, THEME_NEUTRE]) {
     const intrus = Object.keys(t).filter((c) => !AUTORISES.includes(c));
     ok(t.code + ' ne déclare que des champs autorisés', intrus.length === 0, intrus.join(', '));
@@ -212,6 +215,29 @@ console.log('\n--- 8. Chaque fond de thème passe le seuil AA');
       const pire = Math.min(...ENCRES.map((e) => R(e, fond)));
       ok(t.code + ' · ' + quoi + ' ' + fond, pire >= 4.5, pire.toFixed(2) + ':1');
     }
+    // ⚠️ Le bandeau est franchement coloré, et il le peut parce qu'il porte
+    // l'encre foncée et non le gris du reste. C'est cette encre-là qu'on
+    // mesure : la vérifier avec le gris interdirait toute couleur franche.
+    if (t.fondBandeau) {
+      const r = R('#3A3550', t.fondBandeau);
+      ok(t.code + ' · bandeau ' + t.fondBandeau, r >= 4.5, r.toFixed(2) + ':1');
+    }
+  }
+}
+
+// ---------- 8 bis. un thème doit se VOIR ----------
+//
+// ⚠️ La première version ne teintait les fonds que de 5 à 11 sur 255 : le thème
+// était invisible, et l'usage l'a montré tout de suite. Ce contrôle fixe un
+// plancher de visibilité, faute de quoi la même erreur se referait en silence.
+console.log('\n--- 8 bis. Un thème se voit');
+{
+  const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const neutre = rgb(THEME_NEUTRE.fondAppli);
+  for (const t of THEMES) {
+    const ecart = Math.max(...rgb(t.fondBandeau).map((x, i) => Math.abs(x - neutre[i])));
+    ok(t.code + ' : son bandeau se distingue du fond habituel', ecart >= 30,
+      'écart de ' + ecart + ' sur 255');
   }
 }
 
@@ -256,7 +282,9 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
     const el = document.querySelector('.om-screen').parentElement;
     return getComputedStyle(el).backgroundColor;
   });
-  ok('le fond de l’application a pris la teinte du thème', fond === 'rgb(246, 240, 234)', fond);
+  const attenduNoel = enRgb(THEMES.find((x) => x.code === 'noel').fondAppli);
+  ok('le fond de l’application a pris la teinte du thème', fond === attenduNoel,
+    fond + ' pour ' + attenduNoel + ' attendu');
   // L'espace des milliers est une espace fine insécable, pas une espace
   // ordinaire : on ne la compare pas caractère par caractère.
   ok('les montants sont toujours là', /2\s?339\s?€/.test(t),
@@ -272,7 +300,7 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
     const el = document.querySelector('.om-screen').parentElement;
     return getComputedStyle(el).backgroundColor;
   });
-  ok('et garde le fond d’origine', fond === 'rgb(238, 243, 236)', fond);
+  ok('et garde le fond d’origine', fond === enRgb(THEME_NEUTRE.fondAppli), fond);
   await ctx.close();
 }
 
@@ -307,7 +335,8 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
     const el = document.querySelector('.om-screen').parentElement;
     return getComputedStyle(el).backgroundColor;
   });
-  ok('et il survit au rechargement', fond === 'rgb(248, 241, 230)', fond);
+  ok('et il survit au rechargement',
+    fond === enRgb(THEMES.find((x) => x.code === 'halloween').fondAppli), fond);
   await ctx.close();
 }
 

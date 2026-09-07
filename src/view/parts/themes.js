@@ -55,6 +55,7 @@ export function themesVals(app, base) {
     themeFondAppli: t.fondAppli,
     themeFondAccueil: t.fondAccueil,
     themeFondCreux: t.fondCreux,
+    themeFondBandeau: t.fondBandeau,
     // Le motif de l'écran d'ouverture : quelques pictogrammes, pas un décor.
     themeMotif: t.motif || [],
     themeMotifShow: !!(t.motif && t.motif.length),
@@ -62,10 +63,15 @@ export function themesVals(app, base) {
     // --- le bandeau discret de l'accueil ---
     themeBandeau: t.bandeau || '',
     themeBandeauShow: !!t.bandeau,
-    themeBandeauStyle: 'margin:10px 22px 0;display:flex;align-items:center;gap:9px;'
-      + 'background:rgba(255,255,255,.72);border-radius:14px;padding:9px 12px;',
-    themeBandeauTexte: 'flex:1;min-width:0;font-size:11.5px;font-weight:700;'
-      + 'color:#6B6580;line-height:1.4;',
+    // ⚠️ Le bandeau est le signal principal du thème : c'est le seul endroit
+    // qui peut être franchement coloré, parce qu'il porte l'encre foncée et non
+    // le gris du reste (§5.12). Un fond translucide blanc, comme dans la
+    // première version, rendait le thème invisible.
+    themeBandeauStyle: 'margin:12px 22px 0;display:flex;align-items:center;gap:10px;'
+      + 'background:' + (t.fondBandeau || 'transparent')
+      + ';border-radius:14px;padding:11px 13px;',
+    themeBandeauTexte: 'flex:1;min-width:0;font-size:12.5px;font-weight:700;'
+      + 'color:#3A3550;line-height:1.4;',
 
     // --- le réglage ---
     themeChoisiCode: choisi,
