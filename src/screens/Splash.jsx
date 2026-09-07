@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import Dessin from './Dessin.jsx';
 
 /**
  * Écran d'accueil affiché au lancement de l'application.
@@ -53,12 +54,13 @@ export default function Splash({ v }) {
         >
           {v.splashMessage}
         </div>
-        {/* motif de saison : quelques pictogrammes, pas un décor (§5.12) */}
-        {v.themeMotifShow ? (
-          <div style={{ display: "flex", gap: "12px", marginTop: "16px", fontSize: "19px", lineHeight: "1" }}>
-            {(v.themeMotif || []).map((m, $index) => (
+        {/* les dessins de saison, sous le message : une zone vide, aucun
+            texte dessous (§5.12 bis) */}
+        {v.themeDessinsShow ? (
+          <div style={{ display: "flex", gap: "16px", marginTop: "20px", alignItems: "flex-end" }}>
+            {(v.themeDessins || []).map((d, $index) => (
               <Fragment key={$index}>
-                <span>{m}</span>
+                <Dessin d={d} taille={$index === 1 ? 52 : 42} />
               </Fragment>
             ))}
           </div>

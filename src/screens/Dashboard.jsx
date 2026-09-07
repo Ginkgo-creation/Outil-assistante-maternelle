@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import Dessin from './Dessin.jsx';
 
 /**
  * Écran Accueil — total à verser sur la période choisie, répartition par enfant,
@@ -78,7 +79,7 @@ export default function Dashboard({ v }) {
               montants qui suivent (§5.12) */}
           {v.themeBandeauShow ? (
             <div style={css(v.themeBandeauStyle)}>
-              <span style={{ flex: "none", fontSize: "16px", lineHeight: "1" }}>{v.themeEmoji}</span>
+              <Dessin d={v.themeDessinPrincipal} taille={30} />
               <span style={css(v.themeBandeauTexte)}>{v.themeBandeau}</span>
             </div>
           ) : null}
@@ -89,6 +90,13 @@ export default function Dashboard({ v }) {
             <div
               style={{ position: "absolute", right: "-24px", top: "-24px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,.12)" }}
             />
+            {/* dessin de saison dans le coin : cette zone ne porte que le
+                disque décoratif, jamais de texte (§5.12 bis) */}
+            {v.themeDessinsShow ? (
+              <div style={{ position: "absolute", right: "14px", top: "12px" }}>
+                <Dessin d={(v.themeDessins || [])[1] || v.themeDessinPrincipal} taille={54} opacite={0.75} />
+              </div>
+            ) : null}
             <div
               style={{ fontSize: "12px", fontWeight: "800", letterSpacing: ".05em", textTransform: "uppercase", fontFamily: "'Quicksand',sans-serif" }}
             >

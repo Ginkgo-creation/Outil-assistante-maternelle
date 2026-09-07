@@ -1476,6 +1476,58 @@ semaines.
   l'ordre de priorité. Vérifier les teintes avec la suite 27, qui échouera
   d'elle-même si elles sont trop sombres.
 
+### 5.12 bis Les petits dessins — `src/data/dessins.js`, `src/screens/Dessin.jsx`
+
+Vingt et un dessins de saison, trois par thème : citrouille, chapeau de
+sorcière et fantôme pour Halloween ; sapin, étoile et cadeau pour Noël ;
+bonhomme de neige, flocon et tasse fumante pour l'hiver ; masque, chapeau de
+clown et confettis pour le carnaval ; œuf, poussin et fleur pour Pâques ;
+soleil, parasol et pastèque pour l'été ; cartable, crayon et pomme pour la
+rentrée.
+
+Ce sont des **SVG écrits à la main** — quelques traits, un aplat, un contour
+arrondi. Aucun fichier image, aucune dépendance, aucun appel réseau : la même
+raison qui a fait embarquer les polices (§8) et fabriquer les exports Office à
+la main (§5.7). L'ensemble pèse quelques kilo-octets dans le paquet.
+
+⚠️ **Un dessin ne se met JAMAIS derrière du texte.** La suite 24 mesure le
+contraste d'un texte contre la **couleur** de son fond : elle ne verrait pas un
+dessin glissé dessous, alors qu'il gênerait la lecture. Les quatre
+emplacements sont donc des zones vides :
+
+- sous le message de l'**écran d'ouverture**, les trois dessins en ligne ;
+- dans le **bandeau de l'accueil**, à gauche du texte ;
+- dans le **coin haut droit de la carte des totaux**, là où ne vivait qu'un
+  disque décoratif ;
+- dans la **pastille de la liste des thèmes**, dans les Réglages, où le dessin
+  donne un aperçu de la saison.
+
+⚠️ **La suite 27 vérifie qu'aucun dessin ne chevauche un texte**, sur trois
+thèmes, et c'est ce qui rend la règle autre chose qu'une bonne intention. Elle
+compare les **glyphes**, pas les boîtes : un libellé court dans un bloc pleine
+largeur a une boîte qui traverse tout l'écran alors que son texte s'arrête bien
+avant. La première version comparait les boîtes et signalait trois
+chevauchements qui n'existaient pas — `Range.getClientRects()` donne l'étendue
+réelle du texte.
+
+⚠️ **Chaque dessin porte ses propres couleurs** et ne suit pas la teinte du
+thème : une citrouille est orange, un sapin est vert. C'est ce qui les fait
+ressembler à des dessins plutôt qu'à des pictogrammes teintés. Comme ils sont
+purement décoratifs, le seuil de contraste ne s'y applique pas — WCAG 1.4.3
+écarte ce qui ne porte aucune information — mais ils restent doux, jamais
+saturés, et leur contour commun (`TRAIT`, `#5B5470`) les tient en famille.
+
+⚠️ **`aria-hidden="true"`, et la suite le vérifie.** Une citrouille annoncée par
+un lecteur d'écran au milieu d'un montant à déclarer serait du bruit.
+
+Pour en ajouter un : une entrée dans `DESSINS` (un cadre `vb`, une liste de
+traits `t`), puis sa clé dans `DESSINS_THEME`. La suite 27 refuse une clé qui ne
+désigne rien et un dessin sans cadre ou sans trait — deux pannes qui
+s'afficheraient autrement comme un blanc, sans rien dire.
+
+`src/screens/Dessin.jsx` n'est pas un écran mais vit dans ce dossier, comme
+`BottomNav.jsx` : c'est celui des composants d'affichage.
+
 ## 6. Pour intervenir
 
 | Besoin | Où aller |
@@ -1486,6 +1538,7 @@ semaines.
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Toucher à la vue « année » de l'accueil | `aggAnnee` dans `src/logic/paie.js` — lire §5.9, jamais de projection |
 | Toucher au cache hors ligne | `public/sw.js` — lire §5.10, ne pas inverser les deux règles |
+| Ajouter un petit dessin de saison | `src/data/dessins.js` — lire §5.12 bis : jamais derrière du texte |
 | Ajouter un thème de saison ou changer une date | `src/data/themes.js` — lire §5.12 : l'ordre est la priorité, les fonds sont mesurés |
 | Compléter le guide ou une mention légale | `src/data/guide.js` — lire §5.11 : aucun montant recopié, des repères |
 | Retoucher un export Excel / Word | `src/lib/ooxml.js` — lire §5.7 : aucune suite ne le couvre, ouvrir le fichier produit |
@@ -1515,7 +1568,7 @@ semaines.
 npm test
 ```
 
-Vingt-sept suites, **1 372 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-sept suites, **1 384 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

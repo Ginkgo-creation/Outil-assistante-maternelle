@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import Dessin from './Dessin.jsx';
 
 /**
  * Écran Réglages — tarifs par défaut, options absences / fériés, sauvegarde et
@@ -739,7 +740,9 @@ export default function Reglages({ v }) {
         {(v.themeLignes || []).map((t, $index) => (
           <Fragment key={$index}>
             <div onClick={t.onChoisir} style={css(t.style)}>
-              <div style={css(t.pastille)}>{t.emoji}</div>
+              <div style={css(t.pastille)}>
+                {t.dessin ? <Dessin d={t.dessin} taille={24} /> : t.emoji}
+              </div>
               <div style={{ flex: "1", minWidth: "0" }}>
                 <div style={css(t.nomStyle)}>{t.nom}</div>
                 <div style={css(t.detailStyle)}>{t.detail}</div>

@@ -44,7 +44,7 @@ npm run illustrations  # convertit en WebP les images de l’écran d’ouvertur
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-sept suites, 1 372 contrôles, environ 15 min
+npm test              # vingt-sept suites, 1 384 contrôles, environ 15 min
 npm test -- 07        # une seule suite
 ```
 

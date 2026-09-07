@@ -7,6 +7,7 @@
  */
 
 import { THEMES, THEME_NEUTRE, THEME_AUTO } from '../../data/themes.js';
+import { DESSINS, DESSINS_THEME } from '../../data/dessins.js';
 import { MONTHS_FULL } from '../../lib/format.js';
 
 /** « 5 avril », sans l'année : la fenêtre revient chaque année. */
@@ -20,12 +21,18 @@ export function themesVals(app, base) {
   const auto = app.themeAuto();
   const choisi = app.themeChoisi();
 
+  /** Les dessins d'un thème, résolus depuis leurs clés. */
+  const dessinsDe = (code) => (DESSINS_THEME[code] || []).map((k) => DESSINS[k]).filter(Boolean);
+
   /** Une ligne de la liste des Réglages. */
   const ligne = (code, nom, emoji, detail) => ({
     code,
     nom,
     emoji,
     detail,
+    // La pastille de la liste montre le premier dessin du thème : elle en
+    // donne un aperçu, ce qu'un emoji ne faisait pas.
+    dessin: dessinsDe(code === THEME_AUTO ? auto.code : code)[0] || null,
     actif: choisi === code,
     onChoisir: () => app.setTheme(code),
     style: 'display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;'
@@ -59,6 +66,11 @@ export function themesVals(app, base) {
     // Le motif de l'écran d'ouverture : quelques pictogrammes, pas un décor.
     themeMotif: t.motif || [],
     themeMotifShow: !!(t.motif && t.motif.length),
+
+    // --- les dessins de saison (§5.12 bis) ---
+    themeDessins: dessinsDe(t.code),
+    themeDessinsShow: dessinsDe(t.code).length > 0,
+    themeDessinPrincipal: dessinsDe(t.code)[0] || null,
 
     // --- le bandeau discret de l'accueil ---
     themeBandeau: t.bandeau || '',

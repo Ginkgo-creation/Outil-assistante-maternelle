@@ -9,12 +9,15 @@
 // Le calendrier se vérifie sans navigateur : Pâques et le Mardi gras sont
 // mobiles et commandent trois thèmes, une erreur d'un jour les décalerait tous.
 import { chromium } from 'playwright';
-import { URL_APP, SRC } from './lib/env.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { URL_APP, SRC, RACINE } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
 const { THEMES, THEME_NEUTRE, THEME_AUTO, paques, mardiGras } = await import(SRC + '/data/themes.js');
+const { DESSINS, DESSINS_THEME, TRAIT } = await import(SRC + '/data/dessins.js');
 
 let ko = 0;
 const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : '')); };
@@ -241,6 +244,33 @@ console.log('\n--- 8 bis. Un thème se voit');
   }
 }
 
+// ---------- 8 ter. les dessins de saison ----------
+console.log('\n--- 8 ter. Les petits dessins');
+{
+  ok('chaque thème a trois dessins',
+    THEMES.every((t) => (DESSINS_THEME[t.code] || []).length === 3),
+    THEMES.map((t) => t.code + ':' + (DESSINS_THEME[t.code] || []).length).join(' '));
+  ok('l’aspect habituel n’en a aucun', DESSINS_THEME[THEME_NEUTRE.code].length === 0);
+
+  // Une clé qui ne correspond à rien afficherait un blanc sans le dire.
+  const orphelines = Object.values(DESSINS_THEME).flat().filter((k) => !DESSINS[k]);
+  ok('toutes les clés désignent un dessin existant', orphelines.length === 0,
+    orphelines.join(', '));
+
+  // Un dessin sans cadre ou sans trait ne se dessinerait pas.
+  const bancals = Object.entries(DESSINS).filter(([, d]) =>
+    !d.vb || !Array.isArray(d.t) || !d.t.length || d.t.some((x) => !x.d));
+  ok('chaque dessin a un cadre et des traits', bancals.length === 0,
+    bancals.map(([k]) => k).join(', '));
+  ok('le contour commun est défini', /^#[0-9A-F]{6}$/i.test(TRAIT), TRAIT);
+
+  // ⚠️ Aucun dessin ne sert à comprendre quelque chose : ils doivent rester
+  // hors de portée d’un lecteur d’écran, sinon une citrouille serait annoncée
+  // au milieu d’un montant à déclarer.
+  const srcDessin = fs.readFileSync(path.join(RACINE, 'src', 'screens', 'Dessin.jsx'), 'utf8');
+  ok('un dessin est masqué aux lecteurs d’écran', /aria-hidden="true"/.test(srcDessin));
+}
+
 // ---------- 9. aucun montant ne bouge ----------
 console.log('\n--- 9. Un thème ne déplace aucun montant');
 {
@@ -341,6 +371,47 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
 }
 
 {
+  // ⚠️ **Le contrôle qui rend la règle réelle : aucun dessin ne chevauche un
+  // texte.** La suite 24 mesure le contraste d’un texte contre la couleur de
+  // son fond — elle ne verrait pas un dessin glissé dessous, alors qu’il
+  // gênerait la lecture. On compare donc les rectangles.
+  for (const th of ['halloween', 'noel', 'ete']) {
+    const { ctx, page } = await ouvre(etat({ screen: 'dashboard', theme: th }));
+    const bilan = await page.evaluate(() => {
+      const utiles = (l) => l.filter((r) => r.width > 0 && r.height > 0);
+      const dessins = utiles([...document.querySelectorAll('svg.am-dessin')]
+        .map((e) => e.getBoundingClientRect()));
+      // ⚠️ On mesure les GLYPHES, pas les boîtes. Un libellé court dans un
+      // bloc pleine largeur a une boîte qui traverse tout l'écran alors que son
+      // texte s'arrête bien avant : comparer les boîtes signalerait des
+      // chevauchements qui n'existent pas. `Range` donne l'étendue réelle.
+      const textes = [];
+      for (const el of document.querySelectorAll('*')) {
+        for (const n of el.childNodes) {
+          if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+          const r = document.createRange();
+          r.selectNodeContents(n);
+          textes.push(...utiles([...r.getClientRects()]));
+        }
+      }
+      const croise = (a, b) => a.left < b.right - 1 && b.left < a.right - 1
+        && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      const ou = [];
+      for (const d of dessins) {
+        for (const t of textes) {
+          if (croise(d, t)) ou.push(Math.round(d.left) + ',' + Math.round(d.top));
+        }
+      }
+      return { dessins: dessins.length, croisements: ou.length, ou: ou.slice(0, 3) };
+    });
+    ok(th + ' : des dessins sont affichés', bilan.dessins > 0, bilan.dessins + ' dessin(s)');
+    ok(th + ' : aucun dessin ne chevauche un texte', bilan.croisements === 0,
+      bilan.croisements ? bilan.ou.join(' | ') : '');
+    await ctx.close();
+  }
+}
+
+{
   // L'écran d'ouverture : motif et messages de saison.
   const s = etat({ screen: 'dashboard', theme: 'ete' });
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -349,12 +420,14 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
   await page.evaluate((d) => localStorage.setItem('am_outil_v3', d), JSON.stringify(s));
   await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(500);
+  // Le motif est fait de DESSINS, plus d'emoji : on les compte dans le SVG,
+  // pas dans le texte.
   const vu = await page.evaluate(() => {
     const c = document.querySelector('.am-splash-carte');
-    return c ? c.innerText : null;
+    return c ? c.querySelectorAll('svg.am-dessin').length : -1;
   });
-  ok('le motif de saison est sur l’écran d’ouverture',
-    !!vu && /🏖️|☀️|🍉|🐚/u.test(vu), vu ? vu.replace(/\n/g, ' · ') : 'aucun');
+  ok('les trois dessins de saison sont sur l’écran d’ouverture', vu === 3,
+    vu + ' dessin(s)');
   await ctx.close();
 }
 
