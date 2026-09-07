@@ -375,8 +375,16 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
   // texte.** La suite 24 mesure le contraste d’un texte contre la couleur de
   // son fond — elle ne verrait pas un dessin glissé dessous, alors qu’il
   // gênerait la lecture. On compare donc les rectangles.
+  // ⚠️ On regarde le HAUT puis le BAS du défilement : la frise vit en fin
+  // d'écran, sous la ligne de flottaison, et ne serait jamais mesurée sans ce
+  // second passage.
   for (const th of ['halloween', 'noel', 'ete']) {
+    for (const ou of ['haut', 'bas']) {
     const { ctx, page } = await ouvre(etat({ screen: 'dashboard', theme: th }));
+    if (ou === 'bas') {
+      await page.evaluate(() => { const sc = document.querySelector('.om-screen'); sc.scrollTop = sc.scrollHeight; });
+      await page.waitForTimeout(400);
+    }
     const bilan = await page.evaluate(() => {
       const utiles = (l) => l.filter((r) => r.width > 0 && r.height > 0);
       const dessins = utiles([...document.querySelectorAll('svg.am-dessin')]
@@ -404,10 +412,12 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
       }
       return { dessins: dessins.length, croisements: ou.length, ou: ou.slice(0, 3) };
     });
-    ok(th + ' : des dessins sont affichés', bilan.dessins > 0, bilan.dessins + ' dessin(s)');
-    ok(th + ' : aucun dessin ne chevauche un texte', bilan.croisements === 0,
+    ok(th + ' · ' + ou + ' : des dessins sont affichés', bilan.dessins > 0,
+      bilan.dessins + ' dessin(s)');
+    ok(th + ' · ' + ou + ' : aucun dessin ne chevauche un texte', bilan.croisements === 0,
       bilan.croisements ? bilan.ou.join(' | ') : '');
     await ctx.close();
+    }
   }
 }
 

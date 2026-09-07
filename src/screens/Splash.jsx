@@ -57,10 +57,10 @@ export default function Splash({ v }) {
         {/* les dessins de saison, sous le message : une zone vide, aucun
             texte dessous (§5.12 bis) */}
         {v.themeDessinsShow ? (
-          <div style={{ display: "flex", gap: "16px", marginTop: "20px", alignItems: "flex-end" }}>
+          <div style={{ display: "flex", gap: "20px", marginTop: "24px", alignItems: "flex-end" }}>
             {(v.themeDessins || []).map((d, $index) => (
               <Fragment key={$index}>
-                <Dessin d={d} taille={$index === 1 ? 52 : 42} />
+                <Dessin d={d} taille={$index === 1 ? 68 : 54} />
               </Fragment>
             ))}
           </div>

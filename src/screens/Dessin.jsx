@@ -43,3 +43,40 @@ export default function Dessin({ d, taille = 40, opacite = 1 }) {
     </svg>
   );
 }
+
+/**
+ * Une frise de dessins, pour la fin d'un écran.
+ *
+ * ⚠️ **C'est la seule vraie réserve d'espace de l'application**, et elle a été
+ * mesurée : la fin du défilement de l'accueil offre 123 px sans un seul
+ * glyphe, et chaque écran en a au moins autant — 98 px y sont réservés à la
+ * barre de navigation. Les autres vides font 22 à 56 px, ce sont les
+ * interstices entre cartes : rien n'y tient.
+ *
+ * Les dessins sont repris en boucle pour en avoir cinq, à des tailles
+ * alternées et légèrement inclinés. C'est ce qui les fait ressembler à une
+ * frise dessinée à la main plutôt qu'à une rangée d'icônes.
+ *
+ * Rendue depuis `Shell.jsx`, après le contenu de l'écran : une seule
+ * implantation, tous les écrans en profitent, et aucun texte ne peut se
+ * trouver dessous puisqu'elle vient après tout le reste.
+ */
+export function Frise({ dessins, opacite = 0.55 }) {
+  if (!dessins || !dessins.length) return null;
+  const cinq = [0, 1, 2, 3, 4].map((i) => dessins[i % dessins.length]);
+  const tailles = [30, 40, 48, 40, 30];
+  const angles = [-9, 6, -4, 8, -7];
+  return (
+    <div
+      style={{ margin: "26px 22px 6px", display: "flex", alignItems: "flex-end", justifyContent: "center", gap: "14px" }}
+    >
+      {cinq.map((d, $index) => (
+        <Fragment key={$index}>
+          <div style={{ transform: `rotate(${angles[$index]}deg)` }}>
+            <Dessin d={d} taille={tailles[$index]} opacite={opacite} />
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  );
+}

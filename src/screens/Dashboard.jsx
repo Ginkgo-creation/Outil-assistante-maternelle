@@ -11,13 +11,18 @@ import Dessin from './Dessin.jsx';
 export default function Dashboard({ v }) {
   return (
     <>
-      <div style={{ padding: "6px 22px 0" }}>
+      <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "12px" }}>
+        <div style={{ flex: "1", minWidth: "0" }}>
         <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700" }}>Vue d'ensemble · tous les enfants</div>
         <div
           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "24px", fontWeight: "700", color: "#3A3550" }}
         >
           Récapitulatif
         </div>
+        </div>
+        {/* dessin de saison à droite du titre : la place y est horizontale,
+            le titre est court (§5.12 bis) */}
+        <Dessin d={(v.themeDessins || [])[2] || v.themeDessinPrincipal} taille={50} />
       </div>
       {v.dashEmpty ? (
         <>

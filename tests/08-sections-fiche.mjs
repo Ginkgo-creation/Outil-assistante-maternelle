@@ -8,8 +8,21 @@ const { initialState } = await import(SRC + '/data/seed.js');
 const browser = await chromium.launch();
 let ko = 0;
 const ok = (n, c, d = '') => { if (!c) ko++; console.log((c ? '\u2713 ' : '\u2717 ') + n + (d ? '   ' + d : '')); };
+// ⚠️ **Le thème est fixé à « neutre ».** La frise de saison (§5.12 bis) ajoute
+// 80 px en fin d'écran : sans l'épingler, cette suite passerait hors saison et
+// tomberait en décembre, alors que la fiche n'aurait pas bougé d'un pixel.
+// C'est le même défaut que celui rencontré sur la suite 6.
+//
+// Ce que la suite mesure est le gain des sections repliables — la hauteur de la
+// fiche elle-même. Le décor qui vient APRÈS tout le contenu n'entre pas dans ce
+// budget.
 const base = (extra = {}) => ({
-  ...JSON.parse(JSON.stringify(initialState)), onboarded: true, screen: 'fiche', selChild: 'lea', ...extra,
+  ...JSON.parse(JSON.stringify(initialState)),
+  onboarded: true,
+  screen: 'fiche',
+  selChild: 'lea',
+  theme: 'neutre',
+  ...extra,
 });
 async function ouvre(state) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -143,7 +156,9 @@ console.log('\n--- 7. Gain de place');
 {
   const { page, ctx } = await ouvre(base());
   const h = await hauteur(page);
-  ok('la fiche tient en moins de trois ecrans', h < 844 * 3, h + ' px (' + (h / 844).toFixed(1) + ' ecrans)');
+  // Avant les sections repliables : 4 339 px, soit 5,1 écrans.
+  ok('la fiche tient en moins de trois ecrans', h < 844 * 3,
+    h + ' px (' + (h / 844).toFixed(1) + ' ecrans), decor de saison exclu');
   await ctx.close();
 }
 

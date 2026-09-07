@@ -14,6 +14,7 @@ import Journee from './screens/Journee.jsx';
 import Planning from './screens/Planning.jsx';
 import Rappels from './screens/Rappels.jsx';
 import Guide from './screens/Guide.jsx';
+import { Frise } from './screens/Dessin.jsx';
 import BottomNav from './screens/BottomNav.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import WeekPickerSheet from './screens/WeekPickerSheet.jsx';
@@ -113,6 +114,9 @@ export default function Shell({ v }) {
         {v.isPlanning ? <Planning v={v} /> : null}
         {v.isRappels ? <Rappels v={v} /> : null}
         {v.isGuide ? <Guide v={v} /> : null}
+        {/* Frise de saison, après le contenu : la seule vraie réserve d'espace
+            de l'application (§5.12 bis). Aucun texte ne peut être dessous. */}
+        <Frise dessins={v.themeDessins} />
       </div>
       {/* BOTTOM NAV */}
       <BottomNav v={v} />

@@ -47,7 +47,7 @@ pas en contrôles mais en écrans comparés.
 | `24-contraste.mjs` | contraste de chaque texte devant son fond réel, sur 35 écrans, surcouches et thèmes : dégradés, opacités et emoji compris (§5.8) | 37 |
 | `25-annee-et-hors-ligne.mjs` | l’année de l’accueil concorde au centime avec le récap annuel ; l’application s’ouvre réseau coupé (§5.9, §5.10) | 44 |
 | `26-guide.mjs` | le guide ne recopie aucun montant, ses repères sont tous résolus, ses mentions légales sont citées (§5.11) | 62 |
-| `27-themes.mjs` | calendrier des thèmes, Pâques calculée, priorité du carnaval, ce qu'un thème ne peut pas toucher, et les petits dessins (§5.12, §5.12 bis) | 137 |
+| `27-themes.mjs` | calendrier des thèmes, Pâques calculée, priorité du carnaval, ce qu'un thème ne peut pas toucher, et les petits dessins (§5.12, §5.12 bis) | 143 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

@@ -734,7 +734,10 @@ PDF, l'application n'embarque aucune bibliothèque pour cela.
 
 La fiche enfant faisait **4 339 px** de défilement sur un téléphone (5,1 écrans,
 onze blocs) : atteindre « Santé & suivi » demandait plusieurs coups de pouce
-dans le vide. Chaque bloc se replie désormais — **2 372 px**, soit 45 % de moins.
+dans le vide. Chaque bloc se replie désormais — **2 493 px** au dernier relevé,
+soit 43 % de moins. La suite 8 garde ce budget sous trois écrans, **décor de
+saison exclu** : la frise (§5.12 bis) ajoute 80 px qui viennent après tout le
+contenu, et le thème y est donc fixé à « neutre ».
 
 - **Un résumé d'une ligne accompagne chaque section repliée** (« 42h30/sem. ·
   5 jours · depuis le 02/09/2024 »). Sans lui, replier ne dégagerait pas de la
@@ -1491,19 +1494,35 @@ raison qui a fait embarquer les polices (§8) et fabriquer les exports Office à
 la main (§5.7). L'ensemble pèse quelques kilo-octets dans le paquet.
 
 ⚠️ **Un dessin ne se met JAMAIS derrière du texte.** La suite 24 mesure le
-contraste d'un texte contre la **couleur** de son fond : elle ne verrait pas un
-dessin glissé dessous, alors qu'il gênerait la lecture. Les quatre
-emplacements sont donc des zones vides :
+contraste d’un texte contre la **couleur** de son fond : elle ne verrait pas un
+dessin glissé dessous, alors qu’il gênerait la lecture. Les emplacements sont
+donc tous des zones vides — huit dessins par écran, sans surcharge :
 
-- sous le message de l'**écran d'ouverture**, les trois dessins en ligne ;
-- dans le **bandeau de l'accueil**, à gauche du texte ;
-- dans le **coin haut droit de la carte des totaux**, là où ne vivait qu'un
+- la **frise de fin de défilement**, cinq dessins inclinés, rendue depuis
+  `Shell.jsx` après le contenu : **une seule implantation, tous les écrans en
+  profitent**, et aucun texte ne peut se trouver dessous puisqu’elle vient
+  après tout le reste ;
+- à droite du **titre de l’accueil**, où la place est horizontale et le titre
+  court ;
+- dans le **coin haut droit de la carte des totaux**, là où ne vivait qu’un
   disque décoratif ;
+- dans le **bandeau de l’accueil**, à gauche du texte ;
+- sous le message de l’**écran d’ouverture**, les trois dessins en ligne ;
 - dans la **pastille de la liste des thèmes**, dans les Réglages, où le dessin
   donne un aperçu de la saison.
 
+⚠️ **Les vides ont été MESURÉS, pas devinés.** Sur l’accueil — 1 810 px de
+défilement — la seule vraie réserve est la fin de l’écran : **123 px sans un
+seul glyphe**, et chaque écran en a au moins autant, 98 px y étant réservés à
+la barre de navigation. Toutes les autres bandes vides font 22 à 56 px : ce
+sont les interstices entre cartes, rien n’y tient. C’est ce relevé qui a
+conduit à la frise plutôt qu’à des dessins semés au jugé.
+
 ⚠️ **La suite 27 vérifie qu'aucun dessin ne chevauche un texte**, sur trois
-thèmes, et c'est ce qui rend la règle autre chose qu'une bonne intention. Elle
+thèmes, **en haut ET en bas du
+défilement** — la frise vit sous la ligne de flottaison et ne serait jamais
+mesurée sans ce second passage. C’est ce qui rend la règle autre chose qu’une
+bonne intention. Elle
 compare les **glyphes**, pas les boîtes : un libellé court dans un bloc pleine
 largeur a une boîte qui traverse tout l'écran alors que son texte s'arrête bien
 avant. La première version comparait les boîtes et signalait trois
@@ -1568,7 +1587,7 @@ s'afficheraient autrement comme un blanc, sans rien dire.
 npm test
 ```
 
-Vingt-sept suites, **1 384 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-sept suites, **1 390 contrôles**, environ huit minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
