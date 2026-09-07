@@ -44,7 +44,7 @@ npm run illustrations  # convertit en WebP les images de l’écran d’ouvertur
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-sept suites, 1 390 contrôles, environ 15 min
+npm test              # vingt-huit suites, 1 497 contrôles, environ 15 min
 npm test -- 07        # une seule suite
 ```
 
@@ -174,7 +174,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  vingt-sept suites de vérification (npm test)
+tests/                  vingt-huit suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```

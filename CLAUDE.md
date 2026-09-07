@@ -1110,14 +1110,42 @@ sécurité iOS passent par `env(safe-area-inset-*)`. `#root { height: 100% }` da
 main (ZIP sans compression + XML). Ne pas remplacer par une bibliothèque sans
 raison, cela réintroduirait une dépendance.
 
-⚠️ **Ce qui est couvert, et ce qui ne l'est pas.** `zip.js` est éprouvé par la
-suite 3, qui télécharge la sauvegarde `.zip`, la relit avec `readZip` et la
-restaure. **`ooxml.js` n'a en revanche aucune couverture** : les scripts qui
-comparaient les `.xlsx` / `.docx` octet pour octet à ceux de l'export d'origine
-ont quitté le dépôt avec la conversion (§7), et aucune suite ne les remplace.
-Une modification de `ooxml.js` pourrait donc produire un fichier qu'Excel
-refuse d'ouvrir sans que rien ne le signale — **le vérifier à la main après
-toute retouche**, en ouvrant réellement le fichier produit.
+**La suite 28 les couvre désormais**, et elle a été écrite parce qu'ils ne
+l'étaient pas : les scripts qui comparaient les fichiers octet pour octet à
+ceux de l'export d'origine avaient quitté le dépôt avec la conversion (§7), et
+rien ne les avait remplacés.
+
+⚠️ **Elle a trouvé un défaut réel, corrigé du même coup : `xmlEsc` laissait
+passer les caractères de contrôle.** XML 1.0 les interdit — sauf tabulation,
+saut de ligne et retour chariot. Un seul suffisait à rendre le document
+impossible à analyser, et **Excel comme Word refusent alors le fichier sans
+dire pourquoi**. Ils n'arrivent pas au clavier, mais un copier-coller depuis un
+PDF ou un courriel en produit : il suffisait d'un champ de fiche enfant collé
+pour que l'export devienne inouvrable. Ils sont maintenant retirés.
+
+⚠️ **Ce que la suite ne peut pas faire : ouvrir le fichier dans Excel.** Elle
+fait la chose la plus proche, et cela attrape l'essentiel de ce qui casse un
+document OOXML :
+
+1. **chaque partie XML est analysée** par le navigateur — un document mal formé
+   est refusé net ;
+2. **chaque relation pointe vers une partie qui existe** — une cible manquante
+   est la panne classique, et elle est invisible à l'œil ;
+3. **chaque `Override` de `[Content_Types].xml` désigne une partie réelle** ;
+4. **les valeurs se retrouvent dans la feuille** : le total dû de l'année y est
+   comparé à celui que calcule `recapData`.
+
+Elle vérifie aussi les limites d'Excel qu'on ne voit pas venir : un nom de
+feuille de plus de 31 caractères ou contenant `[ ] : * ? / \` fait refuser le
+classeur. Et un texte hostile — esperluette, chevrons, guillemets, apostrophe,
+caractère de contrôle — est passé dans les deux formats, chaque partie étant
+réanalysée ensuite.
+
+Deux constats sans gravité, laissés tels quels : l'**apostrophe n'est pas
+échappée**, et n'a pas à l'être puisque tous les attributs produits sont
+délimités par des guillemets droits ; le **nom du fichier Word remplace les
+accents par des soulignés** (« Léa Moreau » donne « L_a_Moreau »), ce qui n'est
+pas joli mais reste identifiable.
 
 ### 5.8 Contraste des textes — le seuil AA
 
@@ -1560,7 +1588,7 @@ s'afficheraient autrement comme un blanc, sans rien dire.
 | Ajouter un petit dessin de saison | `src/data/dessins.js` — lire §5.12 bis : jamais derrière du texte |
 | Ajouter un thème de saison ou changer une date | `src/data/themes.js` — lire §5.12 : l'ordre est la priorité, les fonds sont mesurés |
 | Compléter le guide ou une mention légale | `src/data/guide.js` — lire §5.11 : aucun montant recopié, des repères |
-| Retoucher un export Excel / Word | `src/lib/ooxml.js` — lire §5.7 : aucune suite ne le couvre, ouvrir le fichier produit |
+| Retoucher un export Excel / Word | `src/lib/ooxml.js` — lire §5.7 ; la suite 28 couvre la structure, ouvrir tout de même le fichier produit |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
 | Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
@@ -1587,7 +1615,7 @@ s'afficheraient autrement comme un blanc, sans rien dire.
 npm test
 ```
 
-Vingt-sept suites, **1 390 contrôles**, environ huit minutes. Le détail de ce que couvre
+Vingt-huit suites, **1 497 contrôles**, environ quinze minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
@@ -1650,9 +1678,10 @@ reconstitution de la classe `Component`) qui n'a plus d'usage. La suite 9
 conserve la partie qui garde de la valeur : la comparaison écran par écran.
 
 Elle tient aujourd'hui **10 écrans au texte identique** et 11 écarts voulus.
-La comparaison d'image, elle, n'a plus cours : voir §5.8. Et la validation des
-exports `.xlsx` / `.docx` est partie avec ces scripts — c'est le trou de
-couverture signalé en §5.7.
+La comparaison d’image, elle, n’a plus cours : voir §5.8. La validation des
+exports `.xlsx` / `.docx` est partie avec ces scripts, mais la **suite 28**
+l’a remplacée — autrement : par la structure du paquet plutôt que par une
+comparaison d’octets (§5.7).
 
 ## 8. À savoir aussi
 

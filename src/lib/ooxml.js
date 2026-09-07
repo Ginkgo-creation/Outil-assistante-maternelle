@@ -6,7 +6,30 @@
  */
 
 // ---- Excel (.xlsx) export, no external libs ----
-export function xmlEsc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/**
+ * Échappement du texte destiné au XML.
+ *
+ * ⚠️ **Les caractères de contrôle sont RETIRÉS, et c'est le point important.**
+ * XML 1.0 les interdit — sauf la tabulation, le saut de ligne et le retour
+ * chariot. Un seul d'entre eux rend le document impossible à analyser, et Excel
+ * comme Word refusent alors le fichier, sans dire pourquoi. Ils n'arrivent pas
+ * au clavier, mais un copier-coller depuis un PDF ou un courriel en produit.
+ *
+ * Le trou a été trouvé en écrivant la suite 28 : ce module n'avait aucun test
+ * (§5.7), et une fiche enfant contenant un caractère collé suffisait à rendre
+ * l'export inouvrable.
+ *
+ * L'apostrophe n'est PAS échappée, et n'a pas à l'être : tous les attributs
+ * produits ici sont délimités par des guillemets droits.
+ */
+export function xmlEsc(s) {
+  return String(s)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 export function colLetter(i) { let s=''; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26);} return s; }
 
