@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Onglet Journée — les transmissions du soir, pour un enfant et un jour.
@@ -18,7 +19,7 @@ function Compteur({ c }) {
     >
       <div style={{ flex: "1", fontSize: "13px", fontWeight: "700", color: "#3A3550" }}>{c.label}</div>
       <div
-        onClick={c.onMoins}
+        {...clic(c.onMoins)}
         style={{ width: "34px", height: "34px", flex: "none", borderRadius: "11px", background: "#fff", boxShadow: "0 2px 6px -3px rgba(60,50,90,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
       >
         −
@@ -29,7 +30,7 @@ function Compteur({ c }) {
         {c.valeur}
       </div>
       <div
-        onClick={c.onPlus}
+        {...clic(c.onPlus)}
         style={{ width: "34px", height: "34px", flex: "none", borderRadius: "11px", background: "#fff", boxShadow: "0 2px 6px -3px rgba(60,50,90,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", fontWeight: "800", color: "#40715E", cursor: "pointer" }}
       >
         +
@@ -44,7 +45,7 @@ function Choix({ options }) {
     <div style={{ display: "flex", gap: "6px" }}>
       {(options || []).map((o, $index) => (
         <Fragment key={$index}>
-          <div onClick={o.onPick} style={css(o.style)}>
+          <div {...clic(o.onPick)} style={css(o.style)}>
             <span style={{ fontSize: "17px", lineHeight: "1" }}>{o.emoji}</span>
             <span style={css(o.labelStyle)}>{o.label}</span>
           </div>
@@ -83,7 +84,7 @@ export default function Transmissions({ v }) {
         style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", background: "#fff", borderRadius: "16px", padding: "10px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          onClick={v.transPrec}
+          {...clic(v.transPrec)}
           style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
@@ -100,7 +101,7 @@ export default function Transmissions({ v }) {
         </div>
         {v.transSuivPossible ? (
           <div
-            onClick={v.transSuiv}
+            {...clic(v.transSuiv)}
             style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
           >
             ›
@@ -112,7 +113,7 @@ export default function Transmissions({ v }) {
 
       {!v.transEstAujourdhui ? (
         <div
-          onClick={v.transRetourJour}
+          {...clic(v.transRetourJour)}
           style={{ margin: "8px 22px 0", textAlign: "center", fontSize: "12.5px", fontWeight: "800", color: "#2B745C", cursor: "pointer" }}
         >
           Revenir à aujourd'hui
@@ -133,14 +134,14 @@ export default function Transmissions({ v }) {
           <Fragment key={$index}>
             <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
               <div
-                onClick={s.onPickDebut}
+                {...clic(s.onPickDebut)}
                 style={{ flex: "1", minWidth: "0", textAlign: "center", background: "#FBFAFE", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 6px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", cursor: "pointer" }}
               >
                 {s.debut}
               </div>
               <span style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>→</span>
               <div
-                onClick={s.onPickFin}
+                {...clic(s.onPickFin)}
                 style={{ flex: "1", minWidth: "0", textAlign: "center", background: "#FBFAFE", border: "1.5px solid #ECE9F6", borderRadius: "11px", padding: "10px 6px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", cursor: "pointer" }}
               >
                 {s.fin}
@@ -151,7 +152,7 @@ export default function Transmissions({ v }) {
                 {s.duree}
               </div>
               <div
-                onClick={s.onRetirer}
+                {...clic(s.onRetirer)}
                 style={{ flex: "none", width: "28px", height: "28px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
               >
                 ✕
@@ -160,7 +161,7 @@ export default function Transmissions({ v }) {
           </Fragment>
         ))}
         <div
-          onClick={v.transAjouterSieste}
+          {...clic(v.transAjouterSieste)}
           style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           + Ajouter une sieste
@@ -183,7 +184,7 @@ export default function Transmissions({ v }) {
         <div style={{ display: "flex", background: "#F4F1FB", borderRadius: "13px", padding: "3px", gap: "3px" }}>
           {(v.transProprete || []).map((o, $index) => (
             <Fragment key={$index}>
-              <div onClick={o.onPick} style={css(o.style)}>{o.label}</div>
+              <div {...clic(o.onPick)} style={css(o.style)}>{o.label}</div>
             </Fragment>
           ))}
         </div>
@@ -245,7 +246,7 @@ export default function Transmissions({ v }) {
               <div style={{ flex: "none", display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "5px" }}>
                 <span style={css(s.ordonnanceStyle)}>{s.ordonnanceLabel}</span>
                 <div
-                  onClick={s.onRetirer}
+                  {...clic(s.onRetirer)}
                   style={{ fontSize: "11px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
                 >
                   Retirer
@@ -321,7 +322,7 @@ export default function Transmissions({ v }) {
                 />
               </div>
               <div
-                onClick={v.soinOrdonnanceBascule}
+                {...clic(v.soinOrdonnanceBascule)}
                 style={{ display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer" }}
               >
                 <div style={css(v.soinOrdonnanceCheck)}>{v.soinOrdonnanceCoche}</div>
@@ -334,18 +335,18 @@ export default function Transmissions({ v }) {
               </div>
               <div style={{ display: "flex", gap: "8px" }}>
                 <div
-                  onClick={v.soinFermer}
+                  {...clic(v.soinFermer)}
                   style={{ flex: "1", textAlign: "center", borderRadius: "13px", padding: "13px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", background: "#fff", color: "#6B6580" }}
                 >
                   Annuler
                 </div>
-                <div onClick={v.soinInscrire} style={css(v.soinInscrireStyle)}>Inscrire</div>
+                <div {...clic(v.soinInscrire)} style={css(v.soinInscrireStyle)}>Inscrire</div>
               </div>
             </div>
           </>
         ) : (
           <div
-            onClick={v.soinOuvrir}
+            {...clic(v.soinOuvrir)}
             style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
           >
             + Inscrire un médicament
@@ -355,7 +356,7 @@ export default function Transmissions({ v }) {
         {v.registreTotal > 0 ? (
           <>
             <div
-              onClick={v.registreImprimer}
+              {...clic(v.registreImprimer)}
               style={{ textAlign: "center", background: "#EFEDF9", borderRadius: "11px", padding: "11px", fontSize: "13px", fontWeight: "800", color: "#4A3F8A", cursor: "pointer" }}
             >
               {v.registreImprimerLabel}
@@ -379,7 +380,7 @@ export default function Transmissions({ v }) {
 
       {/* impression */}
       <div
-        onClick={v.transImprimer}
+        {...clic(v.transImprimer)}
         style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.7)" }}
       >
         <span

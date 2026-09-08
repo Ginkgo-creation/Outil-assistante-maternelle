@@ -37,13 +37,18 @@ export default {
    * Une section est-elle dépliée ? Un choix de l'utilisatrice prime ; sinon on
    * applique le réglage par défaut.
    *
-   * Cas particulier : le renvoi depuis le cahier de vie (« Ouvrir la fiche de
-   * l'enfant ») vise l'autorisation photo, qui vit dans « Santé & suivi ». Sans
-   * cette ouverture forcée, le lien tomberait sur une section repliée — le bloc
-   * de consentement fait déjà la même chose à son niveau.
+   * ⚠️ Deux renvois visent un bloc précis et doivent donc l'ouvrir de force,
+   * sans quoi le lien tomberait sur une section repliée :
+   *
+   *  - le cahier de vie (« Ouvrir la fiche de l'enfant ») vise l'autorisation
+   *    photo, qui vit dans « Santé & suivi » — le bloc de consentement fait
+   *    déjà la même chose à son niveau ;
+   *  - un rappel de mois non soldé (§5.2 septdecies bis) vise le champ
+   *    « payé » du bloc « Suivi du paiement ».
    */
   sectionOuverte(cle) {
     if (cle === 'sante' && this.state.ancre === 'autorisationPhoto') return true;
+    if (cle === 'paiement' && this.state.ancre === 'suiviPaiement') return true;
     const s = this.state.ficheSections || {};
     if (Object.prototype.hasOwnProperty.call(s, cle)) return !!s[cle];
     // Fiche à peine créée : l'état civil est le premier bloc à remplir.
@@ -56,6 +61,9 @@ export default {
     s[cle] = !this.sectionOuverte(cle);
     // On oublie l'ancre en même temps : sans cela, refermer « Santé & suivi »
     // juste après avoir suivi le lien serait sans effet.
-    this.setState({ ficheSections: s, ancre: null });
+    // Ouvrir : on amène la section sous les yeux (§5.6 quinquies). Replier :
+    // rien à montrer, on ne bouge pas.
+    this.setState({ ficheSections: s, ancre: null },
+      () => { if (s[cle]) this.montrerSection(cle); });
   },
 };

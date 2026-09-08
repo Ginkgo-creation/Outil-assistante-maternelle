@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran Déduction fiscale — ce qu'il faut reporter sur la déclaration de
@@ -12,7 +13,7 @@ export default function Impots({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "10px" }}>
         <div
-          onClick={v.navRecapHome}
+          {...clic(v.navRecapHome, 'Retour au récapitulatif')}
           style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -43,7 +44,7 @@ export default function Impots({ v }) {
         style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", background: "#fff", borderRadius: "16px", padding: "10px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          onClick={v.impotsPrev}
+          {...clic(v.impotsPrev)}
           style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
@@ -54,7 +55,7 @@ export default function Impots({ v }) {
           Revenus {v.impotsAnneeLabel}
         </div>
         <div
-          onClick={v.impotsNext}
+          {...clic(v.impotsNext)}
           style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ›

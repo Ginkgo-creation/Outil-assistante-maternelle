@@ -138,6 +138,9 @@ export default {
             return m;
           });
         }
+        // Une sauvegarde restaurée remplace `saisie` en entier : ce qui
+        // pouvait être annulé n'a plus de sens (§5.2 octodecies).
+        this.oublierAnnulation();
         this.setState(data);
       }
     } catch (e) {}
@@ -158,7 +161,12 @@ export default {
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
       signature, signatureNom, signatureVide, stockageKo, transJour, transSieste,
       autorisationOuverte, soinBrouillon, jourVue, congesAnnee,
-      photoViewer, photoImport, photoProfilCible, photoProfilEnCours, ...aEnregistrer } = this.state;
+      photoViewer, photoImport, photoProfilCible, photoProfilEnCours,
+      // Le rideau : seul `codeAcces` est enregistré. Le déverrouillage ne
+      // survit pas à une fermeture — sans quoi le code ne serait demandé
+      // qu'une fois dans la vie de l'appareil (§5.2 novodecies).
+      deverrouille, codeSaisi, codeErreur, codeNouveau, codeReglage,
+      ...aEnregistrer } = this.state;
     aEnregistrer.versionDonnees = VERSION_DONNEES;
     const ok = this.ecrireEtVerifier('am_outil_v3', JSON.stringify(aEnregistrer));
     this.signalerStockage(ok);
@@ -195,7 +203,14 @@ export default {
   // Le nom n'a aucune importance pour la restauration : `restoreFile`
   // reconnaît le format au CONTENU (signature « PK »), pas à l'extension. Un
   // fichier renommé à la main se restaure donc sans problème.
-  async doBackup() {
+  /**
+   * Fabrique l'archive et son nom, sans rien en faire.
+   *
+   * Séparée de `doBackup` pour que le partage (`partagerSauvegarde`) écrive
+   * exactement le même fichier : deux façons de sortir la sauvegarde, une
+   * seule façon de la construire.
+   */
+  async construireSauvegarde() {
     let data = '';
     try { data = localStorage.getItem('am_outil_v3') || JSON.stringify(this.state); } catch(e) { data = JSON.stringify(this.state); }
     const now = new Date();
@@ -212,12 +227,95 @@ export default {
         fichiers.push({ name: 'photos/' + p.id + '-min.jpg', data: new Uint8Array(await p.vignette.arrayBuffer()) });
       } catch (e) { /* photo illisible : on sauvegarde le reste */ }
     }
-    const blob = new Blob([makeZip(fichiers)], { type: 'application/zip' });
+    return {
+      blob: new Blob([makeZip(fichiers)], { type: 'application/zip' }),
+      nom: 'sauvegarde-assistante-maternelle-' + stamp + '.zip',
+    };
+  },
+
+  /** Dépose l'archive dans les téléchargements. */
+  async doBackup() {
+    const { blob, nom } = await this.construireSauvegarde();
+    this.telechargerBlob(blob, nom);
+    this.noterSauvegarde();
+  },
+
+  telechargerBlob(blob, nom) {
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'sauvegarde-assistante-maternelle-' + stamp + '.zip';
+    const a = document.createElement('a'); a.href = url; a.download = nom;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);
+  },
+
+  /**
+   * Cet appareil sait-il partager un FICHIER ?
+   *
+   * ⚠️ Il ne suffit pas que `navigator.share` existe. Plusieurs navigateurs de
+   * bureau l'exposent tout en refusant les fichiers : le bouton serait alors
+   * proposé et retomberait en silence sur le téléchargement, à côté du bouton
+   * de téléchargement — deux boutons pour la même chose, dont un qui ment sur
+   * ce qu'il fait. On interroge donc `canShare` avec un fichier témoin, de la
+   * même nature que l'archive.
+   *
+   * L'appel est synchrone et sans effet de bord : il peut être fait à chaque
+   * rendu.
+   */
+  partageDisponible() {
+    if (typeof navigator === 'undefined'
+      || typeof navigator.share !== 'function'
+      || typeof navigator.canShare !== 'function') return false;
+    try {
+      return navigator.canShare({
+        files: [new File([new Uint8Array(1)], 'temoin.zip', { type: 'application/zip' })],
+      });
+    } catch (e) {
+      // Un navigateur qui refuse jusqu'au fichier témoin ne partagera pas
+      // davantage une archive : on s'abstient.
+      return false;
+    }
+  },
+
+  /**
+   * Envoie l'archive par la feuille de partage du système : AirDrop, iCloud,
+   * Mail, Drive.
+   *
+   * Sur iPhone, un téléchargement n'est que le début du parcours — il faut
+   * ensuite ouvrir Fichiers, retrouver l'archive et la partager. Or une
+   * sauvegarde qui reste sur l'appareil ne protège de rien : c'est justement
+   * la perte du téléphone dont il faut se prémunir (§5.2 bis).
+   *
+   * ⚠️ **Trois issues, à ne pas confondre.**
+   *
+   *  1. l'utilisatrice ANNULE la feuille de partage (`AbortError`) : rien n'a
+   *     été envoyé, donc on ne note SURTOUT pas une sauvegarde. Le compter
+   *     ferait taire le rappel des 21 jours pour une sauvegarde qui n'existe
+   *     pas ;
+   *  2. le partage ÉCHOUE ou n'accepte pas les fichiers : on retombe sur le
+   *     téléchargement, qui marche partout. Mieux vaut une archive dans les
+   *     téléchargements qu'un bouton sans effet ;
+   *  3. le partage RÉUSSIT : on note la date, comme pour un téléchargement.
+   *
+   * ⚠️ L'archive est construite AVANT l'appel : `navigator.share` exige une
+   * activation par l'utilisatrice, et un `await` la consomme sur certains
+   * navigateurs — même piège que `window.open` pour le cahier imprimable
+   * (§5.2 nonies). C'est précisément pourquoi l'échec retombe sur le
+   * téléchargement plutôt que de ne rien faire.
+   */
+  async partagerSauvegarde() {
+    const { blob, nom } = await this.construireSauvegarde();
+    const fichier = new File([blob], nom, { type: 'application/zip' });
+    if (this.partageDisponible() && navigator.canShare({ files: [fichier] })) {
+      try {
+        await navigator.share({ files: [fichier], title: nom });
+        this.noterSauvegarde();
+        return true;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return false;
+      }
+    }
+    this.telechargerBlob(blob, nom);
     this.noterSauvegarde();
+    return true;
   },
 
   triggerRestore() { if (this._restoreInput) this._restoreInput.click(); },

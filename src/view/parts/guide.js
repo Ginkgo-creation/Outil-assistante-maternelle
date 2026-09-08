@@ -76,14 +76,18 @@ export function guideVals(app, base) {
     return {
       cle: sec.cle,
       titre: sec.titre,
-      resume: resoudre(sec.resume || ''),
+      // Le résumé s'efface à l'ouverture, et tient sur une ligne quand il est
+      // là : replier doit dégager de la place, pas seulement cacher (§5.6 quater).
+      resume: ouverte ? '' : resoudre(sec.resume || ''),
       ouverte,
+      ouvert: ouverte,
       onBasculer: () => app.basculerSectionGuide(sec.cle),
+      onToggle: () => app.basculerSectionGuide(sec.cle),
       chevron: ouverte ? '▾' : '▸',
-      chevronStyle: 'flex:none;font-size:13px;color:#6B6580;',
-      titreStyle: "flex:1;min-width:0;font-family:'Quicksand',sans-serif;font-size:14.5px;"
+      entete: 'padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;',
+      titreStyle: "font-family:'Quicksand',sans-serif;font-size:14.5px;"
         + 'font-weight:700;color:#3A3550;line-height:1.3;',
-      resumeStyle: 'font-size:11.5px;font-weight:600;color:#6B6580;margin-top:2px;line-height:1.4;',
+      resumeStyle: 'font-size:11.5px;font-weight:600;color:#6B6580;margin-top:2px;',
       blocs: (sec.blocs || []).map((bl) => ({
         estP: bl.t === 'p',
         estListe: bl.t === 'liste',

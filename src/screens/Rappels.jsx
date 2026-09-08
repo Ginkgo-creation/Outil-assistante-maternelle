@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran « À vérifier » — les échéances et ce qui demande de l'attention.
@@ -12,7 +13,7 @@ export default function Rappels({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "10px" }}>
         <div
-          onClick={v.navDashboard}
+          {...clic(v.navDashboard, 'Retour à l’accueil')}
           style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -52,7 +53,7 @@ export default function Rappels({ v }) {
 
         {(v.rapListe || []).map((r, $index) => (
           <Fragment key={$index}>
-            <div onClick={r.onAller} style={css(r.carteStyle)}>
+            <div {...clic(r.onAller)} style={css(r.carteStyle)}>
               <div style={{ display: "flex", alignItems: "center", gap: "9px" }}>
                 <div style={css(r.titreStyle)}>{r.titre}</div>
                 <div style={{ flex: "1" }} />
@@ -105,12 +106,12 @@ export default function Rappels({ v }) {
                 <span style={css(e.joursStyle)}>{e.joursLabel}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div onClick={e.onFait} style={css(e.faitCheck)}>{e.faitCoche}</div>
+                <div {...clic(e.onFait)} style={css(e.faitCheck)}>{e.faitCoche}</div>
                 <div style={{ flex: "1", fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>
                   Démarche accomplie
                 </div>
                 <div
-                  onClick={e.onRetirer}
+                  {...clic(e.onRetirer)}
                   style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
                 >
                   Retirer
@@ -126,7 +127,7 @@ export default function Rappels({ v }) {
             {(v.rapSuggestions || []).map((s, $index) => (
               <Fragment key={$index}>
                 <div
-                  onClick={s.onAjouter}
+                  {...clic(s.onAjouter)}
                   style={{ background: "#F4F1FB", color: "#4A3F8A", borderRadius: "10px", padding: "8px 11px", fontSize: "12px", fontWeight: "800", cursor: "pointer" }}
                 >
                   + {s.libelle}
@@ -137,7 +138,7 @@ export default function Rappels({ v }) {
         ) : null}
 
         <div
-          onClick={v.rapAjouterVide}
+          {...clic(v.rapAjouterVide)}
           style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           + Ajouter une échéance

@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic, fondSurcouche } from '../lib/a11y.js';
 
 /**
  * Feuille de sélection de la nature d'un jour (présence, absence, congé, férié).
@@ -10,7 +11,7 @@ export default function NatureSheet({ v }) {
   return (
     <>
       <div
-        onClick={v.closeNatureSheet}
+        {...fondSurcouche(v.closeNatureSheet)}
         style={{ position: "absolute", inset: "0", background: "rgba(58,53,80,.4)", backdropFilter: "blur(2px)", zIndex: "20" }}
       />
       <div
@@ -31,7 +32,7 @@ export default function NatureSheet({ v }) {
             <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{v.natureSheetDayLabel}</div>
           </div>
           <div
-            onClick={v.closeNatureSheet}
+            {...clic(v.closeNatureSheet, 'Fermer la nature du jour')}
             style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#E3EBE2", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             <svg
@@ -49,10 +50,30 @@ export default function NatureSheet({ v }) {
             </svg>
           </div>
         </div>
+        {v.natureSheetFerieShow ? (
+          <>
+            <div
+              style={{ margin: "10px 22px 0", background: "#E2EAFB", borderRadius: "16px", padding: "11px 14px" }}
+            >
+              <div
+                style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550" }}
+              >
+                {"🎌 "}
+                {v.natureSheetFerieNom}
+                {" — jour férié"}
+              </div>
+              <div
+                style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", marginTop: "3px" }}
+              >
+                {v.natureSheetFerieNote}
+              </div>
+            </div>
+          </>
+        ) : null}
         <div style={{ padding: "10px 22px 0", display: "flex", flexDirection: "column", gap: "9px" }}>
           {(v.natureSheetOptions || []).map((o, $index) => (
             <Fragment key={$index}>
-              <div onClick={o.onClick} style={css(o.rowStyle)}>
+              <div {...clic(o.onClick)} style={css(o.rowStyle)}>
                 <span
                   style={css(`width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;background:${o.bg};`)}
                 >

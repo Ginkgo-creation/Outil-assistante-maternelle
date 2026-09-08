@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
+import SectionRepliable from './Section.jsx';
 
 /**
  * Écran Fiche enfant — identité, contexte familial, santé, rythmes, contrat,
@@ -12,7 +14,7 @@ export default function Fiche({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "8px" }}>
         <div
-          onClick={v.backToEnfants}
+          {...clic(v.backToEnfants, 'Retour à la liste des enfants')}
           style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -82,7 +84,7 @@ export default function Fiche({ v }) {
           <Fragment key={$index}>
             <div style={{ flex: "1", minWidth: "0" }}>
               <div
-                onClick={p.onVoir}
+                {...clic(p.onVoir)}
                 style={{ position: "relative", paddingTop: "112%", borderRadius: "16px", overflow: "hidden", background: "#fff", border: p.remplie ? "none" : "1.5px dashed #D8D3E6", cursor: "pointer", boxShadow: p.remplie ? "0 4px 12px -7px rgba(60,50,90,.4)" : "none" }}
               >
                 {p.prete ? (
@@ -122,7 +124,7 @@ export default function Fiche({ v }) {
                 {p.remplie ? (
                   <>
                     <div
-                      onClick={p.onRetirer}
+                      {...clic(p.onRetirer)}
                       role="button"
                       aria-label="Retirer cette photo"
                       style={{ position: "absolute", top: "5px", right: "5px", width: "22px", height: "22px", borderRadius: "50%", background: "rgba(58,53,80,.6)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
@@ -178,7 +180,7 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "18px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.civil} />
+        <SectionRepliable s={v.ficheSecs.civil} />
         {v.ficheSecs.civil.ouvert ? (
           <>
         <div style={{ display: "flex", gap: "10px" }}>
@@ -207,7 +209,7 @@ export default function Fiche({ v }) {
           <div style={{ flex: "1" }}>
             <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "6px" }}>Animal</div>
             <div
-              onClick={v.toggleAnimalPicker}
+              {...clic(v.toggleAnimalPicker, 'Choisir l’animal de l’enfant')}
               style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content", padding: "5px 12px 5px 6px", borderRadius: "12px", background: "#FBFAFE", border: "2px solid #ECE9F6", cursor: "pointer" }}
             >
               <div
@@ -233,7 +235,7 @@ export default function Fiche({ v }) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "7px", marginTop: "8px" }}>
                   {(v.animalOptions || []).map((a, $index) => (
                     <Fragment key={$index}>
-                      <div onClick={a.onClick} style={css(a.style)}>{a.emoji}</div>
+                      <div {...clic(a.onClick)} style={css(a.style)}>{a.emoji}</div>
                     </Fragment>
                   ))}
                 </div>
@@ -243,7 +245,7 @@ export default function Fiche({ v }) {
           <div style={{ flex: "1" }}>
             <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "6px" }}>Couleur de la pastille</div>
             <div
-              onClick={v.toggleColorPicker}
+              {...clic(v.toggleColorPicker, 'Choisir la couleur de l’enfant')}
               style={{ display: "flex", alignItems: "center", gap: "8px", width: "fit-content", padding: "5px 12px 5px 6px", borderRadius: "12px", background: "#FBFAFE", border: "2px solid #ECE9F6", cursor: "pointer" }}
             >
               <div style={css(`${v.colorCurrentStyle}width:34px;height:34px;border-radius:9px;`)} />
@@ -265,7 +267,7 @@ export default function Fiche({ v }) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "7px", marginTop: "8px" }}>
                   {(v.colorOptions || []).map((cl, $index) => (
                     <Fragment key={$index}>
-                      <div onClick={cl.onClick} style={css(cl.style)} />
+                      <div {...clic(cl.onClick)} style={css(cl.style)} />
                     </Fragment>
                   ))}
                 </div>
@@ -293,7 +295,7 @@ export default function Fiche({ v }) {
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "13px" }}
         >
           <span style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700" }}>Né(e) prématuré(e)</span>
-          <div onClick={v.togglePremature} style={css(v.premaBtnStyle)}>{v.premaBtnLabel}</div>
+          <div {...clic(v.togglePremature)} style={css(v.premaBtnStyle)}>{v.premaBtnLabel}</div>
         </div>
         {v.fichePremature ? (
           <>
@@ -337,7 +339,7 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.famille} />
+        <SectionRepliable s={v.ficheSecs.famille} />
         {v.ficheSecs.famille.ouvert ? (
           <>
         <div>
@@ -424,7 +426,7 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.sante} />
+        <SectionRepliable s={v.ficheSecs.sante} />
         {v.ficheSecs.sante.ouvert ? (
           <>
         <div>
@@ -475,7 +477,7 @@ export default function Fiche({ v }) {
               {v.ficheMajorationHint}
             </div>
           </div>
-          <div onClick={v.toggleMajoration} style={css(v.ficheMajorationStyle)}>{v.ficheMajorationLabel}</div>
+          <div {...clic(v.toggleMajoration)} style={css(v.ficheMajorationStyle)}>{v.ficheMajorationLabel}</div>
         </div>
         <div style={{ marginTop: "11px" }}>
           <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginBottom: "5px" }}>Infos médicales / PAI</div>
@@ -499,14 +501,14 @@ export default function Fiche({ v }) {
               {v.ficheAutorisationHint}
             </div>
           </div>
-          <div onClick={v.toggleAutorisationPhoto} style={css(v.ficheAutorisationStyle)}>{v.ficheAutorisationLabel}</div>
+          <div {...clic(v.toggleAutorisationPhoto)} style={css(v.ficheAutorisationStyle)}>{v.ficheAutorisationLabel}</div>
         </div>
 
         {/* consentement : texte, signatures des parents, exemplaire papier */}
         <div style={{ marginTop: "12px", borderTop: "1px solid #F0EEF8", paddingTop: "12px" }}>
           {/* en-tête repliable : déplié, le bloc occupe la moitié de l'écran */}
           <div
-            onClick={v.toggleConsent}
+            {...clic(v.toggleConsent)}
             style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}
           >
             <div style={{ flex: "1", minWidth: "0" }}>
@@ -534,7 +536,7 @@ export default function Fiche({ v }) {
           <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "5px" }}>
             {(v.ficheAutorisations || []).map((a, $index) => (
               <Fragment key={$index}>
-                <div onClick={a.onOuvrir} style={css(a.ligneStyle)}>
+                <div {...clic(a.onOuvrir)} style={css(a.ligneStyle)}>
                   <span style={{ flex: "none", fontSize: "16px", lineHeight: "1" }}>{a.emoji}</span>
                   <div style={{ flex: "1", minWidth: "0" }}>
                     <div style={{ fontSize: "13px", fontWeight: "800", color: "#3A3550" }}>{a.titre}</div>
@@ -613,7 +615,7 @@ export default function Fiche({ v }) {
                       </div>
                       <div style={{ fontSize: "10.5px", color: "#6B6580", fontWeight: "700" }}>{s.dateLabel}</div>
                       <div
-                        onClick={s.onRetirer}
+                        {...clic(s.onRetirer)}
                         style={{ marginTop: "7px", textAlign: "center", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
                       >
                         Retirer
@@ -622,7 +624,7 @@ export default function Fiche({ v }) {
                   ) : (
                     <>
                       <div
-                        onClick={s.onSigner}
+                        {...clic(s.onSigner)}
                         style={{ marginTop: "6px", height: "54px", border: "1.5px dashed #C8C3D6", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", textAlign: "center", padding: "4px" }}
                       >
                         Faire signer
@@ -641,7 +643,7 @@ export default function Fiche({ v }) {
 
           {/* le papier est obligatoire */}
           <div
-            onClick={v.togglePapier}
+            {...clic(v.togglePapier)}
             style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "12px", cursor: "pointer" }}
           >
             <div style={css(v.fichePapierStyle)}>{v.fichePapierCoche}</div>
@@ -652,7 +654,7 @@ export default function Fiche({ v }) {
           <div style={css(v.ficheConsentBilanStyle)}>{v.ficheConsentBilan.texte}</div>
 
           <div
-            onClick={v.ficheConsentImprimer}
+            {...clic(v.ficheConsentImprimer)}
             style={{ marginTop: "11px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", background: "#fff", border: "2px solid #7C83DB", borderRadius: "14px", padding: "12px", cursor: "pointer" }}
           >
             <svg
@@ -686,7 +688,7 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.rythmes} />
+        <SectionRepliable s={v.ficheSecs.rythmes} />
         {v.ficheSecs.rythmes.ouvert ? (
           <>
         <div>
@@ -741,12 +743,12 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.contrat} />
+        <SectionRepliable s={v.ficheSecs.contrat} />
         {v.ficheSecs.contrat.ouvert ? (
           <>
         <div>
           <div
-            onClick={v.toggleCycleMemes}
+            {...clic(v.toggleCycleMemes)}
             style={{ display: "flex", alignItems: "center", gap: "9px", cursor: "pointer", marginBottom: "10px" }}
           >
             <div style={css(v.cycleCheckStyle)}>{v.cycleCheckMark}</div>
@@ -766,7 +768,7 @@ export default function Fiche({ v }) {
                   >
                     {(v.cycleNbOptions || []).map((o, $index) => (
                       <Fragment key={$index}>
-                        <div onClick={o.onPick} style={css(o.style)}>{o.label}</div>
+                        <div {...clic(o.onPick)} style={css(o.style)}>{o.label}</div>
                       </Fragment>
                     ))}
                   </div>
@@ -774,7 +776,7 @@ export default function Fiche({ v }) {
                 <div style={{ display: "flex", gap: "6px", marginTop: "10px" }}>
                   {(v.cycleTabs || []).map((t, $index) => (
                     <Fragment key={$index}>
-                      <div onClick={t.onPick} style={css(t.style)}>
+                      <div {...clic(t.onPick)} style={css(t.style)}>
                         <span>{t.label}</span>
                         <span style={css(t.hoursStyle)}>{t.hours}</span>
                       </div>
@@ -794,11 +796,11 @@ export default function Fiche({ v }) {
             {(v.ficheHorairesJours || []).map((d, $index) => (
               <Fragment key={$index}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <div onClick={d.onToggle} style={css(d.dayStyle)}>{d.dayLabel}</div>
+                  <div {...clic(d.onToggle, d.toggleLabel)} style={css(d.dayStyle)}>{d.dayLabel}</div>
                   {d.on ? (
                     <>
                       <div
-                        onClick={d.onPickDebut}
+                        {...clic(d.onPickDebut, d.debutLabel)}
                         style={{ flex: "1", minWidth: "0", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 4px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", background: "#FBFAFE", cursor: "pointer" }}
                       >
                         <span>{d.debut}</span>
@@ -820,7 +822,7 @@ export default function Fiche({ v }) {
                       <span style={{ fontSize: "13px", color: "#6B6580", fontWeight: "700", flex: "none" }}>→</span>
                       {" "}
                       <div
-                        onClick={d.onPickFin}
+                        {...clic(d.onPickFin, d.finLabel)}
                         style={{ flex: "1", minWidth: "0", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px", border: "1.5px solid #ECE9F6", borderRadius: "10px", padding: "9px 4px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#3A3550", background: "#FBFAFE", cursor: "pointer" }}
                       >
                         <span>{d.fin}</span>
@@ -849,7 +851,7 @@ export default function Fiche({ v }) {
                   {d.off ? (
                     <>
                       <div
-                        onClick={d.onToggle}
+                        {...clic(d.onToggle, d.toggleLabel)}
                         style={{ flex: "1", fontSize: "12.5px", color: "#6B6580", fontWeight: "700", cursor: "pointer", padding: "9px 4px" }}
                       >
                         Pas d'accueil — toucher pour activer
@@ -896,8 +898,8 @@ export default function Fiche({ v }) {
         >
           <span style={{ fontSize: "13.5px", color: "#6B6580", fontWeight: "700" }}>Type d'année</span>
           <div style={{ display: "flex", background: "#EEF3EC", borderRadius: "11px", padding: "3px" }}>
-            <div onClick={v.setComplete} style={css(v.btnCompleteStyle)}>Complète</div>
-            <div onClick={v.setIncomplete} style={css(v.btnIncompleteStyle)}>Incomplète</div>
+            <div {...clic(v.setComplete)} style={css(v.btnCompleteStyle)}>Complète</div>
+            <div {...clic(v.setIncomplete)} style={css(v.btnIncompleteStyle)}>Incomplète</div>
           </div>
         </div>
         {v.ficheIncomplete ? (
@@ -999,7 +1001,7 @@ export default function Fiche({ v }) {
                 <span>{v.ficheContratEcartLabel}. Ces valeurs-ci ne correspondent pas — elles seront utilisées pour le calcul.</span>
               </div>
               <div
-                onClick={v.ficheContratReprendre}
+                {...clic(v.ficheContratReprendre)}
                 style={{ marginTop: "9px", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", background: "#fff", borderRadius: "10px", padding: "9px", cursor: "pointer", boxShadow: "0 2px 6px -4px rgba(60,50,90,.3)" }}
               >
                 <span
@@ -1065,7 +1067,7 @@ export default function Fiche({ v }) {
             <div style={{ display: "flex", background: "#F4F1FB", borderRadius: "11px", padding: "3px", gap: "3px" }}>
               {(v.ficheCongesModaliteOptions || []).map((o, $index) => (
                 <Fragment key={$index}>
-                  <div onClick={o.onPick} style={css(o.style)}>{o.label}</div>
+                  <div {...clic(o.onPick)} style={css(o.style)}>{o.label}</div>
                 </Fragment>
               ))}
             </div>
@@ -1079,7 +1081,7 @@ export default function Fiche({ v }) {
                 Le 1ᵉʳ mai travaillé est payé double.
               </div>
             </div>
-            <div onClick={v.toggleFeries} style={css(v.ficheFeriesStyle)}>{v.ficheFeriesLabel}</div>
+            <div {...clic(v.toggleFeries)} style={css(v.ficheFeriesStyle)}>{v.ficheFeriesLabel}</div>
           </div>
 
           {/* le projet de contrat */}
@@ -1102,7 +1104,7 @@ export default function Fiche({ v }) {
             </div>
           )}
           <div
-            onClick={v.ficheContratImprimer}
+            {...clic(v.ficheContratImprimer)}
             style={{ marginTop: "11px", textAlign: "center", background: "#EFEDF9", borderRadius: "13px", padding: "13px", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#4A3F8A", cursor: "pointer" }}
           >
             Projet de contrat de travail
@@ -1116,14 +1118,14 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.remuneration} />
+        <SectionRepliable s={v.ficheSecs.remuneration} />
         {v.ficheSecs.remuneration.ouvert ? (
           <>
         <div
           style={{ display: "flex", background: "#F4F1FB", borderRadius: "12px", padding: "3px", gap: "3px", marginBottom: "12px" }}
         >
-          <div onClick={v.setModeCalc} style={css(v.modeCalcStyle)}>Taux horaire</div>
-          <div onClick={v.setModeFixe} style={css(v.modeFixeStyle)}>Montant fixe / mois</div>
+          <div {...clic(v.setModeCalc)} style={css(v.modeCalcStyle)}>Taux horaire</div>
+          <div {...clic(v.setModeFixe)} style={css(v.modeFixeStyle)}>Montant fixe / mois</div>
         </div>
         {v.isModeFixe ? (
           <>
@@ -1181,7 +1183,7 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.paie} />
+        <SectionRepliable s={v.ficheSecs.paie} />
         {v.ficheSecs.paie.ouvert ? (
           <>
         <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", marginBottom: "6px" }}>{v.fichePaieHint}</div>
@@ -1223,7 +1225,7 @@ export default function Fiche({ v }) {
                     {p.alerteTexte}
                   </div>
                   <div
-                    onClick={p.alerteAction}
+                    {...clic(p.alerteAction)}
                     style={{ flex: "none", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "9px", padding: "6px 11px", fontSize: "12px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
                   >
                     {p.alerteActionLabel}
@@ -1261,7 +1263,7 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.heures} />
+        <SectionRepliable s={v.ficheSecs.heures} />
         {v.ficheSecs.heures.ouvert ? (
           <>
         <div style={{ display: "flex", gap: "8px" }}>
@@ -1326,14 +1328,14 @@ export default function Fiche({ v }) {
       <div
         style={{ margin: "14px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <SectionTitre s={v.ficheSecs.paiement} />
+        <SectionRepliable s={v.ficheSecs.paiement} />
         {v.ficheSecs.paiement.ouvert ? (
           <>
         <div
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#F8F7FC", borderRadius: "12px", padding: "7px 10px", marginBottom: "14px" }}
         >
           <div
-            onClick={v.fichePayPrev}
+            {...clic(v.fichePayPrev, 'Mois précédent')}
             style={{ width: "32px", height: "32px", borderRadius: "10px", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 2px 5px -3px rgba(60,50,90,.3)" }}
           >
             <svg
@@ -1355,7 +1357,7 @@ export default function Fiche({ v }) {
             {v.fichePayMonth}
           </span>
           <div
-            onClick={v.fichePayNext}
+            {...clic(v.fichePayNext, 'Mois suivant')}
             style={{ width: "32px", height: "32px", borderRadius: "10px", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 2px 5px -3px rgba(60,50,90,.3)" }}
           >
             <svg
@@ -1439,31 +1441,4 @@ export default function Fiche({ v }) {
  * construit `view/parts/fiche.js`. Il évite de recopier ces quinze lignes dans
  * les neuf sections de la fiche.
  */
-function SectionTitre({ s }) {
-  return (
-    <div
-      onClick={s.onToggle}
-      style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", marginBottom: s.ouvert ? "10px" : "0", marginTop: "-2px", padding: "2px 0" }}
-    >
-      <div style={{ flex: "1", minWidth: "0" }}>
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em" }}
-        >
-          {s.titre}
-        </div>
-        {s.resume ? (
-          <div
-            style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "3px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-          >
-            {s.resume}
-          </div>
-        ) : null}
-      </div>
-      <div
-        style={{ flex: "none", width: "26px", height: "26px", borderRadius: "9px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", color: "#6B6580" }}
-      >
-        {s.chevron}
-      </div>
-    </div>
-  );
-}
+

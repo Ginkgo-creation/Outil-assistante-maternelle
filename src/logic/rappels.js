@@ -25,6 +25,8 @@
  *   state.echeances = [{ id, libelle, date: 'JJ/MM/AAAA', fait }]
  */
 
+import { fmtEur } from '../lib/format.js';
+
 /** Seuils de vigilance, en jours. */
 export const SEUIL_URGENT = 15;
 export const SEUIL_BIENTOT = 90;
@@ -95,9 +97,21 @@ export default {
     return null;
   },
 
-  /** Un rappel, sous une forme uniforme. */
-  _rappel(cle, niveau, titre, detail, ecran, jours) {
-    return { cle, niveau, titre, detail, ecran: ecran || null, jours: jours == null ? null : jours };
+  /**
+   * Un rappel, sous une forme uniforme.
+   *
+   * `etat` est posé en même temps que l'écran quand on suit le rappel : c'est
+   * ce qui permet d'atterrir sur le bon enfant et le bon mois plutôt que sur
+   * l'écran en général. Rien d'autre n'est modifié — un rappel reste une
+   * lecture.
+   */
+  _rappel(cle, niveau, titre, detail, ecran, jours, etat) {
+    return {
+      cle, niveau, titre, detail,
+      ecran: ecran || null,
+      jours: jours == null ? null : jours,
+      etat: etat || null,
+    };
   },
 
   /**
@@ -147,6 +161,31 @@ export default {
         cap.enCours + ' contrats en cours pour ' + cap.capacite + ' enfants autorisés.',
         'journee', null));
     }
+
+    // 5. les mois non soldés (logic/impayes.js).
+    //
+    // ⚠️ Ne se déclenche que pour un enfant dont des encaissements sont notés,
+    // et jamais sur le mois qui vient de s'achever tant que le jour de paiement
+    // convenu n'est pas passé — sans jour convenu, on ne réclame pas. Les
+    // libellés rappellent que l'application ne sait pas si l'argent est arrivé,
+    // seulement ce qui a été noté.
+    this.impayes().forEach((x) => {
+      const en = x.enfant;
+      const prenom = en.prenom || 'enfant';
+      const noms = x.mois.map((m) => m.libelle);
+      const liste = noms.length > 3
+        ? noms.slice(0, 3).join(', ') + ' et ' + (noms.length - 3) + ' autre'
+          + (noms.length - 3 > 1 ? 's' : '')
+        : noms.join(', ');
+      // Deux mois de retard ou plus : ce n'est plus un décalage de calendrier.
+      const vieux = x.mois.some((m) => m.recul >= 2);
+      out.push(this._rappel('impaye-' + en.id, vieux ? 'depasse' : 'urgent',
+        (x.nb > 1 ? x.nb + ' mois non soldés' : 'Mois non soldé') + ' — ' + prenom,
+        liste + ' · ' + fmtEur(x.reste) + ' restants. Notez l’encaissement s’il a été'
+        + ' reçu, sinon relancez les parents.',
+        'fiche', null,
+        { selChild: en.id, payMonth: x.premier.mk, ancre: 'suiviPaiement' }));
+    });
 
     // 5. les échéances libres non faites.
     this.echeancesLibres().forEach((e) => {

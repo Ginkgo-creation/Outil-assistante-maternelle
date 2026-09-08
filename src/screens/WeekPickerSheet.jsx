@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic, fondSurcouche } from '../lib/a11y.js';
 
 /**
  * Feuille de sélection de la semaine à saisir (mois précédent / suivant).
@@ -10,7 +11,7 @@ export default function WeekPickerSheet({ v }) {
   return (
     <>
       <div
-        onClick={v.closePicker}
+        {...fondSurcouche(v.closePicker)}
         style={{ position: "absolute", inset: "0", background: "rgba(58,53,80,.4)", backdropFilter: "blur(2px)", zIndex: "20" }}
       />
       <div
@@ -28,7 +29,7 @@ export default function WeekPickerSheet({ v }) {
             Choisir une semaine
           </div>
           <div
-            onClick={v.closePicker}
+            {...clic(v.closePicker, 'Fermer le choix de la semaine')}
             style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#E3EBE2", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             <svg
@@ -51,7 +52,7 @@ export default function WeekPickerSheet({ v }) {
           style={{ margin: "12px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: "16px", padding: "10px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
         >
           <div
-            onClick={v.pickerPrevMonth}
+            {...clic(v.pickerPrevMonth, 'Mois précédent')}
             style={{ width: "38px", height: "38px", borderRadius: "12px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             <svg
@@ -73,7 +74,7 @@ export default function WeekPickerSheet({ v }) {
             {v.pickerMonthLabel}
           </span>
           <div
-            onClick={v.pickerNextMonth}
+            {...clic(v.pickerNextMonth, 'Mois suivant')}
             style={{ width: "38px", height: "38px", borderRadius: "12px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             <svg
@@ -97,7 +98,7 @@ export default function WeekPickerSheet({ v }) {
         >
           {(v.pickerWeeks || []).map((w, $index) => (
             <Fragment key={$index}>
-              <div onClick={w.onClick} style={css(w.rowStyle)}>
+              <div {...clic(w.onClick)} style={css(w.rowStyle)}>
                 <span style={css(w.labelStyle)}>{w.label}</span>
                 {" "}
                 <span style={css(w.valStyle)}>{w.totalLabel}</span>

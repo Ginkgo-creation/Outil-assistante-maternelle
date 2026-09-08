@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { fondSurcouche } from '../lib/a11y.js';
 import Dessin from './Dessin.jsx';
 
 /**
@@ -28,7 +29,7 @@ import Dessin from './Dessin.jsx';
 export default function Splash({ v }) {
   return (
     <div
-      onClick={v.splashDismiss}
+      {...fondSurcouche(v.splashDismiss)}
       className={v.splashClass}
       style={css('position:absolute;inset:0;z-index:100;overflow:hidden;cursor:pointer;'
         + 'display:flex;flex-direction:column;background:' + v.splashFond + ';')}

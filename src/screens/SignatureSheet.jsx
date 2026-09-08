@@ -1,4 +1,5 @@
 import { css } from '../lib/css.js';
+import { clic, fondSurcouche } from '../lib/a11y.js';
 
 /**
  * Feuille de signature : le parent trace sa signature au doigt.
@@ -17,7 +18,7 @@ export default function SignatureSheet({ v }) {
   return (
     <>
       <div
-        onClick={v.signatureFermer}
+        {...fondSurcouche(v.signatureFermer)}
         style={{ position: "absolute", inset: "0", background: "rgba(58,53,80,.45)", backdropFilter: "blur(2px)", zIndex: "70" }}
       />
       <div
@@ -77,7 +78,7 @@ export default function SignatureSheet({ v }) {
           >
             <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}>{v.signatureEtat}</div>
             <div
-              onClick={v.signatureEffacer}
+              {...clic(v.signatureEffacer)}
               style={{ fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer", padding: "4px 8px" }}
             >
               Effacer
@@ -94,13 +95,13 @@ export default function SignatureSheet({ v }) {
 
         <div style={{ display: "flex", gap: "10px", padding: "14px 22px 0" }}>
           <div
-            onClick={v.signatureFermer}
+            {...clic(v.signatureFermer, 'Fermer la signature')}
             style={{ flex: "1", textAlign: "center", background: "#fff", borderRadius: "15px", padding: "14px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", color: "#6B6580" }}
           >
             Annuler
           </div>
           <div
-            onClick={v.signatureValider}
+            {...clic(v.signatureValider)}
             style={css(v.signatureValiderStyle)}
           >
             Enregistrer la signature

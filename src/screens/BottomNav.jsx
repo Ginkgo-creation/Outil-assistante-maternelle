@@ -1,4 +1,5 @@
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Barre de navigation du bas (6 onglets).
@@ -11,8 +12,8 @@ export default function BottomNav({ v }) {
         style={{ flex: "none", position: "absolute", bottom: "0", left: "0", right: "0", background: "rgba(255,255,255,.92)", backdropFilter: "blur(10px)", borderTop: "1px solid #ECE9F6", display: "flex", padding: "10px 14px calc(14px + env(safe-area-inset-bottom))" }}
       >
         <div
-          onClick={v.navDashboard}
-          style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          {...clic(v.navDashboard, 'Accueil')}
+          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -30,14 +31,15 @@ export default function BottomNav({ v }) {
             <rect x="3" y="16" width="7" height="5" rx="1.5" />
           </svg>
           <span
+            className="om-nav-label"
             style={css(`font-size:10.5px;font-weight:800;color:${v.navDashColor};font-family:'Figtree',sans-serif;`)}
           >
             Accueil
           </span>
         </div>
         <div
-          onClick={v.navSaisie}
-          style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          {...clic(v.navSaisie, 'Saisie')}
+          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -53,14 +55,15 @@ export default function BottomNav({ v }) {
             <path d="M12 7v5l3 2" />
           </svg>
           <span
+            className="om-nav-label"
             style={css(`font-size:10.5px;font-weight:800;color:${v.navSaisieColor};font-family:'Figtree',sans-serif;`)}
           >
             Saisie
           </span>
         </div>
         <div
-          onClick={v.navEnfants}
-          style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          {...clic(v.navEnfants, 'Enfants')}
+          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -78,14 +81,15 @@ export default function BottomNav({ v }) {
             <path d="M16 14.5a5 5 0 0 1 5 5" />
           </svg>
           <span
+            className="om-nav-label"
             style={css(`font-size:10.5px;font-weight:800;color:${v.navEnfantsColor};font-family:'Figtree',sans-serif;`)}
           >
             Enfants
           </span>
         </div>
         <div
-          onClick={v.navObservations}
-          style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          {...clic(v.navObservations, 'Observations')}
+          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -103,14 +107,15 @@ export default function BottomNav({ v }) {
             <path d="M9 17.5h6" />
           </svg>
           <span
+            className="om-nav-label"
             style={css(`font-size:10.5px;font-weight:800;color:${v.navObsColor};font-family:'Figtree',sans-serif;`)}
           >
             Observations
           </span>
         </div>
         <div
-          onClick={v.navRecap}
-          style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          {...clic(v.navRecap, 'Récap')}
+          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -128,14 +133,15 @@ export default function BottomNav({ v }) {
             <rect x="17" y="13" width="3" height="4" rx="1" />
           </svg>
           <span
+            className="om-nav-label"
             style={css(`font-size:10.5px;font-weight:800;color:${v.navRecapColor};font-family:'Figtree',sans-serif;`)}
           >
             Récap
           </span>
         </div>
         <div
-          onClick={v.navReglages}
-          style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          {...clic(v.navReglages, 'Réglages')}
+          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -153,6 +159,7 @@ export default function BottomNav({ v }) {
             />
           </svg>
           <span
+            className="om-nav-label"
             style={css(`font-size:10.5px;font-weight:800;color:${v.navReglColor};font-family:'Figtree',sans-serif;`)}
           >
             Réglages

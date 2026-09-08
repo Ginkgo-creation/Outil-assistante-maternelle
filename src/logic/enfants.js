@@ -39,6 +39,7 @@ export default {
   },
 
   deleteChild(id) {
+    this.oublierAnnulation();
     const en = this.state.enfants.find(e => e.id === id);
     const nom = en ? (en.prenom + ' ' + en.nom).trim() : 'cet enfant';
     if (!window.confirm('Supprimer ' + nom + ' et toutes ses données (heures, paiements) ? Cette action est définitive.')) return;
@@ -58,6 +59,7 @@ export default {
 
   // Choix « Démarrer à vide » : aucune donnée d'exemple, prêt pour une vraie utilisation.
   startEmpty() {
+    this.oublierAnnulation();
     this.setState({
       onboarded: true, isDemo: false,
       enfants: [], saisie: {}, paye: {}, observations: {},
@@ -67,6 +69,7 @@ export default {
 
   // « Effacer les exemples et repartir de zéro » (Réglages) : remise à vide définitive, pas de démo.
   repartirZero() {
+    this.oublierAnnulation();
     if (!window.confirm("Effacer TOUTES les données (enfants, heures, paiements, observations) et repartir sur une base vierge ? Cette action est définitive. Pensez à télécharger une sauvegarde avant si besoin.")) return;
     this.setState({
       onboarded: true, isDemo: false,

@@ -6,7 +6,7 @@
  * enfant (chaque champ appelle `setEnfant`), donc chaque frappe est persistée.
  */
 
-import { fmtEur, fmtH, fmtEcartH, fmtProrata, JOURS_ABBR } from '../../lib/format.js';
+import { fmtEur, fmtH, fmtEcartH, fmtProrata, JOURS_ABBR, JOURS_FULL } from '../../lib/format.js';
 import { MENTION_PAPIER } from '../../data/consentement.js';
 import { AUTORISATIONS } from '../../data/autorisations.js';
 import { EMPLACEMENTS_PROFIL } from '../../logic/profil.js';
@@ -390,6 +390,11 @@ export function ficheVals(app, base) {
     cycleMoyenne: 'Moyenne du cycle : ' + fmtH(app.heuresSemRef(en)) + '/sem. — utilisée pour la mensualisation',
     ficheHorairesJours: app.joursActifs(en).map((d, i) => ({
       dayLabel: JOURS_ABBR[i],
+      // Noms accessibles : sept lignes identiques, il faut dire de quel jour
+      // et de quelle borne il s'agit (lib/a11y.js).
+      toggleLabel: 'Accueil le ' + JOURS_FULL[i].toLowerCase(),
+      debutLabel: 'Heure d’arrivée, ' + JOURS_FULL[i].toLowerCase(),
+      finLabel: 'Heure de départ, ' + JOURS_FULL[i].toLowerCase(),
       on: !!d.on,
       off: !d.on,
       debut: d.debut || '08:30',
@@ -589,12 +594,18 @@ function sectionsFiche(app, en, resumes) {
   SECTIONS_FICHE.forEach((s) => {
     const ouvert = app.sectionOuverte(s.cle);
     out[s.cle] = {
+      cle: s.cle,
       titre: s.cle === 'paie' ? "Paramètres de paie de l'enfant"
         : s.cle === 'heures' ? s.titre + ' · ' + app.monthFull(app.state.payMonth)
           : s.titre,
       resume: ouvert ? '' : resumeSection(resumes[s.cle]),
       ouvert,
       chevron: ouvert ? '▾' : '▸',
+      // La géométrie de l'en-tête vit ici, comme tout style calculé (§3).
+      entete: 'display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:-2px;'
+        + 'padding:2px 0;' + (ouvert ? 'margin-bottom:10px;' : ''),
+      titreStyle: "font-family:'Quicksand',sans-serif;font-size:13px;font-weight:700;"
+        + 'color:#6B6580;text-transform:uppercase;letter-spacing:.04em;',
       onToggle: () => app.basculerSection(s.cle),
     };
   });

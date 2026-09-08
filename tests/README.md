@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les vingt-deux suites, dans l'ordre (environ 10 min)
+npm test                      # les trente-huit suites, dans l'ordre (environ 23 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -40,15 +40,25 @@ pas en contrôles mais en écrans comparés.
 | `17-autorisations.mjs` | les cinq documents, ce que chaque texte doit dire, migration sans perte de signature (§5.2 duodecies) | 58 |
 | `18-impots.mjs` | déduction forfaitaire : 3 ou 4 × SMIC, plafond aux sommes reçues, SMIC corrigeable (§5.1 octies) | 59 |
 | `19-registre-medicaments.mjs` | ce que le décret exige de chaque inscription, registre imprimé chronologique (§5.2 terdecies) | 63 |
-| `20-contrat.mjs` | les 29 mentions obligatoires du contrat, ce qui manque annoncé avant, capacité d'agrément (§5.2 quaterdecies) | 59 |
+| `20-contrat.mjs` | les 29 mentions obligatoires du contrat, ce qui manque annoncé avant, capacité d'agrément (§5.2 quaterdecies) | 60 |
 | `21-vue-journee.mjs` | repérage d'une date dans les semaines, respect du cycle, simultanéité et capacité (§5.2 quindecies) | 59 |
 | `22-planning-conges.mjs` | règle du 1ᵉʳ mars, jours ouvrables, note écrite, rien dans la saisie (§5.2 sexdecies) | 76 |
 | `23-rappels-echeances.mjs` | aucun rappel sans date renseignée, seuils, ordre de conséquence, échéances libres (§5.2 septdecies) | 63 |
 | `24-contraste.mjs` | contraste de chaque texte devant son fond réel, sur 35 écrans, surcouches et thèmes : dégradés, opacités et emoji compris (§5.8) | 37 |
-| `25-annee-et-hors-ligne.mjs` | l’année de l’accueil concorde au centime avec le récap annuel ; l’application s’ouvre réseau coupé (§5.9, §5.10) | 44 |
+| `25-annee-et-hors-ligne.mjs` | l’année de l’accueil concorde au centime avec le récap annuel ; l’application s’ouvre réseau coupé (§5.9, §5.10) — dont un contrôle statique que les deux règles du cache ne sont pas inversées | 49 |
 | `26-guide.mjs` | le guide ne recopie aucun montant, ses repères sont tous résolus, ses mentions légales sont citées (§5.11) | 62 |
 | `27-themes.mjs` | calendrier des thèmes, Pâques calculée, priorité du carnaval, ce qu'un thème ne peut pas toucher, et les petits dessins (§5.12, §5.12 bis) | 143 |
 | `28-exports-office.mjs` | XML fabriqué à la main, structure des paquets `.xlsx` / `.docx`, relations qui aboutissent, texte hostile (§5.7) | 109 |
+| `29-prefill-horaires.mjs` | pré-remplissage de la semaine depuis les horaires : rien sans horaires saisis, rien d'écrasé, la semaine du cycle du calendrier (§5.13) | 47 |
+| `30-jours-feries.mjs` | calendrier des onze fériés (quatre calculés depuis Pâques), Alsace-Moselle, semaine à cheval sur deux années, et surtout : rien n'est marqué, aucun montant ne bouge (§5.14) | 106 |
+| `31-journee-saisie.mjs` | saisir les heures depuis la vue journée : la bonne cellule pour une date, la même frontière que `setDay`, un mois plus court que le calendrier (§5.2 quindecies bis) | 40 |
+| `32-impayes.mjs` | mois non soldés : rien sans encaissement noté, rien sans jour de paiement convenu, rien en mode démo (§5.2 septdecies bis) | 52 |
+| `33-annuler.mjs` | annuler la dernière action : contrôle statique que tout écrivain de `saisie` pousse une photo ou oublie la pile, rien d'enregistré, bandeau visible même écran défilé (§5.2 octodecies) | 59 |
+| `34-accessibilite.mjs` | chaque cible cliquable est annoncée, nommée et atteignable au clavier, sur 23 écrans ; les fonds de surcouche n'en sont pas (§5.8 bis) | 64 |
+| `35-partage-sauvegarde.mjs` | envoi de la sauvegarde par la feuille du système : une annulation ne compte pas, un échec retombe sur le téléchargement (§5.2 bis) | 29 |
+| `36-zoom.mjs` | la mise en page de 195 à 390 px : la barre de navigation ne déborde plus, les mots longs se coupent, le texte débordant est borné (§5.6 bis) | 39 |
+| `37-verrou.mjs` | le code d'accès : rien par défaut, aucune donnée perdue en le retirant, la mention « il ne chiffre rien » visible (§5.2 novodecies) | 47 |
+| `38-defilement.mjs` | défilement remis en haut au changement d’écran, un seul motif de section repliable, et une section dépliée amenée sous les yeux (§5.6 ter à quinquies) | 37 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.

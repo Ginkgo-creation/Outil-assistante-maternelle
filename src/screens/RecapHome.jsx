@@ -1,3 +1,4 @@
+import { clic } from '../lib/a11y.js';
 /**
  * Écran Récap (sommaire) — accès aux trois récapitulatifs : Pajemploi mensuel,
  * récap annuel et estimation des congés payés.
@@ -17,7 +18,7 @@ export default function RecapHome({ v }) {
       </div>
       <div style={{ margin: "18px 22px 0", display: "flex", flexDirection: "column", gap: "13px" }}>
         <div
-          onClick={v.navRecapMensuel}
+          {...clic(v.navRecapMensuel)}
           style={{ display: "flex", alignItems: "center", gap: "14px", background: "#fff", borderRadius: "20px", padding: "17px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
         >
           <div
@@ -66,7 +67,7 @@ export default function RecapHome({ v }) {
           </svg>
         </div>
         <div
-          onClick={v.navPaje}
+          {...clic(v.navPaje)}
           style={{ display: "flex", alignItems: "center", gap: "14px", background: "#fff", borderRadius: "20px", padding: "17px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
         >
           <div
@@ -115,7 +116,7 @@ export default function RecapHome({ v }) {
           </svg>
         </div>
         <div
-          onClick={v.navConges}
+          {...clic(v.navConges)}
           style={{ display: "flex", alignItems: "center", gap: "14px", background: "#fff", borderRadius: "20px", padding: "17px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
         >
           <div
@@ -164,7 +165,7 @@ export default function RecapHome({ v }) {
           </svg>
         </div>
         <div
-          onClick={v.navRegul}
+          {...clic(v.navRegul)}
           style={{ display: "flex", alignItems: "center", gap: "14px", background: "#fff", borderRadius: "20px", padding: "17px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
         >
           <div
@@ -214,7 +215,7 @@ export default function RecapHome({ v }) {
           </svg>
         </div>
         <div
-          onClick={v.navImpots}
+          {...clic(v.navImpots)}
           style={{ display: "flex", alignItems: "center", gap: "14px", background: "#fff", borderRadius: "20px", padding: "17px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
         >
           <div

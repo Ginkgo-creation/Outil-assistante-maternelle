@@ -24,7 +24,10 @@
  * (`joursActifs`) donnerait la semaine que l'utilisatrice consulte, pas celle
  * du jour — un contresens invisible et permanent.
  *
- * Rien ici ne modifie de données : c'est une lecture.
+ * Ce module ne modifie rien lui-même : c'est un module de lecture. L'écran,
+ * lui, permet de saisir les heures — l'écriture passe par `setHeuresLe` dans
+ * `logic/saisie.js`, où vivent toutes les mutations de `state.saisie`, et se
+ * sert du repérage fourni ici (§5.2 quindecies bis).
  */
 
 /** Bornes de la frise, en heures. Les mêmes que le sélecteur d'heure. */
@@ -90,10 +93,23 @@ export default {
   /**
    * Le créneau prévu au contrat pour un enfant à une date, cycle compris.
    * `null` si l'enfant n'est pas accueilli ce jour-là.
+   *
+   * ⚠️ **Rien sans horaires RÉELLEMENT saisis** (`horairesRenseignes`,
+   * §5.1 bis). `horairesJours()` rend une grille par défaut — cinq jours de
+   * 8h30 à 17h00 — quand l'enfant n'en a pas : la frise annonçait donc
+   * « 08:30 → 17:00 » à un enfant dont le contrat dit tout autre chose, et ce
+   * créneau inventé ne restait pas décoratif. Il alimentait l'ÉCART affiché à
+   * côté des heures réelles, et surtout le contrôle de la capacité
+   * d'agrément — une alerte, ou pire un « dans la limite de votre agrément »
+   * rassurant, fondés sur des horaires que personne n'a saisis.
+   *
+   * Même règle que le résumé de la fiche (§5.1 bis) et que le pré-remplissage
+   * (§5.13) : on se tait plutôt que d'inventer.
    */
   creneauPrevu(en, dateISO) {
     const r = this.repereDuJour(dateISO);
     if (!r) return null;
+    if (!this.horairesRenseignes(en)) return null;
     // La semaine du cycle qui tombe réellement sur cette date, et non celle
     // que l'utilisatrice a sous les yeux dans la fiche.
     const grille = this.cycleOn(en)
@@ -128,8 +144,13 @@ export default {
   journeeData(dateISO) {
     const jour = dateISO || this.jourVue();
     const lignes = [];
+    // Les enfants dont le contrat court mais dont les horaires ne sont pas
+    // saisis : on ne peut rien placer sur la frise pour eux, et il faut le dire
+    // plutôt que d'inventer un créneau (voir `creneauPrevu`).
+    const sansHoraires = [];
     (this.state.enfants || []).forEach((en) => {
       if (!this.contratCourt(en, jour)) return;
+      if (!this.horairesRenseignes(en)) sansHoraires.push(en);
       const prevu = this.creneauPrevu(en, jour);
       const saisi = this.heuresSaisiesLe(en.id, jour);
       const nature = this.natureDuJour(en.id, jour);
@@ -157,19 +178,26 @@ export default {
     });
 
     const cap = +this.agrement().capacite || 0;
+    // ⚠️ Un enfant sans horaires n'apparaît pas sur la frise : le compte des
+    // présents est alors INCOMPLET. On ne dit donc ni « dépassement » ni,
+    // surtout, « dans la limite de votre agrément » — se taire vaut mieux
+    // qu'un faux apaisement (même règle qu'en §5.2 quaterdecies).
+    const complet = sansHoraires.length === 0;
     return {
       jour,
       lignes,
       presents,
+      sansHoraires,
+      complet,
       total: presents.reduce((a, l) => a + (l.prevu ? l.prevu.duree : 0), 0),
       totalSaisi: lignes.reduce((a, l) => a + l.saisi, 0),
       simultaneMax,
       heureMax,
       capacite: cap,
-      capaciteConnue: cap > 0,
+      capaciteConnue: cap > 0 && complet,
       // On ne parle de dépassement que si la capacité est renseignée :
       // l'agrément fixe un nombre propre à chaque professionnelle.
-      depassement: cap > 0 && simultaneMax > cap,
+      depassement: complet && cap > 0 && simultaneMax > cap,
       amplitudeDebut: presents.length ? Math.min(...presents.map((l) => l.prevu.debutMin)) : null,
       amplitudeFin: presents.length ? Math.max(...presents.map((l) => l.prevu.finMin)) : null,
     };

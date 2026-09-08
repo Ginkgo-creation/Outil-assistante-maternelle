@@ -1,3 +1,4 @@
+import { clic } from '../lib/a11y.js';
 /**
  * Écran de premier lancement — choix entre découvrir avec des exemples ou
  * démarrer à vide.
@@ -76,7 +77,7 @@ export default function Onboarding({ v }) {
             </div>
           </div>
           <div
-            onClick={v.onboardEmpty}
+            {...clic(v.onboardEmpty)}
             style={{ marginTop: "24px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#fff", borderRadius: "16px", padding: "16px", cursor: "pointer", boxShadow: "0 14px 26px -12px rgba(20,40,30,.4)" }}
           >
             <svg
@@ -99,7 +100,7 @@ export default function Onboarding({ v }) {
             </span>
           </div>
           <div
-            onClick={v.onboardDemo}
+            {...clic(v.onboardDemo)}
             style={{ marginTop: "11px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "rgba(255,255,255,.18)", border: "1.5px solid rgba(255,255,255,.5)", borderRadius: "16px", padding: "16px", cursor: "pointer" }}
           >
             <svg

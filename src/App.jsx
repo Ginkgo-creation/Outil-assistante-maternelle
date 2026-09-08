@@ -11,6 +11,11 @@ import enfants from './logic/enfants.js';
 import horaires from './logic/horaires.js';
 import paie from './logic/paie.js';
 import saisie from './logic/saisie.js';
+import feries from './logic/feries.js';
+import impayes from './logic/impayes.js';
+import annuler from './logic/annuler.js';
+import verrou from './logic/verrou.js';
+import defilement from './logic/defilement.js';
 import observations from './logic/observations.js';
 import exportsMixin from './logic/exports.js';
 import splash from './logic/splash.js';
@@ -82,6 +87,9 @@ class App extends Component {
 
   componentDidUpdate(prevProps, prevState) {
     this.saveToStorage(prevState);
+    // On repart du haut quand on ouvre autre chose — voir logic/defilement.js
+    // pour ce qui est remis à zéro et ce qui ne l'est pas.
+    this.ajusterDefilement(prevState);
   }
 
   componentWillUnmount() {
@@ -107,6 +115,11 @@ Object.assign(
   horaires,
   paie,
   saisie,
+  feries,
+  impayes,
+  annuler,
+  verrou,
+  defilement,
   observations,
   activites,
   photos,

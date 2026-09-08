@@ -10,7 +10,9 @@
 //    chargée, mais il en fallait pour l'ouvrir. La documentation annonçait un
 //    fonctionnement hors ligne qui n'existait pas.
 import { chromium } from 'playwright';
-import { URL_APP, SRC } from './lib/env.mjs';
+import fsNode from 'node:fs';
+import pathNode from 'node:path';
+import { URL_APP, SRC, RACINE } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
 const URL = URL_APP;
 
@@ -195,6 +197,35 @@ const txt = (p) => p.evaluate(() => document.body.innerText);
   ok('sans mois saisi, l’écran l’explique', /Aucun mois saisi pour 2028/.test(t));
   ok('et dit quoi faire', /Renseignez des heures dans Saisie/.test(t));
   await ctx.close();
+}
+
+// ---------- 5 bis. les deux règles du cache ----------
+console.log('\n--- 5 bis. Les deux règles du cache ne sont pas inversées');
+{
+  // ⚠️ Contrôle statique, ajouté après un défaut réel et silencieux.
+  //
+  // « Réseau d'abord » appelait `fetch(req)` tout court, qui consulte d'abord
+  // le cache HTTP du navigateur. Un `index.html` périmé pouvait donc être
+  // rendu, nommer d'anciens fichiers `/assets/…`, eux-mêmes servis depuis le
+  // cache du service worker puisqu'ils sont en « cache d'abord » : les deux
+  // règles se combinaient pour faire tourner un ANCIEN programme, sans limite
+  // de temps et sans rien dire. C'est précisément ce que `public/sw.js`
+  // annonce vouloir éviter, et c'est arrivé.
+  const sw = fsNode.readFileSync(pathNode.join(RACINE, 'public', 'sw.js'), 'utf8');
+  // Jusqu'à la fin du fichier : `self.addEventListener` ne peut pas servir de
+  // borne, le gestionnaire « install » vient bien avant cette fonction.
+  const reseau = sw.slice(sw.indexOf('async function reseauDAbord'));
+  ok('« réseau d’abord » force la revalidation', /cache:\s*.no-cache./.test(reseau),
+    'sinon le cache HTTP du navigateur décide de la version servie');
+  ok('et n’appelle plus fetch(req) tel quel', !/await fetch\(req\)/.test(reseau));
+
+  const immuable = sw.slice(sw.indexOf('async function cacheDAbord'),
+    sw.indexOf('async function reseauDAbord'));
+  ok('« cache d’abord » ne force rien, lui', !/no-cache/.test(immuable),
+    'les fichiers /assets/ portent une empreinte : à nom égal, contenu égal');
+  ok('l’aiguillage reste sur /assets/', /pathname\.includes\(.\/assets\/.\)/.test(sw));
+  ok('les caches précédents sont mis au rebut à l’activation',
+    /caches\.delete/.test(sw) && /const VERSION = /.test(sw));
 }
 
 // ---------- 6. hors ligne ----------

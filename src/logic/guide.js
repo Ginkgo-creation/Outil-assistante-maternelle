@@ -31,10 +31,14 @@ export default {
     return !!PAR_DEFAUT[cle];
   },
 
+  /**
+   * Ouvrir amène la section sous les yeux (§5.6 quinquies) ; replier ne bouge
+   * rien — il n'y a plus rien à montrer.
+   */
   basculerSectionGuide(cle) {
     const s = { ...(this.state.guideSections || {}) };
     s[cle] = !this.sectionGuideOuverte(cle);
-    this.setState({ guideSections: s });
+    this.setState({ guideSections: s }, () => { if (s[cle]) this.montrerSection(cle); });
   },
 
   /** Tout déplier / tout replier : utile avant d'imprimer ou de chercher. */

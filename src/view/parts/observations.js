@@ -49,6 +49,17 @@ export function observationsVals(app, base) {
         chevron: open ? '▾' : '▸',
         headerStyle: `display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:16px 16px ${open?'0 0':'16px 16px'};background:${cat.bg};cursor:pointer;`,
         headerTextStyle: `font-family:'Quicksand',sans-serif;font-size:15px;font-weight:700;color:${cat.text};`,
+        // Même en-tête que la fiche et le guide (§5.6 quater) : seules les
+        // teintes restent propres aux catégories.
+        titre: cat.label,
+        ouvert: open,
+        entete: `display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:16px 16px ${open ? '0 0' : '16px 16px'};background:${cat.bg};cursor:pointer;`,
+        titreStyle: `font-family:'Quicksand',sans-serif;font-size:15px;font-weight:700;color:${cat.text};`,
+        pastilleStyle: `background:rgba(255,255,255,.72);color:${cat.text};`,
+        cle: cat.key,
+        onToggle: () => app.setState(
+          { obsOpen: { ...st.obsOpen, [cat.key]: !st.obsOpen[cat.key] } },
+          () => { if (!open) app.montrerSection(cat.key); }),
         bodyStyle: `background:#fff;border-radius:0 0 16px 16px;border:1.5px solid ${cat.bg};border-top:none;padding:4px 14px 12px;` + (open ? '' : 'display:none;'),
         toggle: () => app.setState({ obsOpen: { ...st.obsOpen, [cat.key]: !st.obsOpen[cat.key] } }),
         reperes: reps.map((txt, i) => {

@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran « Mes congés » — poser ses semaines, noter celles des familles.
@@ -60,7 +61,7 @@ function Periode({ p }) {
       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
         {p.estMienne ? (
           <>
-            <div onClick={p.onCommunique} style={css(p.communiqueCheck)}>{p.communiqueCoche}</div>
+            <div {...clic(p.onCommunique)} style={css(p.communiqueCheck)}>{p.communiqueCoche}</div>
             <div style={{ flex: "1", fontSize: "12px", color: "#6B6580", fontWeight: "700" }}>
               Communiquée par écrit aux familles
             </div>
@@ -69,7 +70,7 @@ function Periode({ p }) {
           <div style={{ flex: "1" }} />
         )}
         <div
-          onClick={p.onRetirer}
+          {...clic(p.onRetirer)}
           style={{ flex: "none", fontSize: "11.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           Retirer
@@ -84,7 +85,7 @@ export default function Planning({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "10px" }}>
         <div
-          onClick={v.navDashboard}
+          {...clic(v.navDashboard, 'Retour à l’accueil')}
           style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -115,7 +116,7 @@ export default function Planning({ v }) {
         style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", background: "#fff", borderRadius: "16px", padding: "10px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          onClick={v.planPrec}
+          {...clic(v.planPrec)}
           style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ‹
@@ -126,7 +127,7 @@ export default function Planning({ v }) {
           Année {v.planAnnee}
         </div>
         <div
-          onClick={v.planSuiv}
+          {...clic(v.planSuiv)}
           style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", color: "#6B6580", cursor: "pointer" }}
         >
           ›
@@ -170,7 +171,7 @@ export default function Planning({ v }) {
         ))}
 
         <div
-          onClick={v.planAjouterMienne}
+          {...clic(v.planAjouterMienne)}
           style={{ textAlign: "center", border: "1.5px dashed #C8C3D6", borderRadius: "11px", padding: "10px", fontSize: "12.5px", fontWeight: "800", color: "#6B6580", cursor: "pointer" }}
         >
           + Ajouter une période
@@ -227,7 +228,7 @@ export default function Planning({ v }) {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
           {(v.planEnfantsPourAjout || []).map((e, $index) => (
             <Fragment key={$index}>
-              <div onClick={e.onAjouter} style={css(e.style)}>
+              <div {...clic(e.onAjouter)} style={css(e.style)}>
                 <span style={{ fontSize: "14px", lineHeight: "1" }}>{e.initial}</span>
                 <span>+ {e.prenom}</span>
               </div>
@@ -238,7 +239,7 @@ export default function Planning({ v }) {
 
       {/* la note écrite */}
       <div
-        onClick={v.planImprimer}
+        {...clic(v.planImprimer)}
         style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.7)" }}
       >
         <span

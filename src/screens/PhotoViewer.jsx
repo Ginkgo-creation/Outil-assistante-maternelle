@@ -1,3 +1,4 @@
+import { clic, fondSurcouche } from '../lib/a11y.js';
 /**
  * Visionneuse plein écran d'une photo d'activité.
  *
@@ -15,7 +16,7 @@ export default function PhotoViewer({ v }) {
   return (
     <>
       <div
-        onClick={v.photoViewerClose}
+        {...fondSurcouche(v.photoViewerClose)}
         style={{ position: "absolute", inset: "0", zIndex: "80", background: "rgba(24,20,36,.94)", cursor: "pointer" }}
       />
       <div
@@ -35,13 +36,13 @@ export default function PhotoViewer({ v }) {
         style={{ position: "absolute", left: "0", right: "0", bottom: "calc(22px + env(safe-area-inset-bottom))", zIndex: "82", display: "flex", justifyContent: "center", gap: "10px" }}
       >
         <div
-          onClick={v.photoViewerClose}
+          {...clic(v.photoViewerClose, 'Fermer la photo')}
           style={{ background: "rgba(255,255,255,.18)", borderRadius: "13px", padding: "11px 20px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#fff", cursor: "pointer" }}
         >
           Fermer
         </div>
         <div
-          onClick={v.photoViewerDelete}
+          {...clic(v.photoViewerDelete)}
           style={{ background: "rgba(226,106,80,.92)", borderRadius: "13px", padding: "11px 20px", fontFamily: "'Quicksand',sans-serif", fontSize: "14px", fontWeight: "700", color: "#fff", cursor: "pointer" }}
         >
           Supprimer

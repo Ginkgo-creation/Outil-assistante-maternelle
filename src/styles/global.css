@@ -89,3 +89,51 @@ input:focus {
     animation: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Le focus au clavier doit se VOIR.
+   Sans cet anneau, rendre les cibles atteignables au clavier (lib/a11y.js) ne
+   servirait à rien : on tabulerait à l'aveugle. `:focus-visible` ne se
+   déclenche qu'au clavier — rien ne change au doigt ni à la souris, donc
+   aucun écran ne bouge (suites 9 et 24).
+   La couleur est le vert d'action de §5.8, à 3:1 sur les fonds clairs de
+   l'application : c'est le seuil que WCAG demande pour un indicateur non
+   textuel (1.4.11).
+--------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid #48806A;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------------------
+   La barre de navigation ne doit jamais déborder.
+   Six onglets sur une largeur qui se réduit — un zoom à 200 % ramène un écran
+   de 390 px à 195 px de mise en page. « Observations » ne tient alors sur
+   aucune largeur lisible : le libellé se tronque, puis s'efface, et le nom
+   accessible prend le relais (`aria-label`, voir lib/a11y.js). La navigation
+   reste ainsi utilisable au doigt comme au lecteur d'écran.
+--------------------------------------------------------------------------- */
+.om-nav-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 300px) {
+  .om-nav-label { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Les mots longs se coupent plutôt que de sortir de leur boîte.
+   « Régularisation », « Observations », « 165h15 · 20 jours » : à largeur
+   réduite — un zoom à 200 % ramène 390 px à 195 px — ces mots dépassaient leur
+   conteneur et se faisaient rogner par la carte qui les porte. Le texte
+   devenait illisible sans que rien ne le signale.
+   ⚠️ Sans effet à largeur normale : aucun mot n'y déborde, donc aucune mise en
+   page ne bouge (vérifié par les suites 9 et 36).
+--------------------------------------------------------------------------- */
+body {
+  overflow-wrap: break-word;
+}

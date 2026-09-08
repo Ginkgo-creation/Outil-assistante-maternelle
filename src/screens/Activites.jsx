@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Cahier de vie — sous-onglet « Activités » de l'écran Observations.
@@ -31,9 +32,9 @@ export default function Activites({ v }) {
           <div
             style={{ display: "flex", margin: "16px 22px 0", background: "#F4F1FB", borderRadius: "13px", padding: "3px", gap: "3px" }}
           >
-            <div onClick={v.actPeriodeTout} style={css(v.actPeriodeToutStyle)}>Tout</div>
-            <div onClick={v.actPeriodeAnnee} style={css(v.actPeriodeAnneeStyle)}>Année</div>
-            <div onClick={v.actPeriodeMois} style={css(v.actPeriodeMoisStyle)}>Mois</div>
+            <div {...clic(v.actPeriodeTout)} style={css(v.actPeriodeToutStyle)}>Tout</div>
+            <div {...clic(v.actPeriodeAnnee)} style={css(v.actPeriodeAnneeStyle)}>Année</div>
+            <div {...clic(v.actPeriodeMois)} style={css(v.actPeriodeMoisStyle)}>Mois</div>
           </div>
           {v.actPeriodeNav ? (
             <>
@@ -41,7 +42,7 @@ export default function Activites({ v }) {
                 style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "10px 22px 0", background: "#fff", borderRadius: "14px", padding: "8px 10px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
               >
                 <div
-                  onClick={v.actPeriodePrec}
+                  {...clic(v.actPeriodePrec)}
                   role="button"
                   aria-label="Période précédente"
                   style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
@@ -65,7 +66,7 @@ export default function Activites({ v }) {
                   {v.actPeriodeLabel}
                 </div>
                 <div
-                  onClick={v.actPeriodeSuiv}
+                  {...clic(v.actPeriodeSuiv)}
                   role="button"
                   aria-label="Période suivante"
                   style={{ width: "32px", height: "32px", flex: "none", borderRadius: "10px", background: "#F4F1FB", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
@@ -88,7 +89,7 @@ export default function Activites({ v }) {
           ) : null}
 
           <div
-            onClick={v.actNew}
+            {...clic(v.actNew)}
             style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
           >
             <svg
@@ -124,8 +125,8 @@ export default function Activites({ v }) {
                     <div
                       style={{ display: "flex", alignItems: "flex-start", gap: "12px", background: "#fff", borderRadius: "18px", padding: "13px 14px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
                     >
-                      <div onClick={a.onOpen} style={css(a.pastilleStyle)}>{a.emoji}</div>
-                      <div onClick={a.onOpen} style={{ flex: "1", minWidth: "0", cursor: "pointer" }}>
+                      <div {...clic(a.onOpen)} style={css(a.pastilleStyle)}>{a.emoji}</div>
+                      <div {...clic(a.onOpen)} style={{ flex: "1", minWidth: "0", cursor: "pointer" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "7px", flexWrap: "wrap" }}>
                           <span style={css(a.categorieStyle)}>{a.categorieLabel}</span>
                           <span style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700" }}>{a.dateLabel}</span>
@@ -142,7 +143,7 @@ export default function Activites({ v }) {
                         </div>
                       </div>
                       <div
-                        onClick={a.onDelete}
+                        {...clic(a.onDelete)}
                         role="button"
                         aria-label="Supprimer cette activité"
                         style={{ flex: "none", width: "30px", height: "30px", borderRadius: "10px", background: "#FBFAFE", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
@@ -181,7 +182,7 @@ export default function Activites({ v }) {
                   {v.actFiltreVideTexte}
                 </div>
                 <div
-                  onClick={v.actVoirTout}
+                  {...clic(v.actVoirTout)}
                   style={{ marginTop: "13px", display: "inline-block", background: "#F4F1FB", borderRadius: "11px", padding: "9px 18px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "800", color: "#5A4F9E" }}
                 >
                   Voir toutes les activités
@@ -215,7 +216,7 @@ export default function Activites({ v }) {
           {v.actHasList ? (
             <>
               <div
-                onClick={v.actImprimer}
+                {...clic(v.actImprimer)}
                 style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#fff", border: "2px solid #7C83DB", borderRadius: "18px", padding: "14px", cursor: "pointer" }}
               >
                 <svg
@@ -259,7 +260,7 @@ export default function Activites({ v }) {
         <>
           <div style={{ padding: "16px 22px 0", display: "flex", alignItems: "center", gap: "11px" }}>
             <div
-              onClick={v.actBackList}
+              {...clic(v.actBackList)}
               style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
             >
               <svg
@@ -308,7 +309,7 @@ export default function Activites({ v }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
               {(v.actCategories || []).map((c, $index) => (
                 <Fragment key={$index}>
-                  <div onClick={c.onPick} style={css(c.style)}>
+                  <div {...clic(c.onPick)} style={css(c.style)}>
                     <span style={{ fontSize: "14px", lineHeight: "1" }}>{c.emoji}</span>
                     <span>{c.label}</span>
                   </div>
@@ -377,7 +378,7 @@ export default function Activites({ v }) {
                     <span>{v.actAutorisationTexte}</span>
                   </div>
                   <div
-                    onClick={v.actOuvrirFiche}
+                    {...clic(v.actOuvrirFiche)}
                     style={{ marginTop: "9px", textAlign: "center", background: "#fff", borderRadius: "10px", padding: "8px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#9F5617" }}
                   >
                     Ouvrir la fiche de l'enfant
@@ -401,13 +402,13 @@ export default function Activites({ v }) {
                             <img
                               src={p.url}
                               alt=""
-                              onClick={p.onVoir}
+                              {...clic(p.onVoir)}
                               style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", cursor: "pointer" }}
                             />
                           </>
                         ) : null}
                         <div
-                          onClick={p.onSupprimer}
+                          {...clic(p.onSupprimer)}
                           role="button"
                           aria-label="Supprimer cette photo"
                           style={{ position: "absolute", top: "5px", right: "5px", width: "24px", height: "24px", borderRadius: "50%", background: "rgba(58,53,80,.62)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
@@ -433,7 +434,7 @@ export default function Activites({ v }) {
             ) : null}
 
             <div
-              onClick={v.actPhotoAjouter}
+              {...clic(v.actPhotoAjouter)}
               style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#F4F1FB", borderRadius: "13px", padding: "13px", cursor: "pointer" }}
             >
               <svg
@@ -482,7 +483,7 @@ export default function Activites({ v }) {
           </div>
 
           <div
-            onClick={v.actBackList}
+            {...clic(v.actBackList)}
             style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
           >
             <svg
@@ -505,7 +506,7 @@ export default function Activites({ v }) {
           </div>
 
           <div
-            onClick={v.actCurDelete}
+            {...clic(v.actCurDelete)}
             style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "12.5px", color: "#6B6580", fontWeight: "700", cursor: "pointer" }}
           >
             Supprimer cette activité

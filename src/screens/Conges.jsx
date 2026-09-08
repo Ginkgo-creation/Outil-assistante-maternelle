@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran Congés payés — estimation par la méthode du 1/10e sur la période de
@@ -12,7 +13,7 @@ export default function Conges({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "10px" }}>
         <div
-          onClick={v.navRecapHome}
+          {...clic(v.navRecapHome, 'Retour au récapitulatif')}
           style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -42,7 +43,7 @@ export default function Conges({ v }) {
         style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: "14px", padding: "9px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          onClick={v.congesPrevYear}
+          {...clic(v.congesPrevYear, 'Année précédente')}
           style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flex: "none" }}
         >
           <svg
@@ -71,7 +72,7 @@ export default function Conges({ v }) {
           </div>
         </div>
         <div
-          onClick={v.congesNextYear}
+          {...clic(v.congesNextYear, 'Année suivante')}
           style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flex: "none" }}
         >
           <svg

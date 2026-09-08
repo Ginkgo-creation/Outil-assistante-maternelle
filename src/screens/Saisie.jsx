@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran Saisie — grille des 7 jours de la semaine, repas / goûters / kilomètres,
@@ -31,7 +32,7 @@ export default function Saisie({ v }) {
               Ajoutez d'abord un enfant accueilli pour pouvoir saisir ses heures.
             </div>
             <div
-              onClick={v.addChild}
+              {...clic(v.addChild)}
               style={{ marginTop: "22px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "14px 26px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
             >
               <svg
@@ -72,7 +73,7 @@ export default function Saisie({ v }) {
           <div style={{ display: "flex", gap: "10px", padding: "16px 22px 0" }}>
             {(v.childChips || []).map((c, $index) => (
               <Fragment key={$index}>
-                <div onClick={c.onClick} style={css(c.style)}>
+                <div {...clic(c.onClick)} style={css(c.style)}>
                   <span style={{ fontSize: "15px", lineHeight: "1.05" }}>{c.initial}</span>
                   <span
                     style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".03em", lineHeight: "1", marginTop: "1px" }}
@@ -88,7 +89,7 @@ export default function Saisie({ v }) {
             style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: "16px", padding: "11px 14px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
             <div
-              onClick={v.prevWeek}
+              {...clic(v.prevWeek, 'Semaine précédente')}
               style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flex: "none" }}
             >
               <svg
@@ -105,7 +106,7 @@ export default function Saisie({ v }) {
               </svg>
             </div>
             <div
-              onClick={v.openPicker}
+              {...clic(v.openPicker)}
               style={{ flex: "1", textAlign: "center", cursor: "pointer", padding: "0 6px" }}
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
@@ -135,7 +136,7 @@ export default function Saisie({ v }) {
               ) : null}
             </div>
             <div
-              onClick={v.nextWeek}
+              {...clic(v.nextWeek, 'Semaine suivante')}
               style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flex: "none" }}
             >
               <svg
@@ -170,18 +171,55 @@ export default function Saisie({ v }) {
               {v.weekTotalLabel}
             </div>
           </div>
+          {/* pré-remplissage depuis les horaires du contrat */}
+          {v.prefillShow ? (
+            <>
+              <div style={{ margin: "14px 22px 0" }}>
+                <div
+                  {...clic(v.prefillFill)}
+                  role="button"
+                  aria-label={v.prefillLabel}
+                  style={{ display: "flex", alignItems: "center", gap: "11px", background: "#48806A", borderRadius: "16px", padding: "12px 15px", cursor: "pointer", boxShadow: "0 10px 20px -12px rgba(72,128,106,.9)" }}
+                >
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flex: "none" }}
+                  >
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  <span
+                    style={{ flex: "1", color: "#fff", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700" }}
+                  >
+                    {v.prefillLabel}
+                  </span>
+                </div>
+                <div
+                  style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45", marginTop: "7px", padding: "0 4px" }}
+                >
+                  {v.prefillNote}
+                </div>
+              </div>
+            </>
+          ) : null}
           {/* day inputs */}
           <div style={{ margin: "16px 22px 0", display: "flex", flexDirection: "column", gap: "9px" }}>
             {(v.saisieDays || []).map((d, $index) => (
               <Fragment key={$index}>
                 <div
-                  style={{ display: "flex", alignItems: "center", gap: "11px", background: "#fff", borderRadius: "18px", padding: "10px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+                  style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "11px", background: "#fff", borderRadius: "18px", padding: "10px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
                 >
                   <div style={css(d.tileStyle)}>
                     <span style={css(d.abbrStyle)}>{d.name}</span>
                   </div>
-                  <div style={{ flex: "1", minWidth: "0" }}>
-                    <div onClick={d.onNature} style={css(d.naturePillStyle)}>
+                  <div style={{ flex: "1 1 96px", minWidth: "0" }}>
+                    <div {...clic(d.onNature)} style={css(d.naturePillStyle)}>
                       <span style={{ fontSize: "12px", lineHeight: "1" }}>{d.natureEmoji}</span>
                       {" "}
                       <span
@@ -204,6 +242,16 @@ export default function Saisie({ v }) {
                         <path d="M6 9l6 6 6-6" />
                       </svg>
                     </div>
+                    {d.ferieShow ? (
+                      <>
+                        <div
+                          style={{ fontSize: "10.5px", color: "#5361BD", fontWeight: "800", marginTop: "3px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
+                        >
+                          {"🎌 "}
+                          {d.ferieNom}
+                        </div>
+                      </>
+                    ) : null}
                   </div>
                   <input
                     type="text"

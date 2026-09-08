@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic, fondSurcouche } from '../lib/a11y.js';
 
 /**
  * Feuille de sélection d'une heure de début / fin d'accueil.
@@ -11,7 +12,7 @@ export default function TimeSheet({ v }) {
   return (
     <>
       <div
-        onClick={v.closeTimeSheet}
+        {...fondSurcouche(v.closeTimeSheet)}
         style={{ position: "absolute", inset: "0", background: "rgba(58,53,80,.4)", backdropFilter: "blur(2px)", zIndex: "20" }}
       />
       <div
@@ -32,7 +33,7 @@ export default function TimeSheet({ v }) {
             <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "700", marginTop: "1px" }}>{v.timeSheetSub}</div>
           </div>
           <div
-            onClick={v.closeTimeSheet}
+            {...clic(v.closeTimeSheet, 'Fermer le choix de l’heure')}
             style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#E3EBE2", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             <svg
@@ -56,7 +57,7 @@ export default function TimeSheet({ v }) {
         >
           {(v.timeSheetOptions || []).map((t, $index) => (
             <Fragment key={$index}>
-              <div onClick={t.onClick} style={css(t.style)}>{t.label}</div>
+              <div {...clic(t.onClick)} style={css(t.style)}>{t.label}</div>
             </Fragment>
           ))}
         </div>

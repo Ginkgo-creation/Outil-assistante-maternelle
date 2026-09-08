@@ -65,7 +65,16 @@ console.log("\n--- 1. Ce qui manque est listé avant d'imprimer");
   ok("l'assurance aussi", m.some((x) => /assurance/.test(x)));
   ok("l'adresse des parents aussi", m.some((x) => /adresse des parents/i.test(x)));
   ok('le numéro Pajemploi aussi', m.some((x) => /Pajemploi/.test(x)));
-  ok('les horaires aussi', m.some((x) => /horaires/i.test(x)));
+  // ⚠️ Les données livrées portent désormais une grille d'horaires
+  // (§5.2 quindecies ter) : ils ne manquent donc plus à Léa. On refait le cas
+  // avec une fiche dont la grille n'a jamais été saisie, qui reste celui de
+  // toute fiche neuve.
+  ok('les horaires ne manquent plus à Léa', !m.some((x) => /horaires/i.test(x)),
+    'sa grille est renseignée');
+  const neuf = faire();
+  delete neuf.getEn('lea').horairesJours;
+  ok('mais ils sont réclamés quand la grille est vide',
+    neuf.contratManquants(neuf.getEn('lea')).some((x) => /horaires/i.test(x)));
 
   const plein = faire(COMPLET);
   ok('un état complet ne manque de rien',

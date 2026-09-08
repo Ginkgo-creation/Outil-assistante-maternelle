@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Garde-fou de rendu.
@@ -102,7 +103,7 @@ export default class GardeFou extends Component {
           rouvrez l'application.
         </div>
 
-        <button type="button" onClick={this.sauvegarder} style={{ ...bouton, background: '#5FA98C', color: '#fff', boxShadow: '0 10px 20px -10px rgba(95,169,140,.8)' }}>
+        <button type="button" {...clic(this.sauvegarder)} style={{ ...bouton, background: '#5FA98C', color: '#fff', boxShadow: '0 10px 20px -10px rgba(95,169,140,.8)' }}>
           Télécharger une sauvegarde
         </button>
 
@@ -124,7 +125,7 @@ export default class GardeFou extends Component {
           </div>
         ) : null}
 
-        <button type="button" onClick={this.recharger} style={{ ...bouton, background: '#F1EFF8', color: '#5A5280' }}>
+        <button type="button" {...clic(this.recharger)} style={{ ...bouton, background: '#F1EFF8', color: '#5A5280' }}>
           Rouvrir l'application
         </button>
 

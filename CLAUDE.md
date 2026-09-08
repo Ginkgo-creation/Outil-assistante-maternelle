@@ -480,6 +480,34 @@ exactement le profil d'une assistante maternelle qui saisit en fin de mois.
 `conseillerEcranAccueil()` ne déclenche que sur iOS, hors plein écran, et une
 seule fois : sur un ordinateur le conseil n'aurait aucun sens.
 
+**5. La sauvegarde peut être ENVOYÉE, pas seulement téléchargée**
+(`partagerSauvegarde`). Sur iPhone, un téléchargement n'est que le début du
+parcours : il faut ensuite ouvrir Fichiers, retrouver l'archive et la
+partager. Or **une sauvegarde restée sur l'appareil ne protège de rien** —
+c'est justement la perte du téléphone dont il faut se prémunir. La feuille de
+partage du système ouvre AirDrop, iCloud ou Mail en un geste.
+
+⚠️ **Trois issues, à ne pas confondre.** Une **annulation** (`AbortError`)
+ne note aucune date : compter une sauvegarde qui n'est jamais partie ferait
+taire le rappel des 21 jours pour rien, ce qui serait le pire résultat
+possible. Un **échec** retombe sur le téléchargement — mieux vaut une archive
+dans les téléchargements qu'un bouton sans effet. Une **réussite** note la
+date, comme un téléchargement.
+
+⚠️ **L'archive est construite AVANT l'appel à `navigator.share`** : le
+partage exige une activation par l'utilisatrice, qu'un `await` consomme sur
+certains navigateurs — même piège que `window.open` pour le cahier imprimable
+(§5.2 nonies). C'est précisément pour cela que l'échec retombe sur le
+téléchargement au lieu de ne rien faire.
+
+- **Une seule façon de construire l'archive** (`construireSauvegarde`) pour
+  deux façons de la sortir : les deux chemins écrivent le même fichier.
+- **Le bouton n'apparaît que là où le partage existe.** Sur un ordinateur,
+  la feuille de partage n'accepte souvent pas les fichiers, et un bouton sans
+  effet vaut moins que pas de bouton.
+- **Le rappel des 21 jours passe par le partage**, c'est là que la friction
+  compte. Le bandeau de PANNE de stockage garde le téléchargement : c'est le
+  chemin le plus sûr quand l'appareil va déjà mal.
 **4. La date de la dernière sauvegarde est retenue** à chaque téléchargement,
 et rappelée passé `JOURS_AVANT_RAPPEL` (21 jours). `VERSION_DONNEES` est écrit
 à chaque enregistrement — les prochaines migrations pourront s'y fier ; les
@@ -993,7 +1021,129 @@ le fixe sur le 1ᵉʳ juillet 2026, qui relève de la semaine du 29 juin.
   d'inventer un plafond.
 - `jourVue` est **transitoire** : le jour consulté n'a pas à survivre d'une
   ouverture à l'autre.
-- Rien ici ne modifie de données : c'est une lecture.
+- `logic/journee.js` ne modifie rien : c'est un module de lecture. L'écran,
+  lui, sait désormais saisir les heures — voir §5.2 quindecies bis.
+
+### 5.2 quindecies bis Saisir depuis la vue journée — `setHeuresLe`
+
+La vue journée montrait déjà les trois enfants d'un même mardi côte à côte,
+mais en lecture seule. Or c'est **l'écran du soir** : les enfants sont partis,
+il reste à noter trois durées. Il fallait pour cela trois passages par l'écran
+Saisie, avec un changement d'enfant à chaque fois. Chaque ligne porte
+maintenant son champ d'heures.
+
+⚠️ **L'écriture vit dans `logic/saisie.js`, pas dans `logic/journee.js`.**
+C'est là que sont toutes les mutations de `state.saisie`, et c'est ce qui
+garde `journee.js` lisible comme ce qu'il est : un module de lecture. Le
+module n'écrit toujours rien lui-même ; il fournit le repérage
+(`repereDuJour`) dont l'écriture se sert.
+
+⚠️ **`setDay` et `setHeuresLe` s'arrêtent à la même frontière.** Un jour
+verrouillé par une nature sans travail (absence, congé AM, férié chômé) refuse
+l'écriture des deux côtés. Sans cette garde, la vue journée pourrait poser des
+heures sur un jour que l'écran Saisie affiche à zéro et verrouillé — deux
+écrans en désaccord sur les mêmes données. **Le champ n'est même pas rendu**
+dans ce cas : la pastille de nature dit déjà pourquoi, et un champ grisé de
+plus n'apprendrait rien (c'est aussi ce qui évite d'introduire un texte à
+1,7:1, voir §5.8).
+
+⚠️ **Le tampon de saisie numérique est indexé par jour ET par enfant**
+(`'j.' + jour + '.' + id`, §5.4). Sans le jour dans la clé, une frappe laissée
+en cours sur mardi réapparaîtrait sur mercredi en changeant de jour, le tampon
+primant sur l'état à l'affichage. Un test navigue d'un jour au suivant et
+vérifie que la valeur ne suit pas.
+
+⚠️ **Un mois enregistré peut être plus COURT que le calendrier**, et ce défaut
+était latent : les données d'exemple ont un juin 2026 à **quatre** semaines
+quand il en compte **cinq**. L'écran Saisie borne sa navigation à ce qui
+existe (`curWeek` écrête sur `ws.length - 1`) et n'atteint donc jamais la
+semaine du 29 juin ; la vue journée, elle, part d'une date et tombe dessus.
+La frappe était perdue **sans un mot** — c'est la suite 31 qui l'a révélé.
+`setHeuresLe` complète désormais le mois depuis `genWeeks` avant d'écrire. Les
+semaines ajoutées sont vides, donc **aucun montant ne change** : `rawAgg` et
+`weekExtra` rendent zéro sur une semaine à zéro.
+
+Autres points en place :
+
+- **Les deux écrans écrivent au même endroit**, et un test le vérifie dans les
+  deux sens : ce qui est tapé sur la journée se relit dans la semaine, et
+  inversement.
+- **Le salaire mensualisé ne bouge pas** — la mensualisation ne dépend pas des
+  heures saisies (§5.1). Seules les heures du mois suivent.
+- **La frise n'a pas été touchée.** Le champ est posé sur la ligne de texte qui
+  suit chaque barre, dans un bloc `flex:none` à droite : la géométrie de la
+  frise et l'alignement des graduations sont inchangés.
+- Une note sous les totaux dit où vont les heures tapées — sans elle, on
+  pourrait croire à une saisie parallèle à celle de l'écran Saisie.
+
+Le défaut voisin de `creneauPrevu`, signalé ici lors de ce travail, a depuis
+été corrigé : voir §5.2 quindecies ter.
+
+### 5.2 quindecies ter La frise ne repose que sur des horaires réels
+
+⚠️ **Le défaut.** `creneauPrevu` appelait `horairesJours(en)`, qui rend une
+grille **par défaut** — cinq jours de 8h30 à 17h00 — quand l'enfant n'a pas de
+grille enregistrée. La vue journée annonçait donc « 08:30 → 17:00 (8h30) » à
+Jade, dont le contrat dit « Lun, Mer–Ven · 8h30–16h00 · 30 h ». C'est le même
+défaut que §5.1 bis a corrigé sur le résumé de la fiche, et que §5.13 évite
+dans le pré-remplissage.
+
+⚠️ **Et ce créneau inventé ne restait pas décoratif.** Il alimentait :
+
+- l'**écart** affiché à côté des heures réelles — « −1h30 » calculé contre un
+  contrat que personne n'a écrit ;
+- la **simultanéité** et le contrôle de la **capacité d'agrément** — donc une
+  alerte, ou pire un « Dans la limite de votre agrément » rassurant, fondés sur
+  des horaires devinés.
+
+C'est ce second point qui a tranché l'arbitrage : une décoration approximative
+se tolère, un apaisement infondé sur une obligation légale non.
+
+`creneauPrevu` exige désormais `horairesRenseignes(en)`, et rend `null` sinon.
+
+⚠️ **Ne jamais rassurer sur ce qu'on ne voit pas.** Un enfant sans horaires
+n'apparaît pas sur la frise : le compte des présents est alors **incomplet**.
+`journeeData` expose `complet` et `sansHoraires`, et tant qu'il manque des
+horaires l'écran ne dit **ni** « dépassement » **ni** « dans la limite de votre
+agrément » — il explique pourquoi il ne peut pas se prononcer. Même règle que
+§5.2 quaterdecies, poussée d'un cran : se taire vaut mieux qu'un faux
+apaisement.
+
+Un bandeau nomme les enfants concernés et renvoie à la fiche, section
+« Contrat ». Les heures saisies, elles, restent comptées : c'est le **prévu**
+qui manque, pas le réel.
+
+⚠️ **Les données d'exemple ont reçu une grille**, sans quoi la vue journée se
+serait vidée pour tout le monde à la première ouverture. Chaque grille
+**concorde exactement** avec le contrat de l'enfant :
+
+| | contrat | grille |
+| --- | --- | --- |
+| Léa | 42h30 · 5 j | Lun–Ven 08:30–17:00 |
+| Tom | 35 h · 5 j | Lun–Ven 08:00–15:00 |
+| Jade | 30 h · 4 j | Lun, Mer–Ven 08:30–16:00 |
+
+⚠️ **Les textes libres `horaires` se contredisaient** avec le contrat : Tom
+annonçait « 8h00–16h00 », soit 40 h, pour 35 h au contrat ; Jade
+« 8h30–16h30 », soit 32 h, pour 30 h. Ils ont été alignés. Sans cela la fiche
+aurait signalé un écart sur les données livrées — l'application aurait
+reproché à ses propres exemples une incohérence qu'elle portait elle-même.
+
+⚠️ **Aucun montant ne bouge** : `heuresSem` reste la valeur qui commande la
+mensualisation (§5.1 bis), et seul `setHoraireJour` la réécrit. Vérifié au
+centime sur les trois enfants, sur deux mois, et sur le récap annuel entier.
+
+Conséquences sur les suites, toutes assumées :
+
+- **la suite 01** vérifiait que les données livrées n'avaient **pas** de
+  grille. Elle vérifie maintenant l'inverse — qu'elles en ont une, et qu'elle
+  concorde avec le contrat — et fabrique explicitement le cas « grille pas
+  encore saisie », qui reste celui de toute fiche neuve. Ses valeurs de
+  synchronisation partent désormais de 7 h et non de la grille par défaut ;
+- **la suite 29** fabrique elle aussi son enfant sans grille ;
+- **la suite 09 reste juste** : les semaines d'exemple étant déjà remplies du
+  lundi au vendredi, le bouton de pré-remplissage n'a rien à proposer et
+  l'écran Saisie ne bouge pas.
 
 ### 5.2 sexdecies Planification des congés — `src/logic/planning.js`
 
@@ -1077,6 +1227,217 @@ contrat vers la régularisation.
 - **Les anniversaires sont le seul rappel qui fait plaisir**, et le seul de
   niveau `info` : ils ne lèvent pas d'alerte. Deux semaines avant, pas plus.
 
+### 5.2 septdecies bis Mois non soldés — `src/logic/impayes.js`
+
+L'application enregistrait déjà les encaissements (`state.paye`, saisis sur la
+fiche sous « Suivi du paiement ») et connaissait le jour de paiement convenu
+(`en.jourPaiement`, imprimé par le projet de contrat, §5.2 quaterdecies).
+**Rien ne rapprochait les deux** : personne ne disait qu'un mois passé n'avait
+pas été réglé. C'était le seul risque financier direct que l'application ne
+couvrait pas — elle vérifiait l'agrément, l'assurance, la sauvegarde et les
+minimums, mais pas si l'argent était arrivé.
+
+```
+reste = payBreakdown(enfant, mois).total − paidAmount(enfant, mois)
+```
+
+⚠️ **Trois gardes, et ce sont elles le sujet.** Le calcul, lui, tient en une
+soustraction.
+
+**1. On ne réclame rien à qui ne note pas ses encaissements**
+(`suitLesPaiements` : au moins un montant noté pour cet enfant). Sans cette
+garde, une utilisatrice qui ne se sert pas du champ « payé » verrait **tous**
+ses mois signalés comme impayés, en permanence. Elle apprendrait à ignorer les
+rappels, et le jour où l'un d'eux compte vraiment il ne serait plus lu — la
+règle de §5.2 septdecies et de §5.2 bis, appliquée au cas où elle est le plus
+tentante à contourner.
+
+**2. On n'invente aucune échéance.** Sans jour de paiement renseigné, le mois
+qui vient de s'achever n'est **pas** réclamé : on ne sait pas quand il devait
+être réglé, on attend qu'il ait un mois entier de retard. Le projet de contrat
+propose « 18 » comme exemple — c'est un exemple, pas une donnée, et il n'a pas
+à devenir une échéance dans le dos de l'utilisatrice.
+
+**3. Rien en mode démo.** Les données d'exemple portent de vrais mois non
+soldés — c'est ce qui les rend réalistes — mais ce n'est l'argent de personne.
+Trois bandeaux rouges à la première ouverture apprendraient tout de suite à
+ignorer les rappels. C'est aussi ce qui garde l'invariant du premier contrôle
+de la suite 23 : **une base livrée ne produit aucun rappel**.
+
+⚠️ **L'application ne sait pas si l'argent est arrivé**, seulement ce qui a été
+noté. Le libellé le dit dans cet ordre — « Notez l'encaissement s'il a été
+reçu, sinon relancez les parents ». Accuser des parents à tort sur la foi d'un
+champ oublié serait le pire service à rendre, et c'est le risque propre à ce
+rappel-ci. **Ne pas inverser les deux propositions.**
+
+Autres points en place :
+
+- **La tolérance est de 0,50 €** (`SEUIL_IMPAYE`), exactement celle qui fait
+  déjà afficher « Solde réglé » sur la fiche : une seule définition de
+  « soldé » dans l'application. Un trop-perçu n'est pas un impayé — on ne
+  rembourse personne ici.
+- **Un mois n'est examiné que s'il a été « saisi »** au sens de `recapData` et
+  d'`aggAnnee` (§5.9) : des heures y figurent, ou un encaissement y a été noté.
+  Encore une définition unique. Le mois en cours n'est jamais réclamé, il n'est
+  pas fini.
+- **On ne remonte pas au-delà de douze mois** (`MOIS_REGARDES`) : au-delà, ce
+  n'est plus un rappel, c'est de la comptabilité.
+- **Un rappel par enfant**, pas un par mois — sinon la liste serait noyée. Il
+  nomme les mois (trois au plus, puis « et N autres ») et donne le reste total.
+  Le plus gros reste passe en tête.
+- **Niveau** : `urgent` pour un seul mois de retard, `depasse` dès deux — deux
+  mois, ce n'est plus un décalage de calendrier.
+- ⚠️ **`_rappel` porte désormais un `etat`**, posé en même temps que l'écran
+  quand on suit le rappel. Celui-ci pose `selChild`, `payMonth` (le mois le
+  **plus ancien** non soldé, celui par lequel commencer) et
+  `ancre: 'suiviPaiement'`. Sans l'ancre, le renvoi tomberait sur une section
+  repliée : « Suivi du paiement » l'est par défaut. C'est le même mécanisme que
+  le renvoi du cahier de vie vers « Santé & suivi » (§5.2 decies), et
+  `basculerSection` oublie déjà l'ancre pour qu'on puisse refermer.
+- **Rien n'est modifié** — un test compare l'état et le total du mois avant et
+  après.
+
+### 5.2 octodecies Annuler la dernière action — `src/logic/annuler.js`
+
+L'application n'avait aucun retour en arrière. Le cas qui fait mal :
+`setDayNature` avec « Congé AM » ou « Férié chômé » écrit chez **tous les
+enfants à la fois** et met leurs heures à zéro (`isNatureSansTravail`). Un
+appui de travers dans la feuille des natures effaçait donc trois journées
+saisies, et il fallait les retrouver et les retaper une par une.
+
+Un bandeau apparaît alors sous l'en-tête : « Mercredi marqué « Congé AM » »
+avec un bouton **Annuler**.
+
+⚠️ **Portée volontairement étroite : le domaine `state.saisie`.** Une
+annulation restaure une **photo** de l'état d'avant. Si quelque chose d'autre a
+écrit entre-temps, la restaurer effacerait ce travail-là — c'est la seule façon
+dont cette fonctionnalité pourrait faire perdre des données. La garantie n'est
+donc tenable que sur un domaine dont on peut **énumérer tous les écrivains**, et
+`state.saisie` n'en a que huit : cinq dans `logic/saisie.js`, deux remises à
+vide dans `logic/enfants.js`, la restauration d'une sauvegarde dans
+`logic/storage.js`.
+
+⚠️ **Chaque écrivain POUSSE une photo ou OUBLIE la pile. Jamais ni l'un ni
+l'autre.**
+
+| Écrivain | |
+| --- | --- |
+| `setDayNature` | pousse |
+| `remplirSemaineHoraires` | pousse |
+| `setDay`, `setExtra`, `setHeuresLe` | oublient — une frappe se retape |
+| `deleteChild`, `startEmpty`, `repartirZero` | oublient |
+| restauration d'une sauvegarde | oublie |
+
+La suite 33 rend la règle exécutoire par un **contrôle statique** :
+`logic/saisie.js` doit contenir autant d'appels à `memoriserPourAnnuler` ou
+`oublierAnnulation` que d'écritures de `saisie`. Ajouter un sixième écrivain
+sans le déclarer fait échouer les tests.
+
+⚠️ **La suppression d'un enfant n'est PAS annulable**, et c'est un choix. Sa
+photo devrait couvrir `enfants`, `saisie`, `paye` et `selChild`, dont les
+écrivains sont dispersés dans tout le projet — `setEnfant` est appelé depuis des
+dizaines d'endroits, et aucune énumération ne tiendrait. La suppression demande
+déjà une confirmation qui dit « Cette action est définitive ».
+
+⚠️ **La pile vit HORS de l'état React** (`this._pileAnnuler`), comme le tampon
+de saisie numérique (§5.4). Elle n'est donc ni enregistrée, ni emportée par la
+sauvegarde `.zip`, et disparaît au rechargement — ce qui est exactement voulu :
+on annule ce qu'on vient de faire, pas ce qu'on a fait la semaine dernière. Un
+test vérifie qu'aucune trace n'en atteint le `localStorage`.
+
+Autres points en place :
+
+⚠️ **Le bandeau est posé HORS de la zone défilante**, juste au-dessus de la
+barre de navigation. La première version le plaçait avec les bandeaux de
+veille, en haut du défilement : on marque une nature **après** avoir fait
+défiler jusqu'au jour concerné, si bien que la proposition se retrouvait à
+plusieurs centaines de pixels au-dessus de l'œil — mesuré à **460 px** — et
+qu'on ne la voyait jamais. Une annulation doit être là où l'œil se trouve. La
+suite 33 défile de 420 px avant de marquer, puis vérifie que le bouton est
+réellement dans la fenêtre : sans ce contrôle, le défaut a existé et les tests
+passaient.
+
+- **La proposition ne s'affiche que sur l'écran où l'action a eu lieu**
+  (`annulable()` compare `ecran`). Une annulation retrouvée trois écrans plus
+  loin ne voudrait plus rien dire, et on ne saurait plus ce qu'elle défait.
+  L'écran est passé explicitement, une action pouvant changer d'écran au
+  passage.
+- **Le libellé dit ce qui sera défait** — « Mercredi marqué « Congé AM » »,
+  « 4 jours pré-remplis ». Il utilise le libellé court de `data/natures.js`,
+  qui tient sur une ligne.
+- **Pile de cinq** (`PILE_MAX`) : deux ou trois maladresses d'affilée, pas un
+  historique. Les annulations se dépilent dans l'ordre inverse, ce qui est
+  correct puisque rien d'autre n'a pu écrire entre-temps.
+- **`_numEdit` est vidé à l'annulation** (§5.4) : sans cela un champ garderait
+  à l'écran la valeur qu'on vient de défaire.
+- **Aucun montant n'est calculé ici.** Les montants reviennent d'eux-mêmes avec
+  les heures — un test le vérifie au centime, sur une base où la déduction des
+  absences de §5.1 est activée.
+- Il n'y a **pas de « Rétablir »**. Le geste visé est le rattrapage d'une
+  fausse manœuvre, pas la navigation dans un historique.
+
+### 5.2 novodecies Le rideau — `src/logic/verrou.js`
+
+L'application détient des allergies, des projets d'accueil individualisés, des
+photos d'enfants et des signatures de parents — sur un téléphone qui se prête,
+se pose sur une table et se donne à un enfant pour regarder une vidéo. Rien
+n'en interdisait la lecture. Un code à quatre chiffres, **désactivé par
+défaut**, peut être demandé à l'ouverture.
+
+⚠️ **CE N'EST PAS DU CHIFFREMENT, et les libellés le disent — deux fois.**
+
+Les données restent en clair dans le `localStorage` (§5.2) : qui sait ouvrir
+les outils de développement d'un navigateur les lit sans le code. Ce rideau
+arrête un regard, pas quelqu'un qui cherche. L'écran de verrouillage porte la
+mention, et les Réglages la répètent avant qu'on choisisse un code. Même parti
+pris que la signature à l'écran, qui reste un complément de l'exemplaire papier
+(§5.2 septies) : **ne pas adoucir ces mentions**, ce serait donner une fausse
+sécurité.
+
+⚠️ **Le code ne peut PAS faire perdre de données.** C'est la garantie qui rend
+ce rideau acceptable. Un code oublié qui rendrait les données inaccessibles en
+ferait une machine à perdre un mois de saisie — l'exact contraire de ce que
+§5.2 bis protège. « Code oublié ? » le retire donc, sans toucher à une seule
+donnée, et **les Réglages l'annoncent avant même qu'on en choisisse un**. Cela
+ne retire aucune sécurité : qui peut appuyer sur ce bouton pouvait déjà lire le
+`localStorage`. La suite 37 compare enfants, saisie, paiements, observations et
+le salaire du mois, avant et après le retrait.
+
+⚠️ **Aucun compteur d'échecs, aucun blocage temporaire.** Ce serait feindre une
+sécurité que ce rideau n'a pas, et finir par enfermer l'utilisatrice dehors
+pour rien. Trente essais ratés ne bloquent rien — un test le vérifie.
+
+⚠️ **Verrouillé, `Shell.jsx` ne rend QUE le rideau.** La première version le
+posait en surcouche par-dessus les écrans : le contenu restait alors dans le
+DOM, et **un lecteur d'écran l'aurait lu à travers** — précisément ce que ce
+code doit empêcher. Le test l'a trouvé. Une sortie anticipée règle la question :
+rien d'autre n'est rendu.
+
+Autres points en place :
+
+- **Le code n'est pas écrit en clair** (`empreinteCode`). ⚠️ Ce n'est pas une
+  fonction de hachage cryptographique et cela ne prétend pas l'être : quatre
+  chiffres se retrouvent en dix mille essais, et la suite 37 le **démontre**
+  plutôt que de faire semblant. L'empreinte évite seulement que le code
+  s'affiche à qui ouvre le stockage par curiosité.
+- **`crypto.subtle` n'est pas employé** : il exige un contexte sécurisé, absent
+  en HTTP local, et il est asynchrone. Une empreinte qui échouerait à s'établir
+  selon l'adresse serait pire que pas d'empreinte — même piège que
+  `navigator.share` (§5.2 bis).
+- **Le déverrouillage est transitoire.** `deverrouille`, `codeSaisi`,
+  `codeErreur`, `codeNouveau` et `codeReglage` sont retirés par
+  `saveToStorage` : sans cela le code ne serait demandé qu'une fois dans la vie
+  de l'appareil. Seul `codeAcces` est enregistré.
+- **Poser un code déverrouille du même geste** : on vient de le choisir, le
+  redemander dans la foulée serait absurde.
+- Le pavé est fait de vraies cibles nommées (`Chiffre 3`, `Effacer le dernier
+  chiffre`), et l'avancement de la frappe est annoncé par `aria-live`
+  (§5.8 bis) : quatre pastilles ne disent rien à qui ne les voit pas.
+
+**Ce que ce rideau ne remplace pas** : il ne protège pas contre la perte du
+téléphone, seulement contre un regard. La sauvegarde reste la seule protection
+des données (§5.2 bis).
+
 ### 5.3 Repères de développement — `src/data/reperes.js`
 
 Le statut d'un repère est enregistré sous la clé `` `${catégorie}-${index}` ``.
@@ -1104,6 +1465,175 @@ zone défilante et une barre de navigation en `position: absolute`. Les marges d
 sécurité iOS passent par `env(safe-area-inset-*)`. `#root { height: 100% }` dans
 `global.css` est nécessaire au bon calcul de la hauteur.
 
+### 5.6 ter Le défilement, d’un écran à l’autre — `src/logic/defilement.js`
+
+⚠️ **Le défaut.** Tous les écrans partagent UNE zone défilante (`.om-screen`,
+§5.6). React garde ce nœud, donc `scrollTop` survivait au changement d’écran
+et se faisait simplement rogner par la hauteur du nouveau contenu. Mesuré :
+
+| geste | on atterrissait à |
+| --- | --- |
+| accueil descendu à 897 px → Saisie | **723 px**, au milieu |
+| Réglages descendu à 2000 px → accueil | **897 px**, son maximum, donc tout en bas |
+
+On n’arrivait jamais en haut d’un écran qu’on ouvrait, et l’application
+donnait l’impression d’avoir perdu sa place.
+
+⚠️ **Ce qui est remis à zéro, et ce qui ne l’est PAS.** C’est la moitié
+difficile. Un changement d’écran remet en haut ; mais plusieurs gestes
+changent l’état SANS changer de page, et garder la position y est ce qu’on
+attend — on compare deux états du même écran :
+
+- changer d’enfant sur Saisie, changer de semaine ou de mois ;
+- déplier une section ;
+- taper une heure — une remise à zéro ferait sauter la page à chaque frappe.
+
+`CLES_NOUVELLE_PAGE` ne contient donc que `screen` et **`obsTab`** : les trois
+sous-onglets d’Observations sont des écrans à part entière (§5.2 quater,
+§5.2 undecies), pas des variantes du même contenu. Ne pas « simplifier » en
+remettant à zéro à chaque mise à jour de l’état.
+
+⚠️ **Deux comportements du navigateur à ne pas prendre pour des défauts**, et
+que la suite 38 a d’abord signalés à tort :
+
+- quand une section s’ouvre au-dessus de la position courante, le navigateur
+  ajuste lui-même `scrollTop` pour que le contenu visible ne bouge pas
+  (*scroll anchoring*). Exiger un `scrollTop` identique ferait échouer la
+  suite sur une aide du navigateur ;
+- donner le focus à un champ le fait défiler jusqu’à être visible. C’est
+  voulu : on doit voir ce qu’on tape.
+
+La suite mesure donc ce qui compte — **on ne repart pas du haut, et ce qu’on
+vient de toucher reste à l’écran** — et non une égalité de pixels.
+### 5.6 bis La mise en page tient quand le texte grossit
+
+Tout est en pixels fixes (§5.6). Une utilisatrice qui agrandit le texte de son
+navigateur ne doit pas perdre l'application pour autant.
+
+⚠️ **Comment le zoom se mesure.** Un zoom de navigateur réduit la largeur en
+pixels CSS : 200 % sur un écran de 390 px donne une mise en page de **195 px**.
+On mesure donc à largeur réduite — ce n'est pas une approximation, c'est très
+exactement ce que voit le moteur de rendu. La suite 36 passe quatre largeurs :
+390 (référence), 320 (petit téléphone), 260 (zoom 150 %) et 195 (zoom 200 %).
+
+⚠️ **Deux casses trouvées et corrigées.**
+
+**1. La barre de navigation débordait.** Six onglets, et « Observations » ne
+tient sur aucune largeur lisible. Chaque onglet était `flex:1` sans
+`min-width:0` : un élément flex ne descend jamais sous la largeur de son texte,
+donc la barre sortait du cadre et le sixième onglet était coupé — la
+**navigation**, ce qu'il faut préserver en dernier. Les onglets rétrécissent
+désormais, les libellés se tronquent, puis s'effacent sous 300 px
+(`.om-nav-label` dans `styles/global.css`).
+
+⚠️ **Effacer un libellé rendrait la barre muette** si le nom accessible en
+dépendait. Chaque onglet porte donc un `aria-label` — **identique au texte
+visible**, seul cas où poser un `aria-label` sur un élément qui a du texte est
+correct (§5.8 bis). La suite vérifie les six noms à chaque largeur.
+
+**2. La ligne d'un jour de Saisie écrasait la pastille de nature.** Pastille du
+jour + nature + champ + unité : à 195 px la nature était réduite à quelques
+pixels et le champ passait par-dessus. La ligne passe maintenant à la ligne
+(`flexWrap` + une base de 96 px sur la nature). Aucun effet au-dessus de
+~300 px : il y a la place, donc rien ne bouge.
+
+**3. Les mots longs se coupent** (`overflow-wrap: break-word` sur `body`).
+« Régularisation », « Observations » dépassaient leur conteneur et se faisaient
+rogner par la carte qui les porte : le texte devenait illisible sans que rien
+ne le signale. Sans effet à largeur normale, où aucun mot ne déborde.
+
+⚠️ **Où la barre est placée, et pourquoi.** Le contrôle est **strict jusqu'à
+260 px** — WCAG 1.4.10 se juge à 320 px, l'application y est propre. À 195 px,
+au-delà donc de ce qu'exige la norme, **cinq** libellés dépassent leur boîte de
+deux à cinq pixels : les trois prénoms de l'accueil et deux libellés des
+Réglages, dans des rangées « nom + valeur » qui n'ont plus la place. Les faire
+toutes passer à la ligne demanderait de retoucher des dizaines de rangées, au
+risque de déplacer la mise en page normale. Le chiffre est donc **borné et
+inscrit**, comme les écarts voulus de la suite 9 : le contrôle tombe dès qu'il
+en apparaît un sixième.
+
+⚠️ **Mesurer les boîtes ne suffit pas.** Le premier état de la suite 36 ne
+regardait que les rectangles : elle ne voyait donc pas les libellés de
+navigation, dont le TEXTE débordait d'une boîte qui, elle, restait dans le
+cadre. Vérifié en retirant le correctif : la suite passait quand même. Elle
+compare maintenant aussi `scrollWidth` à `clientWidth`.
+
+⚠️ **Les polices s'attendent avant de mesurer** (`document.fonts.ready`).
+Mesurées trop tôt, les largeurs de texte sont fausses et le compte varie d'une
+exécution à l'autre — il annonçait onze débordements au lieu de cinq.
+
+**Ce qui n'est pas traité** : iOS n'applique pas le réglage système de taille de
+texte aux pages web. Le seul levier de l'utilisatrice y est le zoom par site de
+Safari (le bouton « Aa »), qui agit sur les pixels — donc exactement ce qui est
+mesuré ici.
+
+### 5.6 quater Un seul motif de section repliable — `src/screens/Section.jsx`
+
+Trois écrans repliaient des sections, chacun avec son balisage. Mesuré :
+
+| | en-tête | chevron |
+| --- | --- | --- |
+| Fiche (9 sections) | 30–39 px | 26×26, dans une pastille |
+| Guide (16 sections) | 47–65 px | **11×18, nu** |
+| Observations (3 catégories) | 46 px | 14×20, nu |
+
+Le même geste avait trois habillages, et onze pixels de chevron ne disent pas
+qu’on peut déplier. `SectionRepliable` est désormais le seul en-tête.
+
+⚠️ **Ce qui est unifié : la GÉOMÉTRIE, pas les couleurs.** Chevron dans une
+pastille de 26 px, même écart, même traitement du résumé. Les teintes restent
+propres à chaque écran — les catégories d’observations portent les leurs, et
+§5.8 veut qu’une couleur se juge devant son fond.
+
+⚠️ **Le résumé tient sur UNE ligne, coupée si besoin.** Sans cela, replier ne
+dégage pas de la place : ça cache l’information tout en gardant la hauteur
+(§5.2 decies). Le Guide laissait le sien s’enrouler sur deux ou trois lignes.
+
+⚠️ **Les en-têtes de la fiche RESTENT à 30 px, et c’est un arbitrage.** Les
+porter à 44 px — la cible recommandée par Apple — coûterait 126 px sur neuf
+sections, pour **39 px de marge** seulement sous le budget de la suite 8
+(2493 px pour 2532 admis). Ce serait défaire §5.2 decies, dont tout le propos
+était de réduire cette fiche de 4339 à 2493 px. La rangée entière est
+cliquable sur 310 px de large, et WCAG 2.5.8 demande 24 px : le seuil est
+tenu. Ne pas « améliorer » cela sans regarder d’abord le budget.
+
+⚠️ **La pastille coûte 25 px au Guide**, mesuré : 1996 → 2021 px sur seize
+sections, soit 1,3 %. Le chevron plus large fait parfois passer un titre sur
+deux lignes, mais le résumé ramené à une ligne compense presque tout.
+
+- **`aria-expanded` sur chaque en-tête.** Sans lui, un lecteur d’écran annonce
+  « bouton » sans jamais dire « replié » (§5.8 bis).
+- Le composant vit dans `src/screens/` sans être un écran, comme `Dessin.jsx`
+  et `BottomNav.jsx` : c’est le dossier des composants d’affichage.
+### 5.6 quinquies Déplier amène la section sous les yeux
+
+⚠️ **Le défaut mesuré.** Déplier « Suivi du paiement » ne faisait sauter la
+page d’aucun pixel — c’est bien —, mais l’en-tête restait à **691 px sur
+844**. Le contenu révélé naissait sous la ligne de flottaison, et il fallait
+aller le chercher. On déplie pour voir, pas pour chercher.
+
+⚠️ **Et l’inverse compte autant : une section qui laisse déjà assez de place
+sous elle ne doit PAS bouger.** Faire glisser la page à chaque bascule serait
+pire que le défaut corrigé.
+
+`SEUIL_SECTION` vaut **0,6**, et il est mesuré, pas choisi. Sur 844 px de
+haut :
+
+| en-tête à | contenu visible dessous | |
+| --- | --- | --- |
+| 321 px | 523 px | on ne bouge pas |
+| 461 px | 383 px | on ne bouge pas |
+| 711 px | 133 px | on remonte à 16 px |
+
+⚠️ **Le cadrage est appelé APRÈS le rendu**, par le rappel de `setState` :
+avant, la section est encore repliée et sa hauteur n’est pas celle qu’on veut
+cadrer. Et **seulement à l’ouverture** — replier ne montre rien.
+
+- **L’écriture reste dans la logique**, pas dans les écrans : ceux-ci n’ont ni
+  état local ni effet (§4). Le composant se contente de porter
+  `data-section`, qui permet de le retrouver dans le DOM.
+- **Le glissement respecte `prefers-reduced-motion`** : doux par défaut,
+  instantané pour qui a demandé moins de mouvement.
 ### 5.7 Exports Office
 
 `src/lib/zip.js` et `src/lib/ooxml.js` fabriquent les `.xlsx` / `.docx` à la
@@ -1222,6 +1752,87 @@ mot** — il s'applique aux vingt-deux écrans au lieu de dix, et le pourcentage
 pixels reste affiché à titre indicatif. Une comparaison de la géométrie des
 blocs a été essayée puis abandonnée : elle mesure le DOM et non la mise en page.
 
+### 5.8 bis Ce qui est cliquable doit être atteignable — `src/lib/a11y.js`
+
+§5.8 a mis les couleurs au seuil AA et s'est arrêté là. Le pendant manquait, et
+il était plus grave. L'application était bâtie en `<div onClick>` : **un seul
+`<button>` existait dans tout le projet**, et il vivait dans le garde-fou de
+rendu. Mesuré avant correction, sur 22 écrans :
+
+| | |
+| --- | --- |
+| cibles cliquables | **370** |
+| annoncées comme telles par un lecteur d'écran | **0** |
+| atteignables au clavier | **0** |
+| sans aucun nom — chevrons, flèches de retour, croix | **37** |
+
+Une application qui affiche des montants à déclarer doit être utilisable par
+une professionnelle malvoyante. Sous VoiceOver, ces cibles étaient lues comme
+du texte ordinaire, sans dire qu'on pouvait agir dessus ; les trente-sept
+autres n'étaient pas lues du tout.
+
+⚠️ **`clic()` ne change AUCUN style.** Il ne pose que des attributs — `role`,
+`tabIndex`, `aria-label` — et un gestionnaire de clavier. C'est ce qui a permis
+d'en équiper 189 sites d'un coup sans déplacer un pixel : la suite 9 trouve
+toujours les dix écrans de référence au texte identique, et la suite 24 ne
+relève aucune encre fautive.
+
+```jsx
+<div {...clic(v.prevWeek, 'Semaine précédente')} style={…}>
+```
+
+⚠️ **Un `onClick` absent ne donne pas de bouton.** Plusieurs cibles ne sont
+cliquables que sous condition — un rappel n'a pas toujours d'écran où aller
+(§5.2 septdecies). Leur donner un rôle et un arrêt de tabulation annoncerait
+une action qui n'existe pas.
+
+⚠️ **`aria-label` n'est à donner qu'aux cibles à pictogramme seul.** Sur un
+élément qui porte déjà son texte, il le **remplace** : on dirait alors autre
+chose que ce qui est écrit à l'écran. Seuls neuf motifs distincts en avaient
+besoin, retrouvés par leur empreinte SVG.
+
+⚠️ **Les cibles répétées portent des noms distincts.** « Ouvrir la fiche »
+trois fois de suite ne dit pas laquelle : le nom porte celui de l'enfant, et
+les sept lignes d'horaires nomment leur jour et leur borne. Ces libellés sont
+construits dans `view/parts/`, pas dans le JSX — les écrans restent sans
+logique.
+
+⚠️ **Un fond de surcouche n'est pas un bouton** (`fondSurcouche`). Il ferme au
+doigt, mais il est `aria-hidden` et hors tabulation : ce serait sinon un arrêt
+muet, et un lecteur d'écran annoncerait un « bouton » qui n'est qu'une zone
+vide. La fermeture au clavier passe par la croix de la feuille, qui est un vrai
+bouton et porte désormais un nom.
+
+- **La bascule des Réglages porte `role="switch"` et `aria-checked`** : une
+  bascule n'est pas un bouton, elle a un état, et il faut l'annoncer.
+- **Le focus se voit** — anneau de 3 px en `#48806A` sur `:focus-visible`, dans
+  `styles/global.css`. Sans lui, rendre les cibles atteignables au clavier ne
+  servirait à rien : on tabulerait à l'aveugle. `:focus-visible` ne se déclenche
+  qu'au clavier, donc rien ne change au doigt ni à la souris.
+- **Entrée et Espace déclenchent**, comme sur un vrai `<button>`, et l'Espace
+  ne fait pas défiler la page sous le doigt (`preventDefault`).
+
+**La suite 34 mesure tout cela dans le navigateur**, pas dans le code source —
+même principe que la suite 24 pour le contraste. Sur 23 écrans, surcouches et
+sections dépliées comprises : 425 cibles, chacune annoncée, nommée, atteignable
+et sans champ imbriqué.
+
+⚠️ **Comment une cible est reconnue : par `cursor: pointer`.** C'est la
+convention du projet, tenue partout, et la seule marque observable depuis le
+DOM — React n'expose pas ses gestionnaires. Un contrôle vérifie donc en plus
+qu'aucun écran n'a **zéro** cible : un changement de convention ferait
+autrement passer la suite pour une réussite alors qu'elle ne mesurerait plus
+rien.
+
+⚠️ **Deux états ne se rétablissent pas depuis les données enregistrées** et
+demandent un clic dans le test : `natureSheetOpen` (feuille des natures) — à la
+différence de `pickerOpen`, qui lui est rétabli. Et **les sélecteurs d'heure
+n'existent que pour les jours d'accueil ouverts** : la suite en ouvre les sept,
+sans quoi elle n'en mesurerait que cinq et croirait avoir tout vu.
+
+Ce qui reste hors de portée, à vérifier à la main : l'annonce réelle par
+VoiceOver sur un iPhone, et l'ordre de tabulation perçu.
+
 ### 5.9 Vue « année » de l'accueil — `aggAnnee` dans `src/logic/paie.js`
 
 Constat 20 de l'audit. Le sélecteur Semaine / Mois / Année de l'accueil
@@ -1292,6 +1903,25 @@ Autrement dit : **le cache accélère et dépanne, il ne décide jamais de la
 version.** Une mise en ligne est prise dès le premier chargement avec du réseau,
 sans rien demander à l'utilisatrice (`skipWaiting` + `clients.claim`).
 
+⚠️ **« Réseau d'abord » doit vraiment atteindre le réseau.** La première
+version appelait `fetch(req)` tout court — qui consulte d'abord le **cache
+HTTP du navigateur**. Un `index.html` périmé pouvait donc être rendu, nommer
+d'anciens fichiers `/assets/…`, eux-mêmes servis depuis le cache du service
+worker puisqu'ils sont en « cache d'abord » : **les deux règles se
+combinaient pour faire tourner un ancien programme, en silence et sans limite
+de temps** — exactement ce que ces règles sont censées empêcher. Le défaut
+s'est manifesté sur une prévisualisation d'éditeur, qui ne pose aucun en-tête
+de cache et laisse donc le navigateur décider. `reseauDAbord` force désormais
+la revalidation (`cache: 'no-cache'`), et la suite 25 vérifie statiquement que
+les deux règles ne sont pas inversées. La requête est reconstruite plutôt que
+rejouée : une requête de navigation ne se refait pas telle quelle avec
+d'autres options.
+
+⚠️ **Le symptôme à reconnaître** : une évolution ancienne est visible, une
+récente ne l'est pas, sans aucune erreur en console. Ce n'est alors pas le
+code qu'il faut chercher. Le remède côté utilisatrice est une fenêtre privée
+ou « vider les données du site » ; le remède côté projet est de changer
+`VERSION` (passée à `doudou-v2` à cette occasion).
 - ⚠️ **Rien de ce que l'application enregistre ne passe par le cache du service
   worker.** Les heures, les contrats et les photos vivent dans `localStorage` et
   IndexedDB (§5.2, §5.2 quinquies) ; `sw.js` ne met en cache que les fichiers du
@@ -1575,12 +2205,149 @@ s'afficheraient autrement comme un blanc, sans rien dire.
 `src/screens/Dessin.jsx` n'est pas un écran mais vit dans ce dossier, comme
 `BottomNav.jsx` : c'est celui des composants d'affichage.
 
+### 5.13 Pré-remplir la semaine — `prefillSemaine` dans `src/logic/saisie.js`
+
+Remplir un mois à la main, c'est trois enfants × cinq jours × quatre semaines
+et demie de frappes au clavier numérique — **soixante à soixante-dix valeurs**,
+sur un téléphone, pour des durées que l'application connaît déjà : la grille
+d'horaires du contrat (§5.1 bis) donne le début et la fin de chaque journée, et
+`hDuree` en tire la durée. Un bouton pose la semaine d'un appui, on corrige les
+deux ou trois jours qui ont dérivé.
+
+⚠️ **Ce raccourci écrit dans `state.saisie`, donc dans ce qui commande les
+montants déclarés.** Quatre garanties l'encadrent, toutes vérifiées par la
+suite 29.
+
+**1. Rien n'est proposé tant que les horaires ne sont pas RÉELLEMENT saisis**
+(`horairesRenseignes`). Sans cette garde on écrirait la grille **par défaut** —
+cinq jours de 8h30 à 17h00, soit 42h30 — dans la saisie d'un enfant dont le
+contrat est à 35 h. C'est exactement le défaut que §5.1 bis a corrigé sur le
+résumé de la fiche, mais cette fois dans les données et non dans un libellé.
+Conséquence assumée : **les enfants d'exemple ne voient pas le bouton**, ils
+n'ont pas de grille enregistrée. Il apparaît dès qu'un horaire est touché dans
+la fiche, ce qui écrit `horairesJours`.
+
+**2. Rien n'est jamais écrasé.** Sont laissés tels quels : un jour déjà saisi,
+un jour verrouillé par une nature sans travail (absence, congé AM, férié
+chômé — la même frontière que `setDay`), et un jour hors des dates du contrat.
+Le pré-remplissage **complète, il ne corrige pas** : une heure tapée à la main
+est toujours la bonne, c'est l'utilisatrice qui était là. Un férié *travaillé*,
+lui, est proposé — il se saisit normalement.
+
+**3. La semaine du cycle est celle du CALENDRIER**, donnée par `cycleIndexFor`,
+et non celle que la fiche a sous les yeux (`joursActifs`). Même piège que
+`creneauPrevu` (§5.2 quindecies), et il serait ici bien pire : un contresens
+invisible qui écrirait les mauvaises heures. La suite 29 le couvre en réglant
+la fiche sur la semaine 1 d'un cycle dont la semaine affichée n'est pas celle
+du calendrier, et en vérifiant que ce sont les heures du calendrier qui sont
+posées.
+
+**4. La lecture ne change rien.** `prefillSemaine` est un calcul pur ; seul
+`remplirSemaineHoraires` écrit, et il n'ajoute que des heures : le salaire
+mensualisé ne bouge pas, la mensualisation ne dépendant pas des heures saisies.
+
+Autres points en place :
+
+- **Le bouton n'apparaît que s'il reste des jours à poser**, et disparaît une
+  fois la semaine complète. C'est aussi le seul retour visuel dont l'action a
+  besoin. Un bouton toujours là, qui parfois ne fait rien, apprend à ne plus le
+  regarder — même raison que les trois conditions du rappel de sauvegarde
+  (§5.2 bis).
+- **Le libellé dit ce qui va être écrit** (« Remplir 5 jours · 38h00 »), la
+  note dit d'où viennent les heures et que rien ne sera écrasé. L'utilisatrice
+  doit pouvoir prévoir le résultat avant d'appuyer.
+- ⚠️ **`_numEdit` est vidé au passage** (§5.4). Le tampon de saisie numérique
+  prime sur l'état à l'affichage : sans ce nettoyage, un champ tout juste
+  quitté continuerait de montrer son ancienne frappe par-dessus l'heure qu'on
+  vient de poser.
+- La suite 29 vérifie enfin que **l'écran Saisie des données d'exemple est
+  inchangé** — c'est ce qui garde la suite 9 juste sans avoir à inscrire
+  `saisie` dans `ECARTS_VOULUS`.
+
+### 5.14 Jours fériés — `src/data/feries.js`, `src/logic/feries.js`
+
+Les natures « Jour férié chômé » et « Jour férié travaillé » existaient depuis
+l'origine (`data/natures.js`), mais rien ne disait **quand**. Il fallait se
+souvenir que le 8 mai tombe un vendredi, ou savoir quand tombe l'Ascension,
+puis aller marquer le jour à la main. Le calendrier, lui, est parfaitement
+connu : le laisser à la charge de l'utilisatrice n'avait aucune raison d'être.
+
+⚠️ **Ce module ne décide de rien, et c'est tout le sujet.** Il dit quel jour est
+férié et comment il s'appelle. Marquer le jour chômé ou travaillé reste un
+choix explicite, sur la feuille des natures. Trois raisons de ne jamais
+automatiser cela :
+
+1. **Un férié n'est pas chômé.** L'accueil est souvent assuré un jour férié, et
+   c'est le contrat qui dit lesquels le sont (`en.ferieTravailles`, le champ
+   qu'imprime déjà le projet de contrat, §5.2 quaterdecies). Seul le **1ᵉʳ mai**
+   est chômé de droit, et l'écran le distingue.
+2. **Poser `ferieC` met les heures à zéro** (`isNatureSansTravail`) et, chez qui
+   a activé les ajustements de §5.1, **déclenche une déduction**. Un marquage
+   d'office ferait donc perdre de l'argent sans que personne l'ait demandé.
+3. C'est la règle de toute l'application : elle prévient, elle ne corrige jamais
+   d'autorité — comme l'entretien (§5.1 quater) et le taux horaire
+   (§5.1 quinquies).
+
+**Le calendrier.** Onze jours en métropole, dont quatre calculés depuis Pâques :
+lundi de Pâques (+1), Ascension (+39), lundi de Pentecôte (+50). L'Alsace-
+Moselle en ajoute deux — Vendredi saint (−2) et Saint-Étienne le 26 décembre —
+pilotés par **`state.amAlsaceMoselle`, le réglage qui existait déjà** pour le
+minimum de rémunération (§5.1 quinquies).
+
+⚠️ **`data/feries.js` importe `paques` depuis `data/themes.js`**, où
+l'algorithme de Meeus / Jones / Butcher commande déjà trois thèmes et où la
+suite 27 le vérifie sur 2024 à 2030. Le recopier ferait deux implémentations à
+tenir d'accord, alors qu'une erreur d'un jour décalerait **à la fois des thèmes
+et quatre jours fériés**. L'import va donc de `data/` vers `data/`, sans passer
+par la logique — et `data/themes.js` n'importe rien, il reste chargeable hors
+navigateur (§5.12).
+
+⚠️ **Portée : métropole et Alsace-Moselle.** Les DROM ont leurs propres jours
+fériés (abolition de l'esclavage, à des dates différentes selon le territoire),
+et l'application n'a pas de réglage de territoire. Ils ne sont pas là, et le
+marquage à la main reste possible partout. Même raisonnement que les fenêtres
+de vacances de §5.12 : mieux vaut une liste qui se tait qu'une liste qui se
+trompe.
+
+⚠️ **Les dates sont construites en heure LOCALE**, jamais par `toISOString()` —
+le même piège que les transmissions (§5.2 undecies), le nom des sauvegardes
+(§5.2 quinquies) et les bornes des thèmes (§5.12). Un 1ᵉʳ mai calculé en UTC
+deviendrait le 30 avril la moitié de l'année.
+
+⚠️ **`feriesSemaine` date chaque jour séparément.** Une semaine part de son
+lundi et peut être à cheval sur deux mois — donc, fin décembre, sur deux
+**années**. Prendre l'année de la clé de mois ferait manquer le Jour de l'An.
+La suite 30 le couvre sur la semaine du 29 décembre 2025.
+
+Où cela se voit, et nulle part ailleurs :
+
+- **Sur la ligne du jour, dans Saisie** : le nom du férié sous la pastille de
+  nature, en `#5361BD` — la couleur que `data/natures.js` donne déjà au férié
+  chômé, et qui vaut 5,5:1 sur blanc (§5.8).
+- **Dans la feuille des natures**, un bandeau qui nomme le jour et renvoie au
+  contrat. C'est là que se fait le choix « chômé ou travaillé », les deux
+  options y étant déjà : c'est le seul moment où l'information sert vraiment.
+
+**Un cache par année et par régime** (`feriesDeLAnnee`) : l'écran interroge les
+sept jours de la semaine à chaque rendu, et le calendrier d'une année ne change
+pas. Sans lui, Pâques serait recalculée des dizaines de fois par seconde.
+
+La suite 30 écrit les dates de référence **en dur, année par année** : ce sont
+des faits publics, et les recalculer avec le code testé ne prouverait rien. Son
+contrôle central est ailleurs — **aucun montant ne bouge**, y compris sur une
+base où les ajustements de §5.1 sont activés.
+
 ## 6. Pour intervenir
 
 | Besoin | Où aller |
 | --- | --- |
 | Changer un libellé, une couleur, une mise en page | `src/screens/<Écran>.jsx` |
 | Changer une valeur affichée / un style calculé | `src/view/parts/<écran>.js` |
+| Changer quand une section dépliée est cadrée | `SEUIL_SECTION` dans `src/logic/defilement.js` — lire §5.6 quinquies |
+| Toucher à un en-tête de section repliable | `src/screens/Section.jsx` — lire §5.6 quater : la géométrie est commune, les teintes non |
+| Changer ce qui remet le défilement en haut | `CLES_NOUVELLE_PAGE` dans `src/logic/defilement.js` — lire §5.6 ter |
+| Toucher à la mise en page à largeur réduite | `src/styles/global.css` — lire §5.6 bis : la barre de navigation et les mots longs |
+| Rendre une cible cliquable au clavier | `clic()` de `src/lib/a11y.js` — lire §5.8 bis : aucun style, que des attributs |
 | Choisir une couleur de texte | lire §5.8 — encre grise `#6B6580`, encre sur pastel `#221F33`, jamais d'opacité sur du texte |
 | Changer un calcul de montant | `src/logic/paie.js` |
 | Toucher à la vue « année » de l'accueil | `aggAnnee` dans `src/logic/paie.js` — lire §5.9, jamais de projection |
@@ -1592,17 +2359,24 @@ s'afficheraient autrement comme un blanc, sans rien dire.
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
 | Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
+| Ajouter ou corriger un jour férié | `src/data/feries.js` — lire §5.14 : le calendrier informe, il ne marque jamais |
+| Toucher au pré-remplissage de la semaine | `prefillSemaine` dans `src/logic/saisie.js` — lire §5.13 : rien sans horaires saisis, rien d'écrasé |
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
 | Calculer une régularisation de fin d'année | `src/logic/regularisation.js` — lire §5.1 sexies, deux pièges |
 | Toucher à la déduction fiscale | `src/logic/impots.js` — lire §5.1 octies, trois règles |
-| Toucher au stockage | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |
+| Toucher au code d'accès | `src/logic/verrou.js` — lire §5.2 novodecies : il masque, il ne chiffre pas |
+| Toucher au stockage ou à l'envoi d'une sauvegarde | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
 | Ajouter une catégorie d'activité | `src/data/activites.js`, en fin de liste |
 | Ajouter un document d'autorisation | `src/data/autorisations.js`, en fin de liste — lire §5.2 duodecies |
 | Poser des congés à l'avance | `src/logic/planning.js` — lire §5.2 sexdecies, jours ouvrables |
 | Ajouter un rappel ou une échéance | `src/logic/rappels.js` — lire §5.2 septdecies, rien ne s'invente |
+| Toucher au rappel de mois non soldé | `src/logic/impayes.js` — lire §5.2 septdecies bis, trois gardes |
+| Rendre une action annulable | `src/logic/annuler.js` — lire §5.2 octodecies : tout écrivain de `saisie` pousse ou oublie |
 | Toucher à la vue journée | `src/logic/journee.js` — lire §5.2 quindecies, deux horloges |
+| Toucher à la frise de la vue journée | `creneauPrevu` dans `src/logic/journee.js` — lire §5.2 quindecies ter : rien sans horaires saisis |
+| Saisir les heures depuis la vue journée | `setHeuresLe` dans `src/logic/saisie.js` — lire §5.2 quindecies bis |
 | Toucher au projet de contrat | `src/logic/contrat.js` — lire §5.2 quaterdecies, les mentions obligatoires |
 | Inscrire un médicament au registre | `src/logic/registre.js` — lire §5.2 terdecies, obligation légale |
 | Ajouter un champ aux transmissions du soir | `src/data/transmissions.js` puis `src/logic/transmissions.js` — lire §5.2 undecies |
@@ -1615,7 +2389,7 @@ s'afficheraient autrement comme un blanc, sans rien dire.
 npm test
 ```
 
-Vingt-huit suites, **1 497 contrôles**, environ quinze minutes. Le détail de ce que couvre
+Trente-huit suites, **2 018 contrôles**, environ vingt-trois minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
@@ -1645,6 +2419,16 @@ comparaison d'image sans l'avoir lu**, la question a déjà été instruite.
 
 - le choix d'une photo (appareil ou galerie) et le poids réel des images ;
 - l'impression depuis Safari sur iOS ;
+- ⚠️ **l'envoi de la sauvegarde par la feuille de partage** (§5.2 bis). La
+  suite 35 SIMULE `navigator.share` : elle vérifie la logique — annulation qui
+  ne compte pas, échec qui retombe sur le téléchargement, date notée au bon
+  moment — mais elle ne peut pas prouver qu'iOS accepte l'archive. Chromium ne
+  fournit pas `navigator.share`, et l'API exige en plus un **contexte
+  sécurisé** : ni le serveur de développement en HTTP, ni une adresse
+  `http://192.168.x.x` ne l'exposent. L'essai réel demande donc un téléphone
+  et l'application servie en HTTPS ;
+- l'annonce des cibles cliquables par VoiceOver et l'ordre de tabulation
+  perçu (§5.8 bis) ;
 - l'ouverture du clavier sur les champs de nombre (§5.4) et des sélecteurs
   d'heure quand l'application est lancée depuis l'écran d'accueil (§5.5).
 

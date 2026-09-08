@@ -52,7 +52,9 @@ export function rappelsVals(app, base) {
         detailStyle: 'font-size:12px;font-weight:600;color:' + n.encre
           + ';line-height:1.45;',
         // Chaque rappel mène là où l'on peut agir, quand un tel écran existe.
-        onAller: r.ecran ? (() => app.setState({ screen: r.ecran })) : null,
+        // « etat » pose en même temps l'enfant et le mois concernés : on arrive
+        // sur le champ à remplir, pas sur l'écran en général.
+        onAller: r.ecran ? (() => app.setState({ screen: r.ecran, ...(r.etat || {}) })) : null,
         aUnEcran: !!r.ecran,
       };
     }),

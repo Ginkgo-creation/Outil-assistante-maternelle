@@ -21,8 +21,10 @@ import WeekPickerSheet from './screens/WeekPickerSheet.jsx';
 import NatureSheet from './screens/NatureSheet.jsx';
 import TimeSheet from './screens/TimeSheet.jsx';
 import Splash from './screens/Splash.jsx';
+import Verrou from './screens/Verrou.jsx';
 import PhotoViewer from './screens/PhotoViewer.jsx';
 import SignatureSheet from './screens/SignatureSheet.jsx';
+import { clic } from './lib/a11y.js';
 
 /**
  * Coquille de l'application : le cadre fixe (largeur maximale, hauteur d'écran,
@@ -32,6 +34,19 @@ import SignatureSheet from './screens/SignatureSheet.jsx';
  * semaine, nature du jour, choix d'heure) affichées par-dessus l'écran courant.
  */
 export default function Shell({ v }) {
+  // ⚠️ Verrouillé, on ne rend QUE le rideau — pas une surcouche par-dessus les
+  // écrans. Posé en surcouche, le contenu restait dans le DOM : un lecteur
+  // d'écran l'aurait lu à travers, et c'est justement ce que ce code est censé
+  // empêcher. Un test le vérifie (§5.2 novodecies).
+  if (v.verrouOuvert) {
+    return (
+      <div
+        style={{ position: "relative", width: "100%", maxWidth: "560px", margin: "0 auto", height: "100dvh", background: v.themeFondAppli, display: "flex", flexDirection: "column", overflow: "hidden", fontFamily: "'Nunito',sans-serif" }}
+      >
+        <Verrou v={v} />
+      </div>
+    );
+  }
   return (
     <div
       style={{ position: "relative", width: "100%", maxWidth: "560px", margin: "0 auto", height: "100dvh", background: v.themeFondAppli, display: "flex", flexDirection: "column", overflow: "hidden", fontFamily: "'Nunito',sans-serif" }}
@@ -51,7 +66,7 @@ export default function Shell({ v }) {
               {v.veilleStockageTexte}
             </div>
             <div
-              onClick={v.veilleStockageAction}
+              {...clic(v.veilleStockageAction)}
               style={{ alignSelf: "flex-start", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "10px", padding: "9px 15px", fontSize: "13px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
             >
               Télécharger une sauvegarde
@@ -66,7 +81,7 @@ export default function Shell({ v }) {
               {v.veilleAccueilTexte}
             </div>
             <div
-              onClick={v.veilleAccueilFermer}
+              {...clic(v.veilleAccueilFermer)}
               style={{ flex: "none", width: "26px", height: "26px", borderRadius: "9px", background: "rgba(255,255,255,.7)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "800", color: "#6B4405", cursor: "pointer" }}
             >
               ✕
@@ -81,7 +96,7 @@ export default function Shell({ v }) {
               {v.veilleSauvegardeTexte}
             </div>
             <div
-              onClick={v.veilleSauvegardeAction}
+              {...clic(v.veilleSauvegardeAction)}
               style={{ alignSelf: "flex-start", background: "#fff", borderRadius: "10px", padding: "9px 15px", fontSize: "13px", fontWeight: "800", color: "#4A3F8A", cursor: "pointer", boxShadow: "0 3px 10px -6px rgba(60,50,90,.3)" }}
             >
               Télécharger une sauvegarde
@@ -118,6 +133,35 @@ export default function Shell({ v }) {
             de l'application (§5.12 bis). Aucun texte ne peut être dessous. */}
         <Frise dessins={v.themeDessins} />
       </div>
+      {/* ANNULER LA DERNIÈRE ACTION — voir logic/annuler.js.
+          ⚠️ Posé HORS de la zone défilante, juste au-dessus de la barre de
+          navigation. Placé en haut du défilement, il se retrouvait à plusieurs
+          centaines de pixels au-dessus de l'œil : on marque une nature après
+          avoir fait défiler jusqu'au jour, donc on ne le voyait jamais.
+          Les appuis passent à côté de la carte : voir pointerEvents. */}
+      {v.annulerShow ? (
+        <div
+          style={{ position: "absolute", left: "0", right: "0", bottom: "calc(98px + env(safe-area-inset-bottom))", zIndex: "15", padding: "0 22px", pointerEvents: "none" }}
+        >
+          <div
+            style={{ background: "#EFEDF9", border: "1.5px solid #D8D2E6", borderRadius: "16px", padding: "11px 13px", display: "flex", alignItems: "center", gap: "10px", pointerEvents: "auto", boxShadow: "0 10px 26px -12px rgba(40,30,60,.5)" }}
+          >
+            <div
+              style={{ flex: "1", minWidth: "0", fontSize: "12px", color: "#5A5280", fontWeight: "700", lineHeight: "1.45" }}
+            >
+              {v.annulerTexte}
+            </div>
+            <div
+              {...clic(v.annulerAction)}
+              role="button"
+              aria-label="Annuler la dernière action"
+              style={{ flex: "none", background: "#fff", borderRadius: "10px", padding: "8px 14px", fontSize: "12.5px", fontWeight: "800", color: "#5A5280", cursor: "pointer", boxShadow: "0 2px 6px -3px rgba(60,50,90,.3)" }}
+            >
+              Annuler
+            </div>
+          </div>
+        </div>
+      ) : null}
       {/* BOTTOM NAV */}
       <BottomNav v={v} />
       {/* ONBOARDING (première ouverture) */}

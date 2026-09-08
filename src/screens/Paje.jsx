@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran Récap Pajemploi — ce qu'il faut déclarer sur pajemploi.urssaf.fr pour le
@@ -12,7 +13,7 @@ export default function Paje({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "10px" }}>
         <div
-          onClick={v.navRecapHome}
+          {...clic(v.navRecapHome, 'Retour au récapitulatif')}
           style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -42,7 +43,7 @@ export default function Paje({ v }) {
         style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: "14px", padding: "9px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          onClick={v.pajePrevMonth}
+          {...clic(v.pajePrevMonth, 'Mois précédent')}
           style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
         >
           <svg
@@ -64,7 +65,7 @@ export default function Paje({ v }) {
           {v.pajeMonthLabel}
         </span>
         <div
-          onClick={v.pajeNextMonth}
+          {...clic(v.pajeNextMonth, 'Mois suivant')}
           style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
         >
           <svg
@@ -273,7 +274,7 @@ export default function Paje({ v }) {
             <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", marginTop: "6px" }}>{v.pajeTotalMeta}</div>
           </div>
           <div
-            onClick={v.pajePrint}
+            {...clic(v.pajePrint)}
             style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "#696FBA", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
           >
             <svg

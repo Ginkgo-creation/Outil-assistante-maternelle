@@ -15,7 +15,7 @@ import { RACINE, SRC } from './env.mjs';
 
 /** Les domaines greffés sur le prototype d'App, dans l'ordre d'`App.jsx`. */
 export const MIXINS = [
-  'storage', 'numeric', 'dates', 'enfants', 'horaires', 'paie', 'saisie',
+  'storage', 'numeric', 'dates', 'enfants', 'horaires', 'paie', 'saisie', 'feries', 'impayes', 'annuler', 'verrou', 'defilement',
   'observations', 'activites', 'photos', 'cahier', 'focus', 'consentement',
   'signature', 'profil', 'parents', 'sections', 'entretien', 'remuneration',
   'regularisation', 'conges', 'veille', 'transmissions', 'impots', 'registre', 'agrement', 'contrat', 'journee', 'planning', 'rappels', 'guide', 'themes', 'exports',

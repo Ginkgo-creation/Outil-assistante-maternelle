@@ -32,6 +32,7 @@ import { observationsVals } from './parts/observations.js';
 import { reglagesVals } from './parts/reglages.js';
 import { sheetsVals } from './parts/sheets.js';
 import { splashVals } from './parts/splash.js';
+import { verrouVals } from './parts/verrou.js';
 import { activitesVals } from './parts/activites.js';
 import { transmissionsVals } from './parts/transmissions.js';
 import { registreVals } from './parts/registre.js';
@@ -76,6 +77,7 @@ export function buildVals(app) {
     ...transmissionsVals(app, base),
     ...registreVals(app, base),
     ...splashVals(app, base),
+    ...verrouVals(app, base),
   };
 }
 

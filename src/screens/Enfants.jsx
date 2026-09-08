@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran Enfants — liste des fiches enfants.
@@ -43,7 +44,7 @@ export default function Enfants({ v }) {
               style={{ display: "flex", alignItems: "center", gap: "10px", background: "#fff", borderRadius: "20px", padding: "15px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
             >
               <div
-                onClick={e.onClick}
+                {...clic(e.onClick, e.ouvrirLabel)}
                 style={{ display: "flex", alignItems: "center", gap: "14px", flex: "1", cursor: "pointer", minWidth: "0" }}
               >
                 <div style={css(e.avatarStyle)}>
@@ -75,7 +76,7 @@ export default function Enfants({ v }) {
                 </div>
               </div>
               <div
-                onClick={e.onDelete}
+                {...clic(e.onDelete, e.supprimerLabel)}
                 style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#FDECE7", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
               >
                 <svg
@@ -95,7 +96,7 @@ export default function Enfants({ v }) {
                   <path d="M14 11v6" />
                 </svg>
               </div>
-              <div onClick={e.onClick} style={{ cursor: "pointer", flex: "none" }}>
+              <div {...clic(e.onClick, e.ouvrirLabel)} style={{ cursor: "pointer", flex: "none" }}>
                 <svg
                   width="18"
                   height="18"
@@ -113,7 +114,7 @@ export default function Enfants({ v }) {
           </Fragment>
         ))}
         <div
-          onClick={v.addChild}
+          {...clic(v.addChild)}
           style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#fff", border: "2px dashed #D8D2E6", borderRadius: "20px", padding: "16px", cursor: "pointer" }}
         >
           <svg

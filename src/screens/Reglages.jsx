@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 import Dessin from './Dessin.jsx';
 
 /**
@@ -65,7 +66,7 @@ export default function Reglages({ v }) {
         {v.rConsentementModifie ? (
           <>
             <div
-              onClick={v.rConsentementDefaut}
+              {...clic(v.rConsentementDefaut)}
               style={{ marginTop: "9px", textAlign: "center", background: "#F4F1FB", borderRadius: "11px", padding: "9px", cursor: "pointer", fontFamily: "'Quicksand',sans-serif", fontSize: "12.5px", fontWeight: "800", color: "#5A4F9E" }}
             >
               Revenir au texte proposé par l'application
@@ -135,7 +136,7 @@ export default function Reglages({ v }) {
                   Le taux par défaut est sous ce minimum. Le taux horaire est une clause du contrat : à revoir avec les parents avant de le changer ici.
                 </div>
                 <div
-                  onClick={v.rTauxAligner}
+                  {...clic(v.rTauxAligner)}
                   style={{ alignSelf: "flex-start", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "9px", padding: "7px 13px", fontSize: "12.5px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
                 >
                   {v.rTauxAlignerLabel}
@@ -158,7 +159,7 @@ export default function Reglages({ v }) {
             {v.rTauxConversion}
           </div>
           <div
-            onClick={v.rTitreBascule}
+            {...clic(v.rTitreBascule)}
             style={{ display: "flex", alignItems: "flex-start", gap: "11px", cursor: "pointer" }}
           >
             <div style={css(v.rTitreCheck)}>{v.rTitreCoche}</div>
@@ -172,7 +173,7 @@ export default function Reglages({ v }) {
             </div>
           </div>
           <div
-            onClick={v.rAlsaceBascule}
+            {...clic(v.rAlsaceBascule)}
             style={{ display: "flex", alignItems: "flex-start", gap: "11px", cursor: "pointer" }}
           >
             <div style={css(v.rAlsaceCheck)}>{v.rAlsaceCoche}</div>
@@ -252,7 +253,7 @@ export default function Reglages({ v }) {
                   Le tarif par défaut est sous ce minimum. Le tarif d'entretien est une clause du contrat : à revoir avec les parents avant de le changer ici.
                 </div>
                 <div
-                  onClick={v.rEntretienAligner}
+                  {...clic(v.rEntretienAligner)}
                   style={{ alignSelf: "flex-start", background: "#fff", border: "1.5px solid #E9A392", borderRadius: "9px", padding: "7px 13px", fontSize: "12.5px", fontWeight: "800", color: "#8C2F1C", cursor: "pointer" }}
                 >
                   {v.rEntretienAlignerLabel}
@@ -272,7 +273,7 @@ export default function Reglages({ v }) {
             </>
           ) : null}
           <div
-            onClick={v.rEntretienHoraireBascule}
+            {...clic(v.rEntretienHoraireBascule)}
             style={{ display: "flex", alignItems: "flex-start", gap: "11px", cursor: "pointer", paddingTop: "2px" }}
           >
             <div style={css(v.rEntretienHoraireCheck)}>{v.rEntretienHoraireCoche}</div>
@@ -392,7 +393,9 @@ export default function Reglages({ v }) {
               <div style={{ fontSize: "14px", fontWeight: "700", color: "#3A3550" }}>Déduire les absences du salaire</div>
               <div style={{ fontSize: "11px", color: "#6B6580", fontWeight: "700", marginTop: "2px" }}>Absences de l'enfant uniquement</div>
             </div>
-            <div onClick={v.toggleDeduire} style={css(v.deduireTrackStyle)}>
+            <div {...clic(v.toggleDeduire, 'Déduire les absences de l’enfant')}
+              role="switch"
+              aria-checked={v.deduireActif} style={css(v.deduireTrackStyle)}>
               <div style={css(v.deduireKnobStyle)} />
             </div>
           </div>
@@ -628,7 +631,7 @@ export default function Reglages({ v }) {
           {v.photosResume}
         </div>
         <div
-          onClick={v.doBackup}
+          {...clic(v.doBackup)}
           style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#696FBA", borderRadius: "16px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
         >
           <svg
@@ -651,8 +654,43 @@ export default function Reglages({ v }) {
             Télécharger ma sauvegarde
           </span>
         </div>
+        {v.partageShow ? (
+          <div
+            {...clic(v.partagerSauvegarde)}
+            style={{ marginTop: "10px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#EFEDF9", borderRadius: "16px", padding: "15px", cursor: "pointer" }}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#5A5280"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 3v13" />
+              <path d="M7 8l5-5 5 5" />
+              <path d="M5 21h14" />
+            </svg>
+            <span
+              style={{ color: "#5A5280", fontFamily: "'Quicksand',sans-serif", fontSize: "15.5px", fontWeight: "700" }}
+            >
+              Envoyer ma sauvegarde
+            </span>
+          </div>
+        ) : null}
+        {v.partageShow ? (
+          <div
+            style={{ marginTop: "8px", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45" }}
+          >
+            Envoyer met l’archive à l’abri ailleurs — AirDrop, iCloud, un courriel à
+            vous-même. Une sauvegarde restée sur ce téléphone ne protège pas de la perte
+            du téléphone.
+          </div>
+        ) : null}
         <div
-          onClick={v.triggerRestore}
+          {...clic(v.triggerRestore)}
           style={{ marginTop: "10px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#EFEDF9", borderRadius: "16px", padding: "15px", cursor: "pointer" }}
         >
           <svg
@@ -692,6 +730,84 @@ export default function Reglages({ v }) {
       <div
         style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
       >
+        Code d'accès
+      </div>
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
+      >
+        <div style={{ fontSize: "13px", color: "#3A3550", fontWeight: "800" }}>{v.rCodeEtat}</div>
+        {/* ⚠️ La mention qui dit ce que ce code ne fait pas. Ne pas la retirer :
+            sans elle, il passerait pour une protection du contenu. */}
+        <div
+          style={{ marginTop: "8px", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}
+        >
+          {v.rCodeMention}
+        </div>
+        <div
+          style={{ marginTop: "8px", fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}
+        >
+          {v.rCodeOubliMention}
+        </div>
+        {!v.rCodeReglageOuvert ? (
+          <div style={{ display: "flex", gap: "9px", marginTop: "14px", flexWrap: "wrap" }}>
+            <div
+              {...clic(v.rCodeOuvrir)}
+              style={{ flex: "1 1 130px", textAlign: "center", background: "#696FBA", borderRadius: "14px", padding: "13px 14px", color: "#fff", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", cursor: "pointer" }}
+            >
+              {v.rCodeOuvrirTexte}
+            </div>
+            {v.rCodeActif ? (
+              <div
+                {...clic(v.rCodeRetirer)}
+                style={{ flex: "1 1 130px", textAlign: "center", background: "#EFEDF9", borderRadius: "14px", padding: "13px 14px", color: "#5A5280", fontFamily: "'Quicksand',sans-serif", fontSize: "14.5px", fontWeight: "700", cursor: "pointer" }}
+              >
+                Retirer le code
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        {v.rCodeReglageOuvert ? (
+          <div
+            style={{ marginTop: "14px", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px" }}
+          >
+            <div style={{ fontSize: "13px", fontWeight: "800", color: "#3A3550" }}>{v.rCodeTitre}</div>
+            <div style={{ display: "flex", gap: "14px" }} aria-live="polite" aria-label={v.rCodeEtatLabel}>
+              {(v.rCodePastilles || []).map((p2, $i) => (
+                <Fragment key={$i}>
+                  <div style={css(p2.style)} />
+                </Fragment>
+              ))}
+            </div>
+            <div
+              style={{ display: "grid", gridTemplateColumns: "repeat(3, 62px)", gap: "10px" }}
+            >
+              {(v.rCodeTouches || []).map((t, $i) => (
+                <Fragment key={$i}>
+                  {t.vide ? (
+                    <div />
+                  ) : (
+                    <div
+                      {...clic(t.onClick, t.nom)}
+                      style={{ height: "52px", borderRadius: "16px", background: "#F8F7FC", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Quicksand',sans-serif", fontSize: "20px", fontWeight: "700", color: "#3A3550", cursor: "pointer" }}
+                    >
+                      {t.libelle}
+                    </div>
+                  )}
+                </Fragment>
+              ))}
+            </div>
+            <div
+              {...clic(v.rCodeFermer)}
+              style={{ fontSize: "12.5px", fontWeight: "800", color: "#5A5280", cursor: "pointer" }}
+            >
+              Annuler
+            </div>
+          </div>
+        ) : null}
+      </div>
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+      >
         Repartir de zéro
       </div>
       <div
@@ -699,7 +815,7 @@ export default function Reglages({ v }) {
       >
         <div style={{ fontSize: "12.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.5" }}>Efface définitivement toutes les données de cet appareil (enfants, heures, paiements, observations, y compris les exemples) et repart sur une base vierge. Pensez à télécharger une sauvegarde au préalable.</div>
         <div
-          onClick={v.repartirZero}
+          {...clic(v.repartirZero)}
           style={{ marginTop: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#FDECE7", borderRadius: "16px", padding: "15px", cursor: "pointer" }}
         >
           <svg
@@ -739,7 +855,7 @@ export default function Reglages({ v }) {
         </div>
         {(v.themeLignes || []).map((t, $index) => (
           <Fragment key={$index}>
-            <div onClick={t.onChoisir} style={css(t.style)}>
+            <div {...clic(t.onChoisir)} style={css(t.style)}>
               <div style={css(t.pastille)}>
                 {t.dessin ? <Dessin d={t.dessin} taille={24} /> : t.emoji}
               </div>
@@ -757,7 +873,7 @@ export default function Reglages({ v }) {
       </div>
       {/* le guide, discret, tout en bas : on ne le cherche pas, on le trouve */}
       <div
-        onClick={v.navGuide}
+        {...clic(v.navGuide)}
         style={{ margin: "26px 22px 0", display: "flex", alignItems: "center", gap: "12px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
       >
         <div

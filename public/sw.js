@@ -31,7 +31,7 @@
  */
 
 /** Changer ce numéro met au rebut tous les caches précédents. */
-const VERSION = 'doudou-v1';
+const VERSION = 'doudou-v2';
 const CACHE = VERSION + '-programme';
 
 self.addEventListener('install', () => {
@@ -66,7 +66,20 @@ async function cacheDAbord(req) {
 async function reseauDAbord(req) {
   const cache = await caches.open(CACHE);
   try {
-    const rep = await fetch(req);
+    // ⚠️ `cache: 'no-cache'` force la revalidation auprès du serveur.
+    //
+    // Sans cela, `fetch(req)` consulte d'abord le cache HTTP du navigateur :
+    // « réseau d'abord » pouvait donc rendre un `index.html` périmé, qui
+    // nomme d'anciens fichiers `/assets/…`, eux-mêmes servis par le cache du
+    // service worker puisqu'ils sont en « cache d'abord ». Les deux règles se
+    // combinaient alors pour faire tourner un ANCIEN programme, en silence et
+    // sans limite de temps — exactement ce que ce fichier dit vouloir éviter.
+    // Le défaut s'est manifesté sur une prévisualisation d'éditeur, qui ne
+    // pose aucun en-tête de cache et laisse donc le navigateur décider.
+    //
+    // On reconstruit la requête plutôt que de passer `req` : une requête de
+    // navigation ne se rejoue pas telle quelle avec d'autres options.
+    const rep = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
     if (conservable(rep)) cache.put(req, rep.clone());
     return rep;
   } catch (err) {

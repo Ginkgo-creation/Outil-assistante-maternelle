@@ -27,6 +27,12 @@ export function saisieVals(app, base) {
   const dayNames = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
   const dayFull = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
   const tints = [['#FDE7E1','#A74E3B'],['#FCF1D8','#876317'],['#DEF1E9','#2C7558'],['#E2EAFB','#2B745C'],['#F3E5FB','#874DB9'],['#EEEDF2','#6B6580'],['#EEEDF2','#6B6580']];
+  // ---- jours fériés de la semaine affichée (logic/feries.js) ----
+  // Purement informatif : l'application nomme le jour, elle ne le marque pas.
+  // Marquer un férié chômé mettrait les heures à zéro et pourrait déclencher un
+  // ajustement de montant (§5.1) — ce choix reste celui de l'utilisatrice.
+  const feriesSem = app.feriesSemaine(st.selMonth, wIdx);
+
   const saisieDays = dayNames.map((dn,i) => {
     const code = app.dayNatureCode(wk, i);
     const ni = app.natureInfo(code);
@@ -42,6 +48,8 @@ export function saisieVals(app, base) {
         ? "width:56px;border:1.5px solid #ECE9F6;border-radius:12px;padding:9px 6px;font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;color:#BCB7CC;text-align:center;outline:none;background:#F1EFF6;flex:none;cursor:not-allowed;"
         : "width:56px;border:1.5px solid #ECE9F6;border-radius:12px;padding:9px 6px;font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;color:#3A3550;text-align:center;outline:none;background:#FBFAFE;flex:none;",
       unitLabel: locked ? '🔒' : 'h',
+      ferieNom: feriesSem[i],
+      ferieShow: !!feriesSem[i],
       natureEmoji: ni.emoji,
       natureLabel: ni.short,
       naturePillStyle: `display:inline-flex;align-items:center;gap:6px;max-width:100%;background:${ni.bg};color:${ni.color};border-radius:9px;padding:6px 9px;cursor:pointer;`,
@@ -52,6 +60,10 @@ export function saisieVals(app, base) {
   const nsDay = st.natureSheetDay || 0;
   const natureSheetDayLabel = dayFull[nsDay] + ((+wk.days[nsDay]||0) > 0 ? ' · ' + fmtH(+wk.days[nsDay]) + ' saisies' : ' · aucune heure');
   const curNat = app.dayNatureCode(wk, nsDay);
+  // Sur un jour férié, la feuille des natures le dit : c'est là que se fait le
+  // choix « chômé ou travaillé », et c'est le seul moment où l'information sert.
+  const ferieInfo = app.ferieInfo(en, isoDuJour(app, st.selMonth, wIdx, nsDay));
+
   const natureSheetOptions = JOUR_NATURES.map(n => ({
     emoji: n.emoji, label: n.label, bg: n.bg, selected: (n.code === curNat),
     note: app.isNatureGlobale(n.code) ? 'Appliqué à tous les enfants · heures à 0' : (n.code === 'absE' ? 'Seulement cet enfant · heures à 0' : (n.code === 'ferieT' ? 'Heures réelles saisies normalement' : 'Saisie des heures normale')),
@@ -79,6 +91,13 @@ export function saisieVals(app, base) {
   const saisieAdjShow = saisieDedShow || saisieMajoShow;
   const saisieDedLabel = 'Déduction absences enfant (' + mCounts.absE + ' j × ' + fmtEur(sb.vJour) + ')';
   const saisieMajoLabel = 'Majoration fériés travaillés (' + fmtH(mCounts.ferieTravHeures) + ' × ' + Math.round(sb.majoPct*100) + ' %)';
+
+  // ---- pré-remplissage depuis les horaires du contrat ----
+  // La proposition n'apparaît que s'il reste vraiment des jours à poser : un
+  // bouton toujours là, qui parfois ne fait rien, apprend à ne plus le regarder.
+  const prefill = app.prefillSemaine(en, st.selMonth, wIdx);
+  const nPrefill = prefill.jours.length;
+  const prefillJours = prefill.jours.map(j => dayNames[j.i]).join(', ');
 
   const childChips = st.enfants.map(c => {
     const active = c.id === st.selChild;
@@ -113,10 +132,18 @@ export function saisieVals(app, base) {
     pickerNextMonth: () => app.setState({ pickerMonth: app.shiftMonth(st.pickerMonth,1) }),
     pickerWeeks,
     weekTotalLabel: fmtH(app.weekTotal(wk)),
+    prefillShow: nPrefill > 0,
+    prefillLabel: 'Remplir ' + nPrefill + ' jour' + (nPrefill > 1 ? 's' : '') + ' · ' + fmtH(prefill.heures),
+    prefillNote: prefillJours + " — d’après les horaires du contrat."
+      + " Les jours déjà saisis ne bougent pas.",
+    prefillFill: () => app.remplirSemaineHoraires(),
     saisieDays,
     natureSheetOpen: st.natureSheetOpen,
     closeNatureSheet: () => app.setState({ natureSheetOpen: false }),
     natureSheetDayLabel,
+    natureSheetFerieShow: !!ferieInfo,
+    natureSheetFerieNom: ferieInfo ? ferieInfo.nom : '',
+    natureSheetFerieNote: ferieInfo ? noteFerie(ferieInfo, en) : '',
     natureSheetOptions,
     natureCountCards,
     saisieAdjShow, saisieDedShow, saisieMajoShow,
@@ -134,4 +161,33 @@ export function saisieVals(app, base) {
     childMonthTotalLabel: fmtEur(childAgg.total),
 
   };
+}
+
+/** La date ISO locale d'un jour de la semaine affichée. */
+function isoDuJour(app, monthKey, semaine, jour) {
+  const lundi = app.weekMonday(monthKey, semaine);
+  const d = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + jour);
+  return d.getFullYear()
+    + '-' + String(d.getMonth() + 1).padStart(2, '0')
+    + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+/**
+ * Ce qu'on peut honnêtement dire d'un jour férié.
+ *
+ * ⚠️ Aucune de ces phrases ne marque quoi que ce soit : un férié n'est pas
+ * chômé d'office, et l'accueil est souvent assuré. La seule règle sans
+ * exception est celle du 1ᵉʳ mai.
+ */
+function noteFerie(info, en) {
+  if (info.premierMai) {
+    return 'Le 1ᵉʳ mai est le seul jour férié chômé de droit.'
+      + ' S’il a été travaillé, marquez-le « férié travaillé ».';
+  }
+  const prenom = (en && en.prenom) ? en.prenom : 'cet enfant';
+  return info.travailles
+    ? ('Le contrat de ' + prenom + ' prévoit les jours fériés travaillés et rémunérés.'
+      + ' Marquez la journée selon ce qui s’est réellement passé.')
+    : ('Le contrat de ' + prenom + ' ne prévoit pas les jours fériés travaillés.'
+      + ' Rien n’est marqué à votre place : à vous de dire ce qui s’est passé.');
 }

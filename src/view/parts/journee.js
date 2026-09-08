@@ -26,6 +26,15 @@ function heureMin(min) {
   return Math.floor(min / 60) + 'h' + String(min % 60).padStart(2, '0');
 }
 
+/**
+ * La clé du tampon de saisie numérique (§5.4), par jour ET par enfant.
+ *
+ * ⚠️ Le jour entre dans la clé : sans lui, une frappe laissée en cours sur
+ * mardi réapparaîtrait sur mercredi en changeant de jour, le tampon primant sur
+ * l'état à l'affichage.
+ */
+const cleSaisie = (jour, id) => 'j.' + jour + '.' + id;
+
 export function journeeVals(app, base) {
   const { st, screen } = base;
   const jour = app.jourVue();
@@ -86,6 +95,14 @@ export function journeeVals(app, base) {
           ? 'flex:none;background:' + ni.bg + ';color:' + ni.color
             + ';border-radius:7px;padding:2px 8px;font-size:10.5px;font-weight:800;'
           : '',
+        // --- la saisie des heures, directement ici ---
+        // Un jour verrouillé par une nature sans travail ne reçoit PAS de champ :
+        // la pastille de nature dit déjà pourquoi, et un champ grisé de plus
+        // n'apprendrait rien. Même frontière que `setDay` (§5.4, §5.13).
+        saisieShow: !app.isNatureSansTravail(l.nature),
+        saisieValue: app.nfVal(cleSaisie(jour, en.id), l.saisi > 0 ? l.saisi : ''),
+        onSaisie: (e) => app.nfChange(cleSaisie(jour, en.id), e.target.value,
+          (val) => app.setHeuresLe(en.id, jour, val)),
         onFiche: () => app.setState({ screen: 'fiche', selChild: en.id }),
       };
     }),
@@ -109,9 +126,22 @@ export function journeeVals(app, base) {
       ? 'background:#FDE7E1;color:#8C2F1C;border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:800;line-height:1.45;'
       : 'background:#E6F0E7;color:#2B745C;border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:700;line-height:1.45;',
     // Sans capacité renseignée, on invite à la saisir plutôt que de se taire.
+    // ⚠️ Sans horaires saisis, la frise ne peut rien placer : on le dit, et on
+    // renvoie à la fiche. Inventer un créneau reviendrait à afficher un contrat
+    // que personne n'a écrit (voir logic/journee.js).
+    journeeSansHorairesShow: d.sansHoraires.length > 0,
+    journeeSansHorairesTexte: 'Horaires du contrat non renseignés pour '
+      + d.sansHoraires.map((en) => en.prenom).join(', ')
+      + ' : la frise ne peut pas placer '
+      + (d.sansHoraires.length > 1 ? 'leurs journées' : 'sa journée')
+      + '. Renseignez-les dans la fiche, section « Contrat » — les heures saisies,'
+      + ' elles, restent comptées.',
     journeeCapaciteAbsente: !d.capaciteConnue && d.lignes.length > 0,
-    journeeCapaciteAbsenteTexte: 'Renseignez le nombre d’enfants autorisés par votre agrément'
-      + ' dans les Réglages : la journée dira alors si la limite est respectée.',
+    journeeCapaciteAbsenteTexte: d.complet
+      ? 'Renseignez le nombre d’enfants autorisés par votre agrément'
+        + ' dans les Réglages : la journée dira alors si la limite est respectée.'
+      : 'Tant que des horaires manquent, la journée ne peut pas dire si la limite'
+        + ' de votre agrément est respectée : le compte des présents serait incomplet.',
 
     // --- les totaux ---
     journeeAmplitude: d.amplitudeDebut != null
@@ -119,6 +149,8 @@ export function journeeVals(app, base) {
       : '',
     journeeTotalPrevu: fmtH(d.total) + ' d’accueil prévues au total',
     journeeTotalSaisi: d.totalSaisi > 0 ? fmtH(d.totalSaisi) + ' saisies' : '',
+    journeeSaisieNote: 'Les heures tapées ici sont les mêmes que celles de l’écran'
+      + ' Saisie : elles se rangent dans la semaine de cette date.',
     journeeDeuxHorloges: 'La frise repose sur les horaires du contrat, qui ont un début et'
       + ' une fin. Les heures saisies ne donnent qu’une durée : elles sont affichées à côté,'
       + ' pas placées sur la frise.',

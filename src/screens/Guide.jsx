@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
+import SectionRepliable from './Section.jsx';
 
 /**
  * Écran « Guide » — tout ce qu'il faut savoir, expliqué simplement.
@@ -79,7 +81,7 @@ export default function Guide({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "10px" }}>
         <div
-          onClick={v.navReglages}
+          {...clic(v.navReglages, 'Retour aux réglages')}
           style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -113,7 +115,7 @@ export default function Guide({ v }) {
 
       <div style={{ margin: "12px 22px 0", display: "flex", justifyContent: "flex-end" }}>
         <div
-          onClick={v.guideToutAction}
+          {...clic(v.guideToutAction)}
           style={{ background: "#F4F1FB", color: "#4A3F8A", borderRadius: "10px", padding: "8px 12px", fontSize: "12px", fontWeight: "800", cursor: "pointer" }}
         >
           {v.guideToutLabel}
@@ -126,16 +128,7 @@ export default function Guide({ v }) {
             <div
               style={{ background: "#fff", borderRadius: "18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", overflow: "hidden" }}
             >
-              <div
-                onClick={s.onBasculer}
-                style={{ padding: "14px 16px", display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer" }}
-              >
-                <div style={{ flex: "1", minWidth: "0" }}>
-                  <div style={css(s.titreStyle)}>{s.titre}</div>
-                  {!s.ouverte && s.resume ? <div style={css(s.resumeStyle)}>{s.resume}</div> : null}
-                </div>
-                <span style={css(s.chevronStyle)}>{s.chevron}</span>
-              </div>
+              <SectionRepliable s={s} />
               {s.ouverte ? (
                 <div
                   style={{ padding: "0 16px 16px", display: "flex", flexDirection: "column", gap: "11px" }}

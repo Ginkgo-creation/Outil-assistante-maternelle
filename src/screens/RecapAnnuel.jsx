@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 
 /**
  * Écran Récap annuel — dû / payé / reste à payer mois par mois, export Excel.
@@ -11,7 +12,7 @@ export default function RecapAnnuel({ v }) {
     <>
       <div style={{ padding: "6px 22px 0", display: "flex", alignItems: "center", gap: "10px" }}>
         <div
-          onClick={v.navRecapHome}
+          {...clic(v.navRecapHome, 'Retour au récapitulatif')}
           style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
         >
           <svg
@@ -41,7 +42,7 @@ export default function RecapAnnuel({ v }) {
         style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: "14px", padding: "9px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
         <div
-          onClick={v.recapPrevYear}
+          {...clic(v.recapPrevYear, 'Année précédente')}
           style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
         >
           <svg
@@ -63,7 +64,7 @@ export default function RecapAnnuel({ v }) {
           {v.recapYearLabel}
         </span>
         <div
-          onClick={v.recapNextYear}
+          {...clic(v.recapNextYear, 'Année suivante')}
           style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
         >
           <svg
@@ -178,7 +179,7 @@ export default function RecapAnnuel({ v }) {
       </div>
       {/* export */}
       <div
-        onClick={v.doExport}
+        {...clic(v.doExport)}
         style={{ margin: "18px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", background: "#338464", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(63,163,123,.6)" }}
       >
         <svg

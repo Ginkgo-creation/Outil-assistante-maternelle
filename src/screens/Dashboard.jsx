@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
 import Dessin from './Dessin.jsx';
 
 /**
@@ -45,7 +46,7 @@ export default function Dashboard({ v }) {
               Commencez par ajouter les enfants que vous accueillez. Vous pourrez ensuite saisir leurs heures et suivre les montants à verser.
             </div>
             <div
-              onClick={v.addChild}
+              {...clic(v.addChild)}
               style={{ marginTop: "22px", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "16px", padding: "14px 26px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(95,169,140,.75)" }}
             >
               <svg
@@ -76,9 +77,9 @@ export default function Dashboard({ v }) {
           <div
             style={{ margin: "16px 22px 0", display: "flex", background: v.themeFondCreux, borderRadius: "14px", padding: "4px", gap: "3px" }}
           >
-            <div onClick={v.setPeriodWeek} style={css(v.segWeekStyle)}>Semaine</div>
-            <div onClick={v.setPeriodMonth} style={css(v.segMonthStyle)}>Mois</div>
-            <div onClick={v.setPeriodYear} style={css(v.segYearStyle)}>Année</div>
+            <div {...clic(v.setPeriodWeek)} style={css(v.segWeekStyle)}>Semaine</div>
+            <div {...clic(v.setPeriodMonth)} style={css(v.segMonthStyle)}>Mois</div>
+            <div {...clic(v.setPeriodYear)} style={css(v.segYearStyle)}>Année</div>
           </div>
           {/* note de saison, discrète : elle ne doit pas concurrencer les
               montants qui suivent (§5.12) */}
@@ -180,7 +181,7 @@ export default function Dashboard({ v }) {
           ) : null}
       {/* ce qui demande de l'attention — voir src/logic/rappels.js */}
       <div
-        onClick={v.navRappels}
+        {...clic(v.navRappels)}
         style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
       >
         <div
@@ -229,7 +230,7 @@ export default function Dashboard({ v }) {
       </div>
       {/* accès à la vue journée, tous enfants confondus */}
       <div
-        onClick={v.navJournee}
+        {...clic(v.navJournee)}
         style={{ margin: "10px 22px 0", display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
       >
         <div
@@ -275,7 +276,7 @@ export default function Dashboard({ v }) {
       </div>
       {/* accès à la planification des congés */}
       <div
-        onClick={v.navPlanning}
+        {...clic(v.navPlanning)}
         style={{ margin: "10px 22px 0", display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", cursor: "pointer" }}
       >
         <div
@@ -331,7 +332,7 @@ export default function Dashboard({ v }) {
             style={{ margin: "12px 22px 0", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", borderRadius: "14px", padding: "9px 12px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
           >
             <div
-              onClick={v.payPrevMonth}
+              {...clic(v.payPrevMonth, 'Mois précédent')}
               style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
             >
               <svg
@@ -353,7 +354,7 @@ export default function Dashboard({ v }) {
               {v.payMonthLabel}
             </span>
             <div
-              onClick={v.payNextMonth}
+              {...clic(v.payNextMonth, 'Mois suivant')}
               style={{ width: "34px", height: "34px", borderRadius: "11px", background: "#EEF3EC", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
             >
               <svg

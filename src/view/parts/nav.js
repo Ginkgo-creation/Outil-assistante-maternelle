@@ -24,6 +24,11 @@ export function navVals(app, base) {
   const conseilAccueil = surAccueil && app.conseillerEcranAccueil();
   const rappelSauvegarde = surAccueil && !stockageKo && app.rappelerSauvegarde();
 
+  // ---- annuler la dernière action (logic/annuler.js) ----
+  // Ne s'affiche que sur l'écran où l'action a eu lieu, et disparaît dès qu'une
+  // autre écriture a lieu : on annule ce qu'on vient de faire, rien d'autre.
+  const annul = app.annulable();
+
   return {
     isSaisie: screen === 'saisie',
     isDashboard: screen === 'dashboard',
@@ -70,7 +75,16 @@ export function navVals(app, base) {
     veilleSauvegarde: rappelSauvegarde,
     veilleSauvegardeTexte: app.libelleDerniereSauvegarde()
       + ' Téléchargez-en une : si ce téléphone est perdu ou vidé, il n’y a pas d’autre copie.',
-    veilleSauvegardeAction: () => app.doBackup(),
+    // Le rappel des 21 jours passe par le PARTAGE : c'est là que la friction
+    // compte. Il retombe de lui-même sur le téléchargement là où le partage
+    // n'existe pas. Le bandeau de panne de stockage, lui, garde le
+    // téléchargement : c'est le chemin le plus sûr quand l'appareil va déjà mal.
+    veilleSauvegardeAction: () => app.partagerSauvegarde(),
     veilleAucun: !stockageKo && !conseilAccueil && !rappelSauvegarde,
+
+    // --- annuler ---
+    annulerShow: !!annul,
+    annulerTexte: annul ? annul.libelle : '',
+    annulerAction: () => app.annuler(),
   };
 }

@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 import { css } from '../lib/css.js';
+import { clic } from '../lib/a11y.js';
+import SectionRepliable from './Section.jsx';
 import Activites from './Activites.jsx';
 import Transmissions from './Transmissions.jsx';
 
@@ -24,14 +26,14 @@ export default function Observations({ v }) {
       <div
         style={{ display: "flex", margin: "14px 22px 0", background: "#F4F1FB", borderRadius: "14px", padding: "3px", gap: "3px" }}
       >
-        <div onClick={v.tabReperes} style={css(v.tabReperesStyle)}>Repères</div>
-        <div onClick={v.tabActivites} style={css(v.tabActivitesStyle)}>Activités</div>
-        <div onClick={v.tabJournee} style={css(v.tabJourneeStyle)}>Journée</div>
+        <div {...clic(v.tabReperes)} style={css(v.tabReperesStyle)}>Repères</div>
+        <div {...clic(v.tabActivites)} style={css(v.tabActivitesStyle)}>Activités</div>
+        <div {...clic(v.tabJournee)} style={css(v.tabJourneeStyle)}>Journée</div>
       </div>
       <div style={{ display: "flex", gap: "10px", padding: "16px 22px 0" }}>
         {(v.obsChildChips || []).map((c, $index) => (
           <Fragment key={$index}>
-            <div onClick={c.onClick} style={css(c.style)}>
+            <div {...clic(c.onClick)} style={css(c.style)}>
               <span style={{ fontSize: "15px", lineHeight: "1.05" }}>{c.initial}</span>
               <span
                 style={{ fontSize: "8px", fontWeight: "800", letterSpacing: ".03em", lineHeight: "1", marginTop: "1px" }}
@@ -89,7 +91,7 @@ export default function Observations({ v }) {
             <div style={{ fontSize: "12.5px", marginTop: "8px", fontWeight: "700" }}>Sélection automatique d'après l'âge : {v.obsAgeLabel}</div>
           </div>
           <div
-            onClick={v.obsNew}
+            {...clic(v.obsNew)}
             style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#48806A", borderRadius: "18px", padding: "15px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(124,131,219,.7)" }}
           >
             <svg
@@ -124,7 +126,7 @@ export default function Observations({ v }) {
                     <div
                       style={{ display: "flex", alignItems: "center", gap: "12px", background: "#fff", borderRadius: "18px", padding: "14px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
                     >
-                      <div onClick={h.onOpen} style={{ flex: "1", minWidth: "0", cursor: "pointer" }}>
+                      <div {...clic(h.onOpen)} style={{ flex: "1", minWidth: "0", cursor: "pointer" }}>
                         <div
                           style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "15px", fontWeight: "700", color: "#3A3550" }}
                         >
@@ -137,7 +139,7 @@ export default function Observations({ v }) {
                         </div>
                       </div>
                       <div
-                        onClick={h.onDelete}
+                        {...clic(h.onDelete)}
                         style={{ width: "34px", height: "34px", flex: "none", borderRadius: "50%", background: "#FDECE7", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
                       >
                         <svg
@@ -155,7 +157,7 @@ export default function Observations({ v }) {
                           <path d="M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14" />
                         </svg>
                       </div>
-                      <div onClick={h.onOpen} style={{ cursor: "pointer", flex: "none" }}>
+                      <div {...clic(h.onOpen)} style={{ cursor: "pointer", flex: "none" }}>
                         <svg
                           width="18"
                           height="18"
@@ -189,7 +191,7 @@ export default function Observations({ v }) {
           {v.obsHasHistory ? (
             <>
               <div
-                onClick={v.obsExportWord}
+                {...clic(v.obsExportWord)}
                 style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#fff", border: "2px solid #5B7BC2", borderRadius: "18px", padding: "14px", cursor: "pointer" }}
               >
                 <svg
@@ -226,7 +228,7 @@ export default function Observations({ v }) {
         <>
           <div style={{ margin: "14px 22px 0", display: "flex", alignItems: "center", gap: "12px" }}>
             <div
-              onClick={v.obsBackList}
+              {...clic(v.obsBackList)}
               style={{ width: "36px", height: "36px", flex: "none", borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px -4px rgba(60,50,90,.25)", cursor: "pointer" }}
             >
               <svg
@@ -271,11 +273,7 @@ export default function Observations({ v }) {
             {(v.obsSections || []).map((s, $index) => (
               <Fragment key={$index}>
                 <div>
-                  <div onClick={s.toggle} style={css(s.headerStyle)}>
-                    <span style={css(s.headerTextStyle)}>{s.label}</span>
-                    {" "}
-                    <span style={css(s.headerTextStyle)}>{s.chevron}</span>
-                  </div>
+                  <SectionRepliable s={s} />
                   <div style={css(s.bodyStyle)}>
                     {(s.reperes || []).map((r, $index) => (
                       <Fragment key={$index}>
@@ -288,7 +286,7 @@ export default function Observations({ v }) {
                           <div style={{ display: "flex", gap: "7px", marginTop: "9px" }}>
                             {(r.pills || []).map((p, $index) => (
                               <Fragment key={$index}>
-                                <div onClick={p.onClick} style={css(p.style)}>{p.label}</div>
+                                <div {...clic(p.onClick)} style={css(p.style)}>{p.label}</div>
                               </Fragment>
                             ))}
                           </div>
@@ -327,7 +325,7 @@ export default function Observations({ v }) {
             </textarea>
           </div>
           <div
-            onClick={v.obsSaveBack}
+            {...clic(v.obsSaveBack)}
             style={{ margin: "16px 22px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: "9px", background: "#338464", borderRadius: "18px", padding: "16px", cursor: "pointer", boxShadow: "0 12px 22px -10px rgba(63,163,123,.6)" }}
           >
             <svg
@@ -349,7 +347,7 @@ export default function Observations({ v }) {
             </span>
           </div>
           <div
-            onClick={v.obsCurDelete}
+            {...clic(v.obsCurDelete)}
             style={{ margin: "10px 22px 0", textAlign: "center", fontSize: "12.5px", color: "#C98C7B", fontWeight: "700", cursor: "pointer" }}
           >
             Supprimer cette observation

@@ -146,6 +146,9 @@ export function reglagesVals(app, base) {
     onRKm: (e) => app.nfChange('r.km', e.target.value, v => app.setReglage('km', v)),
     // options absences / fériés
     deduireOn: !!(st.optionsJours && st.optionsJours.deduireAbsences),
+    // Une bascule n'est pas un bouton : `role="switch"` et `aria-checked`
+    // disent aussi dans quel état elle se trouve (lib/a11y.js).
+    deduireActif: !!(st.optionsJours && st.optionsJours.deduireAbsences),
     toggleDeduire: () => app.setOptionJour('deduireAbsences', !(st.optionsJours && st.optionsJours.deduireAbsences)),
     deduireTrackStyle: 'width:48px;height:28px;border-radius:999px;flex:none;cursor:pointer;position:relative;transition:background .15s;background:' + ((st.optionsJours && st.optionsJours.deduireAbsences) ? '#3FA37B' : '#D8D2E6') + ';',
     deduireKnobStyle: 'position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s;transform:translateX(' + ((st.optionsJours && st.optionsJours.deduireAbsences) ? '20px' : '0px') + ');',
@@ -156,6 +159,11 @@ export function reglagesVals(app, base) {
     onMajoFerie: (e) => app.nfChange('o.majoferie', e.target.value, v => app.setOptionJour('majoFerieTrav', (v === '' ? 0 : parseFloat(v)) || 0)),
     resetData: () => app.reset(),
     doBackup: () => app.doBackup(),
+    // Le partage natif : AirDrop, iCloud, Mail. Le bouton n'apparaît que là où
+    // il existe — sur un ordinateur, la feuille de partage n'accepte souvent
+    // pas les fichiers, et un bouton sans effet vaut moins que pas de bouton.
+    partageShow: app.partageDisponible(),
+    partagerSauvegarde: () => app.partagerSauvegarde(),
     triggerRestore: () => app.triggerRestore(),
     onRestoreFile: (e) => app.onRestoreFile(e),
     restoreInputRef: (el) => { app._restoreInput = el; },
