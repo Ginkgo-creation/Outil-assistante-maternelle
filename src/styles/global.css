@@ -137,3 +137,9 @@ input:focus {
 body {
   overflow-wrap: break-word;
 }
+
+/* ⚠️ Les onglets se dimensionnent sur leur CONTENU (`flex: 1 1 auto`), pas à
+   parts égales. Avec une base de 0, les six devenaient strictement égaux à
+   60 px et « Observations », qui en demande 66, se faisait tronquer dès la
+   largeur de référence. Ils gardent leur faculté de rétrécir (`min-width: 0`)
+   quand la place manque vraiment. */

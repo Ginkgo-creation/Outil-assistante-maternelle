@@ -56,7 +56,7 @@ pas en contrôles mais en écrans comparés.
 | `33-annuler.mjs` | annuler la dernière action : contrôle statique que tout écrivain de `saisie` pousse une photo ou oublie la pile, rien d'enregistré, bandeau visible même écran défilé (§5.2 octodecies) | 59 |
 | `34-accessibilite.mjs` | chaque cible cliquable est annoncée, nommée et atteignable au clavier, sur 23 écrans ; les fonds de surcouche n'en sont pas (§5.8 bis) | 64 |
 | `35-partage-sauvegarde.mjs` | envoi de la sauvegarde par la feuille du système : une annulation ne compte pas, un échec retombe sur le téléchargement (§5.2 bis) | 29 |
-| `36-zoom.mjs` | la mise en page de 195 à 390 px : la barre de navigation ne déborde plus, les mots longs se coupent, le texte débordant est borné (§5.6 bis) | 39 |
+| `36-zoom.mjs` | la mise en page de 195 à 390 px : la barre de navigation ne déborde plus, les mots longs se coupent, le texte débordant est borné (§5.6 bis) | 43 |
 | `37-verrou.mjs` | le code d'accès : rien par défaut, aucune donnée perdue en le retirant, la mention « il ne chiffre rien » visible (§5.2 novodecies) | 47 |
 | `38-defilement.mjs` | défilement remis en haut au changement d’écran, un seul motif de section repliable, et une section dépliée amenée sous les yeux (§5.6 ter à quinquies) | 37 |
 

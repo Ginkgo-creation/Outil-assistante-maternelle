@@ -1526,6 +1526,13 @@ donc la barre sortait du cadre et le sixième onglet était coupé — la
 désormais, les libellés se tronquent, puis s'effacent sous 300 px
 (`.om-nav-label` dans `styles/global.css`).
 
+⚠️ **Les onglets se dimensionnent sur leur CONTENU** (`flex: 1 1 auto`), pas à
+parts égales. Régression vécue : mis à `flex: 1` — base nulle —, les six
+faisaient exactement 60 px, et « Observations », qui en demande 66, se faisait
+tronquer en « Observati… » **dès la largeur de référence**. Ils gardent leur
+faculté de rétrécir (`min-width: 0`) quand la place manque vraiment. La
+suite 36 vérifie de 320 à 430 px qu’aucun libellé affiché n’est coupé.
+
 ⚠️ **Effacer un libellé rendrait la barre muette** si le nom accessible en
 dépendait. Chaque onglet porte donc un `aria-label` — **identique au texte
 visible**, seul cas où poser un `aria-label` sur un élément qui a du texte est
@@ -2389,7 +2396,7 @@ base où les ajustements de §5.1 sont activés.
 npm test
 ```
 
-Trente-huit suites, **2 018 contrôles**, environ vingt-trois minutes. Le détail de ce que couvre
+Trente-huit suites, **2 022 contrôles**, environ vingt-trois minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

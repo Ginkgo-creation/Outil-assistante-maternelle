@@ -8,6 +8,7 @@
 
 import { fmtEur } from '../../lib/format.js';
 import { fmtOctets } from '../../lib/image.js';
+import { MENTION_COPYRIGHT } from '../../data/editeur.js';
 
 /** Le style d'une case à cocher, cochée ou non. */
 const caseACocher = (on) => 'width:24px;height:24px;flex:none;border-radius:8px;'
@@ -157,6 +158,9 @@ export function reglagesVals(app, base) {
       : "Désactivé (sûr) : le salaire fixe mensualisé n'est jamais réduit par une absence. Le congé de l'assistante maternelle n'est pas concerné (voir Congés payés).",
     majoFerieValue: app.nfVal('o.majoferie', (st.optionsJours && st.optionsJours.majoFerieTrav) || 0),
     onMajoFerie: (e) => app.nfChange('o.majoferie', e.target.value, v => app.setOptionJour('majoFerieTrav', (v === '' ? 0 : parseFloat(v)) || 0)),
+    // Mention de droits, en pied des Réglages : discrète, et à un seul
+    // endroit dans le code (data/editeur.js).
+    reglagesCopyright: MENTION_COPYRIGHT,
     resetData: () => app.reset(),
     doBackup: () => app.doBackup(),
     // Le partage natif : AirDrop, iCloud, Mail. Le bouton n'apparaît que là où

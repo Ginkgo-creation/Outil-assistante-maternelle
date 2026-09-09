@@ -188,6 +188,23 @@ for (const [w] of LARGEURS) {
   ok('les libellés sont écrits quand il y a la place', visible);
   ok('et effacés quand il n’y en a plus', cache);
 }
+{
+  // ⚠️ Un libellé affiché doit être ENTIER. Régression vécue : en rendant les
+  // onglets rétrécissables, ils avaient été mis à parts égales (`flex: 1`, base
+  // nulle) — les six faisaient alors 60 px, et « Observations », qui en demande
+  // 66, se faisait tronquer en « Observati… » dès la largeur de référence. Ils
+  // se dimensionnent maintenant sur leur contenu (`flex: 1 1 auto`).
+  for (const w of [430, 390, 360, 320]) {
+    const { ctx, page } = await ouvre(w, e('dashboard'));
+    const coupes = await page.evaluate(() => [...document.querySelectorAll('.om-nav-label')]
+      .filter((el) => getComputedStyle(el).display !== 'none'
+        && el.scrollWidth > el.clientWidth + 1)
+      .map((el) => el.innerText + ' (' + Math.round(el.clientWidth) + '/'
+        + Math.round(el.scrollWidth) + ')'));
+    ok(w + ' px — aucun libellé tronqué', coupes.length === 0, coupes.join(', '));
+    await ctx.close();
+  }
+}
 
 // ---------- 3. la ligne d'un jour de Saisie ----------
 console.log('\n--- 3. La ligne d’un jour reste lisible');

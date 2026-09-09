@@ -919,6 +919,11 @@ export default function Reglages({ v }) {
           <path d="M9 18l6-6-6-6" />
         </svg>
       </div>
+      <div
+        style={{ margin: "22px 22px 4px", textAlign: "center", fontSize: "11.5px", color: "#6B6580", fontWeight: "700" }}
+      >
+        {v.reglagesCopyright}
+      </div>
     </>
   );
 }

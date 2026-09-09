@@ -13,7 +13,7 @@ export default function BottomNav({ v }) {
       >
         <div
           {...clic(v.navDashboard, 'Accueil')}
-          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -39,7 +39,7 @@ export default function BottomNav({ v }) {
         </div>
         <div
           {...clic(v.navSaisie, 'Saisie')}
-          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -63,7 +63,7 @@ export default function BottomNav({ v }) {
         </div>
         <div
           {...clic(v.navEnfants, 'Enfants')}
-          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -89,7 +89,7 @@ export default function BottomNav({ v }) {
         </div>
         <div
           {...clic(v.navObservations, 'Observations')}
-          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -115,7 +115,7 @@ export default function BottomNav({ v }) {
         </div>
         <div
           {...clic(v.navRecap, 'Récap')}
-          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"
@@ -141,7 +141,7 @@ export default function BottomNav({ v }) {
         </div>
         <div
           {...clic(v.navReglages, 'Réglages')}
-          style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
+          style={{ flex: "1 1 auto", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}
         >
           <svg
             width="22"

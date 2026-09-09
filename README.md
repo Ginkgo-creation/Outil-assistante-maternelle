@@ -199,3 +199,11 @@ La conversion a été vérifiée automatiquement contre l'export d'origine :
   export `.docx` (identiques octet pour octet) et récapitulatif imprimable.
 
 Aucune fonctionnalité n'a été retirée ni modifiée.
+
+---
+
+© 2026 Ginkgo création. Tous droits réservés.
+
+La mention affichée dans l'application vient d'un seul endroit,
+[`src/data/editeur.js`](src/data/editeur.js) : c'est là qu'il faut la reprendre,
+et nulle part ailleurs.
