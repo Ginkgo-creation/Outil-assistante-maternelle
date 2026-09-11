@@ -143,3 +143,39 @@ body {
    60 px et « Observations », qui en demande 66, se faisait tronquer dès la
    largeur de référence. Ils gardent leur faculté de rétrécir (`min-width: 0`)
    quand la place manque vraiment. */
+
+/* ---------------------------------------------------------------------------
+   Forme ordinateur (§5.15).
+   La coquille s'élargit et prend une navigation latérale. Ces deux règles sont
+   tout ce que la feuille de styles y ajoute — le reste est en ligne, comme
+   partout ailleurs dans le projet.
+   ⚠️ La classe `om-pc` n'est posée qu'en forme ordinateur : en forme téléphone
+   aucune de ces règles ne s'applique, donc pas un pixel ne bouge (suites 9,
+   24, 34 et 36).
+--------------------------------------------------------------------------- */
+
+/* Le cadre se détache du fond de la fenêtre : sur un grand écran, sans ce
+   liseré, la colonne flottait sans qu'on sache où commence l'application. */
+.om-pc {
+  box-shadow: 0 0 0 1px #e7e3f0, 0 20px 60px -40px rgba(40, 30, 60, 0.45);
+}
+
+/* Les feuilles qui montent du bas gardent une largeur de feuille.
+   Étalé sur 1080 px, un sélecteur d'heure devient une bande où l'œil ne
+   retrouve plus le bouton qu'il vient de quitter. Marges automatiques : c'est
+   ce qui centre un élément positionné en `left:0; right:0`. */
+.om-pc .om-feuille {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Les trois photos de présentation sont des boîtes à ratio (`padding-top:112%`)
+   qui suivent donc la largeur. Étalées sur la colonne large, elles passaient de
+   185 à 293 px de haut et occupaient tout le premier écran de la fiche. Elles
+   gardent leur taille de téléphone, centrées. */
+.om-pc .om-profils {
+  max-width: 516px;
+  margin-left: auto;
+  margin-right: auto;
+}

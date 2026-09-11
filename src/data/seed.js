@@ -122,6 +122,8 @@ export const initialState = {
   echeances: [],
   guideSections: {},
   theme: 'auto',
+  // Forme de l'application : 'auto' (suit la fenêtre), 'telephone' ou 'pc'.
+  affichage: 'auto',
   conges: [],
   congesAnnee: null,
   derniereSauvegarde: null,

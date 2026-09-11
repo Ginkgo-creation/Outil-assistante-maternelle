@@ -1465,6 +1465,10 @@ zone défilante et une barre de navigation en `position: absolute`. Les marges d
 sécurité iOS passent par `env(safe-area-inset-*)`. `#root { height: 100% }` dans
 `global.css` est nécessaire au bon calcul de la hauteur.
 
+Cette description reste celle de la forme **téléphone**, qui est le défaut sur
+un téléphone et le restera. Sur un ordinateur, la coquille s'élargit et la
+barre passe sur le côté : voir §5.15.
+
 ### 5.6 ter Le défilement, d’un écran à l’autre — `src/logic/defilement.js`
 
 ⚠️ **Le défaut.** Tous les écrans partagent UNE zone défilante (`.om-screen`,
@@ -2344,6 +2348,144 @@ des faits publics, et les recalculer avec le code testé ne prouverait rien. Son
 contrôle central est ailleurs — **aucun montant ne bouge**, y compris sur une
 base où les ajustements de §5.1 sont activés.
 
+### 5.15 Deux formes — téléphone et ordinateur
+
+L'application a été dessinée pour un téléphone tenu à la main : une colonne de
+560 px et une barre de navigation sous le pouce (§5.6). Ouverte sur un
+ordinateur, elle restait ce téléphone : une bande étroite au milieu de l'écran,
+et une barre en bas là où la main n'est pas — elle est sur une souris. La
+forme « ordinateur » élargit la coquille à 1080 px et déplace les six onglets
+sur le côté.
+
+⚠️ **Rien d'autre ne change, et c'est le cœur de l'affaire.** Aucun écran n'a
+été réécrit, aucun libellé retouché, aucun montant recalculé. `Shell.jsx` et la
+navigation sont les seuls fichiers d'affichage concernés ; tout le reste voit
+simplement une colonne plus large.
+
+**Le réglage** vit dans les Réglages et suit le modèle du thème de saison
+(§5.12) : `state.affichage` vaut `'auto'` (défaut), `'telephone'` ou `'pc'`,
+un code inconnu retombe sur l'automatique plutôt que sur une page blanche, et
+la ligne « Automatique » dit ce qu'elle applique en ce moment.
+
+⚠️ **Il est posé HAUT dans l'écran, juste après la carte d'identité, et c'est
+mesuré.** La première version le rangeait près du thème de saison — les deux
+réglages d'aspect côte à côte, ce qui se défendait sur le papier. Mais l'écran
+Réglages fait **5 674 px** de défilement, et le bloc tombait à **4 120 px** :
+au cinquième écran. Il y était, et on ne le trouvait pas — l'utilisatrice l'a
+signalé avant qu'aucun test ne s'en émeuve, puisque tous les contrôles
+passaient. À 608 px il est sur le premier écran, dans les deux formes, et un
+contrôle de la suite 39 garde ce placement. **Un réglage qu'on ne trouve pas
+n'existe pas.**
+
+À noter au passage, pour qui reprendra cet écran : 5 674 px, c'est le mal dont
+souffrait la fiche enfant avant §5.2 decies (4 339 px, ramenés à 2 493 px par
+des sections repliables). Les Réglages mériteraient le même traitement ; ce
+n'était pas le sujet ici.
+
+#### La détection
+
+⚠️ **La largeur ne suffit pas.** Un iPhone couché fait 932 px : il passerait
+n'importe quel seuil raisonnable et recevrait une barre latérale sur six
+pouces. C'est `pointer: fine` qui distingue une souris d'un doigt.
+
+```
+(min-width: 900px) and (pointer: fine)
+```
+
+Une tablette de 1024 px reste donc en forme téléphone, et c'est voulu — la
+suite 39 vérifie les deux cas. Réduire une fenêtre de navigateur sous 900 px
+repasse en forme téléphone : c'est la même colonne qui redevient lisible, et
+c'est précisément pour cela que le réglage explicite existe.
+
+⚠️ **Ce que la fenêtre mesure ne vit PAS dans l'état React**, mais dans
+`this._largeurPC` et `this._railLarge`. Même raison que le tampon de saisie
+numérique (§5.4) et la pile d'annulation (§5.2 octodecies) : c'est une
+propriété de l'appareil et de l'instant, pas une donnée. Rangé dans l'état,
+cela partirait dans le fichier de sauvegarde et provoquerait une écriture dans
+le `localStorage` **à chaque redimensionnement de la fenêtre**.
+
+⚠️ **On écoute des requêtes média, pas `resize`.** Une requête ne prévient
+qu'au franchissement du seuil : tirer le bord d'une fenêtre déclenche un rendu,
+pas deux cents, et il n'y a aucun étranglement à écrire. Le rendu passe par
+`forceUpdate` et non `setState` : rien n'a changé dans l'état, donc
+`saveToStorage` s'arrête d'emblée (il compare les références) et le défilement
+n'est pas remis en haut (§5.6 ter). Un contrôle de la suite 39 le vérifie dans
+les deux sens.
+
+#### Ce qui protège la forme téléphone
+
+C'est elle que mesurent les suites 9 (texte identique), 24 (contraste), 34
+(accessibilité) et 36 (largeur réduite). Si le nouveau cadre la déplaçait d'un
+pixel, quatre suites tomberaient d'un coup — ou, bien pire, resteraient vertes
+en mesurant autre chose.
+
+- **Une seule structure pour les deux formes.** La rangée « barre latérale +
+  colonne » existe toujours ; en forme téléphone elle n'a qu'un enfant, qui
+  prend toute la place. La géométrie est donc exactement celle d'avant.
+- **La classe `om-pc` n'est posée qu'en forme ordinateur.** Les trois règles
+  ajoutées à `global.css` sont toutes préfixées par elle : en forme téléphone,
+  aucune ne s'applique.
+- **Le défaut livré est `'auto'`**, et les suites tournent en 390 × 844 —
+  donc en forme téléphone.
+
+#### Une liste d'onglets, deux barres
+
+`onglets(app, base)` dans `view/parts/nav.js` définit les six onglets une fois
+pour toutes : leur ordre, leur libellé, l'écran qu'ils ouvrent et **quels
+écrans les allument**. Sans cette liste commune, « quel onglet est actif »
+serait écrit deux fois, et un écran ajouté n'allumerait le bon onglet que sur
+une des deux barres. `NavIcones.jsx` fait de même pour les six pictogrammes.
+
+⚠️ **Pour ajouter un onglet, il faut donc toucher les deux** : une entrée dans
+`onglets()` et un tracé dans `NavIcones.jsx`. Les deux barres le prennent
+ensuite sans autre changement.
+
+La barre latérale porte `role="navigation"`, chaque entrée son `aria-current`,
+et ses teintes sont celles de la barre du bas — `#2B745C` sur `#E6F0E7` pour
+l'onglet actif, `#6B6580` sinon (§5.8). La suite 39 les remesure tout de même
+dans le navigateur, fond translucide composé sur celui de la coquille : une
+couleur ne se juge que devant son fond.
+
+⚠️ **Sous 760 px, la barre se réduit à ses pictogrammes** (66 px au lieu de
+216). Cela ne se produit qu'en forme **imposée** — le seuil de détection est
+plus haut — mais 216 px de barre sur une fenêtre de 390 ne laisseraient rien au
+contenu. Chaque entrée porte donc un `aria-label` **identique à son texte
+visible** : c'est le second cas, avec la barre du bas (§5.6 bis), où poser un
+`aria-label` sur un élément qui a déjà du texte est correct — précisément
+parce que ce texte peut disparaître. La navigation ne devient jamais muette.
+
+#### Deux choses ont dû être bridées, et seulement deux
+
+Élargir la colonne ne casse presque rien, parce que tout est en flex. Deux
+exceptions, mesurées :
+
+1. ⚠️ **Les feuilles qui montent du bas** (semaine, nature, heure, signature).
+   Étalé sur 1080 px, un sélecteur d'heure devient une bande où l'œil ne
+   retrouve plus le bouton qu'il vient de quitter. Elles portent la classe
+   `om-feuille` et gardent 560 px, centrées. Marges automatiques : c'est ce qui
+   centre un élément positionné en `left:0; right:0`.
+2. ⚠️ **Les trois photos de présentation de la fiche** sont des boîtes à ratio
+   (`padding-top: 112%`) : elles suivent donc la largeur, et passaient de 185 à
+   **293 px de haut**, occupant tout le premier écran de la fiche. Classe
+   `om-profils`, bridées à leur taille de téléphone.
+
+**L'écran d'ouverture, lui, a été laissé pleine largeur** : son illustration
+est en `aspect-ratio: 1` avec `object-fit: cover` qui rogne le HAUT, c'est-à-
+dire la partie vide (§5.2 ter). Sur un grand écran, cela donne un bandeau — le
+résultat est meilleur que la version bridée.
+
+#### Ce que la suite 39 garde
+
+⚠️ **Le contrôle central est le même que partout : aucun montant ne bouge.**
+Il prend ici une forme plus forte qu'ailleurs — **le texte de douze écrans est
+comparé mot pour mot d'une forme à l'autre**. Seule la disposition change, donc
+rien de ce qui est écrit ne peut différer, et un écart signalerait aussitôt
+qu'un calcul dépend de la largeur de la fenêtre.
+
+Le réglage est **enregistré**, donc emporté par la sauvegarde `.zip` : restaurée
+sur un autre appareil, elle apporte la forme choisie avec elle. Sur
+« Automatique », chaque appareil décide seul — c'est la raison du défaut.
+
 ## 6. Pour intervenir
 
 | Besoin | Où aller |
@@ -2369,7 +2511,10 @@ base où les ajustements de §5.1 sont activés.
 | Ajouter ou corriger un jour férié | `src/data/feries.js` — lire §5.14 : le calendrier informe, il ne marque jamais |
 | Toucher au pré-remplissage de la semaine | `prefillSemaine` dans `src/logic/saisie.js` — lire §5.13 : rien sans horaires saisis, rien d'écrasé |
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
-| Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` |
+| Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` ; s'il doit allumer un onglet, l'ajouter à `onglets()` |
+| Changer le seuil téléphone / ordinateur | `src/data/affichage.js` — lire §5.15 : la largeur seule ne suffit pas |
+| Toucher au cadre ou à la barre latérale | `src/Shell.jsx`, `src/screens/SideNav.jsx` — lire §5.15 : la forme téléphone ne doit pas bouger d'un pixel |
+| Ajouter un onglet de navigation | `onglets()` dans `src/view/parts/nav.js` **et** un tracé dans `src/screens/NavIcones.jsx` — les deux barres le prennent ensuite |
 | Calculer une régularisation de fin d'année | `src/logic/regularisation.js` — lire §5.1 sexies, deux pièges |
 | Toucher à la déduction fiscale | `src/logic/impots.js` — lire §5.1 octies, trois règles |
 | Toucher au code d'accès | `src/logic/verrou.js` — lire §5.2 novodecies : il masque, il ne chiffre pas |
@@ -2396,7 +2541,7 @@ base où les ajustements de §5.1 sont activés.
 npm test
 ```
 
-Trente-huit suites, **2 022 contrôles**, environ vingt-trois minutes. Le détail de ce que couvre
+Trente-neuf suites, **2 091 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

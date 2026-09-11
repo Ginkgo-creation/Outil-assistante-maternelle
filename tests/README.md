@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les trente-huit suites, dans l'ordre (environ 23 min)
+npm test                      # les trente-neuf suites, dans l'ordre (environ 24 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -59,6 +59,7 @@ pas en contrôles mais en écrans comparés.
 | `36-zoom.mjs` | la mise en page de 195 à 390 px : la barre de navigation ne déborde plus, les mots longs se coupent, le texte débordant est borné (§5.6 bis) | 43 |
 | `37-verrou.mjs` | le code d'accès : rien par défaut, aucune donnée perdue en le retirant, la mention « il ne chiffre rien » visible (§5.2 novodecies) | 47 |
 | `38-defilement.mjs` | défilement remis en haut au changement d’écran, un seul motif de section repliable, et une section dépliée amenée sous les yeux (§5.6 ter à quinquies) | 37 |
+| `39-mode-pc.mjs` | forme téléphone / ordinateur : la détection (un doigt n’est pas une souris), le réglage, la barre latérale, et le texte de douze écrans identique mot pour mot d’une forme à l’autre (§5.15) | 79 |
 
 `01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
 navigateur et tourne en une seconde.
@@ -124,7 +125,7 @@ process.exit(ko ? 1 : 0);
 Le `detail` est affiché même quand le contrôle passe : c'est ce qui permet de
 lire une valeur réelle sans relancer avec un débogueur.
 
-### Cinq pièges déjà rencontrés
+### Sept pièges déjà rencontrés
 
 - **`innerText` renvoie le texte mis en majuscules par la CSS.** Un titre en
   `text-transform: uppercase` ressort en capitales : comparer sans tenir compte
@@ -139,6 +140,17 @@ lire une valeur réelle sans relancer avec un débogueur.
 - **Une suite qui écrit ses dates en dur cesse de mesurer ce qu'elle croit.**
   Tout ce qui dépend d'une échéance — la suite 23 — construit ses dates à partir
   d'aujourd'hui : `dansNJours(-3)`, jamais `'29/08/2026'`.
+- **Ne pas repérer un élément par sa PLACE dans l'arbre.** La suite 27
+  lisait le fond du thème par `document.querySelector('.om-screen').parentElement` :
+  ce parent était la coquille, il est devenu la colonne de contenu quand la
+  forme ordinateur est arrivée (§5.15), et le contrôle a rendu
+  `rgba(0, 0, 0, 0)` alors que la page s'affichait parfaitement. Viser
+  l'élément voulu (`#root > div`), pas son voisinage.
+- **Une largeur de coquille n'est pas une largeur mesurée.** La coquille est
+  en `width: 100%` bornée par `max-width` : dans une fenêtre de 390 px, elle
+  fait 390 px et non 560. Pour vérifier la forme, lire le PLAFOND
+  (`getComputedStyle(...).maxWidth`), pas le rectangle — sans quoi le contrôle
+  échoue en annonçant une valeur pourtant juste (suite 39).
 - **Une couleur ne se juge que devant son fond, et le fond n'est pas toujours
   celui qu'on croit.** `backgroundColor` renvoie « transparent » sur un élément
   dont le fond est un dégradé, et les emoji ignorent `color`. La suite 24 relève

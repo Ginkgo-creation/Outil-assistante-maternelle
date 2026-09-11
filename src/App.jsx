@@ -16,6 +16,7 @@ import impayes from './logic/impayes.js';
 import annuler from './logic/annuler.js';
 import verrou from './logic/verrou.js';
 import defilement from './logic/defilement.js';
+import affichage from './logic/affichage.js';
 import observations from './logic/observations.js';
 import exportsMixin from './logic/exports.js';
 import splash from './logic/splash.js';
@@ -77,6 +78,9 @@ class App extends Component {
   componentDidMount() {
     this.loadFromStorage();
     this.startSplash();
+    // Suit la fenêtre pour choisir entre la forme téléphone et la forme
+    // ordinateur (§5.15). Ne touche pas à l'état : voir logic/affichage.js.
+    this.surveillerAffichage();
     // Inventaire des photos, et ménage des images qu'aucune activité ne
     // référence plus (activité ou enfant supprimé lors d'une session passée).
     // Le ménage est différé : il doit lire l'état APRÈS `loadFromStorage`,
@@ -97,6 +101,7 @@ class App extends Component {
     this.teardownSplash();
     this.teardownPhotos();
     this.teardownAncre();
+    this.teardownAffichage();
   }
 
   render() {
@@ -120,6 +125,7 @@ Object.assign(
   annuler,
   verrou,
   defilement,
+  affichage,
   observations,
   activites,
   photos,

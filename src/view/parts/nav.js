@@ -1,17 +1,72 @@
 /**
- * Navigation : écran courant et couleurs de la barre du bas.
+ * Navigation : écran courant, onglets et bandeaux de veille.
  *
  * `state.screen` est la seule source de vérité de l'écran affiché. Les
- * booléens `isXxx` pilotent l'affichage dans Shell.jsx ; les couleurs
- * `navXxxColor` l'onglet actif. Deux onglets couvrent plusieurs écrans :
- * « Enfants » reste actif sur la fiche, « Récap » sur le sommaire, le récap
- * annuel, Pajemploi, les congés payés et la régularisation annuelle.
+ * booléens `isXxx` pilotent l'aiguillage dans `Shell.jsx` ; `onglets()`
+ * ci-dessous décrit la navigation elle-même, pour la barre du bas comme pour
+ * la barre latérale (§5.15).
  */
+
+/**
+ * Les six onglets, définis une seule fois pour les DEUX barres.
+ *
+ * La barre du bas (forme téléphone) et la barre latérale (forme ordinateur,
+ * §5.15) montrent la même navigation. Sans cette liste commune, « quel onglet
+ * est actif » serait écrit deux fois, et un écran ajouté n'allumerait le bon
+ * onglet que sur une des deux barres.
+ *
+ * ⚠️ Deux onglets couvrent plusieurs écrans : « Enfants » reste actif sur la
+ * fiche, « Récap » sur le sommaire, le récap annuel, Pajemploi, les congés
+ * payés, la régularisation et les impôts. « Accueil » couvre en plus la vue
+ * journée, le planning des congés et les rappels.
+ *
+ * L'ordre est celui de l'affichage : de gauche à droite en bas, de haut en bas
+ * sur le côté.
+ */
+export function onglets(app, base) {
+  const { screen } = base;
+  const aller = (s) => () => app.setState({ screen: s });
+  return [
+    {
+      cle: 'accueil',
+      nom: 'Accueil',
+      actif: screen === 'dashboard' || screen === 'journee' || screen === 'planning'
+        || screen === 'rappels',
+      onClic: aller('dashboard'),
+    },
+    { cle: 'saisie', nom: 'Saisie', actif: screen === 'saisie', onClic: aller('saisie') },
+    {
+      cle: 'enfants',
+      nom: 'Enfants',
+      actif: screen === 'enfants' || screen === 'fiche',
+      onClic: aller('enfants'),
+    },
+    {
+      cle: 'observations',
+      nom: 'Observations',
+      actif: screen === 'observations',
+      onClic: aller('observations'),
+    },
+    {
+      cle: 'recap',
+      nom: 'Récap',
+      actif: screen === 'recapHome' || screen === 'recap' || screen === 'pajemploi'
+        || screen === 'conges' || screen === 'regularisation' || screen === 'impots',
+      onClic: aller('recapHome'),
+    },
+    {
+      cle: 'reglages',
+      nom: 'Réglages',
+      actif: screen === 'reglages' || screen === 'guide',
+      onClic: aller('reglages'),
+    },
+  ];
+}
 
 export function navVals(app, base) {
   const { st, screen, ACT, INACT } = base;
-  // ---- nav colors ----
-  const navColor = (s) => (screen === s ? ACT : INACT);
+  const tabs = onglets(app, base);
+  const onglet = (cle) => tabs.find((t) => t.cle === cle);
 
   // ---- veille sur les données (logic/veille.js) ----
   // Trois bandeaux, du plus grave au plus anodin, affichés au-dessus de
@@ -40,22 +95,13 @@ export function navVals(app, base) {
     navRecapMensuel: () => app.setState({ screen: 'recap' }),
     isRecap: screen === 'recap',
     isObservations: screen === 'observations',
-    // nav
-    navDashboard: () => app.setState({ screen: 'dashboard' }),
-    navSaisie: () => app.setState({ screen: 'saisie' }),
-    navEnfants: () => app.setState({ screen: 'enfants' }),
-    navRecap: () => app.setState({ screen: 'recapHome' }),
-    navObservations: () => app.setState({ screen: 'observations' }),
-    navReglages: () => app.setState({ screen: 'reglages' }),
-    navDashColor: (screen === 'dashboard' || screen === 'journee' || screen === 'planning'
-      || screen === 'rappels')
-      ? ACT : INACT,
-    navSaisieColor: navColor('saisie'),
-    navEnfantsColor: (screen === 'enfants' || screen === 'fiche') ? ACT : INACT,
-    navRecapColor: (screen === 'recapHome' || screen === 'recap' || screen === 'pajemploi' || screen === 'conges'
-      || screen === 'regularisation' || screen === 'impots') ? ACT : INACT,
-    navObsColor: navColor('observations'),
-    navReglColor: (screen === 'reglages' || screen === 'guide') ? ACT : INACT,
+    // Les onglets tels que les deux barres les affichent : la liste, avec la
+    // couleur que chacun prend selon qu'il est actif ou non.
+    navOnglets: tabs.map((t) => ({ ...t, couleur: t.actif ? ACT : INACT })),
+    // Liens de retour : la vue journée, le planning et les rappels renvoient à
+    // l'accueil, le guide aux réglages. Ce ne sont pas des onglets.
+    navDashboard: onglet('accueil').onClic,
+    navReglages: onglet('reglages').onClic,
 
     // --- bandeaux de veille ---
     // 1. L'écriture a échoué : c'est le seul cas où l'utilisatrice risque

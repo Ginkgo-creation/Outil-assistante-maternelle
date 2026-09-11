@@ -79,7 +79,7 @@ export default function Fiche({ v }) {
       </div>
 
       {/* photos de présentation : portrait, en pied, doudou */}
-      <div style={{ display: "flex", gap: "9px", padding: "14px 22px 0" }}>
+      <div className="om-profils" style={{ display: "flex", gap: "9px", padding: "14px 22px 0" }}>
         {(v.fichePhotosProfil || []).map((p, $index) => (
           <Fragment key={$index}>
             <div style={{ flex: "1", minWidth: "0" }}>

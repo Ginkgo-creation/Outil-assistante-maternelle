@@ -74,6 +74,37 @@ export default function Reglages({ v }) {
           </>
         ) : null}
       </div>
+      {/* la forme de l'application — téléphone ou ordinateur (§5.15).
+          ⚠️ Posé HAUT dans l'écran, et c'est mesuré : les Réglages font
+          5 674 px de défilement, et ce bloc, rangé près du thème de saison,
+          tombait à 4 120 px — au cinquième écran. Il y était, mais on ne le
+          trouvait pas. Un réglage qui change ce qu'on a sous les yeux doit
+          être visible sans chercher. */}
+      <div
+        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
+      >
+        Affichage
+      </div>
+      <div
+        style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 16px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "8px" }}
+      >
+        <div style={{ fontSize: "12px", color: "#6B6580", fontWeight: "600", lineHeight: "1.55" }}>
+          {v.affAide}
+        </div>
+        {(v.affLignes || []).map((a) => (
+          <div key={a.code} {...clic(a.onChoisir)} style={css(a.style)}>
+            <div style={css(a.pastille)}>{a.emoji}</div>
+            <div style={{ flex: "1", minWidth: "0" }}>
+              <div style={css(a.nomStyle)}>{a.nom}</div>
+              <div style={css(a.detailStyle)}>{a.detail}</div>
+            </div>
+            {a.actif ? <span style={css(a.cocheStyle)}>✓</span> : null}
+          </div>
+        ))}
+        <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "600", lineHeight: "1.5", marginTop: "2px" }}>
+          {v.affNote}
+        </div>
+      </div>
       <div
         style={{ margin: "16px 22px 0", background: "#FCF1D8", borderRadius: "16px", padding: "13px 15px", display: "flex", gap: "10px", alignItems: "flex-start" }}
       >

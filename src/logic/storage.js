@@ -84,6 +84,8 @@ export default {
         if (!Array.isArray(data.echeances)) data.echeances = [];
         if (!data.guideSections || typeof data.guideSections !== 'object') data.guideSections = {};
         if (typeof data.theme !== 'string' || !data.theme) data.theme = 'auto';
+        // Forme de l'application (§5.15) : absente des données antérieures.
+        if (typeof data.affichage !== 'string' || !data.affichage) data.affichage = 'auto';
         // Identité professionnelle : ajoutée après coup, vide par défaut.
         if (data.amNomFamille == null) data.amNomFamille = '';
         if (data.amAdresse == null) data.amAdresse = '';

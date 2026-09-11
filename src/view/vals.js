@@ -13,6 +13,7 @@
  */
 
 import { navVals } from './parts/nav.js';
+import { affichageVals } from './parts/affichage.js';
 import { onboardingVals } from './parts/onboarding.js';
 import { saisieVals } from './parts/saisie.js';
 import { dashboardVals } from './parts/dashboard.js';
@@ -55,6 +56,7 @@ export function buildVals(app) {
 
   return {
     ...navVals(app, base),
+    ...affichageVals(app, base),
     ...onboardingVals(app, base),
     ...saisieVals(app, base),
     ...dashboardVals(app, base),

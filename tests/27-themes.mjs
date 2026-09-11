@@ -309,7 +309,7 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
   ok('sans erreur', errs.length === 0, errs.join(' | '));
   ok('le bandeau de Noël s’affiche', /les yeux des enfants brillent/.test(t));
   const fond = await page.evaluate(() => {
-    const el = document.querySelector('.om-screen').parentElement;
+    const el = document.querySelector('#root > div');
     return getComputedStyle(el).backgroundColor;
   });
   const attenduNoel = enRgb(THEMES.find((x) => x.code === 'noel').fondAppli);
@@ -327,7 +327,7 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
   const t = await txt(page);
   ok('l’aspect habituel n’affiche aucun bandeau', !/les yeux des enfants brillent/.test(t));
   const fond = await page.evaluate(() => {
-    const el = document.querySelector('.om-screen').parentElement;
+    const el = document.querySelector('#root > div');
     return getComputedStyle(el).backgroundColor;
   });
   ok('et garde le fond d’origine', fond === enRgb(THEME_NEUTRE.fondAppli), fond);
@@ -362,7 +362,7 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
   await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(900);
   const fond = await page.evaluate(() => {
-    const el = document.querySelector('.om-screen').parentElement;
+    const el = document.querySelector('#root > div');
     return getComputedStyle(el).backgroundColor;
   });
   ok('et il survit au rechargement',

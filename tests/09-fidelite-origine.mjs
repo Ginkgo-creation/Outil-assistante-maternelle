@@ -125,7 +125,8 @@ const ECARTS_VOULUS = {
   'recap-sommaire': 'quatrième entrée : la régularisation annuelle',
   'conges': 'les deux méthodes (dixième et maintien de salaire) au lieu du seul dixième,'
     + ' et acquisition comptée par semaines travaillées',
-  'reglages': 'prénom de l\'assistante maternelle, modèle d\'autorisation, sauvegarde .zip',
+  'reglages': 'prénom de l\'assistante maternelle, modèle d\'autorisation, sauvegarde .zip,'
+    + " forme de l'application et thème de saison",
   'reglages-options': 'idem (options des natures de jours ouvertes)',
 };
 

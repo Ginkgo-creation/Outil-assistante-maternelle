@@ -22,6 +22,7 @@ export default function SignatureSheet({ v }) {
         style={{ position: "absolute", inset: "0", background: "rgba(58,53,80,.45)", backdropFilter: "blur(2px)", zIndex: "70" }}
       />
       <div
+        className="om-feuille"
         style={{ position: "absolute", left: "0", right: "0", bottom: "0", zIndex: "71", background: "#EEF3EC", borderRadius: "28px 28px 0 0", padding: "8px 0 calc(20px + env(safe-area-inset-bottom))", boxShadow: "0 -16px 40px -16px rgba(40,30,60,.4)", maxHeight: "94%", overflowY: "auto" }}
       >
         <div style={{ width: "42px", height: "5px", borderRadius: "3px", background: "#D8D2E6", margin: "8px auto 4px" }} />
