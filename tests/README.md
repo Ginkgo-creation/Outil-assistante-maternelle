@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les trente-neuf suites, dans l'ordre (environ 24 min)
+npm test                      # les quarante suites, dans l'ordre (environ 24 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -60,9 +60,10 @@ pas en contrôles mais en écrans comparés.
 | `37-verrou.mjs` | le code d'accès : rien par défaut, aucune donnée perdue en le retirant, la mention « il ne chiffre rien » visible (§5.2 novodecies) | 47 |
 | `38-defilement.mjs` | défilement remis en haut au changement d’écran, un seul motif de section repliable, et une section dépliée amenée sous les yeux (§5.6 ter à quinquies) | 37 |
 | `39-mode-pc.mjs` | forme téléphone / ordinateur : la détection (un doigt n’est pas une souris), le réglage, la barre latérale, et le texte de douze écrans identique mot pour mot d’une forme à l’autre (§5.15) | 79 |
+| `40-mois-de-depart.mjs` | une base neuve (« Démarrer à vide », « Repartir de zéro ») s’ouvre sur le mois et la semaine d’aujourd’hui, pas sur juin 2026 ; la démo garde ses mois (§5.2) | 15 |
 
-`01-contrat.mjs` est la seule suite purement logique : elle n'ouvre pas de
-navigateur et tourne en une seconde.
+`01-contrat.mjs` et `40-mois-de-depart.mjs` sont purement logiques : elles
+n'ouvrent pas de navigateur et tournent en une seconde.
 
 ## La suite 9 mérite une explication
 

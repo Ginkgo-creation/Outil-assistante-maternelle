@@ -57,6 +57,30 @@ export default {
   // Choix « Découvrir avec des exemples » : on garde les données démo déjà présentes.
   startDemo() { this.setState({ onboarded: true, isDemo: true, screen: 'dashboard' }); },
 
+  /**
+   * Les repères de navigation (mois, semaine, année) calés sur AUJOURD'HUI.
+   *
+   * ⚠️ Les données d'exemple portent des mois écrits en dur (`'2026-06'`) :
+   * c'est voulu pour la démo, dont les heures sont saisies en juin 2026. Mais
+   * une base vierge en héritait aussi, et s'ouvrait donc sur juin 2026 quel que
+   * soit le jour — cinq mois à remonter en novembre, avec le risque de saisir
+   * dans le mauvais mois. Une base neuve part donc d'aujourd'hui.
+   *
+   * La semaine est celle qui CONTIENT aujourd'hui, rangée sous le mois de son
+   * lundi (`repereDuJour`, §5.2 quindecies) : le 1ᵉʳ décembre 2026, un mardi,
+   * relève de la semaine du 30 novembre, donc du mois de novembre.
+   */
+  reperesDAujourdhui() {
+    const r = this.repereDuJour(this.aujourdhuiISO());
+    const mk = r.monthKey;
+    const annee = +mk.slice(0, 4);
+    return {
+      selMonth: mk, selWeek: Math.max(0, r.semaineIdx), pickerMonth: mk,
+      payMonth: mk, pajeMonth: mk, actMois: mk,
+      recapYear: annee, congesYear: annee,
+    };
+  },
+
   // Choix « Démarrer à vide » : aucune donnée d'exemple, prêt pour une vraie utilisation.
   startEmpty() {
     this.oublierAnnulation();
@@ -64,6 +88,7 @@ export default {
       onboarded: true, isDemo: false,
       enfants: [], saisie: {}, paye: {}, observations: {},
       selChild: null, screen: 'enfants',
+      ...this.reperesDAujourdhui(),
     });
   },
 
@@ -75,6 +100,7 @@ export default {
       onboarded: true, isDemo: false,
       enfants: [], saisie: {}, paye: {}, observations: {},
       selChild: null, screen: 'enfants',
+      ...this.reperesDAujourdhui(),
     });
   },
 };

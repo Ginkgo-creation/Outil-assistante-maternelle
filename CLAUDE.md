@@ -448,6 +448,12 @@ valeur proposée — sans quoi la déduction tomberait à zéro sans le dire.
   être indisponible : navigation privée, quota).
 - Les identifiants d'exemple `lea`, `tom`, `jade` servent de clés dans les
   données déjà enregistrées : ne pas les changer.
+- ⚠️ **Les mois des données d'exemple sont écrits en dur** (`'2026-06'`) : c'est
+  voulu pour la démo, dont les heures sont saisies en juin 2026. Une base
+  **neuve** (`startEmpty`, `repartirZero`) repart d'aujourd'hui par
+  `reperesDAujourdhui()` — mois, semaine, années — sans quoi elle s'ouvrait sur
+  juin 2026 quel que soit le jour. La semaine est rangée sous le mois de son
+  lundi, comme partout (`repereDuJour`). Suite 40.
 
 ### 5.2 bis Veille sur les données — `src/logic/veille.js`, `src/screens/GardeFou.jsx`
 
@@ -2541,7 +2547,7 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 npm test
 ```
 
-Trente-neuf suites, **2 091 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
+Quarante suites, **2 106 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 
