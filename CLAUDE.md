@@ -263,6 +263,27 @@ Autres points en place :
   utilisatrices déjà installées gardent la leur — `loadFromStorage` ne
   réécrit pas `reglages` — et reçoivent l'avertissement.
 
+⚠️ **Des barèmes qui ont manqué un 1ᵉʳ janvier se signalent** (`etatBaremes`).
+Le SMIC et le minimum garanti sont revalorisés chaque 1ᵉʳ janvier : si
+l'entrée la plus récente de `BAREMES` est antérieure au 1ᵉʳ janvier de
+l'année en cours, les minimums sont périmés, et les avertissements de taux et
+d'entretien peuvent **se taire à tort** — le pire défaut ici, parce qu'il
+rassure. Un rappel « Minimums légaux peut-être dépassés » s'affiche alors, et
+un bandeau sous les deux minimums des Réglages.
+
+- **La règle ne s'appuie que sur l'échéance légale du 1ᵉʳ janvier.** Une
+  revalorisation en cours d'année (inflation au-delà de 2 %) ne se prévoit
+  pas, et n'est donc pas annoncée : on n'invente pas d'échéance (§5.2 septdecies).
+- **Rien en mode démo** : aucun vrai tarif n'y est en jeu, et une base livrée
+  ne produit aucun rappel (suite 23).
+- **Le geste qui l'éteint est le bon** : ajouter l'entrée du 1ᵉʳ janvier en tête
+  de `BAREMES`. Il n'y a pas de bouton « ignorer ».
+- `baremeCourant` lit désormais la date en **heure locale** : `toISOString()`
+  rendait l'ancien barème entre minuit et 1 ou 2 h le jour de son entrée en
+  vigueur.
+
+La suite 41 fixe la date des deux côtés du 1ᵉʳ janvier, en logique et à l'écran.
+
 ⚠️ **Conséquence pour les tests** : les montants de référence des suites 01, 10
 et 11 ont été relevés avec l'ancien tarif de 3,50 €. Elles le reposent
 explicitement (`TARIF_HISTORIQUE`) pour comparer ce qui est comparable. Un test
@@ -2517,7 +2538,7 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 | Compléter le guide ou une mention légale | `src/data/guide.js` — lire §5.11 : aucun montant recopié, des repères |
 | Retoucher un export Excel / Word | `src/lib/ooxml.js` — lire §5.7 ; la suite 28 couvre la structure, ouvrir tout de même le fichier produit |
 | Proratiser un mois de contrat incomplet | `prorataMois` dans `src/logic/paie.js` — lire §5.1 ter avant |
-| Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies |
+| Mettre à jour un montant légal (SMIC, minimum garanti…) | `src/data/baremes.js`, une entrée de plus en tête — lire §5.1 quater et quinquies ; chaque 1ᵉʳ janvier, sans quoi l'appli signale des barèmes périmés |
 | Ajouter un champ à la fiche enfant | `src/view/parts/fiche.js` (valeur + gestionnaire) puis `src/screens/Fiche.jsx` ; ajouter le champ dans `data/seed.js` si un défaut est utile |
 | Ajouter ou corriger un jour férié | `src/data/feries.js` — lire §5.14 : le calendrier informe, il ne marque jamais |
 | Toucher au pré-remplissage de la semaine | `prefillSemaine` dans `src/logic/saisie.js` — lire §5.13 : rien sans horaires saisis, rien d'écrasé |
@@ -2552,7 +2573,7 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 npm test
 ```
 
-Quarante suites, **2 106 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
+Quarante et une suites, **2 128 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

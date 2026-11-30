@@ -27,9 +27,27 @@
  * prévient et propose d'aligner, elle ne corrige jamais d'autorité.
  */
 
-import { baremeCourant, PART_SMIC_MINIMUM, MAJORATION_TITRE } from '../data/baremes.js';
+import { baremeCourant, etatBaremes, PART_SMIC_MINIMUM, MAJORATION_TITRE } from '../data/baremes.js';
 
 export default {
+  /**
+   * Les barèmes de l'application ont-ils manqué une revalorisation ?
+   * Voir `etatBaremes` : la règle tient à l'échéance légale du 1ᵉʳ janvier.
+   * La date passe par `aujourdhuiISO()` pour qu'un test puisse la fixer.
+   */
+  etatBaremes() { return etatBaremes(this.aujourdhuiISO()); },
+
+  /** Le texte de l'avertissement, ou '' quand les barèmes sont à jour. */
+  avertissementBaremes() {
+    const e = this.etatBaremes();
+    if (!e.perime) return '';
+    return 'Les minimums de l’application datent du ' + e.libelle + '. Le SMIC et le'
+      + ' minimum garanti sont revalorisés chaque 1ᵉʳ janvier : ces montants sont'
+      + ' probablement dépassés, et un taux ou une indemnité sous le minimum peut'
+      + ' passer sans avertissement. Vérifiez les montants du moment sur'
+      + ' pajemploi.urssaf.fr.';
+  },
+
   /** L'assistante maternelle détient-elle le titre professionnel (+ 4 %) ? */
   aLeTitre() { return !!this.state.amTitre; },
 

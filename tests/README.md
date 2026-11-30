@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les quarante suites, dans l'ordre (environ 24 min)
+npm test                      # les quarante et une suites, dans l'ordre (environ 24 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -61,6 +61,7 @@ pas en contrôles mais en écrans comparés.
 | `38-defilement.mjs` | défilement remis en haut au changement d’écran, un seul motif de section repliable, et une section dépliée amenée sous les yeux (§5.6 ter à quinquies) | 37 |
 | `39-mode-pc.mjs` | forme téléphone / ordinateur : la détection (un doigt n’est pas une souris), le réglage, la barre latérale, et le texte de douze écrans identique mot pour mot d’une forme à l’autre (§5.15) | 79 |
 | `40-mois-de-depart.mjs` | une base neuve (« Démarrer à vide », « Repartir de zéro ») s’ouvre sur le mois et la semaine d’aujourd’hui, pas sur juin 2026 ; la démo garde ses mois (§5.2) | 15 |
+| `41-baremes-perimes.mjs` | des barèmes qui ont manqué la revalorisation du 1ᵉʳ janvier se signalent — rappel et Réglages —, jamais en démo, sans rien modifier ; le barème en vigueur se lit en heure locale (§5.1 quater) | 22 |
 
 `01-contrat.mjs` et `40-mois-de-depart.mjs` sont purement logiques : elles
 n'ouvrent pas de navigateur et tournent en une seconde.

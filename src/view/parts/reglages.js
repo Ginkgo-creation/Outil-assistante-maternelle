@@ -92,6 +92,9 @@ export function reglagesVals(app, base) {
     rSauvegardeStyle: app.rappelerSauvegarde()
       ? 'font-size:12px;font-weight:800;color:#6B4405;background:#FCF1D8;border-radius:9px;padding:8px 11px;line-height:1.45;'
       : 'font-size:12px;font-weight:700;color:#2B745C;background:#E6F0E7;border-radius:9px;padding:8px 11px;line-height:1.45;',
+    // --- barèmes : ont-ils manqué la revalorisation du 1ᵉʳ janvier ? ---
+    // Affiché sous les deux minimums, puisque les deux en dépendent.
+    rBaremesPerime: app.avertissementBaremes(),
     // --- minimum de rémunération ---
     rTauxMiniNet: miniNet == null ? '—' : fmtEur(miniNet),
     rTauxMiniBrut: fmtEur(app.minimumBrutHoraire()),

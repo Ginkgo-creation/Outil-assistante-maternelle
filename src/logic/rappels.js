@@ -247,6 +247,16 @@ export default {
         sousTaux.map((e) => e.prenom).join(', ') + '. À revoir avec les parents.',
         'reglages', null));
     }
+    // Les deux rappels ci-dessus se fient aux barèmes : s'ils ont manqué une
+    // revalorisation, leur silence ne prouve rien, et il faut le dire.
+    // Rien en démo : aucun vrai tarif n'y est en jeu.
+    if (!this.state.isDemo && this.etatBaremes().perime) {
+      out.push(this._rappel('baremes', 'bientot',
+        'Minimums légaux peut-être dépassés',
+        'Ceux de l’application datent du ' + this.etatBaremes().libelle
+          + ', et ils sont revalorisés chaque 1ᵉʳ janvier. Vérifiez sur pajemploi.urssaf.fr.',
+        'reglages', null));
+    }
 
     // 10. les anniversaires : le seul rappel qui fait plaisir.
     //

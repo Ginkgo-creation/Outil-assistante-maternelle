@@ -75,10 +75,49 @@ export const PART_SMIC_MINIMUM = 0.281;
 /** Majoration pour le titre professionnel de la branche. */
 export const MAJORATION_TITRE = 0.04;
 
-/** Le barème en vigueur (le plus récent dont la date est passée). */
+/** Une date en `AAAA-MM-JJ`, en heure LOCALE (jamais `toISOString`, §5.2 undecies). */
+function isoLocal(d) {
+  const p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+/**
+ * Le barème en vigueur (le plus récent dont la date est passée).
+ *
+ * La date est lue en heure locale : `toISOString()` donnait la veille entre
+ * minuit et une ou deux heures du matin, si bien que le 1ᵉʳ janvier à 0 h 30
+ * on restait sur le barème de l'année précédente.
+ */
 export function baremeCourant(aujourdhui = new Date()) {
-  const iso = aujourdhui.toISOString().slice(0, 10);
+  const iso = isoLocal(aujourdhui);
   return BAREMES.find((b) => b.depuis <= iso) || BAREMES[0];
+}
+
+/**
+ * Les barèmes sont-ils probablement dépassés ?
+ *
+ * ⚠️ Le SMIC et le minimum garanti sont revalorisés CHAQUE 1ᵉʳ JANVIER — c'est
+ * la loi, pas une estimation. Si le barème le plus récent connu de
+ * l'application est antérieur au 1ᵉʳ janvier de l'année en cours, une
+ * revalorisation a donc eu lieu depuis et n'a pas été reportée ici : les
+ * minimums comparés au taux et à l'entretien sont périmés, et les
+ * avertissements qui en découlent peuvent se taire à tort.
+ *
+ * La règle n'invente aucune date (§5.2 septdecies) : elle ne s'appuie que sur
+ * l'échéance légale du 1ᵉʳ janvier. Une revalorisation en cours d'année (le
+ * SMIC l'est aussi quand l'inflation dépasse 2 %) ne se prévoit pas, et n'est
+ * donc pas annoncée.
+ *
+ * @param {string} iso aujourd'hui, `AAAA-MM-JJ`
+ */
+export function etatBaremes(iso = isoLocal(new Date())) {
+  const dernier = BAREMES.reduce((a, b) => (b.depuis > a.depuis ? b : a), BAREMES[0]);
+  const annee = +String(iso).slice(0, 4);
+  return {
+    perime: dernier.depuis < annee + '-01-01',
+    libelle: dernier.libelle,
+    depuis: dernier.depuis,
+  };
 }
 
 /**
