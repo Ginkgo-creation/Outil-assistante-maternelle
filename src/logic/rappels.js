@@ -249,7 +249,13 @@ export default {
     }
 
     // 10. les anniversaires : le seul rappel qui fait plaisir.
-    (this.state.enfants || []).forEach((en) => {
+    //
+    // ⚠️ Rien en mode démo, comme les mois non soldés (impayes.js). Les
+    // enfants d'exemple ont de vraies dates de naissance (12 février,
+    // 5 décembre, 20 juin) : six semaines par an, la démo s'ouvrait donc sur un
+    // rappel, contre la règle « une base livrée ne produit aucun rappel » — et
+    // la suite 23 échouait selon le jour où elle tournait.
+    if (!this.state.isDemo) (this.state.enfants || []).forEach((en) => {
       const j = this.joursAvantAnniversaire(en);
       if (j === null || j > SEUIL_ANNIVERSAIRE) return;
       out.push(this._rappel('anniv-' + en.id, 'info',

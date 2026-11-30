@@ -193,9 +193,13 @@ console.log('\n--- 6. Les échéances libres, saisies à la main');
 // ---------- 7. les anniversaires ----------
 console.log('\n--- 7. Le seul rappel qui fait plaisir');
 {
-  const avec = (n) => {
+  // ⚠️ Hors démo, et les AUTRES enfants loin de leur anniversaire : sans cela
+  // la section dépend du jour où elle tourne — le 30 novembre, Tom (5 décembre)
+  // déclenchait un rappel et « dans 30 jours, on n'en parle pas » échouait.
+  const avec = (n, demo = false) => {
     const s = JSON.parse(JSON.stringify(initialState));
-    s.enfants[0].dateNaissance = anniversaireDans(n);
+    s.isDemo = demo;
+    s.enfants.forEach((e, i) => { e.dateNaissance = anniversaireDans(i === 0 ? n : 100 + i); });
     return creerApp(s);
   };
   ok('sans date de naissance, aucun décompte',
@@ -208,8 +212,12 @@ console.log('\n--- 7. Le seul rappel qui fait plaisir');
   ok('le prénom y est', /Léa/.test(r?.titre || ''), r?.titre);
   const auj = trouve(avec(0).rappels(), 'anniv');
   ok('le jour même, il se réjouit', /aujourd/i.test(auj?.detail || ''), auj?.detail);
+  // Hors démo, les mois non soldés des exemples lèvent leur propre alerte :
+  // on compare donc à la même base sans anniversaire proche.
   ok('et un anniversaire ne déclenche pas d’alerte',
-    avec(0).bilanRappels().alerte === false);
+    avec(0).bilanRappels().alerte === avec(60).bilanRappels().alerte);
+  ok('en mode démo, aucun anniversaire', cle(avec(5, true).rappels(), 'anniv') === false,
+    'les enfants d’exemple ne sont les enfants de personne');
 }
 
 // ---------- 8. l'ordre et le bilan ----------
@@ -218,7 +226,8 @@ console.log('\n--- 8. L’ordre est celui de la conséquence');
   const s = JSON.parse(JSON.stringify(initialState));
   s.amAgrement = { numero: '', delivrePar: '', obtenu: '', validiteFin: dansNJours(70), capacite: '' };
   s.amAssurance = { compagnie: 'MAIF', police: '', validiteFin: dansNJours(-4) };
-  s.enfants[0].dateNaissance = anniversaireDans(2);
+  s.isDemo = false; // sans quoi l'anniversaire, rappel de démo, serait tu
+  s.enfants.forEach((e, i) => { e.dateNaissance = anniversaireDans(i === 0 ? 2 : 100 + i); });
   s.enfants[1].finContrat = dansNJours(8);
   const app = creerApp(s);
   const r = app.rappels();

@@ -1232,6 +1232,11 @@ contrat vers la régularisation.
   qui renverrait à l'écran où l'on se trouve déjà serait un cul-de-sac.
 - **Les anniversaires sont le seul rappel qui fait plaisir**, et le seul de
   niveau `info` : ils ne lèvent pas d'alerte. Deux semaines avant, pas plus.
+  ⚠️ **Aucun en mode démo**, comme les mois non soldés (§5.2 septdecies bis) :
+  les enfants d'exemple ont de vraies dates de naissance, et six semaines par
+  an la démo s'ouvrait sur un rappel — la suite 23 échouait alors selon le
+  jour où elle tournait. Ses tests d'anniversaire sortent donc du mode démo
+  et éloignent les autres enfants de leur date.
 
 ### 5.2 septdecies bis Mois non soldés — `src/logic/impayes.js`
 
