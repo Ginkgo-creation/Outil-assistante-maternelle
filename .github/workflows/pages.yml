@@ -1,0 +1,55 @@
+# Publication sur GitHub Pages à chaque envoi sur `main`.
+#
+# L'application est un lot de fichiers statiques (CLAUDE.md §1) : on construit
+# `dist/` et on le publie tel quel. Les chemins sont relatifs (`base: './'`
+# dans vite.config.js, manifeste, service worker) : rien n'est à adapter pour
+# le sous-dossier `/Outil-assistante-maternelle/`.
+#
+# ⚠️ Les tests (`npm test`, ~24 min, Playwright) ne tournent PAS ici : ils se
+# lancent en local avant d'envoyer. Ce fichier ne fait que publier.
+
+name: Publication GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois ; une nouvelle n'interrompt pas celle en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        env:
+          # Playwright ne sert qu'aux tests : inutile de télécharger un navigateur.
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4
