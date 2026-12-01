@@ -2655,6 +2655,20 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 npm test
 ```
 
+⚠️ **Rien n'est publié si une seule suite échoue.** `.github/workflows/pages.yml`
+enchaîne vérifier → construire → publier : sur `main`, les 43 suites tournent
+sur GitHub (Linux, `TZ=Europe/Paris`) avant toute mise en ligne, et un échec
+laisse l'ancienne version en ligne. Sur toute autre branche, seule la
+vérification tourne : c'est ainsi qu'on essaie une modification sans rien
+publier. En cas d'échec, les captures des suites sont jointes au passage.
+
+⚠️ **Le fuseau est fixé à Paris** parce que les dates de l'application sont
+locales (§5.2 undecies, §5.12) : en UTC, plusieurs suites mesureraient autre
+chose. Et **une suite qui affiche un écran doit fixer le thème** quand son
+contrôle porte sur un texte : du 1ᵉʳ au 26 décembre, le bandeau de Noël dit
+« Noël », et la suite 30 le prenait pour un jour férié nommé — le premier
+passage sur GitHub l'a révélé, le 1ᵉʳ décembre 2026.
+
 Quarante-trois suites, **2 240 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.

@@ -215,7 +215,10 @@ const saisieSur = (mois, semaine, extra = {}) => ({
 {
   // Juin 2026 ne compte aucun férié : l'écran des données d'exemple est
   // exactement celui d'avant, ce qui garde la suite 9 juste.
-  const { ctx, page } = await ouvre({ ...saisieSur('2026-06', 2), isDemo: true });
+  // ⚠️ Thème fixé à « neutre » : du 1er au 26 décembre, le thème de Noël
+  // s'applique de lui-même et son bandeau dit « Noël » — la suite prenait ce
+  // mot pour un férié nommé et échouait tout le mois, sans rien de cassé.
+  const { ctx, page } = await ouvre({ ...saisieSur('2026-06', 2), isDemo: true, theme: 'neutre' });
   // ⚠️ Ne pas chercher « jour férié » : les cartes de comptage de l’écran
   // portent déjà « Jour férié chômé » et « Jour férié travaillé ». Ce qu’on
   // vérifie, c’est qu’aucun NOM de férié n’apparaît.
