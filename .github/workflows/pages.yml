@@ -1,18 +1,24 @@
-# Publication sur GitHub Pages à chaque envoi sur `main`.
+# Vérification, puis publication sur GitHub Pages.
 #
 # L'application est un lot de fichiers statiques (CLAUDE.md §1) : on construit
 # `dist/` et on le publie tel quel. Les chemins sont relatifs (`base: './'`
 # dans vite.config.js, manifeste, service worker) : rien n'est à adapter pour
 # le sous-dossier `/Outil-assistante-maternelle/`.
 #
-# ⚠️ Les tests (`npm test`, ~24 min, Playwright) ne tournent PAS ici : ils se
-# lancent en local avant d'envoyer. Ce fichier ne fait que publier.
+# ⚠️ RIEN N'EST PUBLIÉ SI UNE SEULE SUITE ÉCHOUE. L'application calcule des
+# rémunérations déclarées : un calcul faux mis en ligne parce que personne
+# n'avait lancé `npm test` était le principal risque restant. Les trois
+# étapes s'enchaînent — vérifier → construire → publier — et un échec laisse
+# l'ancienne version en ligne.
+#
+# - Sur `main` : vérifier, puis publier.
+# - Sur toute autre branche : vérifier seulement. C'est ainsi qu'on essaie une
+#   modification sans rien mettre en ligne.
 
-name: Publication GitHub Pages
+name: Vérification et publication
 
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,13 +26,45 @@ permissions:
   pages: write
   id-token: write
 
-# Une seule publication à la fois ; une nouvelle n'interrompt pas celle en cours.
+# Une seule publication à la fois ; une nouvelle n'interrompt pas celle en
+# cours. Sur une branche d'essai, un nouvel envoi remplace la vérification
+# précédente, devenue sans objet.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # ⚠️ Les dates de l'application sont LOCALES (CLAUDE.md §5.2 undecies,
+      # §5.12) et plusieurs suites le vérifient : elles doivent tourner à
+      # l'heure de l'utilisatrice, pas en UTC comme le serveur.
+      TZ: Europe/Paris
+      # Playwright ne sert qu'aux tests : son navigateur s'installe à l'étape
+      # dédiée, avec ses dépendances système.
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      # En cas d'échec, les captures d'écran des suites aident à comprendre.
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: captures-des-tests
+          path: tests/captures
+          if-no-files-found: ignore
+
   construire:
+    needs: verifier
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -36,7 +74,6 @@ jobs:
           cache: npm
       - run: npm ci
         env:
-          # Playwright ne sert qu'aux tests : inutile de télécharger un navigateur.
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm run build
       - uses: actions/configure-pages@v6
@@ -46,6 +83,7 @@ jobs:
 
   publier:
     needs: construire
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
