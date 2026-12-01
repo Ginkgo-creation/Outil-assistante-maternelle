@@ -316,6 +316,13 @@ rappel de barème périmé, et le retour ramène d'où l'on vient
   Ils s'ajoutent ici à chaque revalorisation — en général annoncée mi-décembre
   pour le 1ᵉʳ janvier —, et l'application prévient quand ils datent. L'écran le
   dit à l'utilisatrice.
+- ⚠️ **La personne qui tient les barèmes est prévenue, elle aussi**
+  (`.github/workflows/rappel-baremes.yml`). Chaque 1ᵉʳ décembre et chaque
+  1ᵉʳ juin, une tâche s'ouvre dans le dépôt, étiquetée « barèmes », avec la
+  liste à vérifier (SMIC, minimum garanti, minimum conventionnel, plancher
+  d'entretien) et la marche à suivre. Une seule à la fois : si la précédente
+  est restée ouverte, elle reçoit un commentaire de relance. Fermer la tâche
+  une fois l'entrée ajoutée et publiée.
 
 ⚠️ **Conséquence pour les tests** : les montants de référence des suites 01, 10
 et 11 ont été relevés avec l'ancien tarif de 3,50 €. Elles le reposent
@@ -2630,6 +2637,7 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 | Ajouter un onglet de navigation | `onglets()` dans `src/view/parts/nav.js` **et** un tracé dans `src/screens/NavIcones.jsx` — les deux barres le prennent ensuite |
 | Calculer une régularisation de fin d'année | `src/logic/regularisation.js` — lire §5.1 sexies, deux pièges |
 | Toucher à la déduction fiscale | `src/logic/impots.js` — lire §5.1 octies : cinq règles, dont le SMIC de chaque date et le prorata sous 8 h |
+| Changer la date ou le contenu du rappel des revalorisations | `.github/workflows/rappel-baremes.yml` — lire §5.1 quater |
 | Ajouter un montant légal ou sa source | `src/data/baremes.js` (`BAREMES`, `SMIC_HORAIRE`) — chaque entrée porte ses `liens` officiels, la suite 42 l'exige ; l'écran « Barèmes et sources » les affiche seul |
 | Toucher au code d'accès | `src/logic/verrou.js` — lire §5.2 novodecies : il masque, il ne chiffre pas |
 | Toucher au stockage ou à l'envoi d'une sauvegarde | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |

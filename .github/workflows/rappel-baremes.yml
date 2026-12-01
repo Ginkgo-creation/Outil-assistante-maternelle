@@ -1,0 +1,93 @@
+# Rappel des revalorisations : une tâche s'ouvre dans le dépôt chaque
+# 1er décembre et chaque 1er juin.
+#
+# ⚠️ Pourquoi ce fichier existe. L'application ne se connecte à aucun site
+# (CLAUDE.md §8) : elle ne peut pas télécharger les nouveaux barèmes. Elle
+# prévient l'UTILISATRICE quand ils datent (§5.1 quater) — mais personne ne
+# prévenait la personne qui les tient à jour. « Toujours à jour » n'est
+# tenable qu'avec ce rappel.
+#
+# - 1er décembre : la revalorisation du 1er janvier (SMIC, minimum garanti)
+#   paraît en général au Journal officiel mi-décembre.
+# - 1er juin : le SMIC peut être relevé en cours d'année (inflation au-delà de
+#   2 %), et la branche revoit parfois son minimum conventionnel.
+#
+# Une seule tâche ouverte à la fois : si la précédente n'est pas fermée, on y
+# ajoute un commentaire au lieu d'en ouvrir une seconde.
+
+name: Rappel des barèmes
+
+on:
+  schedule:
+    # 7 h UTC, soit 8 h à Paris en hiver, 9 h en été.
+    - cron: '0 7 1 6,12 *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  rappel:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Ouvrir la tâche, ou relancer celle qui est ouverte
+        run: |
+          gh label create 'barèmes' --color C99423 \
+            --description 'Revalorisation des montants légaux' --force
+
+          MOIS=$(TZ=Europe/Paris date +%m)
+          ANNEE=$(TZ=Europe/Paris date +%Y)
+          if [ "$MOIS" = "12" ]; then
+            QUAND="du 1er janvier $((ANNEE + 1))"
+          else
+            QUAND="de mi-année $ANNEE"
+          fi
+          DERNIER=$(grep -m1 -oE "depuis: '[0-9-]+'" src/data/baremes.js | grep -oE '[0-9-]{10}')
+
+          cat > corps.md <<EOF
+          Barème le plus récent de l'application : **${DERNIER}**.
+
+          L'application ne télécharge rien : les montants légaux sont écrits dans \`src/data/baremes.js\`.
+          Si une revalorisation paraît sans être reportée, l'appli affiche « Minimums légaux peut-être
+          dépassés » aux utilisatrices (dès le 1er janvier si rien n'est venu depuis le 1er novembre).
+
+          ## À vérifier
+
+          - [ ] **SMIC horaire brut** — décret au Journal officiel
+            ([Urssaf](https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html),
+            [ministère du Travail](https://travail-emploi.gouv.fr/le-smic-salaire-minimum-de-croissance))
+          - [ ] **Minimum garanti** — même décret ; il commande l'indemnité d'entretien minimum
+          - [ ] **Minimum conventionnel** de la branche (IDCC 3239), brut et net, et sa version
+            Alsace-Moselle — un avenant peut suivre une hausse du SMIC
+          - [ ] **Plancher de l'indemnité d'entretien** par journée (2,65 € au 1er juin 2026)
+
+          ## Pour reporter une revalorisation
+
+          1. Une entrée de plus **en tête** de \`BAREMES\` (\`src/data/baremes.js\`), avec sa date, sa
+             \`source\` et ses \`liens\` officiels. Ne jamais modifier une entrée passée.
+          2. Si le SMIC change : une entrée de plus en tête de \`SMIC_HORAIRE\`, avec son lien — elle sert
+             à la déclaration d'impôts, journée par journée.
+          3. Le tarif d'entretien d'une base neuve (\`reglages.entretien\` dans \`src/data/seed.js\`) suit
+             le nouveau minimum pour 9 h.
+          4. \`npm test\` — la suite 42 refuse un montant sans lien officiel, et rien n'est publié si une
+             suite échoue.
+          5. Vérifier l'écran « Barèmes et sources » sur le site publié.
+
+          Le détail est dans CLAUDE.md, §5.1 quater à octies.
+
+          _Rappel ${QUAND}, ouvert automatiquement par \`.github/workflows/rappel-baremes.yml\`._
+          EOF
+
+          OUVERTE=$(gh issue list --label 'barèmes' --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$OUVERTE" ]; then
+            gh issue comment "$OUVERTE" --body "La tâche est toujours ouverte. Nouveau rappel ${QUAND} : barème le plus récent ${DERNIER}."
+            echo "Relance de la tâche #$OUVERTE"
+          else
+            gh issue create --title "Barèmes : vérifier la revalorisation ${QUAND}" \
+              --label 'barèmes' --body-file corps.md
+          fi
