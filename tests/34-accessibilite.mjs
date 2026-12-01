@@ -55,6 +55,7 @@ const ECRANS = {
   conges: e('conges'),
   regularisation: e('regularisation'),
   impots: e('impots'),
+  baremes: e('baremes'),
   'vue-journee': e('journee'),
   planning: e('planning'),
   rappels: e('rappels'),

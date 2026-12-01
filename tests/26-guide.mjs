@@ -19,7 +19,7 @@ const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
 const { SECTIONS_GUIDE } = await import(SRC + '/data/guide.js');
-const { PART_SMIC_DEDUCTION, smicFiscal } = await import(SRC + '/data/baremes.js');
+const { PART_SMIC_DEDUCTION, smicAuJour } = await import(SRC + '/data/baremes.js');
 
 let ko = 0;
 const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : '')); };
@@ -139,7 +139,9 @@ console.log('\n--- 5. Les montants affichés sont ceux qui servent');
 {
   const app = creerApp(initialState);
   const b = app.bareme();
-  const annee = new Date().getFullYear();
+  // Le SMIC du jour : la déduction suit celui de chaque date (BOFiP, § 490).
+  const auj = new Date();
+  const smicJour = smicAuJour(auj.getFullYear() + '-' + String(auj.getMonth() + 1).padStart(2, '0') + '-' + String(auj.getDate()).padStart(2, '0'));
 
   const attendus = [
     ['le SMIC horaire', eur(b.smicHoraireBrut)],
@@ -148,8 +150,8 @@ console.log('\n--- 5. Les montants affichés sont ceux qui servent');
     ['le minimum conventionnel net', eur(b.conventionnelNet)],
     ['le minimum garanti', eur(b.minimumGaranti)],
     ['l’indemnité d’entretien de référence', eur(app.entretienMiniJourneeReference())],
-    ['le SMIC fiscal de l’année', eur(smicFiscal(annee))],
-    ['la déduction par journée', eur(PART_SMIC_DEDUCTION * smicFiscal(annee))],
+    ['le SMIC du jour, pour l’impôt', eur(smicJour)],
+    ['la déduction par journée de 8 h', eur(PART_SMIC_DEDUCTION * smicJour)],
   ];
   for (const [quoi, valeur] of attendus) {
     ok(quoi + ' est affiché tel que calculé', texteComplet.includes(valeur), valeur);

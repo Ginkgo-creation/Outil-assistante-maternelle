@@ -227,22 +227,23 @@ export const SECTIONS_GUIDE = [
     resume: 'Vous ne déclarez pas tout ce que vous avez reçu',
     blocs: [
       { t: 'p', texte: 'C’est la particularité de votre métier : vous ne déclarez pas les sommes reçues, mais ce qu’il en reste après une déduction forfaitaire.' },
-      { t: 'p', texte: 'Cette déduction vaut {partSmic} fois le SMIC horaire par journée de garde et par enfant.' },
+      { t: 'p', texte: 'Cette déduction vaut {partSmic} fois le SMIC horaire par journée de garde et par enfant, pour une journée d’au moins 8 heures.' },
+      { t: 'p', texte: 'Une journée plus courte compte au prorata des heures : 6 heures de garde donnent les six huitièmes de la déduction.' },
       { t: 'p', texte: 'Elle passe à {partSmicMaj} fois pour un enfant qui ouvre droit à la majoration de salaire prévue pour le handicap, la maladie ou l’inaptitude. Cette situation se coche dans la section Santé de la fiche de l’enfant.' },
       {
         t: 'chiffres',
         lignes: [
-          { label: 'SMIC horaire retenu pour {anneeFiscale}', valeur: '{smicFiscal}', detail: 'corrigeable à l’écran' },
-          { label: 'Déduction par journée et par enfant', valeur: '{deductionJour}', detail: '{partSmic} × le SMIC horaire' },
+          { label: 'SMIC horaire en vigueur aujourd’hui', valeur: '{smicFiscal}', detail: 'chaque journée compte au SMIC de sa date' },
+          { label: 'Déduction par journée de 8 h et par enfant', valeur: '{deductionJour}', detail: '{partSmic} × le SMIC horaire' },
         ],
       },
       { t: 'p', texte: 'La déduction porte sur votre rémunération et sur les indemnités d’entretien et de repas. Les indemnités kilométriques en sont exclues : elles remboursent un déplacement.' },
       {
         t: 'alerte',
-        texte: 'La déduction ne peut jamais dépasser les sommes reçues : le montant à déclarer ne devient pas négatif. Et le SMIC retenu est celui de l’année déclarée, pas celui d’aujourd’hui.',
+        texte: 'La déduction ne peut jamais dépasser les sommes reçues : le montant à déclarer ne devient pas négatif. Et quand le SMIC change en cours d’année, chaque journée compte au SMIC en vigueur ce jour-là.',
       },
       { t: 'p', texte: 'L’écran « Impôts » prépare ce calcul. Il ne remplace pas votre déclaration : reportez-vous à vos bulletins Pajemploi.' },
-      { t: 'source', texte: 'Code général des impôts, article 80 sexies.' },
+      { t: 'source', texte: 'Code général des impôts, article 80 sexies ; BOFiP BOI-RSA-CHAMP-10-20-10, § 480 et 490. Les textes sont liés depuis l’écran « Barèmes et sources ».' },
     ],
   },
 

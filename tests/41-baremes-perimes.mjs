@@ -25,7 +25,12 @@ let ko = 0;
 const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : '')); };
 
 const dernier = bar.BAREMES.reduce((a, b) => (b.depuis > a.depuis ? b : a));
-const anneeSuivante = +dernier.depuis.slice(0, 4) + 1;
+// Le premier 1ᵉʳ janvier où le barème est en retard. Une revalorisation
+// anticipée (novembre, décembre) tient lieu de celle du 1ᵉʳ janvier suivant :
+// on saute alors une année.
+const anDernier = +dernier.depuis.slice(0, 4);
+const anticipe = dernier.depuis >= anDernier + bar.ANTICIPATION_DEPUIS;
+const anneeSuivante = anDernier + (anticipe ? 2 : 1);
 const JANVIER = anneeSuivante + '-01-01';
 const VEILLE = (anneeSuivante - 1) + '-12-31';
 
@@ -38,6 +43,12 @@ ok('la veille du 1ᵉʳ janvier suivant : à jour', bar.etatBaremes(VEILLE).peri
 ok('le 1ᵉʳ janvier suivant : périmé', bar.etatBaremes(JANVIER).perime === true, JANVIER);
 ok('et cela dure', bar.etatBaremes(anneeSuivante + '-09-15').perime === true);
 ok('il nomme la date du barème', bar.etatBaremes(JANVIER).libelle === dernier.libelle, dernier.libelle);
+// Les deux précédents réels, écrits en dur : 1ᵉʳ novembre 2024 (rien au
+// 1ᵉʳ janvier 2025) et 1ᵉʳ décembre 2026, dont le décret anticipe janvier.
+ok('une hausse au 1ᵉʳ décembre 2026 couvre le 1ᵉʳ janvier 2027',
+  dernier.depuis !== '2026-12-01' || bar.etatBaremes('2027-06-15').perime === false);
+ok('mais pas le 1ᵉʳ janvier 2028',
+  dernier.depuis !== '2026-12-01' || bar.etatBaremes('2028-01-01').perime === true);
 
 console.log('\n--- 2. Le barème en vigueur se lit en heure locale');
 {
@@ -64,7 +75,7 @@ console.log('\n--- 3. Dans les rappels');
   const r = rappel(app(JANVIER));
   ok('périmé : un rappel', !!r);
   ok('de niveau « bientôt », pas une alerte', r?.niveau === 'bientot', r?.niveau);
-  ok('qui renvoie aux Réglages', r?.ecran === 'reglages');
+  ok('qui renvoie à l’écran des barèmes et de leurs sources', r?.ecran === 'baremes', r?.ecran);
   ok('qui date le barème', (r?.detail || '').includes(dernier.libelle), r?.detail);
   ok('et dit où vérifier', /pajemploi\.urssaf\.fr/.test(r?.detail || ''));
   ok('en démo : aucun rappel', !rappel(app(JANVIER, true)));

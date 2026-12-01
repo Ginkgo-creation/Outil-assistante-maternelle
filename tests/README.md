@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les quarante et une suites, dans l'ordre (environ 24 min)
+npm test                      # les quarante-deux suites, dans l'ordre (environ 24 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -38,7 +38,7 @@ pas en contrôles mais en écrans comparés.
 | `15-veille-donnees.mjs` | écriture relue, garde-fou de rendu, purge Safari, suivi de la sauvegarde (§5.2 bis) | 38 |
 | `16-transmissions.mjs` | transmissions du soir : date locale, cloisonnement des trois carnets, page imprimée (§5.2 undecies) | 62 |
 | `17-autorisations.mjs` | les cinq documents, ce que chaque texte doit dire, migration sans perte de signature (§5.2 duodecies) | 58 |
-| `18-impots.mjs` | déduction forfaitaire : 3 ou 4 × SMIC, plafond aux sommes reçues, SMIC corrigeable (§5.1 octies) | 59 |
+| `18-impots.mjs` | déduction forfaitaire : 3 ou 4 × SMIC, chaque journée au SMIC de sa date et réduite au prorata sous 8 h, le 1ᵉʳ janvier rangé dans la bonne année, plafond aux sommes reçues, SMIC corrigeable (§5.1 octies) | 80 |
 | `19-registre-medicaments.mjs` | ce que le décret exige de chaque inscription, registre imprimé chronologique (§5.2 terdecies) | 63 |
 | `20-contrat.mjs` | les 29 mentions obligatoires du contrat, ce qui manque annoncé avant, capacité d'agrément (§5.2 quaterdecies) | 60 |
 | `21-vue-journee.mjs` | repérage d'une date dans les semaines, respect du cycle, simultanéité et capacité (§5.2 quindecies) | 59 |
@@ -61,7 +61,8 @@ pas en contrôles mais en écrans comparés.
 | `38-defilement.mjs` | défilement remis en haut au changement d’écran, un seul motif de section repliable, et une section dépliée amenée sous les yeux (§5.6 ter à quinquies) | 37 |
 | `39-mode-pc.mjs` | forme téléphone / ordinateur : la détection (un doigt n’est pas une souris), le réglage, la barre latérale, et le texte de douze écrans identique mot pour mot d’une forme à l’autre (§5.15) | 79 |
 | `40-mois-de-depart.mjs` | une base neuve (« Démarrer à vide », « Repartir de zéro ») s’ouvre sur le mois et la semaine d’aujourd’hui, pas sur juin 2026 ; la démo garde ses mois (§5.2) | 15 |
-| `41-baremes-perimes.mjs` | des barèmes qui ont manqué la revalorisation du 1ᵉʳ janvier se signalent — rappel et Réglages —, jamais en démo, sans rien modifier ; le barème en vigueur se lit en heure locale (§5.1 quater) | 22 |
+| `41-baremes-perimes.mjs` | des barèmes qui ont manqué la revalorisation du 1ᵉʳ janvier se signalent — rappel et Réglages —, jamais en démo, sans rien modifier ; le barème en vigueur se lit en heure locale ; une hausse anticipée en novembre ou décembre couvre le 1ᵉʳ janvier (§5.1 quater) | 24 |
+| `42-baremes-sources.mjs` | chaque montant légal porte un lien officiel, les listes concordent, l’écran « Barèmes et sources » montre ce que l’application utilise sans contacter aucun site, et on y va et en revient depuis les Réglages, la déclaration et le rappel (§5.1 quater) | 36 |
 
 `01-contrat.mjs` et `40-mois-de-depart.mjs` sont purement logiques : elles
 n'ouvrent pas de navigateur et tournent en une seconde.

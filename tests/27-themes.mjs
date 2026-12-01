@@ -317,7 +317,16 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
     fond + ' pour ' + attenduNoel + ' attendu');
   // L'espace des milliers est une espace fine insécable, pas une espace
   // ordinaire : on ne la compare pas caractère par caractère.
-  ok('les montants sont toujours là', /2\s?339\s?€/.test(t),
+  //
+  // Le total attendu est CALCULÉ, pas écrit en dur : il dépend du tarif
+  // d'entretien livré par défaut, qui suit le minimum légal (2 339 € avec
+  // 3,92 €, 2 341 € avec 3,96 € au 1er décembre 2026). Ce que garde ce
+  // contrôle, c'est qu'un thème ne change rien — pas la valeur elle-même.
+  const calc = creerApp(initialState);
+  const total = Math.round(calc.state.enfants
+    .reduce((x, en) => x + calc.payBreakdown(en, calc.state.selMonth).total, 0));
+  const motif = new RegExp(String(total).replace(/\B(?=(\d{3})+$)/g, '\\s?') + '\\s?€');
+  ok('les montants sont toujours là (' + total + ' €)', motif.test(t),
     t.match(/[\d\s\u202f\u00a0]+€/)?.[0]);
   await ctx.close();
 }

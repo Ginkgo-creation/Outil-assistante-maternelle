@@ -158,6 +158,12 @@ export default function Reglages({ v }) {
           <div style={{ fontSize: "11.5px", color: "#6B6580", fontWeight: "700", lineHeight: "1.45" }}>
             {v.rTauxBaremeLigne}
           </div>
+          <div
+            {...clic(v.navBaremes)}
+            style={{ fontSize: "12px", color: "#2B745C", fontWeight: "800", textDecoration: "underline", cursor: "pointer" }}
+          >
+            Voir les barèmes et leurs sources officielles
+          </div>
           {v.rBaremesPerime ? (
             <div role="note" style={{ fontSize: "12px", fontWeight: "800", color: "#6B4405", background: "#FCF1D8", borderRadius: "9px", padding: "8px 11px", lineHeight: "1.45" }}>
               {v.rBaremesPerime}

@@ -47,6 +47,7 @@ const ECRANS = {
   'conges': ecran('conges'),
   'regularisation': ecran('regularisation'),
   'impots': ecran('impots'),
+  'baremes': ecran('baremes'),
   'journee': ecran('journee'),
   'planning': ecran('planning'),
   'rappels': ecran('rappels'),

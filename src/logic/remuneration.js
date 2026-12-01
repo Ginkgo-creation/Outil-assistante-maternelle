@@ -27,7 +27,7 @@
  * prévient et propose d'aligner, elle ne corrige jamais d'autorité.
  */
 
-import { baremeCourant, etatBaremes, PART_SMIC_MINIMUM, MAJORATION_TITRE } from '../data/baremes.js';
+import { etatBaremes, PART_SMIC_MINIMUM, MAJORATION_TITRE } from '../data/baremes.js';
 
 export default {
   /**
@@ -59,7 +59,7 @@ export default {
 
   /** Rapport net/brut publié par la branche pour le minimum en vigueur. */
   rapportNetBrut() {
-    const b = baremeCourant();
+    const b = this.bareme();
     const net = this.estAlsaceMoselle()
       ? (b.conventionnelNetAlsaceMoselle || b.conventionnelNet)
       : b.conventionnelNet;
@@ -80,7 +80,7 @@ export default {
 
   /** Le plancher légal : 0,281 × SMIC horaire brut. */
   plancherLegalBrut() {
-    const b = baremeCourant();
+    const b = this.bareme();
     return (b.smicHoraireBrut || 0) * PART_SMIC_MINIMUM;
   },
 
@@ -90,7 +90,7 @@ export default {
    * un centime en dessous n'est pas conforme.
    */
   minimumBrutHoraire() {
-    const b = baremeCourant();
+    const b = this.bareme();
     const base = Math.max(this.plancherLegalBrut(), b.conventionnelBrut || 0);
     const avecTitre = this.aLeTitre() ? base * (1 + MAJORATION_TITRE) : base;
     return Math.ceil((avecTitre - 1e-9) * 100) / 100;
@@ -104,7 +104,7 @@ export default {
 
   /** Quel minimum l'emporte, pour pouvoir le dire à l'utilisatrice. */
   minimumRetenu() {
-    const b = baremeCourant();
+    const b = this.bareme();
     return (b.conventionnelBrut || 0) >= this.plancherLegalBrut() ? 'conventionnel' : 'legal';
   },
 
@@ -124,7 +124,7 @@ export default {
       sous: mini != null && net < mini - 0.005,
       retenu: this.minimumRetenu(),
       titre: this.aLeTitre(),
-      bareme: baremeCourant(),
+      bareme: this.bareme(),
     };
   },
 

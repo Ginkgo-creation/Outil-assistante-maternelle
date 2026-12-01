@@ -82,7 +82,7 @@ export const initialState = {
   // `entretien` part du minimum conventionnel en vigueur (90 % du minimum
   // garanti pour 9 h, voir data/baremes.js). Les utilisatrices déjà
   // installées gardent leur valeur : seule une base neuve prend celle-ci.
-  reglages: { taux: 4.0, major: 25, entretien: 3.92, midi: 4.5, gouter: 1.5, km: 0.32 },
+  reglages: { taux: 4.0, major: 25, entretien: 3.96, midi: 4.5, gouter: 1.5, km: 0.32 },
   optionsJours: { deduireAbsences: false, majoFerieTrav: 0, entretienHoraire: false },
   // Propriétés de l'assistante maternelle, pas des tarifs : elles décalent
   // le minimum de rémunération (voir logic/remuneration.js).

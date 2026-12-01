@@ -17,7 +17,11 @@ const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '�
 const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
 const proche = (a, b) => Math.abs(a - b) < 0.005;
 
-const faire = (patch) => creerApp(initialState, patch);
+// ⚠️ La date est FIXÉE au 2026-09-02 : les montants attendus sont ceux du barème
+// du 1ᵉʳ juin 2026. Sans cela, la suite échouait le jour d'une revalorisation
+// (le 1ᵉʳ décembre 2026, MG 4,39 €) sans que rien ne soit cassé.
+const JOUR = '2026-09-02';
+const faire = (patch) => { const a = creerApp(initialState, patch); a.aujourdhuiISO = () => JOUR; return a; };
 /** L'état historique : le réglage d'entretien que les utilisatrices ont déjà. */
 const ancien = (s) => { s.reglages.entretien = 3.5; };
 
@@ -174,6 +178,7 @@ const browser = await chromium.launch();
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date(JOUR + 'T10:00:00'));
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -214,6 +219,7 @@ console.log("\n--- 9. L'avertissement sur la fiche de l'enfant");
   s.ficheSections = { paie: true };
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date(JOUR + 'T10:00:00'));
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

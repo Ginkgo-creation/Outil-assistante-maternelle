@@ -259,9 +259,15 @@ Autres points en place :
 - **Le tarif reste le dernier mot de l'utilisatrice.** C'est une clause du
   contrat, négociée avec les parents : l'application prévient et propose
   d'aligner en un geste, elle ne corrige jamais d'autorité.
-- **La valeur par défaut d'une base neuve est passée à 3,92 €.** Les
+- **La valeur par défaut d'une base neuve suit le minimum** : 3,92 € au
+  1ᵉʳ juin 2026, **3,96 € au 1ᵉʳ décembre 2026** (MG 4,39 €). Les
   utilisatrices déjà installées gardent la leur — `loadFromStorage` ne
   réécrit pas `reglages` — et reçoivent l'avertissement.
+- ⚠️ **`app.bareme()` lit la date par `aujourdhuiISO()`**, et toute la logique
+  passe par lui (jamais `baremeCourant()` directement). C'est ce qui permet à
+  une suite de FIXER la date : les suites 11 et 12 échouaient sinon le jour
+  d'une revalorisation, sans que rien ne soit cassé. Leurs pages fixent aussi
+  l'horloge de Playwright.
 
 ⚠️ **Des barèmes qui ont manqué un 1ᵉʳ janvier se signalent** (`etatBaremes`).
 Le SMIC et le minimum garanti sont revalorisés chaque 1ᵉʳ janvier : si
@@ -271,6 +277,11 @@ d'entretien peuvent **se taire à tort** — le pire défaut ici, parce qu'il
 rassure. Un rappel « Minimums légaux peut-être dépassés » s'affiche alors, et
 un bandeau sous les deux minimums des Réglages.
 
+- ⚠️ **Une revalorisation ANTICIPÉE en novembre ou décembre tient lieu de
+  celle du 1ᵉʳ janvier** (`ANTICIPATION_DEPUIS`). C'est arrivé le
+  1ᵉʳ novembre 2024 (rien au 1ᵉʳ janvier 2025) et le 1ᵉʳ décembre 2026, dont le
+  décret dit anticiper janvier. Sans cette tolérance, l'avertissement aurait
+  crié en janvier 2027 sur des barèmes à jour.
 - **La règle ne s'appuie que sur l'échéance légale du 1ᵉʳ janvier.** Une
   revalorisation en cours d'année (inflation au-delà de 2 %) ne se prévoit
   pas, et n'est donc pas annoncée : on n'invente pas d'échéance (§5.2 septdecies).
@@ -283,6 +294,28 @@ un bandeau sous les deux minimums des Réglages.
   vigueur.
 
 La suite 41 fixe la date des deux côtés du 1ᵉʳ janvier, en logique et à l'écran.
+
+⚠️ **Chaque montant porte sa source, et l'utilisatrice la retrouve.** Les
+entrées de `BAREMES` et de `SMIC_HORAIRE` ont des `liens` — décret sur
+Légifrance, page de l'Urssaf, du ministère, du BOFiP — et l'écran **« Barèmes
+et sources »** (`screens/Baremes.jsx`) les montre avec les montants en
+vigueur, l'historique et l'état « à jour / périmé ». On y arrive depuis les
+Réglages (sous le minimum de rémunération), la déclaration de revenus et le
+rappel de barème périmé, et le retour ramène d'où l'on vient
+(`baremesRetour`, transitoire).
+
+- **La suite 42 refuse un montant sans lien**, ou avec un lien hors des sites
+  officiels (`OFFICIELS`). Une valeur dont on ne retrouve pas l'origine ne
+  vaut pas plus qu'une rumeur. Ajouter un lien à une entrée passée est permis :
+  ce n'est pas un montant.
+- **Les liens sont de vrais `<a target="_blank" rel="noopener noreferrer">`**
+  : rien n'est contacté tant que l'utilisatrice n'appuie pas. La suite 42
+  vérifie qu'afficher l'écran ne fait aucune requête hors de l'application.
+- ⚠️ **« Toujours à jour » ne peut pas être automatique.** L'application ne se
+  connecte à aucun site (§8) : elle ne télécharge pas les nouveaux barèmes.
+  Ils s'ajoutent ici à chaque revalorisation — en général annoncée mi-décembre
+  pour le 1ᵉʳ janvier —, et l'application prévient quand ils datent. L'écran le
+  dit à l'utilisatrice.
 
 ⚠️ **Conséquence pour les tests** : les montants de référence des suites 01, 10
 et 11 ont été relevés avec l'ancien tarif de 3,50 €. Elles le reposent
@@ -438,16 +471,33 @@ détenait déjà chacune de ces journées.
    sont exclues** — elles remboursent un déplacement, pas de l'entretien. Le
    montant écarté est affiché pour qu'on puisse en juger.
 
-⚠️ **Le SMIC retenu est celui de l'année déclarée**, pas celui du moment
-(`SMIC_FISCAL` dans `data/baremes.js`, une entrée par année). Il reste
-**corrigeable à l'écran** et la valeur saisie est enregistrée par année
-(`state.smicImpots`) : c'est lui qui commande tout le calcul, et la référence
-exacte peut se discuter selon l'année. Une valeur nulle ou vide revient à la
-valeur proposée — sans quoi la déduction tomberait à zéro sans le dire.
+⚠️ **Deux règles du BOFiP (BOI-RSA-CHAMP-10-20-10), vérifiées le 30 novembre
+2026 et longtemps manquées.** Les deux faisaient déclarer TROP PEU.
 
-- **Les journées de garde sont celles où des heures ont été saisies**
-  (`payBreakdown().jp`), c'est-à-dire exactement la même définition que pour
-  l'indemnité d'entretien. Une seule définition dans toute l'application.
+4. **Chaque journée compte au SMIC de SA date** (§ 490, remarque 1 : « celui
+   (ou ceux) en vigueur au cours de la période de garde »). L'application
+   retenait un SMIC par année (`SMIC_FISCAL`, 12,31 € pour 2026) ; or 2026 a
+   connu 12,02 €, 12,31 € puis 12,51 €. L'historique daté est `SMIC_HORAIRE`
+   dans `data/baremes.js`, chaque entrée sourcée.
+5. **Sous huit heures de garde, la déduction se réduit au prorata** (§ 480) :
+   part × SMIC × heures ÷ 8. Toute journée comptait comme pleine : pour Tom,
+   gardé 7 h, la déduction de l'exemple passait de 1 477,20 € à 1 265,89 €, et
+   le montant à déclarer de 110 € à 321 €. Au-delà de 8 h, la déduction ne
+   grossit pas.
+
+Le SMIC reste **corrigeable à l'écran** (`state.smicImpots`, par année) :
+une valeur saisie remplace tout l'historique de l'année, un seul SMIC pour
+tous les jours. Une valeur nulle ou vide revient à l'historique — sans quoi la
+déduction tomberait à zéro sans le dire.
+
+- **Les journées de garde sont celles où des heures ont été saisies**, la
+  définition de `rawAgg().jp` et de l'indemnité d'entretien. Mais elles sont
+  lues **une par une, avec leur date** (`journeesDeGarde`) : il faut la date
+  pour le SMIC et les heures pour le prorata.
+- ⚠️ **Une journée appartient à l'année de SA date**, pas à celle du mois où
+  sa semaine est rangée : la semaine du lundi 29 décembre 2025 porte le
+  1ᵉʳ janvier 2026, qui compte en 2026. D'où un passage par décembre de
+  l'année précédente. Les sommes reçues, elles, restent comptées par mois.
 - Écran `screens/Impots.jsx`, atteint depuis le sommaire Récap. **Estimation**
   destinée à préparer la déclaration, pas à la remplacer : l'écran le dit et
   renvoie aux bulletins Pajemploi.
@@ -2548,7 +2598,8 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 | Toucher au cadre ou à la barre latérale | `src/Shell.jsx`, `src/screens/SideNav.jsx` — lire §5.15 : la forme téléphone ne doit pas bouger d'un pixel |
 | Ajouter un onglet de navigation | `onglets()` dans `src/view/parts/nav.js` **et** un tracé dans `src/screens/NavIcones.jsx` — les deux barres le prennent ensuite |
 | Calculer une régularisation de fin d'année | `src/logic/regularisation.js` — lire §5.1 sexies, deux pièges |
-| Toucher à la déduction fiscale | `src/logic/impots.js` — lire §5.1 octies, trois règles |
+| Toucher à la déduction fiscale | `src/logic/impots.js` — lire §5.1 octies : cinq règles, dont le SMIC de chaque date et le prorata sous 8 h |
+| Ajouter un montant légal ou sa source | `src/data/baremes.js` (`BAREMES`, `SMIC_HORAIRE`) — chaque entrée porte ses `liens` officiels, la suite 42 l'exige ; l'écran « Barèmes et sources » les affiche seul |
 | Toucher au code d'accès | `src/logic/verrou.js` — lire §5.2 novodecies : il masque, il ne chiffre pas |
 | Toucher au stockage ou à l'envoi d'une sauvegarde | `src/logic/storage.js` — lire §5.2 et §5.2 bis avant |
 | Changer la durée, les messages ou la scène de l'écran d'accueil | `src/data/accueil.js` (tout y est) |
@@ -2573,7 +2624,7 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 npm test
 ```
 
-Quarante et une suites, **2 128 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
+Quarante-deux suites, **2 210 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

@@ -6,6 +6,7 @@
  * sans jamais descendre sous un plancher par journée. Au 1ᵉʳ juin 2026, cela
  * donne 0,435 € par heure, un minimum de 3,92 € pour neuf heures, et un
  * plancher de 2,65 € par journée.
+ * Au 1ᵉʳ décembre 2026 (MG 4,39 €) : 0,439 € par heure, 3,96 € pour neuf heures.
  *
  *     minimum de la journée = max(plancher, heures d'accueil × taux horaire)
  *
@@ -32,7 +33,16 @@ import {
 
 export default {
   /** Le barème en vigueur aujourd'hui. */
-  bareme() { return baremeCourant(); },
+  /**
+   * Le barème en vigueur AUJOURD'HUI. La date passe par `aujourdhuiISO()` —
+   * l'heure locale (§5.2 undecies) — pour qu'un test puisse la fixer : sans
+   * cela, une suite qui vérifie un minimum échouerait le jour d'une
+   * revalorisation, sans que rien ne soit cassé.
+   */
+  bareme() {
+    const [y, m, j] = this.aujourdhuiISO().split('-').map(Number);
+    return baremeCourant(new Date(y, m - 1, j));
+  },
 
   /** Taux horaire minimum d'entretien : 90 % du MG ramené à l'heure. */
   tauxEntretienMini() {

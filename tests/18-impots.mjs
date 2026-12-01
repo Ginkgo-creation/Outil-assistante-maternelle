@@ -1,8 +1,9 @@
 // Déduction forfaitaire de l'impôt sur le revenu — art. 80 sexies du CGI.
 //
-// Trois règles gardées ici : 3 fois le SMIC horaire par jour et par enfant,
-// 4 fois pour un enfant majoré, et une déduction qui ne dépasse JAMAIS les
-// sommes reçues.
+// Les règles gardées ici : 3 fois le SMIC horaire par jour et par enfant,
+// 4 fois pour un enfant majoré, une déduction qui ne dépasse JAMAIS les
+// sommes reçues — et, depuis la vérification du BOFiP (BOI-RSA-CHAMP-10-20-10) :
+// chaque journée au SMIC de SA date (§ 490), réduite au prorata sous 8 h (§ 480).
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
@@ -25,17 +26,23 @@ console.log("--- 0. La liste de mixins des tests suit celle d'App.jsx");
 }
 
 // ---------- 1. le barème ----------
-console.log('\n--- 1. Le SMIC fiscal, par année');
+console.log('\n--- 1. Le SMIC, daté');
 {
   ok('trois fois le SMIC par jour et par enfant', bar.PART_SMIC_DEDUCTION === 3);
   ok('quatre fois pour un enfant majoré', bar.PART_SMIC_DEDUCTION_MAJOREE === 4);
-  ok('le SMIC de 2025 est connu', bar.smicFiscal(2025) === 11.88, eur(bar.smicFiscal(2025)));
-  ok('celui de 2026 aussi', bar.smicFiscal(2026) === 12.31, eur(bar.smicFiscal(2026)));
-  ok('une année inconnue retombe sur la plus récente',
-    bar.smicFiscal(2031) === bar.smicFiscal(2026), eur(bar.smicFiscal(2031)));
+  ok('pleine à partir de 8 heures', bar.HEURES_DEDUCTION_PLEINE === 8);
+  // Valeurs des décrets, écrites en dur : les recalculer ne prouverait rien.
+  [['2024-06-15', 11.65], ['2024-11-01', 11.88], ['2025-07-14', 11.88], ['2026-01-01', 12.02],
+    ['2026-05-31', 12.02], ['2026-06-01', 12.31], ['2026-11-30', 12.31], ['2026-12-01', 12.51]]
+    .forEach(([j, v]) => ok('le ' + j + ', le SMIC vaut ' + eur(v), bar.smicAuJour(j) === v, eur(bar.smicAuJour(j))));
+  const p26 = bar.smicsDeLAnnee(2026);
+  ok('2026 a connu trois SMIC', p26.length === 3, JSON.stringify(p26));
+  ok('bornés au jour près', p26[0].au === '2026-05-31' && p26[1].du === '2026-06-01'
+    && p26[1].au === '2026-11-30' && p26[2].du === '2026-12-01' && p26[2].au === '2026-12-31');
+  ok('2025 n’en a connu qu’un', bar.smicsDeLAnnee(2025).length === 1 && bar.smicsDeLAnnee(2025)[0].valeur === 11.88);
   const app = faire();
-  ok("l'application retient le SMIC de l'année", proche(app.smicImpots(2025), 11.88));
-  ok('et non celui du moment', !proche(app.smicImpots(2025), app.smicImpots(2026)));
+  ok('l’application suit l’historique', app.smicsImpots(2026).length === 3);
+  ok('chaque SMIC a sa source', bar.SMIC_HORAIRE.every((x) => (x.liens || []).length > 0));
 }
 
 // ---------- 2. le SMIC est corrigeable ----------
@@ -44,14 +51,15 @@ console.log('\n--- 2. Le SMIC retenu est corrigeable');
   const app = faire();
   ok('aucune correction au départ', app.smicImpotsCorrige(2026) === false);
   app.setSmicImpots(2026, 12.5);
-  ok('la valeur saisie prime', proche(app.smicImpots(2026), 12.5));
+  ok('la valeur saisie prime sur tous les jours', proche(app.smicDuJour('2026-03-02'), 12.5)
+    && proche(app.smicDuJour('2026-12-15'), 12.5) && app.smicsImpots(2026).length === 1);
   ok('et est signalée comme corrigée', app.smicImpotsCorrige(2026) === true);
-  ok('une autre année n’est pas touchée', proche(app.smicImpots(2025), 11.88));
+  ok('une autre année n’est pas touchée', proche(app.smicDuJour('2025-03-03'), 11.88));
   app.setSmicImpots(2026, '');
-  ok('effacer revient à la valeur proposée', proche(app.smicImpots(2026), 12.31)
+  ok('effacer revient à l’historique', app.smicsImpots(2026).length === 3
     && app.smicImpotsCorrige(2026) === false);
   app.setSmicImpots(2026, 0);
-  ok('zéro ne remplace pas la valeur proposée', proche(app.smicImpots(2026), 12.31),
+  ok('zéro ne remplace pas l’historique', app.smicsImpots(2026).length === 3,
     'sinon la déduction tomberait à zéro sans le dire');
 }
 
@@ -64,13 +72,57 @@ console.log('\n--- 3. Le calcul, enfant par enfant');
   ok('seuls les mois saisis comptent', d.avecData.every((r) => r.mois > 0));
   const lea = d.rows.find((r) => r.enfant.id === 'lea');
   ok('les journées de garde sont comptées', lea.jours === 40, lea.jours + ' journées');
-  ok('la déduction vaut jours × 3 × SMIC',
-    proche(lea.deductionBrute, 40 * 3 * 12.31), eur(lea.deductionBrute));
+  // Le calcul refait à la main, sur les cellules saisies.
+  const attendu = app.journeesDeGarde('lea', 2026)
+    .reduce((a, j) => a + 3 * bar.smicAuJour(j.date) * Math.min(j.heures, 8) / 8, 0);
+  ok('la déduction somme 3 × SMIC du jour × heures/8', proche(lea.deductionBrute, attendu),
+    eur(lea.deductionBrute) + ' / ' + eur(attendu));
+  ok('elle n’est plus 40 × 3 × 12,31 €', !proche(lea.deductionBrute, 40 * 3 * 12.31));
+  const tom = d.rows.find((r) => r.enfant.id === 'tom');
+  ok('les journées de 7 h sont réduites', tom.joursCourts === 40, tom.joursCourts + ' courtes');
   ok('les sommes reçues excluent les kilomètres',
     proche(lea.recu, lea.salaire + lea.entretien + lea.repas) && lea.km > 0,
     eur(lea.recu) + ' hors ' + eur(lea.km) + ' de kilomètres');
   ok('le montant à déclarer est la différence',
     proche(lea.aDeclarer, lea.recu - lea.deduction), eur(lea.aDeclarer));
+}
+
+// ---------- 3 bis. les deux règles du BOFiP, sur des cas construits ----------
+console.log('\n--- 3 bis. SMIC de la date, prorata sous 8 h, jour de l’an');
+{
+  // Léa seule, et des semaines vierges où l'on pose quelques journées.
+  const vierge = (mk) => JSON.parse(JSON.stringify(faire().genWeeks(mk)));
+  const construit = (poser) => faire((s) => {
+    s.enfants = s.enfants.filter((e) => e.id === 'lea');
+    s.saisie = { lea: {} };
+    poser(s.saisie.lea);
+  });
+  const lea = () => faire().getEn('lea');
+  // Le premier lundi de mai 2026 est le 4 ; celui de juin, le 1er.
+  const deux = construit((sa) => {
+    sa['2026-05'] = vierge('2026-05'); sa['2026-05'][0].days[0] = 8;
+    sa['2026-06'] = vierge('2026-06'); sa['2026-06'][0].days[0] = 8;
+  }).impotsEnfant(lea(), 2026);
+  ok('mai au SMIC de mai, juin au SMIC de juin', proche(deux.deductionBrute, 3 * 12.02 + 3 * 12.31),
+    eur(deux.deductionBrute) + ' attendu ' + eur(3 * 12.02 + 3 * 12.31));
+  const courte = construit((sa) => {
+    sa['2026-06'] = vierge('2026-06'); sa['2026-06'][0].days[0] = 6;
+  }).impotsEnfant(lea(), 2026);
+  ok('6 h de garde : les six huitièmes', proche(courte.deductionBrute, 3 * 12.31 * 6 / 8)
+    && courte.joursCourts === 1, eur(courte.deductionBrute));
+  const longue = construit((sa) => {
+    sa['2026-06'] = vierge('2026-06'); sa['2026-06'][0].days[0] = 10.5;
+  }).impotsEnfant(lea(), 2026);
+  ok('10 h 30 : pas plus qu’une journée pleine', proche(longue.deductionBrute, 3 * 12.31)
+    && longue.joursCourts === 0, eur(longue.deductionBrute));
+  // La semaine du lundi 29 décembre 2025 est rangée en décembre 2025, mais
+  // son jeudi est le 1er janvier 2026.
+  const an = construit((sa) => {
+    const w = vierge('2025-12'); const i = w.findIndex((x) => /29 déc/.test(x.label));
+    w[i].days[3] = 8; sa['2025-12'] = w;
+  });
+  ok('le 1er janvier 2026 compte en 2026', an.journeesDeGarde('lea', 2026).some((j) => j.date === '2026-01-01'));
+  ok('et pas en 2025', !an.journeesDeGarde('lea', 2025).some((j) => j.date === '2026-01-01'));
 }
 
 // ---------- 4. le plafond ----------
@@ -97,9 +149,9 @@ console.log('\n--- 5. La déduction majorée');
   });
   const tom = app.impotsData(2026).rows.find((r) => r.enfant.id === 'tom');
   ok('la majoration est reconnue', tom.majoree === true && tom.part === 4);
-  ok('la déduction passe à 4 × SMIC', proche(tom.parJour, 4 * 12.31), eur(tom.parJour));
   const sans = faire().impotsData(2026).rows.find((r) => r.enfant.id === 'tom');
-  ok('sans majoration, elle reste à 3 × SMIC', proche(sans.parJour, 3 * 12.31), eur(sans.parJour));
+  ok('la déduction passe de 3 à 4 × SMIC', proche(tom.deductionBrute, sans.deductionBrute * 4 / 3),
+    eur(tom.deductionBrute) + ' = 4/3 × ' + eur(sans.deductionBrute));
   ok('la déduction majorée est plus élevée', tom.deductionBrute > sans.deductionBrute,
     eur(tom.deductionBrute) + ' contre ' + eur(sans.deductionBrute));
   const bascule = faire();
@@ -167,8 +219,12 @@ const txt = (p) => p.evaluate(() => document.body.innerText);
   ok("l'article est cité", /article 80 sexies/.test(t));
   ok('la méthode est expliquée', /3 fois le SMIC horaire par journée de garde/.test(t));
   ok('le SMIC retenu est affiché', /SMIC horaire retenu pour 2026/.test(t));
-  ok('le montant par journée est donné', /36,93 €/.test(t), '3 × 12,31 €');
-  ok('et le montant majoré aussi', /49,24 €/.test(t), '4 × 12,31 €');
+  ok('chaque SMIC de l’année a son montant par journée',
+    /36,06 € du 01\/01 au 31\/05, puis 36,93 € du 01\/06 au 30\/11, puis 37,53 € du 01\/12 au 31\/12/.test(t));
+  ok('et le montant majoré aussi', /48,08 €/.test(t) && /50,04 €/.test(t), '4 × 12,02 et 4 × 12,51');
+  ok('le prorata sous 8 h est dit', /réduite au prorata des heures/.test(t));
+  ok('et chiffré par enfant', /dont 40 de moins de 8 h/.test(t));
+  ok('les sources sont à portée', /Voir les barèmes et leurs sources officielles/.test(t));
   ok('les journées de garde sont comptées', /40 journées de garde/.test(t));
   ok('le détail du calcul est visible',
     /Sommes reçues/.test(t) && /déduction forfaitaire/.test(t));
@@ -180,7 +236,7 @@ const txt = (p) => p.evaluate(() => document.body.innerText);
 
   // corriger le SMIC recalcule tout
   await page.evaluate(() => {
-    const i = [...document.querySelectorAll('input')].find((x) => x.placeholder === '12.31');
+    const i = [...document.querySelectorAll('input')].find((x) => x.placeholder === '12.51');
     const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
     set.call(i, '13');
     i.dispatchEvent(new Event('input', { bubbles: true }));

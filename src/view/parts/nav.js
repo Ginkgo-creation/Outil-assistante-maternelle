@@ -57,7 +57,7 @@ export function onglets(app, base) {
     {
       cle: 'reglages',
       nom: 'Réglages',
-      actif: screen === 'reglages' || screen === 'guide',
+      actif: screen === 'reglages' || screen === 'guide' || screen === 'baremes',
       onClic: aller('reglages'),
     },
   ];

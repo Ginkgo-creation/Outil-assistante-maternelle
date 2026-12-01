@@ -162,7 +162,7 @@ export default {
     // écriture à chaque ouverture même sans rien faire.
     const { splash, splashLeaving, splashMsg, splashImg, ancre,
       signature, signatureNom, signatureVide, stockageKo, transJour, transSieste,
-      autorisationOuverte, soinBrouillon, jourVue, congesAnnee,
+      autorisationOuverte, soinBrouillon, jourVue, congesAnnee, baremesRetour,
       photoViewer, photoImport, photoProfilCible, photoProfilEnCours,
       // Le rideau : seul `codeAcces` est enregistré. Le déverrouillage ne
       // survit pas à une fermeture — sans quoi le code ne serait demandé

@@ -97,6 +97,12 @@ export default function Impots({ v }) {
         <div style={{ fontSize: "11.5px", color: "#2B745C", fontWeight: "700", lineHeight: "1.45" }}>
           {v.impotsParJour}
         </div>
+        <div
+          {...clic(v.navBaremes)}
+          style={{ fontSize: "12px", color: "#2B745C", fontWeight: "800", textDecoration: "underline", cursor: "pointer" }}
+        >
+          Voir les barèmes et leurs sources officielles
+        </div>
       </div>
 
       {v.impotsNoRows ? (

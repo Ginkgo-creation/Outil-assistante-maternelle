@@ -15,7 +15,11 @@ let ko = 0;
 const ok = (nom, cond, detail = '') => { if (!cond) ko++; console.log((cond ? '✓ ' : '✗ ') + nom + (detail ? '   ' + detail : '')); };
 const eur = (n) => (n == null ? '—' : n.toFixed(2).replace('.', ',') + ' €');
 const proche = (a, b) => Math.abs(a - b) < 0.005;
-const faire = (patch) => creerApp(initialState, patch);
+// ⚠️ La date est FIXÉE au 2026-09-03 : les montants attendus sont ceux du barème
+// du 1ᵉʳ juin 2026. Sans cela, la suite échouait le jour d'une revalorisation
+// (le 1ᵉʳ décembre 2026, MG 4,39 €) sans que rien ne soit cassé.
+const JOUR = '2026-09-03';
+const faire = (patch) => { const a = creerApp(initialState, patch); a.aujourdhuiISO = () => JOUR; return a; };
 
 // ---------- 0. le harnais ----------
 console.log("--- 0. La liste de mixins des tests suit celle d'App.jsx");
@@ -153,6 +157,7 @@ const browser = await chromium.launch();
 async function ouvre(state) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date(JOUR + 'T10:00:00'));
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

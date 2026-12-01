@@ -255,7 +255,7 @@ export default {
         'Minimums légaux peut-être dépassés',
         'Ceux de l’application datent du ' + this.etatBaremes().libelle
           + ', et ils sont revalorisés chaque 1ᵉʳ janvier. Vérifiez sur pajemploi.urssaf.fr.',
-        'reglages', null));
+        'baremes', null, { baremesRetour: 'rappels' }));
     }
 
     // 10. les anniversaires : le seul rappel qui fait plaisir.

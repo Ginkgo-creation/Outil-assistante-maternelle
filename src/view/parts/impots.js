@@ -8,6 +8,15 @@
 
 import { fmtEur } from '../../lib/format.js';
 
+/** `2026-05-31` -> `31/05`. */
+const jjmm = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+
+/** Les SMIC de l'année, en clair : « 12,02 € du 01/01 au 31/05, puis … ». */
+function smicsEnMots(smics, facteur = 1) {
+  if (smics.length === 1) return fmtEur(facteur * smics[0].valeur);
+  return smics.map((p) => fmtEur(facteur * p.valeur) + ' du ' + jjmm(p.du) + ' au ' + jjmm(p.au)).join(', puis ');
+}
+
 export function impotsVals(app, base) {
   const { st, screen } = base;
   const annee = st.impotsAnnee != null ? st.impotsAnnee : new Date().getFullYear() - 1;
@@ -29,7 +38,8 @@ export function impotsVals(app, base) {
       kmLabel: fmtEur(r.km),
       kmShow: r.km > 0.004,
       deductionLabel: fmtEur(r.deduction),
-      calculLabel: r.jours + ' × ' + fmtEur(r.parJour) + ' (' + r.part + ' × SMIC horaire)',
+      calculLabel: r.jours + ' journée' + (r.jours > 1 ? 's' : '') + ' × ' + r.part + ' × SMIC horaire de leur date'
+        + (r.joursCourts > 0 ? ' · dont ' + r.joursCourts + ' de moins de 8 h, réduite' + (r.joursCourts > 1 ? 's' : '') + ' au prorata' : ''),
       aDeclarerLabel: fmtEur(r.aDeclarer),
       majoree: r.majoree,
       majoreeLabel: r.majoree ? 'Déduction majorée · 4 × SMIC' : '',
@@ -55,11 +65,13 @@ export function impotsVals(app, base) {
     onImpotsSmic: (e) => app.nfChange('imp.smic', e.target.value, (v) => app.setSmicImpots(annee, v)),
     impotsSmicLabel: 'SMIC horaire retenu pour ' + annee,
     impotsSmicAide: app.smicImpotsCorrige(annee)
-      ? 'Valeur que vous avez saisie.'
-      : 'Valeur proposée pour ' + annee + '. Corrigez-la si votre avis d’imposition'
-        + ' ou le site des impôts en indique une autre — c’est elle qui commande tout le calcul.',
-    impotsParJour: fmtEur(3 * d.smic) + ' par journée et par enfant, ' + fmtEur(4 * d.smic)
-      + ' pour un enfant ouvrant droit à la majoration.',
+      ? 'Valeur que vous avez saisie : elle s’applique à toutes les journées de ' + annee
+        + ', à la place des SMIC successifs. Effacez-la pour revenir à ceux-ci.'
+      : 'Laissé vide, chaque journée compte au SMIC de sa date : ' + smicsEnMots(d.smics) + '.'
+        + ' Ne saisissez une valeur que si le site des impôts en indique une autre.',
+    impotsParJour: 'Par journée d’au moins 8 h et par enfant : ' + smicsEnMots(d.smics, 3)
+      + ' (' + smicsEnMots(d.smics, 4) + ' pour un enfant ouvrant droit à la majoration).'
+      + ' Une journée plus courte est réduite au prorata des heures.',
 
     // --- totaux ---
     impotsTotalRecu: fmtEur(d.totalRecu),
@@ -77,7 +89,8 @@ export function impotsVals(app, base) {
     impotsMethode: 'Vous ne déclarez pas ce que vous avez perçu, mais la différence entre les'
       + ' sommes reçues — salaire et indemnités d’entretien et de repas — et une déduction'
       + ' forfaitaire de 3 fois le SMIC horaire par journée de garde et par enfant'
-      + ' (article 80 sexies du code général des impôts).',
+      + ' (article 80 sexies du code général des impôts). Chaque journée compte au SMIC en'
+      + ' vigueur ce jour-là, et une journée de moins de 8 h est réduite au prorata des heures.',
     impotsPlafond: 'La déduction ne peut pas dépasser les sommes reçues : le montant à déclarer'
       + ' ne devient jamais négatif.',
     impotsAvertissement: 'Estimation destinée à préparer votre déclaration, pas à la remplacer.'

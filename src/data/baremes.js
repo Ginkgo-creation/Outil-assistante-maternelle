@@ -13,9 +13,43 @@
  * sans choix explicite de l'utilisatrice. Ils servent à AVERTIR quand un tarif
  * saisi passe sous un minimum. La convention collective peut prévoir mieux, et
  * un contrat peut prévoir davantage : les montants affichés restent à vérifier.
+ *
+ * ⚠️ **Chaque entrée porte ses `liens`** — les textes officiels d'où viennent
+ * ses montants, affichés dans l'écran « Barèmes et sources ». Une valeur dont
+ * l'utilisatrice ne peut pas retrouver l'origine ne vaut pas plus qu'une
+ * rumeur : ajouter une entrée sans lien fait échouer la suite 42. Ajouter un
+ * lien à une entrée passée est permis — ce n'est pas un montant.
  */
 
+/** Liens officiels réutilisés par plusieurs entrées. */
+export const LIENS = {
+  urssafSmic: { libelle: 'Urssaf — montant du SMIC', url: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html' },
+  ministereSmic: { libelle: 'Ministère du Travail — le SMIC', url: 'https://travail-emploi.gouv.fr/le-smic-salaire-minimum-de-croissance' },
+  pajemploi: { libelle: 'Pajemploi — Urssaf', url: 'https://www.pajemploi.urssaf.fr/' },
+  bofip80sexies: { libelle: 'BOFiP BOI-RSA-CHAMP-10-20-10 (art. 80 sexies du CGI)', url: 'https://bofip.impots.gouv.fr/bofip/6377-PGP.html' },
+};
+
 export const BAREMES = [
+  {
+    depuis: '2026-12-01',
+    libelle: '1ᵉʳ décembre 2026',
+    // Revalorisation anticipée : elle tient lieu de celle du 1ᵉʳ janvier 2027
+    // (décret du 25 novembre 2026), coup de pouce compris.
+    minimumGaranti: 4.39,
+    smicHoraireBrut: 12.51,
+    // Le minimum conventionnel est fixé par la branche, pas par le décret : il
+    // reste de 4,20 € brut tant qu'un avenant ne le change pas, et le plancher
+    // légal (0,281 × 12,51 = 3,52 €) reste en dessous.
+    conventionnelBrut: 4.20,
+    conventionnelNet: 3.28,
+    conventionnelNetAlsaceMoselle: 3.23,
+    source: 'décret n° 2026-1082 du 25 novembre 2026 (JO du 26 novembre 2026)',
+    liens: [
+      { libelle: 'Décret n° 2026-1082 du 25 novembre 2026', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987' },
+      { libelle: 'Communiqué du Conseil des ministres', url: 'https://travail-emploi.gouv.fr/communique-du-conseil-des-ministres-sur-le-projet-de-decret-portant-relevement-du-salaire-minimum-de-croissance' },
+      LIENS.urssafSmic,
+    ],
+  },
   {
     depuis: '2026-06-01',
     libelle: '1ᵉʳ juin 2026',
@@ -36,6 +70,7 @@ export const BAREMES = [
     /** Alsace-Moselle : une cotisation salariale de plus, donc un net plus bas. */
     conventionnelNetAlsaceMoselle: 3.23,
     source: 'urssaf.fr, lassmat.fr, assistantes-maternelles.net (juin 2026)',
+    liens: [LIENS.ministereSmic, LIENS.urssafSmic, LIENS.pajemploi],
   },
   {
     depuis: '2026-01-01',
@@ -46,6 +81,10 @@ export const BAREMES = [
     // entrée ne sert qu'à dater le minimum garanti.
     conventionnelBrut: 3.64,
     source: 'assistantes-maternelles.net (janvier 2026)',
+    liens: [
+      { libelle: 'Décret n° 2025-1228 du 17 décembre 2025', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053042520' },
+      LIENS.pajemploi,
+    ],
   },
 ];
 
@@ -108,34 +147,50 @@ export function baremeCourant(aujourdhui = new Date()) {
  * SMIC l'est aussi quand l'inflation dépasse 2 %) ne se prévoit pas, et n'est
  * donc pas annoncée.
  *
+ * ⚠️ **Une revalorisation ANTICIPÉE en novembre ou décembre tient lieu de
+ * celle du 1ᵉʳ janvier.** C'est arrivé le 1ᵉʳ novembre 2024 (rien au
+ * 1ᵉʳ janvier 2025) et le 1ᵉʳ décembre 2026, dont le décret dit anticiper la
+ * revalorisation de janvier. Sans cette tolérance, l'avertissement se serait
+ * allumé en janvier 2027 sur des barèmes à jour — et un avertissement qui crie
+ * pour rien apprend à ne plus le lire.
+ *
  * @param {string} iso aujourd'hui, `AAAA-MM-JJ`
  */
+export const ANTICIPATION_DEPUIS = '-11-01';
+
 export function etatBaremes(iso = isoLocal(new Date())) {
   const dernier = BAREMES.reduce((a, b) => (b.depuis > a.depuis ? b : a), BAREMES[0]);
   const annee = +String(iso).slice(0, 4);
   return {
-    perime: dernier.depuis < annee + '-01-01',
+    perime: dernier.depuis < (annee - 1) + ANTICIPATION_DEPUIS,
     libelle: dernier.libelle,
     depuis: dernier.depuis,
   };
 }
 
 /**
- * SMIC horaire brut retenu pour la déduction forfaitaire de l'impôt sur le
- * revenu (art. 80 sexies du CGI), par année de perception.
+ * Historique du SMIC horaire brut, daté — pour la déduction forfaitaire de
+ * l'impôt sur le revenu (art. 80 sexies du CGI).
  *
- * ⚠️ La déduction se calcule sur le SMIC horaire de l'année déclarée, pas sur
- * celui du moment. Une année passée garde donc sa valeur : ne pas modifier une
- * entrée, en ajouter une.
+ * ⚠️ **Le SMIC à retenir est celui EN VIGUEUR AU COURS DE LA PÉRIODE DE GARDE**
+ * (BOFiP BOI-RSA-CHAMP-10-20-10, § 490, remarque 1). Quand il change en cours
+ * d'année, chaque journée se compte au SMIC de sa date. Un SMIC unique par
+ * année était faux : en 2026, il a valu 12,02 €, puis 12,31 €, puis 12,51 €.
  *
- * ⚠️ Ces valeurs sont **indicatives** : l'écran laisse l'utilisatrice corriger
- * le montant retenu, parce que c'est lui qui commande tout le calcul et que la
- * référence exacte peut se discuter selon l'année.
+ * Le plus récent en tête. Ne jamais modifier une entrée passée : en ajouter
+ * une. Chaque entrée porte ses liens (suite 42).
  */
-export const SMIC_FISCAL = {
-  2025: 11.88,
-  2026: 12.31,
-};
+export const SMIC_HORAIRE = [
+  { depuis: '2026-12-01', valeur: 12.51, liens: [
+    { libelle: 'Décret n° 2026-1082 du 25 novembre 2026', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987' }] },
+  { depuis: '2026-06-01', valeur: 12.31, liens: [LIENS.ministereSmic] },
+  { depuis: '2026-01-01', valeur: 12.02, liens: [
+    { libelle: 'Décret n° 2025-1228 du 17 décembre 2025', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053042520' }] },
+  { depuis: '2024-11-01', valeur: 11.88, liens: [
+    { libelle: 'Décret n° 2024-951 du 23 octobre 2024', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000050392683/' }] },
+  { depuis: '2024-01-01', valeur: 11.65, liens: [
+    { libelle: 'Décret n° 2023-1216 du 20 décembre 2023', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000048604676' }] },
+];
 
 /** Part du SMIC horaire déduite par jour et par enfant. */
 export const PART_SMIC_DEDUCTION = 3;
@@ -146,9 +201,29 @@ export const PART_SMIC_DEDUCTION = 3;
  */
 export const PART_SMIC_DEDUCTION_MAJOREE = 4;
 
-/** Le SMIC fiscal d'une année, à défaut le plus récent connu. */
-export function smicFiscal(annee) {
-  if (SMIC_FISCAL[annee] != null) return SMIC_FISCAL[annee];
-  const annees = Object.keys(SMIC_FISCAL).map(Number).sort((a, b) => b - a);
-  return SMIC_FISCAL[annees[0]];
+/**
+ * Durée de garde pour laquelle la déduction est prévue. En dessous, elle se
+ * réduit « à due concurrence » : part × SMIC × heures ÷ 8 (BOFiP, § 480).
+ */
+export const HEURES_DEDUCTION_PLEINE = 8;
+
+/** Le SMIC horaire brut en vigueur à une date `AAAA-MM-JJ`. */
+export function smicAuJour(iso) {
+  const e = SMIC_HORAIRE.find((s) => s.depuis <= iso);
+  return (e || SMIC_HORAIRE[SMIC_HORAIRE.length - 1]).valeur;
+}
+
+/**
+ * Les SMIC successifs d'une année civile : `[{ du, au, valeur }]`, dans
+ * l'ordre. Sert à l'écran, qui doit dire quel SMIC a compté quand.
+ */
+export function smicsDeLAnnee(annee) {
+  const debut = annee + '-01-01', fin = annee + '-12-31';
+  const bornes = [debut, ...SMIC_HORAIRE.map((s) => s.depuis).filter((d) => d > debut && d <= fin)].sort();
+  return bornes.map((du, i) => {
+    const suivant = bornes[i + 1];
+    let au = fin;
+    if (suivant) { const [y, m, j] = suivant.split('-').map(Number); au = isoLocal(new Date(y, m - 1, j - 1)); }
+    return { du, au, valeur: smicAuJour(du) };
+  });
 }

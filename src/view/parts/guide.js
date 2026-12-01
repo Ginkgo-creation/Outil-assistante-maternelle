@@ -17,7 +17,7 @@ import { SECTIONS_GUIDE } from '../../data/guide.js';
 import {
   PART_SMIC_DEDUCTION, PART_SMIC_DEDUCTION_MAJOREE, PLANCHER_ENTRETIEN_JOUR,
   PART_SMIC_MINIMUM, PART_MG_ENTRETIEN, HEURES_JOURNEE_REFERENCE, MAJORATION_TITRE,
-  smicFiscal,
+  smicAuJour,
 } from '../../data/baremes.js';
 import { PLAFOND_JOURS } from '../../logic/conges.js';
 import { fmtEur } from '../../lib/format.js';
@@ -31,7 +31,9 @@ export function guideVals(app, base) {
   const { st, screen } = base;
   const b = app.bareme();
   const annee = new Date().getFullYear();
-  const smicIR = smicFiscal(annee);
+  // Le SMIC du jour : la déduction suit celui de chaque date (BOFiP, § 490).
+  const d = new Date();
+  const smicIR = smicAuJour(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
 
   // Les repères, résolus depuis ce qui sert vraiment aux calculs.
   const REPERES = {

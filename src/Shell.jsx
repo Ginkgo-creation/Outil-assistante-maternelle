@@ -10,6 +10,7 @@ import Paje from './screens/Paje.jsx';
 import Conges from './screens/Conges.jsx';
 import Regularisation from './screens/Regularisation.jsx';
 import Impots from './screens/Impots.jsx';
+import Baremes from './screens/Baremes.jsx';
 import Journee from './screens/Journee.jsx';
 import Planning from './screens/Planning.jsx';
 import Rappels from './screens/Rappels.jsx';
@@ -152,6 +153,7 @@ export default function Shell({ v }) {
             {v.isConges ? <Conges v={v} /> : null}
             {v.isRegul ? <Regularisation v={v} /> : null}
             {v.isImpots ? <Impots v={v} /> : null}
+            {v.isBaremes ? <Baremes v={v} /> : null}
             {v.isJournee ? <Journee v={v} /> : null}
             {v.isPlanning ? <Planning v={v} /> : null}
             {v.isRappels ? <Rappels v={v} /> : null}

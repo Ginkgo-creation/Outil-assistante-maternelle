@@ -22,6 +22,7 @@ import { recapVals } from './parts/recap.js';
 import { congesVals } from './parts/conges.js';
 import { regularisationVals } from './parts/regularisation.js';
 import { impotsVals } from './parts/impots.js';
+import { baremesVals } from './parts/baremes.js';
 import { journeeVals } from './parts/journee.js';
 import { planningVals } from './parts/planning.js';
 import { rappelsVals } from './parts/rappels.js';
@@ -65,6 +66,7 @@ export function buildVals(app) {
     ...congesVals(app, base),
     ...regularisationVals(app, base),
     ...impotsVals(app, base),
+    ...baremesVals(app, base),
     ...journeeVals(app, base),
     ...planningVals(app, base),
     ...rappelsVals(app, base),

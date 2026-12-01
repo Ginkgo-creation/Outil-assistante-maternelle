@@ -36,7 +36,7 @@ const ECRANS = {
   activites: e('observations', { obsTab: 'activites' }),
   transmissions: e('observations', { obsTab: 'journee' }),
   'recap-sommaire': e('recapHome'), 'recap-annuel': e('recap'), pajemploi: e('pajemploi'),
-  conges: e('conges'), impots: e('impots'), journee: e('journee'),
+  conges: e('conges'), impots: e('impots'), baremes: e('baremes'), journee: e('journee'),
   planning: e('planning'), rappels: e('rappels'), reglages: e('reglages'),
 };
 const LARGEURS = [[390, 'référence'], [320, 'petit écran'], [260, 'zoom 150 %'], [195, 'zoom 200 %']];
