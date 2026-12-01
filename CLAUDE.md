@@ -2670,6 +2670,12 @@ laisse l'ancienne version en ligne. Sur toute autre branche, seule la
 vérification tourne : c'est ainsi qu'on essaie une modification sans rien
 publier. En cas d'échec, les captures des suites sont jointes au passage.
 
+**Dependabot** (`.github/dependabot.yml`) propose chaque mois, en une seule
+demande de fusion, les nouvelles versions des actions GitHub. Les suites y
+tournent comme sur toute branche ; rien n'est publié avant la fusion. ⚠️ Les
+paquets npm n'y sont **pas** : React reste en 18 (§8), et Vite ou Playwright
+se montent exprès, écrans à l'appui.
+
 ⚠️ **Le fuseau est fixé à Paris** parce que les dates de l'application sont
 locales (§5.2 undecies, §5.12) : en UTC, plusieurs suites mesureraient autre
 chose. Et **une suite qui affiche un écran doit fixer le thème** quand son

@@ -1,0 +1,27 @@
+# Dependabot : GitHub propose lui-même les nouvelles versions des actions
+# utilisées par la vérification, la publication et le rappel des barèmes.
+#
+# Pourquoi : il a fallu les monter à la main en novembre 2026, alertés par un
+# avertissement sur Node 20. Chaque proposition arrive en demande de fusion,
+# sur sa propre branche : les 43 suites y tournent (pages.yml vérifie toute
+# branche), et rien n'est publié tant qu'on ne l'a pas fusionnée.
+#
+# ⚠️ Les ACTIONS seulement, pas les paquets npm. React reste volontairement en
+# version 18 (CLAUDE.md §8), et une montée de Vite ou de Playwright se fait
+# exprès, en regardant les écrans — pas au fil des propositions.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Europe/Paris
+    # Une seule demande par mois, toutes les actions ensemble : elles se
+    # vérifient d'un seul passage des suites.
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: 'Actions GitHub'
+    labels: ['dépendances']

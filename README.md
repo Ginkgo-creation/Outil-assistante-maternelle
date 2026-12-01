@@ -132,6 +132,9 @@ comprendre. Comptez une vingtaine de minutes entre l'envoi et la mise en ligne.
 **Pour essayer une modification sans la publier**, l'envoyer sur une autre
 branche : seules les vérifications y tournent.
 
+Chaque mois, **Dependabot** propose en une demande de fusion les nouvelles
+versions des actions GitHub ; les suites y tournent avant qu'on la fusionne.
+
 Les chemins produits sont relatifs (`base: './'`), donc `dist/` peut être servi
 depuis la racine d'un domaine comme depuis un sous-dossier — c'est le cas sur
 GitHub Pages. En revanche il doit être **servi par un serveur web** : le simple
