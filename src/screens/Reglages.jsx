@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { css } from '../lib/css.js';
 import { clic } from '../lib/a11y.js';
 import Dessin from './Dessin.jsx';
+import SectionRepliable from './Section.jsx';
 
 /**
  * Écran Réglages — tarifs par défaut, options absences / fériés, sauvegarde et
@@ -45,11 +46,9 @@ export default function Reglages({ v }) {
       <div
         style={{ margin: "16px 22px 0", background: "#fff", borderRadius: "20px", padding: "16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
-        <div
-          style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: "10px" }}
-        >
-          Texte de l'autorisation photo
-        </div>
+        <SectionRepliable s={v.rSecs.autorisation} />
+        {v.rSecs.autorisation.ouvert ? (
+          <>
         <textarea
           rows="9"
           value={v.rConsentement}
@@ -73,6 +72,8 @@ export default function Reglages({ v }) {
             </div>
           </>
         ) : null}
+          </>
+        ) : null}
       </div>
       {/* la forme de l'application — téléphone ou ordinateur (§5.15).
           ⚠️ Posé HAUT dans l'écran, et c'est mesuré : les Réglages font
@@ -80,11 +81,9 @@ export default function Reglages({ v }) {
           tombait à 4 120 px — au cinquième écran. Il y était, mais on ne le
           trouvait pas. Un réglage qui change ce qu'on a sous les yeux doit
           être visible sans chercher. */}
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
-      >
-        Affichage
-      </div>
+      <div style={{ margin: "26px 22px 0" }}><SectionRepliable s={v.rSecs.affichage} /></div>
+      {v.rSecs.affichage.ouvert ? (
+        <>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 16px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "8px" }}
       >
@@ -105,6 +104,11 @@ export default function Reglages({ v }) {
           {v.affNote}
         </div>
       </div>
+        </>
+      ) : null}
+      <div style={{ margin: "22px 22px 0" }}><SectionRepliable s={v.rSecs.remuneration} /></div>
+      {v.rSecs.remuneration.ouvert ? (
+        <>
       <div
         style={{ margin: "16px 22px 0", background: "#FCF1D8", borderRadius: "16px", padding: "13px 15px", display: "flex", gap: "10px", alignItems: "flex-start" }}
       >
@@ -124,11 +128,6 @@ export default function Reglages({ v }) {
           <path d="M12 8h.01" />
         </svg>
         <div style={{ fontSize: "12px", color: "#806515", fontWeight: "700", lineHeight: "1.45" }}>Ces valeurs s'appliquent à tous les enfants (sauf taux personnalisé). Vérifiez les minimums sur pajemploi.urssaf.fr.</div>
-      </div>
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
-      >
-        Rémunération
       </div>
       <div style={{ margin: "12px 22px 0", display: "flex", flexDirection: "column", gap: "9px" }}>
         <div
@@ -253,11 +252,11 @@ export default function Reglages({ v }) {
           />
         </div>
       </div>
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "22px 22px 0" }}
-      >
-        Indemnités
-      </div>
+        </>
+      ) : null}
+      <div style={{ margin: "22px 22px 0" }}><SectionRepliable s={v.rSecs.indemnites} /></div>
+      {v.rSecs.indemnites.ouvert ? (
+        <>
       <div style={{ margin: "12px 22px 0", display: "flex", flexDirection: "column", gap: "9px" }}>
         <div
           style={{ display: "flex", alignItems: "center", gap: "13px", background: "#fff", borderRadius: "16px", padding: "12px 15px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
@@ -395,11 +394,11 @@ export default function Reglages({ v }) {
           />
         </div>
       </div>
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
-      >
-        Absences & jours fériés
-      </div>
+        </>
+      ) : null}
+      <div style={{ margin: "26px 22px 0" }}><SectionRepliable s={v.rSecs.absences} /></div>
+      {v.rSecs.absences.ouvert ? (
+        <>
       <div
         style={{ margin: "10px 22px 0", background: "#FCF1D8", borderRadius: "14px", padding: "12px 14px", display: "flex", gap: "9px", alignItems: "flex-start" }}
       >
@@ -486,12 +485,12 @@ export default function Reglages({ v }) {
           </div>
         </div>
       </div>
+        </>
+      ) : null}
       {/* identité professionnelle : le contrat de travail l'exige */}
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
-      >
-        Mon identité professionnelle
-      </div>
+      <div style={{ margin: "26px 22px 0" }}><SectionRepliable s={v.rSecs.identite} /></div>
+      {v.rSecs.identite.ouvert ? (
+        <>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 17px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "11px" }}
       >
@@ -661,12 +660,12 @@ export default function Reglages({ v }) {
           />
         </div>
       </div>
+        </>
+      ) : null}
 
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
-      >
-        Sauvegarde de mes données
-      </div>
+      <div style={{ margin: "26px 22px 0" }}><SectionRepliable s={v.rSecs.sauvegarde} /></div>
+      {v.rSecs.sauvegarde.ouvert ? (
+        <>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
@@ -774,11 +773,11 @@ export default function Reglages({ v }) {
           {v.reglagesNomSauvegarde}
         </div>
       </div>
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
-      >
-        Code d'accès
-      </div>
+        </>
+      ) : null}
+      <div style={{ margin: "26px 22px 0" }}><SectionRepliable s={v.rSecs.code} /></div>
+      {v.rSecs.code.ouvert ? (
+        <>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
@@ -852,11 +851,11 @@ export default function Reglages({ v }) {
           </div>
         ) : null}
       </div>
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
-      >
-        Repartir de zéro
-      </div>
+        </>
+      ) : null}
+      <div style={{ margin: "26px 22px 0" }}><SectionRepliable s={v.rSecs.zero} /></div>
+      {v.rSecs.zero.ouvert ? (
+        <>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "16px 16px 18px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)" }}
       >
@@ -888,12 +887,12 @@ export default function Reglages({ v }) {
           </span>
         </div>
       </div>
+        </>
+      ) : null}
       {/* le thème de saison */}
-      <div
-        style={{ fontFamily: "'Quicksand',sans-serif", fontSize: "13px", fontWeight: "700", color: "#6B6580", textTransform: "uppercase", letterSpacing: ".04em", margin: "26px 22px 0" }}
-      >
-        Thème de saison
-      </div>
+      <div style={{ margin: "26px 22px 0" }}><SectionRepliable s={v.rSecs.theme} /></div>
+      {v.rSecs.theme.ouvert ? (
+        <>
       <div
         style={{ margin: "10px 22px 0", background: "#fff", borderRadius: "18px", padding: "15px 16px 16px", boxShadow: "0 3px 10px -6px rgba(60,50,90,.2)", display: "flex", flexDirection: "column", gap: "8px" }}
       >
@@ -918,6 +917,8 @@ export default function Reglages({ v }) {
           {v.themeAideVacances}
         </div>
       </div>
+        </>
+      ) : null}
       {/* le guide, discret, tout en bas : on ne le cherche pas, on le trouve */}
       <div
         {...clic(v.navGuide)}

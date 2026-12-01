@@ -13,6 +13,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { RACINE, SRC } from './env.mjs';
 
+/**
+ * Toutes les sections des Réglages dépliées (§5.6 sexies).
+ *
+ * ⚠️ Une suite qui lit le CONTENU des Réglages doit les ouvrir : repliées,
+ * elles ne laissent voir que leurs en-têtes, et un contrôle de contraste ou
+ * d'accessibilité passerait en ne mesurant plus rien.
+ */
+const { SECTIONS_REGLAGES } = await import(SRC + '/logic/sections.js');
+export const REGLAGES_OUVERTS = Object.fromEntries(SECTIONS_REGLAGES.map((x) => [x.cle, true]));
+
 /** Les domaines greffés sur le prototype d'App, dans l'ordre d'`App.jsx`. */
 export const MIXINS = [
   'storage', 'numeric', 'dates', 'enfants', 'horaires', 'paie', 'saisie', 'feries', 'impayes', 'annuler', 'verrou', 'defilement', 'affichage',

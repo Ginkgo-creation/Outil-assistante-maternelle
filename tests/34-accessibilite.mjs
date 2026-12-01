@@ -19,6 +19,7 @@
 // convention plutôt qu'une réussite.
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -59,7 +60,8 @@ const ECRANS = {
   'vue-journee': e('journee'),
   planning: e('planning'),
   rappels: e('rappels'),
-  reglages: e('reglages'),
+  reglages: e('reglages', { reglagesSections: REGLAGES_OUVERTS }),
+  reglagesReplie: e('reglages'),
   guide: e('guide', { guideSections: Object.fromEntries(SECTIONS_GUIDE.map((x) => [x.cle, true])) }),
   'premier-lancement': { ...S(), onboarded: false },
 };
@@ -265,7 +267,7 @@ console.log('\n--- 4. Des cibles répétées portent des noms distincts');
 }
 {
   // Une bascule n'est pas un bouton : elle dit aussi dans quel état elle est.
-  const { ctx, page } = await ouvre(e('reglages'));
+  const { ctx, page } = await ouvre(e('reglages', { reglagesSections: REGLAGES_OUVERTS }));
   const bascule = await page.evaluate(() => {
     const el = document.querySelector('[role="switch"]');
     return el ? { nom: el.getAttribute('aria-label'), etat: el.getAttribute('aria-checked') } : null;

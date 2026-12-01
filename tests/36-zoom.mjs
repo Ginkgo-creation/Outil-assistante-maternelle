@@ -21,6 +21,7 @@
 //     champ d'heures. La ligne passe maintenant à la ligne.
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -37,7 +38,7 @@ const ECRANS = {
   transmissions: e('observations', { obsTab: 'journee' }),
   'recap-sommaire': e('recapHome'), 'recap-annuel': e('recap'), pajemploi: e('pajemploi'),
   conges: e('conges'), impots: e('impots'), baremes: e('baremes'), journee: e('journee'),
-  planning: e('planning'), rappels: e('rappels'), reglages: e('reglages'),
+  planning: e('planning'), rappels: e('rappels'), reglages: e('reglages', { reglagesSections: REGLAGES_OUVERTS }),
 };
 const LARGEURS = [[390, 'référence'], [320, 'petit écran'], [260, 'zoom 150 %'], [195, 'zoom 200 %']];
 

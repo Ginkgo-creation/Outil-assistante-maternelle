@@ -21,6 +21,7 @@
 // touche.
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -51,7 +52,8 @@ const ECRANS = {
   'journee': ecran('journee'),
   'planning': ecran('planning'),
   'rappels': ecran('rappels'),
-  'reglages': ecran('reglages'),
+  'reglages': ecran('reglages', { reglagesSections: REGLAGES_OUVERTS }),
+  'reglages-replie': ecran('reglages'),
   // Le guide, toutes ses sections dépliées : c'est l'écran le plus dense en
   // texte de l'application.
   'guide': ecran('guide', { guideSections: Object.fromEntries(SECTIONS_GUIDE.map((x) => [x.cle, true])) }),
@@ -71,7 +73,7 @@ const ECRANS = {
   ])),
   // Les Réglages portent la liste des thèmes, donc beaucoup de petit texte sur
   // des pastilles teintées.
-  'reglages-themes': ecran('reglages', { theme: 'halloween' }),
+  'reglages-themes': ecran('reglages', { theme: 'halloween', reglagesSections: REGLAGES_OUVERTS }),
 };
 
 let ko = 0;

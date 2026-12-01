@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { URL_APP, SRC, preparerTelechargements } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const DL = process.argv[2] || preparerTelechargements();
@@ -235,7 +236,7 @@ let archive = null;
 console.log('\n--- 5. Restauration');
 {
   // appareil « neuf » : aucune donnée, aucune photo
-  const { page, errs, ctx } = await ouvreSansSeed(base({ screen: 'reglages', activites: {} }));
+  const { page, errs, ctx } = await ouvreSansSeed(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS, activites: {} }));
   ok('appareil de départ sans photo', (await photosEnBase(page)).length === 0);
   page.on('dialog', (d) => d.accept());
   await page.setInputFiles('input[type="file"][accept*="zip"]', archive);
@@ -256,7 +257,7 @@ console.log('\n--- 6. Ancienne sauvegarde .json');
   const ancien = { onboarded: true, isDemo: false, screen: 'reglages', amNom: 'Nadia', enfants: [], saisie: {}, paye: {}, reglages: { taux: 4.2, major: 25, entretien: 3.5, midi: 4.5, gouter: 1.5, km: 0.32 } };
   const f = path.join(DL, 'ancienne-sauvegarde.json');
   fs.writeFileSync(f, JSON.stringify(ancien));
-  const { page, errs, ctx } = await ouvreSansSeed(base({ screen: 'reglages' }));
+  const { page, errs, ctx } = await ouvreSansSeed(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }));
   page.on('dialog', (d) => d.accept());
   await page.setInputFiles('input[type="file"][accept*="zip"]', f);
   await page.waitForTimeout(2000);

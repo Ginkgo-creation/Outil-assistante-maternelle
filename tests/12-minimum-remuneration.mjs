@@ -6,6 +6,7 @@
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -171,6 +172,7 @@ async function ouvre(state) {
   const s = JSON.parse(JSON.stringify(initialState));
   s.onboarded = true;
   s.screen = 'reglages';
+  s.reglagesSections = REGLAGES_OUVERTS;
   s.reglages.taux = 2.0;
   const { ctx, page, errs } = await ouvre(s);
   const t = await page.evaluate(() => document.body.innerText);

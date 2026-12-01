@@ -17,6 +17,7 @@
 //      construire la sauvegarde.
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -82,7 +83,7 @@ async function ouvre(mode, etat) {
 
 const reglages = (extra = {}) => ({
   ...JSON.parse(JSON.stringify(initialState)),
-  onboarded: true, isDemo: false, screen: 'reglages', derniereSauvegarde: null, ...extra,
+  onboarded: true, isDemo: false, screen: 'reglages', reglagesSections: REGLAGES_OUVERTS, derniereSauvegarde: null, ...extra,
 });
 const releve = (p) => p.evaluate(() => window.__partage);
 const enregistre = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('am_outil_v3')));

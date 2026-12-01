@@ -17,6 +17,7 @@
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 
 const { initialState } = await import(SRC + '/data/seed.js');
 const bar = await import(SRC + '/data/baremes.js');
@@ -100,7 +101,7 @@ async function reglages(jour) {
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
   await page.goto(URL_APP, { waitUntil: 'load' });
-  const etat = { ...JSON.parse(JSON.stringify(initialState)), onboarded: true, isDemo: false, screen: 'reglages' };
+  const etat = { ...JSON.parse(JSON.stringify(initialState)), onboarded: true, isDemo: false, screen: 'reglages', reglagesSections: REGLAGES_OUVERTS };
   await page.evaluate((d) => localStorage.setItem('am_outil_v3', d), JSON.stringify(etat));
   await page.reload({ waitUntil: 'load' });
   await page.waitForFunction(() => /Réglages/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});

@@ -19,6 +19,7 @@
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -203,7 +204,7 @@ const base = (extra = {}) => ({
 {
   // Le réglage, dans les Réglages : la mention y est aussi, et l'oubli est
   // annoncé AVANT de choisir un code.
-  const { ctx, page } = await ouvre(base({ screen: 'reglages' }));
+  const { ctx, page } = await ouvre(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }));
   const t = await txt(page);
   ok('le réglage existe', /Code d'accès/i.test(t));
   ok('il dit qu’aucun code n’est demandé', /Aucun code n’est demandé/.test(t));

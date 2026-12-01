@@ -32,6 +32,38 @@ export const SECTIONS_FICHE = [
 
 const PAR_DEFAUT = SECTIONS_FICHE.reduce((o, s) => { o[s.cle] = !!s.parDefaut; return o; }, {});
 
+/**
+ * Sections repliables des Réglages — même motif que la fiche (§5.2 decies).
+ *
+ * L'écran faisait 5 684 px de défilement : le thème de saison commençait à
+ * 4 626 px, au sixième écran. Chaque bloc se replie désormais derrière un
+ * résumé d'une ligne.
+ *
+ * ⚠️ **« Sauvegarde de mes données » est ouverte au départ** : c'est la seule
+ * protection des données (§5.2 bis), le geste ne doit pas demander de chercher.
+ *
+ * ⚠️ **Un rappel qui mène ici ouvre SA section** (`ancre` = `reglages-<clé>`) :
+ * sans cela, « Agrément bientôt échu » tomberait sur un bloc replié. Même
+ * mécanisme que la fiche et « Suivi du paiement ».
+ *
+ * L'état est enregistré (`state.reglagesSections`) : l'écran reste arrangé.
+ * Les clés sont enregistrées — ne pas les renommer, ajouter en fin de liste.
+ */
+export const SECTIONS_REGLAGES = [
+  { cle: 'autorisation', titre: "Texte de l'autorisation photo" },
+  { cle: 'affichage',    titre: 'Affichage' },
+  { cle: 'remuneration', titre: 'Rémunération' },
+  { cle: 'indemnites',   titre: 'Indemnités' },
+  { cle: 'absences',     titre: 'Absences & jours fériés' },
+  { cle: 'identite',     titre: 'Mon identité professionnelle' },
+  { cle: 'sauvegarde',   titre: 'Sauvegarde de mes données', parDefaut: true },
+  { cle: 'code',         titre: "Code d'accès" },
+  { cle: 'zero',         titre: 'Repartir de zéro' },
+  { cle: 'theme',        titre: 'Thème de saison' },
+];
+
+const PAR_DEFAUT_REGLAGES = SECTIONS_REGLAGES.reduce((o, s) => { o[s.cle] = !!s.parDefaut; return o; }, {});
+
 export default {
   /**
    * Une section est-elle dépliée ? Un choix de l'utilisatrice prime ; sinon on
@@ -65,5 +97,20 @@ export default {
     // rien à montrer, on ne bouge pas.
     this.setState({ ficheSections: s, ancre: null },
       () => { if (s[cle]) this.montrerSection(cle); });
+  },
+
+  /** Une section des Réglages est-elle dépliée ? */
+  reglageOuvert(cle) {
+    if (this.state.ancre === 'reglages-' + cle) return true;
+    const s = this.state.reglagesSections || {};
+    if (Object.prototype.hasOwnProperty.call(s, cle)) return !!s[cle];
+    return !!PAR_DEFAUT_REGLAGES[cle];
+  },
+
+  basculerReglage(cle) {
+    const s = { ...(this.state.reglagesSections || {}) };
+    s[cle] = !this.reglageOuvert(cle);
+    this.setState({ reglagesSections: s, ancre: null },
+      () => { if (s[cle]) this.montrerSection('reglages-' + cle); });
   },
 };

@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { URL_APP, SRC, RACINE } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -345,7 +346,7 @@ const etat = (extra) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarde
 
 {
   // Le sélecteur des Réglages.
-  const { ctx, page } = await ouvre(etat({ screen: 'reglages' }));
+  const { ctx, page } = await ouvre(etat({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }));
   const t = await txt(page);
   ok('les Réglages proposent le thème de saison', /Thème de saison/i.test(t));
   ok('l’automatique est proposé et dit ce qu’il applique',

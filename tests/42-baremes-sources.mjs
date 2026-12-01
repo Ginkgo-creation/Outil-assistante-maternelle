@@ -14,7 +14,7 @@
 //      rappel, et on revient d'où l'on vient.
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
-import { creerApp, verifierMixins } from './lib/app.mjs';
+import { creerApp, verifierMixins, REGLAGES_OUVERTS } from './lib/app.mjs';
 
 const { initialState } = await import(SRC + '/data/seed.js');
 const bar = await import(SRC + '/data/baremes.js');
@@ -77,7 +77,8 @@ async function ouvre(etat) {
   await page.waitForTimeout(2600);
   return { ctx, page, errs, dehors };
 }
-const base = (x) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarded: true, ...x });
+// Toutes les sections des Réglages ouvertes : on y suit le lien vers les barèmes.
+const base = (x) => ({ ...JSON.parse(JSON.stringify(initialState)), onboarded: true, reglagesSections: REGLAGES_OUVERTS, ...x });
 const txt = (p) => p.evaluate(() => document.body.innerText);
 const cliquer = (page, texte) => page.evaluate((t) => {
   const el = [...document.querySelectorAll('[role="button"], a')].find((x) => (x.getAttribute('aria-label') || x.innerText || '').trim() === t);

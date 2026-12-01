@@ -24,6 +24,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { URL_APP, CAPTURES, preparerCaptures, URL_ORIGINE, SRC } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 const NEW = URL_APP;
 const ORIG = URL_ORIGINE;
@@ -52,8 +53,8 @@ const CAS = {
   'recap-annuel': withScreen('recap'),
   'pajemploi': withScreen('pajemploi'),
   'conges': withScreen('conges'),
-  'reglages': withScreen('reglages'),
-  'reglages-options': withScreen('reglages', { optionsJours: { deduireAbsences: true, majoFerieTrav: 25 } }),
+  'reglages': withScreen('reglages', { reglagesSections: REGLAGES_OUVERTS }),
+  'reglages-options': withScreen('reglages', { reglagesSections: REGLAGES_OUVERTS, optionsJours: { deduireAbsences: true, majoFerieTrav: 25 } }),
   'premier-lancement': { ...S(), onboarded: false },
   'base-vide-enfants': { ...S(), onboarded: true, isDemo: false, enfants: [], saisie: {}, paye: {}, observations: {}, selChild: null, screen: 'enfants' },
   'base-vide-saisie': { ...S(), onboarded: true, isDemo: false, enfants: [], saisie: {}, paye: {}, observations: {}, selChild: null, screen: 'saisie' },

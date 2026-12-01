@@ -130,7 +130,7 @@ export default {
     if (this.stockageEnPanne()) {
       out.push(this._rappel('stockage', 'depasse',
         'Cet appareil refuse d’enregistrer vos données',
-        'Téléchargez une sauvegarde tout de suite.', 'reglages', null));
+        'Téléchargez une sauvegarde tout de suite.', 'reglages', null, { ancre: 'reglages-sauvegarde' }));
     }
 
     // 2. l'agrément : sans lui, plus d'activité.
@@ -140,7 +140,7 @@ export default {
       out.push(this._rappel('agrement', nAg,
         jAg < 0 ? 'Votre agrément est arrivé à échéance' : 'Renouvellement de l’agrément',
         'Valable jusqu’au ' + ag.validiteFin + '. Le renouvellement se demande plusieurs'
-        + ' mois à l’avance auprès du service de PMI.', 'reglages', jAg));
+        + ' mois à l’avance auprès du service de PMI.', 'reglages', jAg, { ancre: 'reglages-identite' }));
     }
 
     // 3. l'assurance responsabilité civile professionnelle.
@@ -150,7 +150,7 @@ export default {
       out.push(this._rappel('assurance', nAs,
         jAs < 0 ? 'Votre assurance professionnelle a expiré' : 'Assurance professionnelle à renouveler',
         'Valable jusqu’au ' + asr.validiteFin
-        + (asr.compagnie ? ' — ' + asr.compagnie : '') + '.', 'reglages', jAs));
+        + (asr.compagnie ? ' — ' + asr.compagnie : '') + '.', 'reglages', jAs, { ancre: 'reglages-identite' }));
     }
 
     // 4. la capacité d'agrément, aujourd'hui.
@@ -229,7 +229,7 @@ export default {
     if (this.rappelerSauvegarde()) {
       out.push(this._rappel('sauvegarde', 'bientot',
         'Télécharger une sauvegarde',
-        this.libelleDerniereSauvegarde(), 'reglages', null));
+        this.libelleDerniereSauvegarde(), 'reglages', null, { ancre: 'reglages-sauvegarde' }));
     }
 
     // 9. les tarifs sous les minimums : de l'information, pas une urgence.
@@ -238,14 +238,14 @@ export default {
       out.push(this._rappel('entretien', 'bientot',
         'Indemnité d’entretien sous le minimum',
         sousEntretien.map((e) => e.prenom).join(', ') + '. À revoir avec les parents.',
-        'reglages', null));
+        'reglages', null, { ancre: 'reglages-indemnites' }));
     }
     const sousTaux = this.enfantsTauxSousMini();
     if (sousTaux.length) {
       out.push(this._rappel('taux', 'bientot',
         'Taux horaire sous le minimum',
         sousTaux.map((e) => e.prenom).join(', ') + '. À revoir avec les parents.',
-        'reglages', null));
+        'reglages', null, { ancre: 'reglages-remuneration' }));
     }
     // Les deux rappels ci-dessus se fient aux barèmes : s'ils ont manqué une
     // revalorisation, leur silence ne prouve rien, et il faut le dire.

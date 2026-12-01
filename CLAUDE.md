@@ -1727,6 +1727,37 @@ cadrer. Et **seulement à l’ouverture** — replier ne montre rien.
   `data-section`, qui permet de le retrouver dans le DOM.
 - **Le glissement respecte `prefers-reduced-motion`** : doux par défaut,
   instantané pour qui a demandé moins de mouvement.
+### 5.6 sexies Les Réglages en sections repliables — `src/logic/sections.js`
+
+L'écran faisait **5 684 px** de défilement : le thème de saison commençait à
+4 626 px, au sixième écran. C'était le mal de la fiche enfant avant §5.2 decies,
+et il a reçu le même remède. Dix sections se replient derrière un résumé d'une
+ligne : **1 608 px** par défaut, soit 72 % de moins. La suite 43 garde ce budget
+sous deux hauteurs de téléphone.
+
+- **Seule « Sauvegarde de mes données » est ouverte au départ.** C'est la seule
+  protection des données (§5.2 bis) : le geste ne doit pas demander de chercher.
+  La carte du prénom, en tête, n'est pas repliable — elle tient en quelques lignes.
+- ⚠️ **Un rappel qui mène ici ouvre SA section** : il porte une ancre
+  `reglages-<clé>` (agrément et assurance → identité, entretien → indemnités,
+  taux → rémunération, sauvegarde et stockage → sauvegarde), `reglageOuvert`
+  la respecte, et la section vient sous les yeux une fois l'écran rendu
+  (`montrerSection`, §5.6 quinquies). Sans cela, « Agrément bientôt échu »
+  tombait sur un bloc replié. Refermer la section oublie l'ancre.
+- ⚠️ **Replier ne fait pas taire un avertissement.** Le résumé porte « ⚠ sous le
+  minimum » ou « ⚠ barèmes à revoir », en encre d'alerte `#8C2F1C` (§5.8). Un
+  bloc replié qui cacherait une alerte serait pire que l'ancien écran trop long.
+- **L'état est enregistré** (`state.reglagesSections`, ajouté par migration) :
+  l'écran reste arrangé comme on l'a laissé. Les clés de `SECTIONS_REGLAGES`
+  sont enregistrées — ne pas les renommer, ajouter en fin de liste.
+- Les résumés vivent dans `view/parts/reglagesSections.js`, les en-têtes
+  réutilisent `SectionRepliable` (§5.6 quater) avec la géométrie commune.
+- ⚠️ **Les suites qui lisent le CONTENU des Réglages ouvrent tout**
+  (`REGLAGES_OUVERTS`, `tests/lib/app.mjs`). Sans cela, un contrôle de
+  contraste ou d'accessibilité passerait en ne mesurant plus que des en-têtes.
+  Les suites 24 et 34 mesurent EN PLUS l'écran replié, tel qu'on le voit. La
+  suite 9 trouve ainsi le même texte qu'avant, sections ouvertes.
+
 ### 5.7 Exports Office
 
 `src/lib/zip.js` et `src/lib/ooxml.js` fabriquent les `.xlsx` / `.docx` à la
@@ -2459,10 +2490,9 @@ passaient. À 608 px il est sur le premier écran, dans les deux formes, et un
 contrôle de la suite 39 garde ce placement. **Un réglage qu'on ne trouve pas
 n'existe pas.**
 
-À noter au passage, pour qui reprendra cet écran : 5 674 px, c'est le mal dont
-souffrait la fiche enfant avant §5.2 decies (4 339 px, ramenés à 2 493 px par
-des sections repliables). Les Réglages mériteraient le même traitement ; ce
-n'était pas le sujet ici.
+Les Réglages ont depuis reçu leurs sections repliables (§5.6 sexies) : le bloc
+« Affichage » est désormais un en-tête replié, sur le premier écran, avec un
+résumé qui dit la forme en cours.
 
 #### La détection
 
@@ -2593,6 +2623,7 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 | Ajouter ou corriger un jour férié | `src/data/feries.js` — lire §5.14 : le calendrier informe, il ne marque jamais |
 | Toucher au pré-remplissage de la semaine | `prefillSemaine` dans `src/logic/saisie.js` — lire §5.13 : rien sans horaires saisis, rien d'écrasé |
 | Plier/déplier une section de la fiche, changer les résumés | `src/logic/sections.js` (liste et défauts) puis `sectionsFiche` dans `src/view/parts/fiche.js` |
+| Ajouter un bloc aux Réglages, changer un résumé | `SECTIONS_REGLAGES` dans `src/logic/sections.js`, résumé dans `src/view/parts/reglagesSections.js` — lire §5.6 sexies : un rappel qui y mène ouvre sa section |
 | Ajouter un écran | un fichier dans `src/screens/`, un `parts/`, un booléen `isXxx` dans `view/parts/nav.js`, et l'aiguillage dans `Shell.jsx` ; s'il doit allumer un onglet, l'ajouter à `onglets()` |
 | Changer le seuil téléphone / ordinateur | `src/data/affichage.js` — lire §5.15 : la largeur seule ne suffit pas |
 | Toucher au cadre ou à la barre latérale | `src/Shell.jsx`, `src/screens/SideNav.jsx` — lire §5.15 : la forme téléphone ne doit pas bouger d'un pixel |
@@ -2624,7 +2655,7 @@ sur un autre appareil, elle apporte la forme choisie avec elle. Sur
 npm test
 ```
 
-Quarante-deux suites, **2 210 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
+Quarante-trois suites, **2 240 contrôles**, environ vingt-quatre minutes. Le détail de ce que couvre
 chacune est dans [`tests/README.md`](tests/README.md) — à lire avant d'en
 écrire une nouvelle, il recense aussi les pièges déjà rencontrés.
 

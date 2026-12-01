@@ -121,6 +121,8 @@ export const initialState = {
   // (voir logic/rappels.js).
   echeances: [],
   guideSections: {},
+  // Sections repliables des Réglages (logic/sections.js) : enregistrées.
+  reglagesSections: {},
   theme: 'auto',
   // Forme de l'application : 'auto' (suit la fenêtre), 'telephone' ou 'pc'.
   affichage: 'auto',

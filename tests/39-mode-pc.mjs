@@ -24,6 +24,7 @@
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -221,7 +222,7 @@ console.log('\n--- 5. Le texte de chaque écran est identique d’une forme à l
 // ---------- 6. le réglage se choisit, s’enregistre et ne touche à rien ----------
 console.log('\n--- 6. Le réglage des Réglages');
 {
-  const { ctx, page, errs } = await ouvre(base({ screen: 'reglages' }), TELEPHONE);
+  const { ctx, page, errs } = await ouvre(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }), TELEPHONE);
   const avant = await donnees(page);
   // ⚠️ On vise le DÉTAIL de la ligne, pas son nom : l'emoji de la pastille
   // ouvre le texte de la cible, et « Téléphone » est aussi un libellé de champ
@@ -262,7 +263,7 @@ console.log('\n--- 6 bis. Le réglage se trouve sans chercher');
 // défilement. Il y était, et on ne le trouvait pas. Il est remonté juste après
 // la carte d'identité ; ce contrôle garde ce placement.
 for (const [nom, opts] of [['téléphone', TELEPHONE], ['ordinateur', BUREAU]]) {
-  const { ctx, page } = await ouvre(base({ screen: 'reglages' }), opts);
+  const { ctx, page } = await ouvre(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }), opts);
   const r = await placeDuReglage(page);
   ok('forme ' + nom + ' : le bloc existe', r !== null);
   if (r) {
@@ -279,7 +280,7 @@ console.log('\n--- 6 ter. Depuis un ordinateur, revenir à la forme téléphone'
   // l'autre forme. La partie 6 le fait depuis une fenêtre de 390 px ; ici la
   // barre latérale est présente au moment du clic, et la barre du bas doit
   // apparaître à sa place sans rechargement.
-  const { ctx, page, errs } = await ouvre(base({ screen: 'reglages' }), BUREAU);
+  const { ctx, page, errs } = await ouvre(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }), BUREAU);
   ok('on part bien de la forme ordinateur', (await forme(page)).pc);
   const choisir = async (detail) => {
     await page.evaluate((d) => {
@@ -422,7 +423,7 @@ console.log('\n--- 10. Tirer le bord de la fenêtre');
   page.on('pageerror', (e) => errs.push(e.message));
   await page.goto(URL, { waitUntil: 'load' });
   await page.evaluate((d) => localStorage.setItem('am_outil_v3', d),
-    JSON.stringify(base({ screen: 'reglages' })));
+    JSON.stringify(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS })));
   await page.reload({ waitUntil: 'load' });
   await page.waitForFunction(() => !document.querySelector('.am-splash'), null, { timeout: 15000 });
   await page.waitForTimeout(250);

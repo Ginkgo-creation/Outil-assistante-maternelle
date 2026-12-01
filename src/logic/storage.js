@@ -83,6 +83,7 @@ export default {
         // Échéances libres : ajoutées après coup.
         if (!Array.isArray(data.echeances)) data.echeances = [];
         if (!data.guideSections || typeof data.guideSections !== 'object') data.guideSections = {};
+        if (!data.reglagesSections || typeof data.reglagesSections !== 'object') data.reglagesSections = {};
         if (typeof data.theme !== 'string' || !data.theme) data.theme = 'auto';
         // Forme de l'application (§5.15) : absente des données antérieures.
         if (typeof data.affichage !== 'string' || !data.affichage) data.affichage = 'auto';

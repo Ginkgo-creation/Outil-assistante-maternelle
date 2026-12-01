@@ -1,6 +1,7 @@
 // Autorisation photo : texte, signatures électroniques, exemplaire papier.
 import { chromium } from 'playwright';
 import { URL_APP, CAPTURES, preparerCaptures, SRC } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 const SHOTS = preparerCaptures();
 
@@ -189,7 +190,7 @@ console.log('\n--- 5. Conservation');
 // ---------- 6. le modèle est modifiable dans les Réglages ----------
 console.log('\n--- 6. Modèle modifiable');
 {
-  const { page, ctx } = await ouvre(base({ screen: 'reglages' }));
+  const { page, ctx } = await ouvre(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }));
   ok('le modèle apparaît dans les Réglages', /Texte de l'autorisation photo/i.test(await txt(page)));
   const zone = page.locator('textarea').first();
   ok('il contient le texte proposé', /Lu et approuvé/.test(await zone.inputValue()));

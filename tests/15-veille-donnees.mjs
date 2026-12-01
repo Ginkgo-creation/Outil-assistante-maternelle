@@ -5,6 +5,7 @@
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -199,6 +200,7 @@ console.log('\n--- 6. Télécharger une sauvegarde note la date');
   const s = JSON.parse(JSON.stringify(initialState));
   s.onboarded = true;
   s.screen = 'reglages';
+  s.reglagesSections = REGLAGES_OUVERTS;
   s.isDemo = false;
   s.derniereSauvegarde = null;
   const { ctx, page } = await ouvre(s);

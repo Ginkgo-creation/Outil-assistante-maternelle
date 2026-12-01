@@ -6,6 +6,7 @@
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -184,14 +185,15 @@ const browser = await chromium.launch();
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   await page.goto(URL, { waitUntil: 'load' });
   // Sauvegarde d'une version antérieure : ni `entretienHoraire`, ni le nouveau défaut.
-  await page.evaluate(() => {
+  // Les sections des Réglages sont ouvertes (§5.6 sexies) : la suite lit leur contenu.
+  await page.evaluate((ouverts) => {
     localStorage.setItem('am_outil_v3', JSON.stringify({
-      onboarded: true, screen: 'reglages',
+      onboarded: true, screen: 'reglages', reglagesSections: ouverts,
       reglages: { taux: 4.0, major: 25, entretien: 3.5, midi: 4.5, gouter: 1.5, km: 0.32 },
       optionsJours: { deduireAbsences: false, majoFerieTrav: 0 },
       enfants: [], saisie: {}, paye: {}, observations: {},
     }));
-  });
+  }, REGLAGES_OUVERTS);
   await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(1000);
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('am_outil_v3')));

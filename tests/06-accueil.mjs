@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { URL_APP, SRC, RACINE } from './lib/env.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -112,7 +113,7 @@ console.log('\n--- 4. Variété des messages');
 // ---------- 5. prénom modifiable dans les Réglages ----------
 console.log('\n--- 5. Prénom saisi dans les Réglages');
 {
-  const { page, ctx } = await ouvre(base({ screen: 'reglages' }));
+  const { page, ctx } = await ouvre(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }));
   await page.waitForFunction(() => !document.querySelector('.am-splash'), null, { timeout: 6000 });
   const champ = page.locator('input[placeholder="Votre prénom"]');
   ok('le champ existe dans les Réglages', await champ.count() === 1);

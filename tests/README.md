@@ -1,7 +1,7 @@
 # Suites de vérification
 
 ```bash
-npm test                      # les quarante-deux suites, dans l'ordre (environ 24 min)
+npm test                      # les quarante-trois suites, dans l'ordre (environ 24 min)
 npm test -- 07                # une seule, par numéro
 npm test -- autorisation      # ou par mot du nom
 ```
@@ -63,6 +63,7 @@ pas en contrôles mais en écrans comparés.
 | `40-mois-de-depart.mjs` | une base neuve (« Démarrer à vide », « Repartir de zéro ») s’ouvre sur le mois et la semaine d’aujourd’hui, pas sur juin 2026 ; la démo garde ses mois (§5.2) | 15 |
 | `41-baremes-perimes.mjs` | des barèmes qui ont manqué la revalorisation du 1ᵉʳ janvier se signalent — rappel et Réglages —, jamais en démo, sans rien modifier ; le barème en vigueur se lit en heure locale ; une hausse anticipée en novembre ou décembre couvre le 1ᵉʳ janvier (§5.1 quater) | 24 |
 | `42-baremes-sources.mjs` | chaque montant légal porte un lien officiel, les listes concordent, l’écran « Barèmes et sources » montre ce que l’application utilise sans contacter aucun site, et on y va et en revient depuis les Réglages, la déclaration et le rappel (§5.1 quater) | 36 |
+| `43-reglages-sections.mjs` | les Réglages en sections repliables : sous deux hauteurs de téléphone, la sauvegarde ouverte, chaque rappel ouvre sa section et l’amène à l’écran, un avertissement survit au repli, le choix est enregistré (§5.6 sexies) | 28 |
 
 `01-contrat.mjs` et `40-mois-de-depart.mjs` sont purement logiques : elles
 n'ouvrent pas de navigateur et tournent en une seconde.

@@ -18,6 +18,7 @@
 import { chromium } from 'playwright';
 import { URL_APP, SRC } from './lib/env.mjs';
 import { verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -62,7 +63,8 @@ ok('aucun domaine oublié', verifierMixins().length === 0, verifierMixins().join
 // ---------- 1. changer d'écran remet en haut ----------
 console.log('\n--- 1. Ouvrir un écran, c’est le voir depuis le haut');
 {
-  const { ctx, page, errs } = await ouvre(base());
+  // Réglages déplié en entier : depuis §5.6 sexies, c'est ainsi qu'il reste un écran long.
+  const { ctx, page, errs } = await ouvre(base({ reglagesSections: REGLAGES_OUVERTS }));
   ok('l’accueil est assez long pour défiler', (await total(page)) > 1200,
     (await total(page)) + ' px');
   await descendre(page, 900);
@@ -193,7 +195,7 @@ console.log('\n--- 2. Ce qui change sans changer de page garde sa position');
 // ---------- 3. les allers-retours ----------
 console.log('\n--- 3. Les allers-retours restent prévisibles');
 {
-  const { ctx, page } = await ouvre(base({ screen: 'reglages' }));
+  const { ctx, page } = await ouvre(base({ screen: 'reglages', reglagesSections: REGLAGES_OUVERTS }));
   await descendre(page, 1800);
   await onglet(page, 'Enfants');
   ok('vers un écran court : en haut', (await haut(page)) === 0);

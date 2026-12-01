@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { URL_APP, SRC, RACINE } from './lib/env.mjs';
 import { creerApp, verifierMixins } from './lib/app.mjs';
+import { REGLAGES_OUVERTS } from './lib/app.mjs';
 const URL = URL_APP;
 
 const { initialState } = await import(SRC + '/data/seed.js');
@@ -225,6 +226,7 @@ console.log('\n--- 9. On y accède depuis le bas des Réglages');
   const s = JSON.parse(JSON.stringify(initialState));
   s.onboarded = true;
   s.screen = 'reglages';
+  s.reglagesSections = REGLAGES_OUVERTS;
   const { ctx, page } = await ouvre(s);
   const t = await txt(page);
   ok('les Réglages proposent le guide', /Guide et mentions légales/.test(t));

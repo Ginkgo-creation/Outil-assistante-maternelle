@@ -54,7 +54,12 @@ export function rappelsVals(app, base) {
         // Chaque rappel mène là où l'on peut agir, quand un tel écran existe.
         // « etat » pose en même temps l'enfant et le mois concernés : on arrive
         // sur le champ à remplir, pas sur l'écran en général.
-        onAller: r.ecran ? (() => app.setState({ screen: r.ecran, ...(r.etat || {}) })) : null,
+        // Une section des Réglages visée s'ouvre (ancre) et vient sous les
+        // yeux une fois l'écran rendu (§5.6 quinquies).
+        onAller: r.ecran ? (() => app.setState({ screen: r.ecran, ...(r.etat || {}) }, () => {
+          const a = (r.etat || {}).ancre;
+          if (a && a.startsWith('reglages-')) app.montrerSection(a);
+        })) : null,
         aUnEcran: !!r.ecran,
       };
     }),
