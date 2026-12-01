@@ -4,6 +4,10 @@ Application mobile (web) de gestion pour assistante maternelle : suivi des heure
 de garde, calcul du salaire et des indemnités, préparation de la déclaration
 Pajemploi, estimation des congés payés et suivi du développement des enfants.
 
+**En ligne : <https://ginkgo-creation.github.io/Outil-assistante-maternelle/>** —
+à ajouter à l'écran d'accueil du téléphone (Safari : Partager → « Sur l'écran
+d'accueil » ; Chrome : menu ⋮ → « Installer l'application »).
+
 **Tout reste sur l'appareil de l'utilisatrice.** Il n'y a aucun serveur, aucun
 compte, aucun envoi de données : les informations sont enregistrées dans le
 navigateur (`localStorage` pour les données, IndexedDB pour les photos), et la
@@ -15,7 +19,7 @@ deux.
 ## Installation
 
 Il faut [Node.js](https://nodejs.org) version 20.19+ ou 22.12+ (`node -v` pour
-vérifier).
+vérifier). La publication automatique utilise Node 24.
 
 ```bash
 npm install
@@ -44,14 +48,18 @@ npm run illustrations  # convertit en WebP les images de l’écran d’ouvertur
 ## Vérifier une modification
 
 ```bash
-npm test              # vingt-huit suites, 1 497 contrôles, environ 15 min
+npm test              # quarante-trois suites, environ 2 240 contrôles, ~25 min
 npm test -- 07        # une seule suite
 ```
 
 Les suites construisent l'application, la servent sur un port libre et
-vérifient dans un vrai navigateur : calculs de salaire, photos, autorisation
-signée, cahier de vie imprimable, et comparaison écran par écran avec l'export
-d'origine. Le détail est dans [tests/README.md](tests/README.md).
+vérifient dans un vrai navigateur : calculs de salaire et d'impôt, barèmes et
+leurs sources, photos, autorisations signées, contraste, accessibilité, et
+comparaison écran par écran avec l'export d'origine. Le détail est dans
+[tests/README.md](tests/README.md).
+
+Elles tournent aussi sur GitHub avant chaque mise en ligne : voir
+« Mise en ligne » ci-dessous.
 
 `playwright` est une dépendance de développement ; l'application, elle, ne
 dépend que de React. Sur une machine neuve, si le navigateur manque :
@@ -102,26 +110,59 @@ avec le rechargement à chaud.
 > - `dist/index.html` charge ses fichiers en modules ES, que Chrome refuse
 >   depuis une adresse `file://` (règle CORS).
 >
-> Servi par un serveur web (Live Preview, `npm run preview`, Netlify),
+> Servi par un serveur web (Live Preview, `npm run preview`, GitHub Pages),
 > `dist/index.html` fonctionne parfaitement — c'est uniquement le protocole
 > `file://` qui pose problème. Voir la section « Prévisualiser dans VS Code »
 > ci-dessus.
 
 ## Mise en ligne
 
-Le fichier [`netlify.toml`](netlify.toml) est déjà configuré : commande de build
-`npm run build`, dossier publié `dist`. Sur Netlify, il suffit de connecter le
-dépôt — aucun réglage supplémentaire.
+L'application est publiée sur **GitHub Pages**, à chaque envoi sur `main`, par
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) :
+
+1. **vérifier** — les quarante-trois suites tournent sur GitHub (Linux, à l'heure
+   de Paris) ;
+2. **construire** — `npm run build` ;
+3. **publier** — le dossier `dist/` est mis en ligne.
+
+⚠️ **Rien n'est publié si une seule suite échoue** : l'ancienne version reste en
+ligne, et les captures d'écran des suites sont jointes au passage pour
+comprendre. Comptez une vingtaine de minutes entre l'envoi et la mise en ligne.
+
+**Pour essayer une modification sans la publier**, l'envoyer sur une autre
+branche : seules les vérifications y tournent.
 
 Les chemins produits sont relatifs (`base: './'`), donc `dist/` peut être servi
-depuis la racine d'un domaine comme depuis un sous-dossier. En revanche il doit
-être **servi par un serveur web** (Netlify, `npm run preview`, …) : le simple
+depuis la racine d'un domaine comme depuis un sous-dossier — c'est le cas sur
+GitHub Pages. En revanche il doit être **servi par un serveur web** : le simple
 double-clic sur `dist/index.html` ne fonctionne pas.
 
 L'ouverture **sans réseau** repose sur un service worker, que les navigateurs
-n'activent qu'en contexte sécurisé : **HTTPS**, ou `localhost`. C'est le cas sur
-Netlify sans rien faire. Servie en HTTP simple, l'application marche
+n'activent qu'en contexte sécurisé : **HTTPS**, ou `localhost`. GitHub Pages
+sert en HTTPS, donc rien à faire. Servie en HTTP simple, l'application marche
 exactement pareil, mais il faudra du réseau pour l'ouvrir.
+
+> ⚠️ **Changer d'adresse ne déplace pas les données.** Elles vivent dans le
+> navigateur, et chaque adresse a les siennes. Une utilisatrice qui change
+> d'adresse doit **sauvegarder** sur l'ancienne (Réglages → Sauvegarde) puis
+> **restaurer** sur la nouvelle.
+>
+> [`netlify.toml`](netlify.toml) est l'ancienne configuration Netlify. Il est
+> gardé tant que l'ancien site n'est pas arrêté ; il n'est plus nécessaire à la
+> publication.
+
+### Tenir les barèmes à jour
+
+L'application ne se connecte à aucun site : les montants légaux (SMIC, minimum
+garanti, minimum conventionnel…) sont écrits dans
+[`src/data/baremes.js`](src/data/baremes.js), chacun avec ses liens officiels,
+et l'écran **Barèmes et sources** les montre à l'utilisatrice.
+
+Chaque **1ᵉʳ décembre** et chaque **1ᵉʳ juin**, une tâche étiquetée
+« barèmes » s'ouvre dans le dépôt
+([`rappel-baremes.yml`](.github/workflows/rappel-baremes.yml)) avec la liste à
+vérifier et la marche à suivre. Si une revalorisation n'est pas reportée,
+l'application prévient d'elle-même ses utilisatrices que les minimums datent.
 
 ---
 
@@ -140,7 +181,8 @@ exactement pareil, mais il faudra du réseau pour l'ouvrir.
 | **À vérifier** | Échéances de l'agrément, de l'assurance et des formations, fins de contrat, sauvegarde, anniversaires |
 | **Récap** | Récapitulatif Pajemploi mensuel (+ version imprimable), récap annuel (+ export Excel), estimation des congés payés, régularisation annuelle, déduction fiscale |
 | **Documents** | Projet de contrat de travail, cinq autorisations parentales signées à l'écran, registre des médicaments administrés |
-| **Réglages** | Identité professionnelle et agrément, prénom, tarifs par défaut, options absences / fériés, thème de saison, espace occupé par les photos, sauvegarde et restauration, remise à zéro |
+| **Réglages** | Identité professionnelle et agrément, prénom, tarifs par défaut, options absences / fériés, affichage téléphone ou ordinateur, code d'accès, thème de saison, sauvegarde et restauration, remise à zéro — en sections repliables |
+| **Barèmes et sources** | Les montants légaux utilisés (SMIC, minimum garanti, minimums de rémunération et d'entretien), leur date, l'historique, et le lien vers chaque texte officiel |
 | **Guide** | Seize sections expliquant simplement les calculs, les minimums légaux, les congés, les impôts, les papiers obligatoires et le sort des données — les montants y suivent le barème, ils ne sont pas recopiés |
 
 Les exports Excel (`.xlsx`) et Word (`.docx`) sont fabriqués sans aucune
@@ -152,7 +194,9 @@ bibliothèque externe (voir `src/lib/zip.js` et `src/lib/ooxml.js`).
 
 ```
 index.html              page hôte (métadonnées, icône, point de montage)
-netlify.toml            configuration de déploiement
+.github/workflows/      vérification + publication GitHub Pages, rappel des barèmes
+netlify.toml            ancienne configuration Netlify (voir « Mise en ligne »)
+LICENSE                 tous droits réservés
 public/icon.png         icône de l'application (écran d'accueil iOS / Android)
 public/manifest.webmanifest  ajout à l'écran d'accueil en mode autonome
 public/sw.js            service worker : l'application s'ouvre sans réseau
@@ -174,7 +218,7 @@ src/
   assets/fonts/         Figtree, Nunito, Quicksand (aucun appel réseau)
   assets/accueil/       illustrations de l'écran d'ouverture
 
-tests/                  vingt-huit suites de vérification (npm test)
+tests/                  quarante-trois suites de vérification (npm test)
   run.mjs               lanceur : construit, sert, enchaîne les suites
   lib/env.mjs           tout ce qui dépend de la machine
 ```
@@ -202,7 +246,7 @@ Aucune fonctionnalité n'a été retirée ni modifiée.
 
 ---
 
-© 2026 Ginkgo création. Tous droits réservés.
+© 2026 Ginkgo création. Tous droits réservés — voir [LICENSE](LICENSE).
 
 La mention affichée dans l'application vient d'un seul endroit,
 [`src/data/editeur.js`](src/data/editeur.js) : c'est là qu'il faut la reprendre,
